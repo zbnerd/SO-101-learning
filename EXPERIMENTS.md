@@ -1,0 +1,91 @@
+# 실험 기록
+
+## 실데이터 연구
+
+| 실행 | 조건 | 관측 결과 |
+|---|---|---|
+| `phase01-pca-v1` · `geekdele/so101-phase01-pca/1` | Kaggle CPU, GPU·인터넷 비활성, 실데이터 4,367 에피소드, 기존 v4 분할 시드 42, Train 전용 StandardScaler 및 PCA | 완료. 5개 주성분에서 Train 누적 설명 분산 98.4905%, Validation RMSE 0.123214, Test RMSE 0.121032. 기준선 Test 0.988525. 적합 0.450초, 실행 스크립트 13.043초, 최대 RSS 732.64 MiB. |
+| `phase02-clustering-v1` · `geekdele/so101-phase02-clustering/1` | Kaggle CPU, 동일 분할과 입력 SHA-256, 에피소드당 3프레임, Train 10,479·Validation/Test 각 1,311 | 완료. Test Silhouette 자세 K-means 0.3121, 명령 MiniBatch K-means 0.3084. DBSCAN 다군집 설정은 Validation 할당률 90% 미달. 학습·평가 22.61초, 최대 RSS 587.96 MiB. |
+| `phase03-autoencoder-v1` · `geekdele/so101-phase03-autoencoder/1` | T4 x2 요청, DDP 2프로세스, 동일 분할, 잠재 차원 2·3·4·5 | 초기 `QUEUED` 후 사용자가 대기 중 취소. Kaggle `CANCEL_ACKNOWLEDGED`, `Canceled by request.` 확인. 학습 및 결과 파일 생성 전 종료. 제출 전 GPU 잔여 29.59h. |
+| `phase04-dynamics-cpu-v1` · `geekdele/so101-phase04-dynamics-cpu/1` | Kaggle CPU, 기존 분할 | 적합 호출 인수 오류(`KeyError: slice`)로 종료. |
+| `phase04-dynamics-cpu-v2` · `geekdele/so101-phase04-dynamics-cpu/2` | Kaggle CPU, 동일 분할, 과거 명령 0·1·4·8프레임, 최대 30스텝 | 완료. H=8의 Test RMSE 1스텝 0.00764, 30스텝 0.04620. H=0의 Test 30스텝 0.06409. 선형 후보 적합 2.061초, 최대 RSS 997.20 MiB. |
+| `phase03-autoencoder-v2` · `geekdele/so101-phase03-autoencoder/2` | 웹 Draft 학습 후 저장 | CLI 상태는 `COMPLETE`였으나 파일 목록이 비어 있었다. Draft에 남은 출력을 v3에 보존했다. |
+| `phase03-autoencoder-v3` · `geekdele/so101-phase03-autoencoder/3` | 웹 Draft T4 x2, DDP, AdamW, 시드 42, 최대 배치 8,192, 잠재 차원 2–5. 2026-12-13 22:15 KST 출력 포함 Quick Save | 4차원 비선형 AE 선택. 각 Rank 3,388회 갱신, 파라미터 일치. Test RMSE 비선형 0.175755, 선형 0.313289, PCA 0.312704, 5차원 PCA 0.121032. 선택 모델 학습 11.01초, GPU별 최고 할당 89.79 MiB, p95 0.3309ms. |
+| `phase04-dynamics-check-v1` · `geekdele/so101-phase04-dynamics-check/1` | 2026-12-14 Kaggle CPU, PyTorch 2.11.0+cpu. 기존 H=8 Ridge의 Validation 재현, 초기값인 신경망 3종 × 이력 2종의 30스텝 출력 검사 | 통과. 1스텝 및 롤아웃 1~30스텝 MAE·RMSE 62개 최대 절대 차이 5.95×10⁻⁹. 여섯 구성 모두 32개 시작점에서 유한한 [32, 6] 출력. 학습과 Test 평가는 수행하지 않았다. |
+| `phase04-dynamics-gpu-v1` · `geekdele/so101-phase04-dynamics-gpu/1` | 2026-12-14 비공개 T4 x2 웹 Draft용 코드 저장. CLI에서 `--no-run` 적용 | 원격 12개 셀이 준비한 소스와 일치. 저장 중 RUNNING 후 COMPLETE, 변환 로그만 확인. 학습 출력 없음. 저장 전후 GPU 잔여 29.49시간. 신경망 성능 미측정. |
+| `phase04-dynamics-gpu-v2` · `geekdele/so101-phase04-dynamics-gpu/2` | 2026-12-14 웹 Draft T4 x2, 시드 42, 3개 모델 × H=0·8, Validation 30스텝 RMSE 선택 | 각 Rank의 파라미터 일치. Test 30스텝 MLP H=8 0.039541, LSTM H=8 0.044658, Transformer H=0 0.048562. MLP가 Ridge H=8보다 14.41% 낮았다. 그래프 생성 전 122.58초, MLP H=8 학습 13.20초, GPU p95 0.4786ms. |
+| `phase04-dynamics-reload-v1` · `geekdele/so101-phase04-dynamics-reload/1` | 2026-12-14 Kaggle CPU, 저장 가중치 Validation 30스텝별 대조 | Transformer H=0에서 최대 RMSE 편차 1.233×10⁻⁵가 허용치 10⁻⁵를 넘어 AssertionError로 중단. |
+| `phase04-dynamics-reload-v2` · `geekdele/so101-phase04-dynamics-reload/2` | 같은 허용치, 개별 통과 여부와 추가 진단, 437개 Validation 에피소드 5,000회 대응 부트스트랩 | MLP·LSTM 재현 통과. Transformer는 CPU 배치 분할과 float64에서도 기준 초과. MLP가 Ridge보다 오차가 낮은 에피소드는 전체 256개, 팔 42개, 그리퍼 331개. |
+| `phase05-video-alignment-v1` · `geekdele/so101-phase05-video-alignment/1` | 2026-12-14 Kaggle CPU, FFprobe 6.1.1, AV1 640×480 30Hz, PTS 허용 오차 16.67ms 미만 | 43개 에피소드에서 28,974개 영상 쌍 검증. Train 23,289, Validation 2,982, Test 2,703. 카메라와 관절 시각의 최대 오차 0.001780ms. 296.82초, Python 부모 최고 RSS 374.56 MiB. |
+| `phase05-visual-baselines-v1` · `geekdele/so101-phase05-visual-baselines/1` | 2026-12-14 Kaggle CPU, 5Hz 두 카메라 RGB 96×128, Train 3,895개·Validation 500개, 16×16 평균 패치 및 Ridge α=100 | 그리퍼 상태의 Validation RMSE는 평균 9.5823, 상단 7.9582, 손목 5.8154, 양쪽 5.6372. 175.93초, Python 부모 최고 RSS 701.27 MiB. 신경망 5개 구성의 출력 형상과 유한성 검사 통과. Test 미사용. |
+| `phase05-visual-features-v1` · `geekdele/so101-phase05-visual-features/1` | 2026-12-14 비공개 웹 T4 x2 노트북, CPU 기준선과 같은 5Hz 입력. CNN 3개 뷰 조건, 양쪽 소형 ResNet과 ViT. | CLI `--no-run`으로 코드 저장. 원격 소스 9셀과 입력 확인, 변환 로그만 존재. GPU 잔여 29.41시간. 신경망 학습 미실행. |
+| `phase05-visual-features-v2` | 2026-12-14 웹 Draft 학습 후 Quick Save | COMPLETE였으나 파일 목록과 CLI 소스 셀 출력이 비었다. 웹 Draft 출력을 재사용했다. |
+| `phase05-visual-features-v3` | 같은 Draft의 출력 포함 Quick Save. T4 x2, 시드 42, AdamW 0.001, 조기 종료 4회, 5개 구성, 총 62 Epoch | Validation RMSE 양쪽 CNN 2.748810(5 Epoch), 손목 CNN 2.749406(4 Epoch), 상단 CNN 6.733721, ResNet 2.920189, ViT 5.613113. 그래프 생성 전 72.23초. 두 Rank 파라미터 일치. 가중치 5개는 Kaggle에 보존. |
+| `phase05-validation-check-v1` | Kaggle CPU, 고정 Validation 5개 에피소드, 체크포인트별 RMSE와 민감도 | CNN·ResNet 재현. ViT는 최대 허용치 0.0001을 넘는 0.000196 차이. 양쪽 CNN의 상위 오차 25프레임이 제곱오차의 67.29%. 가장 긴 에피소드 제외 시 손목이 우세. 13.95초. |
+| `phase05-visual-stability-v1` | 과적합 검증, 3개 시드 × 4조건, 12 Epoch 고정 | 비공개 노트북을 실행 없이 저장했다. 9개 셀과 연결을 대조했다. GPU 지표 미생성. |
+| `phase05-visual-stability-v2` | T4 x2 DDP, 4조건 × 3시드 × 12 Epoch. Train과 Validation 동일 가중치로 측정 | 두 Rank 각 372회 갱신/실행. 양쪽 기본과 손목은 각각 시드 43만 후반 검증 악화. 기본의 3시드 후반 RMSE 3.4842, 손목 3.4064, 낮은 학습률 3.6740, Dropout 2.9849. |
+| `phase05-gripper-test-v1` | Kaggle CPU, 사전 고정한 세 조건과 시드 43·44·45, 5Hz, Test 4개 에피소드 452쌍 | 체크포인트 9개 재현 통과. Test 평균 RMSE 기본 1.64695, 손목 1.80898, Dropout 1.73189. Dropout 이득 미재현(+5.16% 오차). 그래프 전 199.20초. |
+| `phase05-vision-samples-v1` | Kaggle CPU, Train 34개에서 카메라별 5시점과 15프레임 클립. 중심 중복 제거 | 원본 크기 PNG 1,292장 전부 디코딩 확인. 340장 검토 대상, 정답 없음. 192.73초. |
+| `phase05-yolo-check-v1` | Kaggle CPU, 모델과 PyPI 패키지만 연결한 입출력 검사 | Ultralytics 8.3.228과 YOLO11n-seg v1 확인. 검정 입력의 빈 상자 [0,4]와 마스크 없음 처리 확인. |
+| `phase05-yolo-interface-v1` | Kaggle CPU, 인터넷 끔, 첫 Train 에피소드에서 19장 × 2개 뷰. 18.54초 | 후보 274개의 상자·마스크 대응 확인. 신뢰도 0.25에서 상단 5/5장, 손목 3/5장에 후보. 5프레임 이상 유지 상단 3/3개, 손목 0/12개. 독립 정답 없음. |
+| `phase05-yolo-tracking-v1` | 비공개 T4 x2 노트북. Train 34개에 대한 추론 코드 저장 | `--no-run`으로 저장. 회수한 11개 셀과 입력 연결 검증. 출력 없음. 2026-12-14 17시대 KST 주간 GPU 잔여 29.22시간. |
+| `phase05-yolo-tracking-v2` | 웹 Draft T4 x2, 동결 YOLO11n-seg, 카메라별 Train 646장 | 40.48초. 상단·손목 마스크 각각 5,744·2,664개, 5프레임 이상 ID 167/301·62/295개. p95 24.09·18.68ms. |
+| `phase05-track-audit-v1` | CPU에서 마스크 면적·중심과 ID 연속성, 보정 메타데이터 점검 | 8,408개 대조 통과. 34쌍의 클립 평균 연결률 상단 93.73%, 손목 71.41%. 보정값 미확보. 그래프 전 14.26초. |
+| `phase06-bc-baselines-v1` | CPU, 5Hz 공통 Train 3,827개, Validation 490개, 30Hz 상태 이력, Ridge λ=1 | Val RMSE 유지 0.164702, H0 0.162064, H1 0.080267, H4 0.073709, H8 0.072217. H8 조건부 채택. 그래프 전 6.13초. Test 미사용. |
+| `phase06-bc-check-v1` | CPU, 저장한 선형 모델 재현과 Train 4개 시점으로 신경망 7개 점검 | 재현 RMSE 차이 4개 모두 0. 명령 출력 [4,6], YOLO 특징 [4,2,256]. 11.42초. 신경망 학습 전. |
+| `phase06-bc-gpu-v1` | 웹 실행용 비공개 T4 x2, 7개 구성 × 3시드 | 실행 없이 저장. 12개 셀과 입력 4개, 공식 모델 버전 확인. 출력과 학습 지표 없음. |
+
+[Phase 1 상세 보고서](reports/phase01_pca.md) · [실측 지표 JSON](results/phase01-pca-v1/pca_summary.json) · [재구성 CSV](results/phase01-pca-v1/reconstruction.csv)
+
+[Phase 2 상세 보고서](reports/phase02_clustering.md) · [실측 지표 JSON](results/phase02-clustering-v1/clustering_summary.json)
+
+[Phase 3 상세 보고서](reports/phase03_autoencoder.md) · [실측 지표 JSON](results/phase03-autoencoder-v3/autoencoder_summary.json) · [학습 곡선](figures/phase03/autoencoder_curves.png)
+
+2026-12-14에 `kaggle kernels output geekdele/so101-phase03-autoencoder/3`에서 위 JSON과 PNG를 회수했다. 소스와 분할 SHA-256, 분할별 프레임 수, 선택 기준, Rank별 업데이트 및 관절별 지표를 대조했다. `phase03/autoencoder.pt`는 Kaggle v3에 있다. v1은 취소 이력이고 v2·v3은 같은 Draft의 저장 이력이다.
+
+[Phase 4 보고서](reports/phase04_dynamics_model.md) · [CPU 지표](results/phase04-dynamics-cpu-v2/dynamics_summary.json) · [평가 코드 검증 결과](results/phase04-dynamics-check-v1/dynamics_check.json) · [웹 GPU 노트북](https://www.kaggle.com/code/geekdele/so101-phase04-dynamics-gpu/edit)
+
+[Phase 4 GPU 결과](results/phase04-dynamics-gpu-v2/dynamics_gpu_summary.json) · [학습 곡선](figures/phase04/dynamics_learning.png) · [Test 롤아웃](figures/phase04/dynamics_test.png) · [체크포인트 검증](results/phase04-dynamics-reload-v2/reload_summary.json)
+
+[Phase 5 보고서](reports/phase05_computer_vision.md) · [시각 정합성](results/phase05-video-alignment-v1/video_alignment.json) · [영상 정합성 그래프](figures/phase05/video_alignment.png)
+
+[영상 회귀 지표](results/phase05-visual-baselines-v1/visual_baselines.json) · [기준선 그래프](figures/phase05/visual_baselines.png) · [신경망 형상 검사](results/phase05-visual-baselines-v1/visual_shapes.json) · [웹 GPU 노트북](https://www.kaggle.com/code/geekdele/so101-phase05-visual-features/edit)
+
+[5c 최종 결과](results/phase05-visual-features-v3/visual_features.json) · [5c 학습 곡선](figures/phase05/visual_learning.png) · [에피소드별 진단](results/phase05-validation-check-v1/validation_check.json) · [검증 그래프](figures/phase05/validation_episodes.png) · [5d 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase05-visual-stability/edit)
+
+[5d 지표](results/phase05-visual-stability-v2/stability.json) · [고정 구간 곡선](figures/phase05/stability.png) · [시드별 민감도](figures/phase05/validation_sensitivity.png) · [그리퍼 Test](results/phase05-gripper-test-v1/gripper_test.json) · [Test 그래프](figures/phase05/gripper_test.png)
+
+[5e 표본 검증](results/phase05-vision-samples-v1/sample_summary.json) · [모델 확인](results/phase05-yolo-check-v1/model_check.json) · [실영상 점검](results/phase05-yolo-interface-v1/interface.json) · [5e 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase05-yolo-tracking/edit)
+
+[5e GPU 지표](results/phase05-yolo-tracking-v2/candidates.json) · [검출 후보](figures/phase05/candidates.png) · [5f 점검](results/phase05-track-audit-v1/track_audit.json) · [추적 그래프](figures/phase05/track_audit.png)
+
+[Phase 6 보고서](reports/phase06_behavior_cloning.md) · [선형 기준](results/phase06-bc-baselines-v1/bc_baselines.json) · [이력 그래프](figures/phase06/bc_baselines.png) · [모델 점검](results/phase06-bc-check-v1/bc_check.json) · [6b 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase06-bc-gpu/edit)
+
+2026-12-14 로컬 보존 확인. 5e 소스 조회에서 출력 경로를 생략해 Kaggle CLI가 기존 로컬 노트북 파일에 썼다. Kaggle 원본 v1에서 복구하고 작업 전 SHA-256 `89c7e623deadd4648ffec837a9ef6020cefe67e91e32cb0157ebe53aba71e28c`와 일치함을 확인했다. 원격 원본과 분석본 v4에 변경은 없다. 후속 소스 조회는 별도 임시 경로에 격리했다.
+
+## 기존 시뮬레이션 및 환경 검증
+
+| 단계 | 실행 | 관측 결과 |
+|---|---|---|
+| Phase 0 로컬 | `phase0-smoke-001` | 통과. 시드 42, EGL front/wrist 각각 120×160×3, 24스텝, 시뮬레이션 시간 0.8초, 관절 움직임 및 정상 truncation 확인 |
+| Phase 0-A | `geekdele/so101-robot-learning/1` | 기존 GPU Batch는 처음 `QUEUED`. 사용자가 웹에서 Interactive를 종료하고 취소한 뒤 Kaggle CLI가 `CANCEL_ACKNOWLEDGED`와 `Canceled by request.`를 반환함 |
+| Phase 0-B | `geekdele/so101-data-manager/1` | 비공개 CPU Notebook 생성 완료. Kaggle Python 3.13의 `ensurepip` 오류로 데이터 다운로드 전에 종료 |
+| Phase 0-B | `geekdele/so101-data-manager/2` | 베이스 pip의 `--python`으로 격리 환경에 설치하도록 수정. 19.299초에 CPU 게시 성공. 671,032,440바이트·12개 파일, Apache-2.0, LeRobot v3.0, 에피소드 200개, 프레임 61,339개 |
+| Phase 0-B | `geekdele/so101-data-mount-check/1` | 인터넷 비활성화, 읽기 전용 CPU 마운트 통과. 전체 파일 해시 일치, 에피소드 0의 관절 상태·행동 로딩, front/wrist RGB 각각 480×640×3 디코딩. 7.242초. CPU 작업 전후 GPU 0.11h 사용·29.89h 잔여 |
+| Phase 0-C | `geekdele/so101-robot-learning/2` | 두 T4와 EGL 관절·카메라 스모크 후 ACT import에서 이미지의 Transformers와 Hugging Face Hub 버전 충돌. 84.533초. GPU 사용 0.11→0.14h |
+| Phase 0-C | `geekdele/so101-robot-learning/3` | Transformers 4.57.6, Tokenizers 0.22.2를 고정하고 Kaggle 시작 환경용 wrapt를 추가해 재시도 제출. 12분 25초 경과 시점에 `QUEUED`, GPU 0.14h 사용·29.86h 잔여. 버전 모니터링 중 |
+| Phase 0-D | 100스텝 및 새 GPU 세션 복원 | Phase 0-C 통과 후 실행 대기 |
+
+데이터 원본은 `lerobot/so101_sim_blue_cube@13510780bd0bd55b45d10dc6a14f0fb22d9e243f`입니다. 검증된 게시 버전 2의 매니페스트 SHA-256은 `1d6f850d59d6b461762de5da6449d560522fd19176a21411f97ba44629a448a7`입니다. Kaggle 파일 목록의 크기 필드가 실제 아티팩트 크기와 다르게 표시되어, 소형 파일명 허용 목록과 파일 크기 제한을 적용하고 다운로드한 JSON과 출처를 별도로 검증합니다.
+
+원격 설정·버전·승인 근거·재시도 내역은 `experiments/<run_id>/` 영수증에, 검증 결과 및 자원 사용량은 `results/<run_id>/report.json`에 기록합니다. 주간 GPU 초기화는 Kaggle이 반환한 시각을 사용합니다. Phase 0 검증용 실행에서 얻은 지표는 정책 성능 평가에 사용하지 않습니다.
+
+<!-- kaggle-run-index -->
+## 수집된 Kaggle 실행
+
+| 실행 ID | Kaggle 버전 | 상태 | 런타임(초) | GPU 할당량 차이(h) | 실패 원인 |
+|---|---|---|---:|---:|---|
+| data-so101-blue-cube-13510780bd-01 | geekdele/so101-data-manager/1 | ERROR | 0.095 | — | python-environment:ensurepip |
+| data-so101-blue-cube-13510780bd-02 | geekdele/so101-data-manager/2 | COMPLETE | 19.299 | — | — |
+| mount-so101-blue-cube-13510780bd-01 | geekdele/so101-data-mount-check/1 | COMPLETE | 7.242 | — | — |
+| phase0-smoke-001 | geekdele/so101-robot-learning/2 | ERROR | 84.533 | 0.03 | python-import-conflict:huggingface_hub.ResolvedRevision |

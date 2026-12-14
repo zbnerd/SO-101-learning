@@ -1,0 +1,43 @@
+{
+  "source_sha256": "6389f8d09d8fc4983c687f2cd97a1699a4959d3194425c9e6c1dc96cabb1c9be",
+  "input": [
+    8,
+    2,
+    3,
+    96,
+    128
+  ],
+  "torch": "2.11.0+cpu",
+  "configs": {
+    "cnn_overhead": {
+      "shape": [
+        8
+      ],
+      "parameters": 174353
+    },
+    "cnn_wrist": {
+      "shape": [
+        8
+      ],
+      "parameters": 174353
+    },
+    "cnn_both": {
+      "shape": [
+        8
+      ],
+      "parameters": 178449
+    },
+    "resnet_both": {
+      "shape": [
+        8
+      ],
+      "parameters": 178449
+    },
+    "vit_both": {
+      "shape": [
+        8
+      ],
+      "parameters": 127681
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kaggle_cli": "2.2.5",
+  "gpu_kernel": "geekdele/so101-robot-learning",
+  "checkpoint_resume_kernel": "geekdele/so101-act-resume-check",
+  "dataset_mount_kernel": "geekdele/so101-data-mount-check",
+  "accelerator": "NvidiaTeslaT4",
+  "smoke_checkpoint_shutdown_margin_seconds": 120,
+  "checkpoint_shutdown_margin_seconds": 240,
+  "timezone": "Asia/Seoul"
+}

@@ -1,0 +1,1145 @@
+{
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "source_sha256": "207d0022b62b7a0ccee3fb60699a69f4db5676277b1239eb0860a6ac7c60ac24",
+  "joint_names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "action_names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "sample_counts": {
+    "train": 10479,
+    "validation": 1311,
+    "test": 1311
+  },
+  "frames_per_episode_cap": 3,
+  "seed": 42,
+  "min_validation_coverage": 0.9,
+  "dbscan_min_samples": 12,
+  "scikit_learn": "1.6.1",
+  "results": {
+    "state6": [
+      {
+        "method": "kmeans",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.07335686300001498,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31494536889483615,
+          "coverage_adjusted_silhouette": 0.31494536889483615,
+          "davies_bouldin": 1.0410849161695381
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31240938828478965,
+          "coverage_adjusted_silhouette": 0.31240938828478965,
+          "davies_bouldin": 1.0725202383134587
+        },
+        "converged": true,
+        "inertia": 42269.92625532614,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.10124401599995281,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.293498199689267,
+          "coverage_adjusted_silhouette": 0.293498199689267,
+          "davies_bouldin": 1.5567866541597666
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.30196006781965984,
+          "coverage_adjusted_silhouette": 0.30196006781965984,
+          "davies_bouldin": 1.5144101800495993
+        },
+        "converged": true,
+        "inertia": 30901.652861005983,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 0.14755236600001354,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2866307993304328,
+          "coverage_adjusted_silhouette": 0.2866307993304328,
+          "davies_bouldin": 1.3981940283308603
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2989188000499692,
+          "coverage_adjusted_silhouette": 0.2989188000499692,
+          "davies_bouldin": 1.3588524558112391
+        },
+        "converged": true,
+        "inertia": 25202.747529762928,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 0.18009440700001278,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.2674358120937706,
+          "coverage_adjusted_silhouette": 0.2674358120937706,
+          "davies_bouldin": 1.3323498696525578
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.27582434682603546,
+          "coverage_adjusted_silhouette": 0.27582434682603546,
+          "davies_bouldin": 1.2929606707645513
+        },
+        "converged": true,
+        "inertia": 21903.07557798178,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 0.2797415839999644,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.24632466222791752,
+          "coverage_adjusted_silhouette": 0.24632466222791752,
+          "davies_bouldin": 1.3954008749589633
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.2632207622232503,
+          "coverage_adjusted_silhouette": 0.2632207622232503,
+          "davies_bouldin": 1.3740824824745326
+        },
+        "converged": true,
+        "inertia": 18031.339417939307,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.019424995999997918,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31442285536939363,
+          "coverage_adjusted_silhouette": 0.31442285536939363,
+          "davies_bouldin": 1.050728888973982
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31240938828478965,
+          "coverage_adjusted_silhouette": 0.31240938828478965,
+          "davies_bouldin": 1.0725202383134587
+        },
+        "converged": true,
+        "inertia": 42273.83684771955,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.023661236000009467,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.26988733392651776,
+          "coverage_adjusted_silhouette": 0.26988733392651776,
+          "davies_bouldin": 1.7946972241427182
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.27338706694071124,
+          "coverage_adjusted_silhouette": 0.27338706694071124,
+          "davies_bouldin": 1.7563265796230954
+        },
+        "converged": true,
+        "inertia": 32904.67872061676,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 0.02907568200004107,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2708250522892214,
+          "coverage_adjusted_silhouette": 0.2708250522892214,
+          "davies_bouldin": 1.4193445614932096
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2740724657555465,
+          "coverage_adjusted_silhouette": 0.2740724657555465,
+          "davies_bouldin": 1.3681598165388318
+        },
+        "converged": true,
+        "inertia": 25939.25828917751,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 0.035258837000014864,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.2616679722283188,
+          "coverage_adjusted_silhouette": 0.2616679722283188,
+          "davies_bouldin": 1.3697700223034348
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.26364698025203714,
+          "coverage_adjusted_silhouette": 0.26364698025203714,
+          "davies_bouldin": 1.377579801209329
+        },
+        "converged": true,
+        "inertia": 22221.003924515047,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 0.04482205799996564,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.24733286223284273,
+          "coverage_adjusted_silhouette": 0.24733286223284273,
+          "davies_bouldin": 1.42499260220851
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.26320484459682425,
+          "coverage_adjusted_silhouette": 0.26320484459682425,
+          "davies_bouldin": 1.415811949494225
+        },
+        "converged": true,
+        "inertia": 18535.12605433642,
+        "bic": null
+      },
+      {
+        "method": "gmm",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.17121957300003032,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.25117060231645555,
+          "coverage_adjusted_silhouette": 0.25117060231645555,
+          "davies_bouldin": 1.2773369763256912
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.2272847097110478,
+          "coverage_adjusted_silhouette": 0.2272847097110478,
+          "davies_bouldin": 1.419286073075001
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 111087.06990480388
+      },
+      {
+        "method": "gmm",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.4389255120000257,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.1704874732314086,
+          "coverage_adjusted_silhouette": 0.1704874732314086,
+          "davies_bouldin": 2.341693061193876
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.1755615864183734,
+          "coverage_adjusted_silhouette": 0.1755615864183734,
+          "davies_bouldin": 2.2909322123021063
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 102598.61892237877
+      },
+      {
+        "method": "gmm",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 1.0813009880000095,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.08791133334319871,
+          "coverage_adjusted_silhouette": 0.08791133334319871,
+          "davies_bouldin": 3.061757755614263
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.09612370591776259,
+          "coverage_adjusted_silhouette": 0.09612370591776259,
+          "davies_bouldin": 3.018759144904909
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 80069.43684928655
+      },
+      {
+        "method": "gmm",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 1.1824006980000377,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.11045229674581272,
+          "coverage_adjusted_silhouette": 0.11045229674581272,
+          "davies_bouldin": 2.4720737580121295
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.12691093964143962,
+          "coverage_adjusted_silhouette": 0.12691093964143962,
+          "davies_bouldin": 2.545198721673899
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 78133.0838597218
+      },
+      {
+        "method": "gmm",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 1.582231997000008,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.10898940493784705,
+          "coverage_adjusted_silhouette": 0.10898940493784705,
+          "davies_bouldin": 2.3312358160159787
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.14216297297056113,
+          "coverage_adjusted_silhouette": 0.14216297297056113,
+          "davies_bouldin": 2.1367277111563405
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 76046.65355919026
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.5,
+        "eps": 0.6214973231867579,
+        "fit_seconds": 0.41654125600001635,
+        "train": {
+          "clusters": 13,
+          "coverage": 0.6422578184591915,
+          "silhouette": -0.19907094134839,
+          "coverage_adjusted_silhouette": -0.5568131228891985,
+          "davies_bouldin": 0.8966324037722497
+        },
+        "validation": {
+          "clusters": 10,
+          "coverage": 0.635392829900839,
+          "silhouette": -0.052048219331603904,
+          "coverage_adjusted_silhouette": -0.4166553894307649,
+          "davies_bouldin": 0.804631674185927
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.7,
+        "eps": 0.7472563802899478,
+        "fit_seconds": 0.44822436300000845,
+        "train": {
+          "clusters": 4,
+          "coverage": 0.8489702517162472,
+          "silhouette": 0.04007353337552166,
+          "coverage_adjusted_silhouette": -0.11095621490823115,
+          "davies_bouldin": 0.827917998099349
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 0.8459191456903128,
+          "silhouette": 0.23665130680787663,
+          "coverage_adjusted_silhouette": 0.08257045249818942,
+          "davies_bouldin": 0.7198104691464678
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.85,
+        "eps": 0.8801231463942923,
+        "fit_seconds": 0.5398597869999548,
+        "train": {
+          "clusters": 1,
+          "coverage": 0.9321128909229596,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "validation": {
+          "clusters": 1,
+          "coverage": 0.935163996948894,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.95,
+        "eps": 1.124466124979991,
+        "fit_seconds": 0.6140864490000126,
+        "train": {
+          "clusters": 1,
+          "coverage": 0.9801678108314263,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "validation": {
+          "clusters": 1,
+          "coverage": 0.9740655987795576,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      }
+    ],
+    "action6": [
+      {
+        "method": "kmeans",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.04760756600001059,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.3036334822018275,
+          "coverage_adjusted_silhouette": 0.3036334822018275,
+          "davies_bouldin": 1.0759258413725894
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.30069287291468205,
+          "coverage_adjusted_silhouette": 0.30069287291468205,
+          "davies_bouldin": 1.1147703009499494
+        },
+        "converged": true,
+        "inertia": 43793.94626793507,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.12595512199993664,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.29651258897313437,
+          "coverage_adjusted_silhouette": 0.29651258897313437,
+          "davies_bouldin": 1.5285285200193108
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.29937095084632515,
+          "coverage_adjusted_silhouette": 0.29937095084632515,
+          "davies_bouldin": 1.5019268416775788
+        },
+        "converged": true,
+        "inertia": 31800.257475102233,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 0.19279168399998525,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2890368106526396,
+          "coverage_adjusted_silhouette": 0.2890368106526396,
+          "davies_bouldin": 1.4021543892499946
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.29776670759703017,
+          "coverage_adjusted_silhouette": 0.29776670759703017,
+          "davies_bouldin": 1.3599153336737648
+        },
+        "converged": true,
+        "inertia": 25838.2468526668,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 0.21312251699998797,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.25666125319153965,
+          "coverage_adjusted_silhouette": 0.25666125319153965,
+          "davies_bouldin": 1.3182382804713617
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.26878990556654747,
+          "coverage_adjusted_silhouette": 0.26878990556654747,
+          "davies_bouldin": 1.302895362221549
+        },
+        "converged": true,
+        "inertia": 22579.247370609122,
+        "bic": null
+      },
+      {
+        "method": "kmeans",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 0.2908365570000342,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.25695828845780316,
+          "coverage_adjusted_silhouette": 0.25695828845780316,
+          "davies_bouldin": 1.3387809484261401
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.26752414684407777,
+          "coverage_adjusted_silhouette": 0.26752414684407777,
+          "davies_bouldin": 1.3460322383576917
+        },
+        "converged": true,
+        "inertia": 18623.517775178087,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.017569883000078335,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.30388029336944516,
+          "coverage_adjusted_silhouette": 0.30388029336944516,
+          "davies_bouldin": 1.069809052332333
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.3010605035973007,
+          "coverage_adjusted_silhouette": 0.3010605035973007,
+          "davies_bouldin": 1.1086786768080843
+        },
+        "converged": true,
+        "inertia": 43802.458955744005,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.027849295000009988,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.29743757156499573,
+          "coverage_adjusted_silhouette": 0.29743757156499573,
+          "davies_bouldin": 1.523654782018035
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.3019799606183412,
+          "coverage_adjusted_silhouette": 0.3019799606183412,
+          "davies_bouldin": 1.5086421728723414
+        },
+        "converged": true,
+        "inertia": 31941.253519144695,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 0.03275802300004216,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.2526720307924698,
+          "coverage_adjusted_silhouette": 0.2526720307924698,
+          "davies_bouldin": 1.4113244348214131
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.25796029884407584,
+          "coverage_adjusted_silhouette": 0.25796029884407584,
+          "davies_bouldin": 1.4305644504824977
+        },
+        "converged": true,
+        "inertia": 26398.629264151736,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 0.03965473900007055,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.24642663706435433,
+          "coverage_adjusted_silhouette": 0.24642663706435433,
+          "davies_bouldin": 1.4476065239414788
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.2518366317050538,
+          "coverage_adjusted_silhouette": 0.2518366317050538,
+          "davies_bouldin": 1.4445539489696801
+        },
+        "converged": true,
+        "inertia": 23180.653204147817,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 0.04985045499995522,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.21980907213928338,
+          "coverage_adjusted_silhouette": 0.21980907213928338,
+          "davies_bouldin": 1.50908362552678
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.23048365970151932,
+          "coverage_adjusted_silhouette": 0.23048365970151932,
+          "davies_bouldin": 1.5225766767029028
+        },
+        "converged": true,
+        "inertia": 19656.713230441004,
+        "bic": null
+      },
+      {
+        "method": "gmm",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.13644757800000207,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.22440235404953743,
+          "coverage_adjusted_silhouette": 0.22440235404953743,
+          "davies_bouldin": 1.4458035539745466
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.20425524844411727,
+          "coverage_adjusted_silhouette": 0.20425524844411727,
+          "davies_bouldin": 1.580986528904409
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 113668.50407266658
+      },
+      {
+        "method": "gmm",
+        "parameter": 4,
+        "eps": null,
+        "fit_seconds": 0.296449450999944,
+        "train": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.17749699436713012,
+          "coverage_adjusted_silhouette": 0.17749699436713012,
+          "davies_bouldin": 2.3860791146634344
+        },
+        "validation": {
+          "clusters": 4,
+          "coverage": 1.0,
+          "silhouette": 0.17180993135369188,
+          "coverage_adjusted_silhouette": 0.17180993135369188,
+          "davies_bouldin": 2.350452674175483
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 105764.60219121625
+      },
+      {
+        "method": "gmm",
+        "parameter": 6,
+        "eps": null,
+        "fit_seconds": 0.7360157690000051,
+        "train": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.12892758061586593,
+          "coverage_adjusted_silhouette": 0.12892758061586593,
+          "davies_bouldin": 2.6316955834788254
+        },
+        "validation": {
+          "clusters": 6,
+          "coverage": 1.0,
+          "silhouette": 0.1425555092054149,
+          "coverage_adjusted_silhouette": 0.1425555092054149,
+          "davies_bouldin": 2.716104720586001
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 85404.0958310661
+      },
+      {
+        "method": "gmm",
+        "parameter": 8,
+        "eps": null,
+        "fit_seconds": 0.9723113210000065,
+        "train": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.10899677316827251,
+          "coverage_adjusted_silhouette": 0.10899677316827251,
+          "davies_bouldin": 2.397573460776916
+        },
+        "validation": {
+          "clusters": 8,
+          "coverage": 1.0,
+          "silhouette": 0.12761107602881316,
+          "coverage_adjusted_silhouette": 0.12761107602881316,
+          "davies_bouldin": 2.5853694007409915
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 80788.51636568276
+      },
+      {
+        "method": "gmm",
+        "parameter": 12,
+        "eps": null,
+        "fit_seconds": 2.351194089000046,
+        "train": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.09131454025516636,
+          "coverage_adjusted_silhouette": 0.09131454025516636,
+          "davies_bouldin": 2.706422045459328
+        },
+        "validation": {
+          "clusters": 12,
+          "coverage": 1.0,
+          "silhouette": 0.1085713429557127,
+          "coverage_adjusted_silhouette": 0.1085713429557127,
+          "davies_bouldin": 2.7937311020977202
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 77665.47293897705
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.5,
+        "eps": 0.6061611109970921,
+        "fit_seconds": 0.39650515200003156,
+        "train": {
+          "clusters": 16,
+          "coverage": 0.6323417238749046,
+          "silhouette": -0.10404173896068665,
+          "coverage_adjusted_silhouette": -0.471700015085782,
+          "davies_bouldin": 0.9764202051276224
+        },
+        "validation": {
+          "clusters": 16,
+          "coverage": 0.6361556064073226,
+          "silhouette": -0.0624594167053794,
+          "coverage_adjusted_silhouette": -0.4263038102980568,
+          "davies_bouldin": 0.9646954858059102
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.7,
+        "eps": 0.7532376842869535,
+        "fit_seconds": 0.466798735999987,
+        "train": {
+          "clusters": 2,
+          "coverage": 0.8482074752097636,
+          "silhouette": 0.09975304892517804,
+          "coverage_adjusted_silhouette": -0.052039475865058374,
+          "davies_bouldin": 0.8318369449463701
+        },
+        "validation": {
+          "clusters": 1,
+          "coverage": 0.84744469870328,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.85,
+        "eps": 0.8956574036252192,
+        "fit_seconds": 0.5274146670000164,
+        "train": {
+          "clusters": 1,
+          "coverage": 0.9382151029748284,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "validation": {
+          "clusters": 1,
+          "coverage": 0.9405034324942791,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      },
+      {
+        "method": "dbscan",
+        "parameter": 0.95,
+        "eps": 1.1422333509689147,
+        "fit_seconds": 0.6391911059999984,
+        "train": {
+          "clusters": 1,
+          "coverage": 0.9755911517925248,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "validation": {
+          "clusters": 1,
+          "coverage": 0.9763539282990084,
+          "silhouette": null,
+          "coverage_adjusted_silhouette": null,
+          "davies_bouldin": null
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": null
+      }
+    ],
+    "state5_ablation": [
+      {
+        "method": "kmeans",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.040754350000042905,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.3145176418560933,
+          "coverage_adjusted_silhouette": 0.3145176418560933,
+          "davies_bouldin": 1.0492105173966952
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31240122480155574,
+          "coverage_adjusted_silhouette": 0.31240122480155574,
+          "davies_bouldin": 1.0748511178118154
+        },
+        "converged": true,
+        "inertia": 41376.39996342096,
+        "bic": null
+      },
+      {
+        "method": "minibatch",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.01801519699995424,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.3141136347189225,
+          "coverage_adjusted_silhouette": 0.3141136347189225,
+          "davies_bouldin": 1.0569290362997155
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.31240122480155574,
+          "coverage_adjusted_silhouette": 0.31240122480155574,
+          "davies_bouldin": 1.0748511178118154
+        },
+        "converged": true,
+        "inertia": 41381.11629468652,
+        "bic": null
+      },
+      {
+        "method": "gmm",
+        "parameter": 2,
+        "eps": null,
+        "fit_seconds": 0.1258498749999717,
+        "train": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.2626446116287905,
+          "coverage_adjusted_silhouette": 0.2626446116287905,
+          "davies_bouldin": 1.2023526762888097
+        },
+        "validation": {
+          "clusters": 2,
+          "coverage": 1.0,
+          "silhouette": 0.24789694260534387,
+          "coverage_adjusted_silhouette": 0.24789694260534387,
+          "davies_bouldin": 1.2558780344705007
+        },
+        "converged": true,
+        "inertia": null,
+        "bic": 111659.9201615796
+      }
+    ]
+  },
+  "test": {
+    "state6": {
+      "method": "kmeans",
+      "parameter": 2,
+      "clusters": 2,
+      "coverage": 1.0,
+      "silhouette": 0.31205004152724275,
+      "coverage_adjusted_silhouette": 0.31205004152724275,
+      "davies_bouldin": 1.0876029065458894,
+      "predict_p50_p95_ms": [
+        0.2020744999811086,
+        0.2535125999770571
+      ],
+      "representatives": [
+        {
+          "cluster": 0,
+          "train_count": 7100,
+          "state": [
+            -3.9370079040527344,
+            -5.168731212615967,
+            24.241050720214844,
+            77.73882293701172,
+            -7.8092241287231445,
+            8.99864673614502
+          ],
+          "action": [
+            -4.426229476928711,
+            -6.96095085144043,
+            26.984127044677734,
+            72.576416015625,
+            -7.502623081207275,
+            7.478122711181641
+          ]
+        },
+        {
+          "cluster": 1,
+          "train_count": 3379,
+          "state": [
+            -4.3307085037231445,
+            -90.60231018066406,
+            78.7041244506836,
+            56.87992858886719,
+            -0.15723270177841187,
+            1.2178620100021362
+          ],
+          "action": [
+            -3.278688430786133,
+            -96.7741928100586,
+            80.86167907714844,
+            55.807861328125,
+            0.36726129055023193,
+            0.9546539187431335
+          ]
+        }
+      ],
+      "distance_flags": {
+        "train_p99_threshold": 4.342580757143508,
+        "test_count": 6,
+        "test_total": 1311
+      }
+    },
+    "action6": {
+      "method": "minibatch",
+      "parameter": 4,
+      "clusters": 4,
+      "coverage": 1.0,
+      "silhouette": 0.3084098968129939,
+      "coverage_adjusted_silhouette": 0.3084098968129939,
+      "davies_bouldin": 1.467425859784443,
+      "predict_p50_p95_ms": [
+        0.1950779999901897,
+        0.22310200002380037
+      ],
+      "representatives": [
+        {
+          "cluster": 0,
+          "train_count": 3193,
+          "state": [
+            -2.5196850299835205,
+            -85.56172943115234,
+            73.9918441772461,
+            60.035057067871094,
+            -3.1446540355682373,
+            2.2327468395233154
+          ],
+          "action": [
+            -2.5409836769104004,
+            -94.99150848388672,
+            78.8662109375,
+            57.816593170166016,
+            -3.0430219173431396,
+            1.909307837486267
+          ]
+        },
+        {
+          "cluster": 1,
+          "train_count": 3192,
+          "state": [
+            22.755905151367188,
+            -20.205039978027344,
+            8.654281616210938,
+            82.20858764648438,
+            -12.473794937133789,
+            10.148849487304688
+          ],
+          "action": [
+            23.360654830932617,
+            -23.089982986450195,
+            2.222222328186035,
+            81.13536834716797,
+            -12.014690399169922,
+            5.648369312286377
+          ]
+        },
+        {
+          "cluster": 2,
+          "train_count": 1695,
+          "state": [
+            2.1259841918945312,
+            -6.364801406860352,
+            13.910284996032715,
+            82.20858764648438,
+            -46.90775680541992,
+            17.99729347229004
+          ],
+          "action": [
+            -2.4590163230895996,
+            -10.10186767578125,
+            10.83900260925293,
+            82.53275299072266,
+            -46.642181396484375,
+            14.558472633361816
+          ]
+        },
+        {
+          "cluster": 3,
+          "train_count": 2399,
+          "state": [
+            -27.401575088500977,
+            -5.254164695739746,
+            4.213864803314209,
+            76.8624038696289,
+            9.696016311645508,
+            2.503382921218872
+          ],
+          "action": [
+            -28.11475372314453,
+            -4.753819942474365,
+            -0.22675736248493195,
+            77.46724700927734,
+            10.07345199584961,
+            10.66030216217041
+          ]
+        }
+      ],
+      "distance_flags": {
+        "train_p99_threshold": 3.8539256128393684,
+        "test_count": 10,
+        "test_total": 1311
+      }
+    }
+  },
+  "peak_rss_mib": 587.95703125,
+  "seconds": 22.610987443000056
+}

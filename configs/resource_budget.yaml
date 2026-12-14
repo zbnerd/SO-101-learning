@@ -1,0 +1,21 @@
+{
+  "max_retries": 3,
+  "reserve_fraction": 0.10,
+  "t4_initial_charge_multiplier": 2,
+  "calibration_min_seconds": 120,
+  "cli_timeout_seconds": 90,
+  "poll_seconds": 30,
+  "monitor_timeout_seconds": 28800,
+  "max_download_bytes": 4194304,
+  "max_notebook_output_bytes": 19000000000,
+  "minimum_scratch_bytes": 536870912,
+  "timeouts_seconds": {
+    "smoke": 600,
+    "simulation": 1200,
+    "inference": 1800,
+    "train_small": 3600,
+    "train_medium": 10800,
+    "train_full": 21600,
+    "dataset_sync": 3600
+  }
+}

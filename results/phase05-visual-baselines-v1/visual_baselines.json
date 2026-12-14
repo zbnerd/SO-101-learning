@@ -1,0 +1,87 @@
+{
+  "source_sha256": "9adf6e9b7adcd2151cf86a7af04da408cd41fd89a6a8657abb26c1791fffad25",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "pairs_sha256": "156ddbb5cd7774b92395d4f51ad5aa7dded9cec069a61cdf51af64cf352d9afe",
+  "cache_sha256": "2d25a5518687287fe89d06a5e4c5d26ae7101a01361b4d32c7ef7a5bfb6a410b",
+  "stride": 6,
+  "shape": [
+    4395,
+    2,
+    96,
+    128,
+    3
+  ],
+  "alpha": 100.0,
+  "train": 3895,
+  "validation": 500,
+  "metrics": {
+    "mean": {
+      "train": {
+        "rmse": 9.302731716449436,
+        "mae": 7.681070207670143,
+        "mean_episode_rmse": 9.088884664008704
+      },
+      "validation": {
+        "rmse": 9.582285621462415,
+        "mae": 8.027113986637533,
+        "mean_episode_rmse": 9.231295071498339
+      }
+    },
+    "overhead": {
+      "train": {
+        "rmse": 6.512395397459304,
+        "mae": 4.872081523216369,
+        "mean_episode_rmse": 6.3943961218628385
+      },
+      "validation": {
+        "rmse": 7.958212387042812,
+        "mae": 5.971109819939261,
+        "mean_episode_rmse": 7.357033115572219
+      },
+      "fit_seconds": 0.10583589000003712,
+      "ms_p50_p95": [
+        0.31335899998907735,
+        3.3498269000119762
+      ]
+    },
+    "wrist": {
+      "train": {
+        "rmse": 4.595796653514576,
+        "mae": 3.030555941988916,
+        "mean_episode_rmse": 4.206889824825732
+      },
+      "validation": {
+        "rmse": 5.815394242105668,
+        "mae": 3.7453947042488154,
+        "mean_episode_rmse": 5.21559626947453
+      },
+      "fit_seconds": 0.009176878999994642,
+      "ms_p50_p95": [
+        0.3137019999996937,
+        0.37454709995188296
+      ]
+    },
+    "both": {
+      "train": {
+        "rmse": 4.047650911064915,
+        "mae": 2.8071080003342495,
+        "mean_episode_rmse": 3.814728644421782
+      },
+      "validation": {
+        "rmse": 5.63716065237566,
+        "mae": 3.645179435877785,
+        "mean_episode_rmse": 5.031011966086434
+      },
+      "fit_seconds": 0.12341402599997764,
+      "ms_p50_p95": [
+        0.3276575000086268,
+        3.383338300017158
+      ]
+    }
+  },
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "seconds": 175.93382557,
+  "peak_rss_mib_parent": 701.265625
+}

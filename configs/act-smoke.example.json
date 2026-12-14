@@ -1,0 +1,22 @@
+{
+  "kind": "act_train",
+  "profile": "train_small",
+  "run_id": "phase3-act-001",
+  "timeout_seconds": 3600,
+  "dataset": {
+    "name": "so101-blue-cube",
+    "manifest_sha256": "<verified manifest SHA-256>",
+    "episodes": {
+      "train": [],
+      "validation": [],
+      "test": []
+    }
+  },
+  "training": {
+    "checkpoint_repo": "<owner>/<private-model-repo>",
+    "steps": 20,
+    "save_freq": 10,
+    "batch_size": 2,
+    "seed": 42
+  }
+}

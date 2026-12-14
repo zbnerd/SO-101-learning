@@ -1,0 +1,76 @@
+{
+  "source_sha256": "59123b31238793bfa03abde804ca8c986b9f18f6c98acdf92c08f19fe0a88fec",
+  "run_sha256": "602a0af8b110255298581efe571a27580e296afbd49c0d21941db4c8ada0b8c3",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "views": [
+    {
+      "camera": "overhead",
+      "masks_checked": 5744,
+      "tracks": 301,
+      "opportunities": 2235,
+      "links": 2100,
+      "pooled_rate": 0.9395973154362416,
+      "valid_clips": 34,
+      "macro_rate": 0.9372828579878301,
+      "full_clip": 115,
+      "full_clip_labels": {
+        "person": 32,
+        "chair": 20,
+        "bed": 27,
+        "laptop": 31,
+        "bowl": 1,
+        "scissors": 4
+      },
+      "full_clip_radius_p50_p95_px": [
+        1.6356906476399953,
+        28.99465030520499
+      ],
+      "full_clip_within_px": {
+        "2": 65,
+        "5": 87,
+        "10": 97
+      }
+    },
+    {
+      "camera": "wrist",
+      "masks_checked": 2664,
+      "tracks": 295,
+      "opportunities": 993,
+      "links": 772,
+      "pooled_rate": 0.7774420946626385,
+      "valid_clips": 34,
+      "macro_rate": 0.7141178078059526,
+      "full_clip": 23,
+      "full_clip_labels": {
+        "carrot": 17,
+        "toothbrush": 3,
+        "person": 3
+      },
+      "full_clip_radius_p50_p95_px": [
+        5.603967307702102,
+        101.964627227395
+      ],
+      "full_clip_within_px": {
+        "2": 11,
+        "5": 11,
+        "10": 12
+      }
+    }
+  ],
+  "paired_clips": 34,
+  "overhead_higher": 31,
+  "equal": 0,
+  "paired_mean_delta": 0.22316505018187763,
+  "paired_median_delta": 0.19175438596491223,
+  "calibration_search": {
+    "metadata_and_schema_hits": [
+      "video.is_depth_map"
+    ],
+    "file_hits": 0,
+    "file_count": 27,
+    "pattern": "calib|intrinsic|extrinsic|distort|hand.?eye|camera.?matrix|focal|principal.?point|homograph|depth|pose.?cam"
+  },
+  "opencv": "4.14.0",
+  "numpy": "2.1.3",
+  "seconds_before_plot": 14.260271061000026
+}

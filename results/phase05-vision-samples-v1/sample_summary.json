@@ -1,0 +1,22 @@
+{
+  "source_sha256": "2579d025c727ea2e5123e08cad79f655321d0e85ec8ac00c0a98f2b9160d9c84",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "pairs_sha256": "156ddbb5cd7774b92395d4f51ad5aa7dded9cec069a61cdf51af64cf352d9afe",
+  "bundle_sha256": "39eddf86c0608ca11da91e3136a2d993b59e46030f01dc1e4da15cd64156a895",
+  "manifest_sha256": "366af2a3366cfef0d6f376687615b39f04d0359480987c4ae49d597333afe953",
+  "png_count": 1292,
+  "train_episodes": 34,
+  "review_images": 340,
+  "clip_frames_per_camera": 510,
+  "review_clip_overlap_per_camera": 34,
+  "shape_bgr": [
+    480,
+    640,
+    3
+  ],
+  "archive_bytes": 366674243,
+  "opencv": "4.14.0",
+  "numpy": "2.1.3",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "seconds": 192.731040537
+}

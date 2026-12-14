@@ -1,0 +1,53 @@
+{
+  "source_sha256": "ef5793120d285096655179189827bc3dba25d510274dfa598e24b1db121b67bd",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "baseline_sha256": "872bf9805a965c51259ef96057d71646cdaa7af3b55c70b032337aa69856f1e5",
+  "torch": "2.11.0+cpu",
+  "windows": {
+    "train": {
+      "one_step": 1942871,
+      "rollout": 17460,
+      "rollout_episodes": 3492
+    },
+    "validation": {
+      "one_step": 246235,
+      "rollout": 2185,
+      "rollout_episodes": 437
+    },
+    "test": {
+      "one_step": 237536,
+      "rollout": 2185,
+      "rollout_episodes": 437
+    }
+  },
+  "horizon": 30,
+  "validation_one_rmse": 0.007715507028137622,
+  "validation_30_rmse": 0.0486669160045408,
+  "max_abs_difference_62_metrics": 5.952338129333601e-09,
+  "finite_outputs": {
+    "mlp_h0": [
+      32,
+      6
+    ],
+    "mlp_h8": [
+      32,
+      6
+    ],
+    "lstm_h0": [
+      32,
+      6
+    ],
+    "lstm_h8": [
+      32,
+      6
+    ],
+    "transformer_h0": [
+      32,
+      6
+    ],
+    "transformer_h8": [
+      32,
+      6
+    ]
+  }
+}

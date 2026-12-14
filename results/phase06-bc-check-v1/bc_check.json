@@ -1,0 +1,75 @@
+{
+  "source_sha256": "88ad7f665df03ecd89f3871c61319570deb0b1c96ec9fc853875c486385bce95",
+  "encoder_sha256": "6389f8d09d8fc4983c687f2cd97a1699a4959d3194425c9e6c1dc96cabb1c9be",
+  "baseline_sha256": "6be0b7e10bec76bd5ff84b9dd25f8b6e2e68e0e741081392bed037f29223e084",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "model_check_sha256": "1d8a94440478c15447c0cc157ca25407ab04ccb79fa9239d9a835f1b0c17dcbd",
+  "data_sha256": "f957a69d38d9b3a8ee8aa0b453a8382d19ac75c55e21b454f8778a24b71e5e99",
+  "cache_sha256": "2d25a5518687287fe89d06a5e4c5d26ae7101a01361b4d32c7ef7a5bfb6a410b",
+  "validation_abs_gaps": {
+    "ridge_h0": 0.0,
+    "ridge_h1": 0.0,
+    "ridge_h4": 0.0,
+    "ridge_h8": 0.0
+  },
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "frozen_parameters": 1365472,
+  "yolo_embedding": [
+    4,
+    2,
+    256
+  ],
+  "models": {
+    "state": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 9542
+    },
+    "history": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 12614
+    },
+    "cnn": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 196054
+    },
+    "resnet": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 196054
+    },
+    "vit": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 145286
+    },
+    "yolo": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 42374
+    },
+    "history_cnn": {
+      "output": [
+        4,
+        6
+      ],
+      "parameters": 199126
+    }
+  },
+  "seconds": 11.424010874000032
+}

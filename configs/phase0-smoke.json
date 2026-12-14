@@ -1,0 +1,17 @@
+{
+  "run_id": "phase0-smoke-001",
+  "kind": "phase0",
+  "timeout_seconds": 600,
+  "simulation": {
+    "repo_id": "lerobot/so101-tabletop-mujoco",
+    "revision": "4684f500b94d07194f2c860314c4e27cb9349e8c",
+    "seeds": [
+      42
+    ],
+    "steps": 24,
+    "height": 120,
+    "width": 160,
+    "fps": 30
+  },
+  "profile": "smoke"
+}

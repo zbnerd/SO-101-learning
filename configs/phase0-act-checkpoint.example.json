@@ -1,0 +1,17 @@
+{
+  "kind": "act_train",
+  "profile": "smoke",
+  "run_id": "phase0-act-checkpoint-001",
+  "timeout_seconds": 600,
+  "dataset": {
+    "name": "so101-blue-cube",
+    "manifest_sha256": "<verified manifest SHA-256>",
+    "episodes": {"train": [0], "validation": [1], "test": [2]}
+  },
+  "training": {
+    "steps": 100,
+    "save_freq": 100,
+    "batch_size": 1,
+    "seed": 42
+  }
+}

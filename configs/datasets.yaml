@@ -1,0 +1,15 @@
+{
+  "datasets": {
+    "so101-blue-cube": {
+      "repo_id": "lerobot/so101_sim_blue_cube",
+      "revision": "13510780bd0bd55b45d10dc6a14f0fb22d9e243f",
+      "license": "apache-2.0",
+      "max_bytes": 1000000000,
+      "storage": {
+        "kind": "notebook_output",
+        "source": "geekdele/so101-data-manager",
+        "title": "so101-data-manager"
+      }
+    }
+  }
+}
