@@ -122,3 +122,47 @@ Test는 43·44·45 순서로 Dropout 9·12·9 Epoch, 기본 양쪽 5·11·8 Epoc
 `phase06-bc-check-v1`에서 저장한 선형 가중치 4개로 검증 RMSE가 그대로 재현됐다. H8의 표준화 제곱오차 중 73.13%가 그리퍼에 남았다. 이력과 영상의 추가 효과를 확인할 때 전체, 팔 5축, 그리퍼의 오차와 시드별 안정성 및 비용을 따로 본다. 5개 검증 에피소드와 단일 지시에 한정되며 Task Success와 실기 성능은 미확인이다. `phase06-bc-gpu-v1`의 7개 신경망은 입력 형상만 점검했다. 3시드 비교와 최종 평가 전이므로 **추가 검증 필요**다.
 
 [Phase 6 보고서](reports/phase06_behavior_cloning.md) · [이력 비교](results/phase06-bc-baselines-v1/bc_baselines.json) · [재현 및 형상](results/phase06-bc-check-v1/bc_check.json)
+
+## 2026-12-14 · Phase 6b · 최종 평가 전 후보 고정
+
+[GPU v2 원본](results/phase06-bc-gpu-v2/bc_gpu.json)과 [곡선](figures/phase06/bc_learning.png)을 검증했다. 시드별 최소 Validation RMSE의 산술평균이 가장 낮은 **H8 + CNN을 명령 모방 주 후보로 조건부 채택**한다. 이력 MLP 대비 0.067790→0.065586으로 3.25% 개선했다. 그리퍼는 5.32% 개선했으나 팔은 1.08% 악화했고, 순전파 p95는 0.757→2.443ms였다. 시드 43은 영상 추가 시 전체 오차도 증가했다. 이력 없는 영상 모델의 대조군은 해당 범주 최저 RMSE인 소형 ResNet으로 고정한다.
+
+Test에서는 시드 43·44·45 순으로 history_cnn 12·16·16, history 20·8·13, state 9·19·11, resnet 12·14·13 Epoch를 사용한다. 자세 유지와 Ridge H0·H8도 같은 5Hz 공통 시점에서 평가한다. 후보별 주 지표는 각 시드의 Test 명령 표준화 RMSE를 산술평균한 값이다. 원래 의문인 영상 추가 효과는 history_cnn과 history의 차이로 본다. 에피소드 평균, MAE, 팔·그리퍼와 원 단위 관절 오차를 보조 지표로 둔다. 재로드 시 Validation RMSE 편차 0.0001 미만을 요구한다. Test 순위로 후보·시드·설정을 다시 고르지 않는다. Phase 5에서 그리퍼 관측을 평가한 같은 4개 에피소드이므로 별개의 새 장면으로 해석하지 않는다.
+
+## 2026-12-14 · Phase 6c · Test 후 적용 범위
+
+**H8 + CNN을 단일 지시의 오프라인 명령 모방에 조건부 채택한다.** 위의 고정 후보를 바꾸지 않았다. [phase06-bc-test-v1](results/phase06-bc-test-v1/bc_test.json)에서 14개 재현 검사를 통과했다. Test 4개 에피소드 444시점에서 H8 MLP 대비 0.070412→0.067031(4.80% 감소), H8 Ridge 대비 10.20% 감소했다. 네 에피소드의 시드 평균이 모두 개선됐다. 반면 시드 43은 악화했다. 그리퍼가 7.10% 개선됐고 팔은 1.77% 악화했다. 단일 추론 p95는 H8 MLP 0.757ms, 주 후보 2.443ms로 약 3.23배다. 팔 단독과 연산 비용 비교를 위해 두 H8 기준을 남긴다.
+
+실기 적용 전에는 독립적인 장면과 닫힌 루프 평가가 필요하다. Phase 7에서는 5Hz 입력 간 30Hz 명령의 누락을 보완하는 효과와 시야별 정보를 조사한다. [상세 분석](reports/phase06_behavior_cloning.md) · [관절별 결과](figures/phase06/bc_test.png)
+
+## 2026-12-14 · Phase 7a · 5Hz 관측 사이에 보낼 30Hz 명령
+
+[phase07-chunks-v1](results/phase07-chunks-v1/chunks.json)에서 6개 시점별 Ridge 예측을 **선형 기준으로 채택**한다. 한 명령을 6회 반복한 Validation 표준화 RMSE 0.164594에 비해 0.140812로 14.45% 감소했다. K8, K16의 과거·현재 예측을 같은 비중으로 섞으면 각각 0.154087, 0.215353으로 증가했다. 이 선형 모델의 균등 평균은 기각하고, 학습 구조가 다른 ACT에서는 같은 체크포인트에 대해 두 방식을 비교한다. Test와 실제 제어는 미검증이다. [시차별 그래프](figures/phase07/chunks.png)
+
+## 2026-12-14 · Phase 9 · 전체 Train 학습 시점
+
+사용자 지시에 따라 Phase 6~8은 소규모 영상 초기 검증으로 유지한다. [Phase 9 규칙](AGENTS.md)과 [설계](DESIGN.md)에 9a 데이터 확대, 9b 전체 Train 재학습, 9c MuJoCo 작업 성공률 비교를 명시했다. 현재 34개 영상 Train 에피소드에서 고른 3,827시점으로는 다른 작업이나 장면에 대한 일반화를 판단하기 어렵다. 전체 학습 때는 30Hz의 모델별 유효 시점을 모두 쓰며 사용률을 확인한다. 영상 없는 관절 시연은 관절 전용 모델에 활용한다. 대규모 학습과 MuJoCo 정책 평가는 아직 수행하지 않았다.
+
+## 2026-12-15 · Phase 7b · ACT의 비교 조건과 후보 선택
+
+**경량 ACT는 추가 검증 필요.** [phase07-act-check-v1](results/phase07-act-check-v1/act_check.json)에서 8개 구성의 형상, 패딩 제외, 정답 없는 추론을 확인했다. CPU 13.34초, 구성별 205,206~331,750개 파라미터다. [phase07-act-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase07-act-gpu/versions/1)은 코드만 저장했다. 학습 성능과 GPU 비용은 미측정이다.
+
+각 구성·시드에서 시간 평균을 적용하기 전 Validation 6시점 RMSE가 가장 낮은 가중치를 고정한다. 같은 가중치로 시간 평균의 효과를 측정하고, 시드 43·44·45의 RMSE 산술평균이 가장 낮은 조합을 주 후보로 삼는다. K=1은 반복 대조군이다. [7a 선형 기준](results/phase07-chunks-v1/chunks.json) 0.140812와 같은 명령에서 비교한다. Phase 6의 단일 시점 점수와 직접 순위를 매기지 않는다.
+
+Test 전에 재현성, 시드·에피소드별 편차, 그리퍼와 팔 오차, 학습 비용, 추론 p95를 검토해 후보와 대조군을 고정한다. 동작 성공률과 실제 30Hz 적합성은 Phase 9에서 별도로 판단한다. [수식과 비교 설계](reports/phase07_act.md)
+
+## 2026-12-15 · Phase 7b · Test 전 후보와 대조군 고정
+
+[phase07-act-gpu-v2](results/phase07-act-gpu-v2/act_gpu.json)와 [학습 곡선](figures/phase07/act_learning.png)에서 24개 실행을 검증했다. **CVAE를 제거한 두 시야 H8·K=8, 시간 평균 미적용을 주 후보로 조건부 채택한다.** 세 시드 평균 Validation RMSE가 0.140272로 최저였다. CVAE 사용 시 0.161551이었다. 시점별 Ridge 0.140812보다 0.38% 낮지만 팔은 0.087808에서 0.094856으로 악화하고 그리퍼는 0.283578에서 0.270305로 개선됐다. 검증 시연 5개 중 3개에서만 선형 기준보다 좋았다. 후보의 단일 추론 p95는 4.239ms, 시드당 평균 학습·검증 시간은 32.55초였다.
+
+시드 43·44·45 순서로 no_cvae 14·14·12, k8 14·13·8, k1 14·6·14, state 6·8·8 epoch를 고정한다. Phase 6 H8 + CNN 12·16·16의 명령을 6회 반복하는 대조군, H8 Ridge 반복·시점별 예측도 포함한다. Test를 열기 전 CPU의 Validation RMSE 재현 편차가 각각 0.0001 미만이어야 한다. 동일한 4개 Test 시연의 6시점 표준화 RMSE를 시드별로 계산해 산술평균한다. 팔·그리퍼와 시연별 오차를 함께 보고 Test 결과로 모델과 가중치를 다시 선택하지 않는다.
+
+## 2026-12-15 · Phase 7c · 관측 사이의 여섯 명령을 예측하는 모델
+
+**CVAE를 제거한 H8·양쪽 영상 K=8 ACT를 오프라인 비교용으로 조건부 채택한다.** [phase07-act-test-v1](results/phase07-act-test-v1/act_test.json)에서 17개 재현 검사 후 Test 444개 관측·2,655개 명령을 평가했다. 후보의 표준화 RMSE 0.134659는 시점별 Ridge 0.137253 대비 1.89%, BC H8 + CNN 반복 0.146825 대비 8.29% 감소했다. [시연별 비교](figures/phase07/act_test.png)에서 Ridge 대비 4개 중 3개가 개선됐고 그리퍼는 5.36% 개선했지만 팔 5축은 6.51% 악화했다. Ridge도 유지한다. 30Hz로 매번 관측하는 BC, 독립 장면, 폐루프 성공률과 전체 지연을 확인한 후 재검토한다. [보고서](reports/phase07_act.md)
+
+## 2026-12-15 · Phase 8a·8b · 생성 모델의 평가 기준 고정
+
+**Diffusion Policy는 추가 검증 필요.** [phase08-diffusion-check-v1](results/phase08-diffusion-check-v1/diffusion_check.json)에서 잡음 역산 최대 오차 4.47×10⁻⁷, 패딩 변경 시 손실 차이 0, 6·12개 명령 적용 범위의 일치를 확인했다. Kaggle CPU 11.02초다. [phase08-diffusion-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/versions/1)은 코드만 저장했다.
+
+[7b](results/phase07-act-gpu-v2/act_gpu.json)의 ACT 0.140272, 시점별 Ridge 0.140812와 같은 명령에서 비교한다. [8b 설계](reports/phase08_diffusion_policy.md)에 따라 복원 8회, 실행 길이 6으로 고정하고 초기 잡음 803·804·805로 각각 채점한 Validation RMSE 평균으로 가중치를 선택한다. 학습 시드 43·44·45의 평균으로 후보를 정한다. 복원 횟수를 바꾼 경우와 12개 실행은 비용·민감도 확인용이다. 예측 분산, 시드 안정성, 팔과 그리퍼별 오차 및 지연을 검토해 최종 평가 범위를 정한다.

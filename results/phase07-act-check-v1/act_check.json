@@ -1,0 +1,156 @@
+{
+  "source_sha256": "80150111e6b75ad7af97a98bfc766400b0aedc96ff2632cea0090d6331ffb701",
+  "chunks_sha256": "f6bf1824fc33a524fdd17829b2ee4c15713fbdb0a478967481997ebcaf65b730",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "bc_sha256": "88ad7f665df03ecd89f3871c61319570deb0b1c96ec9fc853875c486385bce95",
+  "encoder_sha256": "6389f8d09d8fc4983c687f2cd97a1699a4959d3194425c9e6c1dc96cabb1c9be",
+  "configs": {
+    "state": [
+      8,
+      0,
+      [],
+      true
+    ],
+    "history": [
+      8,
+      8,
+      [],
+      true
+    ],
+    "overhead": [
+      8,
+      8,
+      [
+        0
+      ],
+      true
+    ],
+    "wrist": [
+      8,
+      8,
+      [
+        1
+      ],
+      true
+    ],
+    "k1": [
+      1,
+      8,
+      [
+        0,
+        1
+      ],
+      true
+    ],
+    "k8": [
+      8,
+      8,
+      [
+        0,
+        1
+      ],
+      true
+    ],
+    "k16": [
+      16,
+      8,
+      [
+        0,
+        1
+      ],
+      true
+    ],
+    "no_cvae": [
+      8,
+      8,
+      [
+        0,
+        1
+      ],
+      false
+    ]
+  },
+  "models": {
+    "state": {
+      "parameters": 205206,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "history": {
+      "parameters": 208278,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "overhead": {
+      "parameters": 329958,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "wrist": {
+      "parameters": 329958,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "k1": {
+      "parameters": 329830,
+      "shape": [
+        4,
+        1,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "k8": {
+      "parameters": 330726,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "k16": {
+      "parameters": 331750,
+      "shape": [
+        4,
+        16,
+        6
+      ],
+      "masked_max_difference": 0.0
+    },
+    "no_cvae": {
+      "parameters": 294550,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_max_difference": 0.0
+    }
+  },
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "valid_steps": [
+    16,
+    16,
+    6,
+    1
+  ],
+  "seconds": 13.338493217999996
+}

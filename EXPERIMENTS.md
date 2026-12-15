@@ -34,6 +34,15 @@
 | `phase06-bc-baselines-v1` | CPU, 5Hz 공통 Train 3,827개, Validation 490개, 30Hz 상태 이력, Ridge λ=1 | Val RMSE 유지 0.164702, H0 0.162064, H1 0.080267, H4 0.073709, H8 0.072217. H8 조건부 채택. 그래프 전 6.13초. Test 미사용. |
 | `phase06-bc-check-v1` | CPU, 저장한 선형 모델 재현과 Train 4개 시점으로 신경망 7개 점검 | 재현 RMSE 차이 4개 모두 0. 명령 출력 [4,6], YOLO 특징 [4,2,256]. 11.42초. 신경망 학습 전. |
 | `phase06-bc-gpu-v1` | 웹 실행용 비공개 T4 x2, 7개 구성 × 3시드 | 실행 없이 저장. 12개 셀과 입력 4개, 공식 모델 버전 확인. 출력과 학습 지표 없음. |
+| `phase06-bc-gpu-v2` | 웹 Draft, 두 T4 DDP, 7조건 × 3시드, 353 Epoch | Rank당 10,590회 갱신과 선택 모수 일치 확인. Val RMSE H8 MLP 0.067790, H8 + CNN 0.065586. 그래프 전 437.27초. |
+| `phase06-bc-test-v1` | CPU 재현과 사전 고정 후보 Test 4개 에피소드 444시점 | 최대 재현 편차 3.46×10⁻⁹ 미만. H8 + CNN 0.067031로 H8 MLP 대비 4.80% 감소. 그리퍼 7.10% 개선, 팔 1.77% 악화. 175.62초. |
+| `phase07-chunks-v1` | Kaggle CPU, 5Hz 시점에서 30Hz 명령 6개씩 평가, H8 Ridge | 검증 명령 2,922개. 한 명령 반복 0.164594, 시점별 예측 0.140812, K8·K16 동일 가중치 평균 0.154087·0.215353. 5.00초. |
+| `phase07-act-check-v1` | Kaggle CPU, PyTorch 2.11.0+cpu, Train 4개 관측의 유효 길이 16·16·6·1 | 8개 구성의 출력 [4,K,6]과 정답 없는 추론 재현을 확인했다. 패딩 변경 시 손실 차이 최대 0. 13.34초. 가중치 갱신 없음. |
+| `phase07-act-gpu-v1` | 2026-12-15 비공개 웹 Draft용 T4 x2, 8개 구성 × 3시드 | CLI `--no-run`으로 저장. 다시 받은 18개 셀과 입력 4개를 대조했다. 출력 없음. 저장 직후 GPU 잔여량 27.59/30시간, 13:35 KST 재조회 시 27.53시간. 배치는 비활성이고 Draft 상태는 미확인이다. 차이를 ACT 학습 비용으로 집계하지 않았다. |
+| `phase07-act-gpu-v2` | 웹 Draft, 두 T4 DDP, 8조건 × 3시드, 294 epoch | 작업자당 8,820회 갱신과 24개 가중치 일치 확인. Validation RMSE K=8 CVAE 0.161551, 제거 0.140272, Ridge 0.140812. 그래프 전 540.60초. |
+| `phase07-act-test-v1` | Kaggle CPU, 17개 Validation 재현 검사 후 고정된 4개 Test 시연의 444개 관측 및 2,655개 명령 평가 | 최대 편차 0.000002143 미만. RMSE는 CVAE 제거 ACT 0.134659, Ridge 0.137253, H8 + CNN 반복 0.146825. 최대 RSS 4,044.10MiB, 그래프 전 256.33초. |
+| `phase08-diffusion-check-v1` | Kaggle CPU, 4개 Train 관측, 네 가지 구성 및 4·8·16회 복원, 6·12개 명령 적용 범위 | 11.02초. 입력한 잡음으로 역산한 최대 오차 4.47×10⁻⁷, 패딩 변경에 의한 손실 차이 0, 유한 기울기와 22,881개 명령의 시각 일치. 파라미터 갱신 없음. |
+| `phase08-diffusion-gpu-v1` | 2026-12-15 비공개 웹 Draft용 T4 x2, 4개 모델 × 3개 시드, 공통 잡음 시드 803·804·805 | CLI `--no-run`으로 저장. 18개 셀과 입력 5개를 원격 저장본과 대조했다. 학습 전이다. |
 
 [Phase 1 상세 보고서](reports/phase01_pca.md) · [실측 지표 JSON](results/phase01-pca-v1/pca_summary.json) · [재구성 CSV](results/phase01-pca-v1/reconstruction.csv)
 
@@ -60,6 +69,18 @@
 [5e GPU 지표](results/phase05-yolo-tracking-v2/candidates.json) · [검출 후보](figures/phase05/candidates.png) · [5f 점검](results/phase05-track-audit-v1/track_audit.json) · [추적 그래프](figures/phase05/track_audit.png)
 
 [Phase 6 보고서](reports/phase06_behavior_cloning.md) · [선형 기준](results/phase06-bc-baselines-v1/bc_baselines.json) · [이력 그래프](figures/phase06/bc_baselines.png) · [모델 점검](results/phase06-bc-check-v1/bc_check.json) · [6b 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase06-bc-gpu/edit)
+
+[6b GPU 지표](results/phase06-bc-gpu-v2/bc_gpu.json) · [학습 곡선](figures/phase06/bc_learning.png) · [6c Test 지표](results/phase06-bc-test-v1/bc_test.json) · [관절별 그래프](figures/phase06/bc_test.png)
+
+[Phase 7 상세](reports/phase07_act.md) · [선형 청크 지표](results/phase07-chunks-v1/chunks.json) · [명령 시차 그래프](figures/phase07/chunks.png)
+
+[ACT CPU 검사](results/phase07-act-check-v1/act_check.json) · [7b 학습 코드](research/phase07_act_gpu.py) · [7b 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase07-act-gpu/edit)
+
+[7b GPU 지표](results/phase07-act-gpu-v2/act_gpu.json) · [진행 기록](results/phase07-act-gpu-v2/act_progress.json) · [ACT 학습 곡선](figures/phase07/act_learning.png)
+
+[7c Test 결과](results/phase07-act-test-v1/act_test.json) · [시연과 명령 시점별 그래프](figures/phase07/act_test.png)
+
+[Phase 8 상세](reports/phase08_diffusion_policy.md) · [8a CPU 검사](results/phase08-diffusion-check-v1/diffusion_check.json) · [8b 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/edit)
 
 2026-12-14 로컬 보존 확인. 5e 소스 조회에서 출력 경로를 생략해 Kaggle CLI가 기존 로컬 노트북 파일에 썼다. Kaggle 원본 v1에서 복구하고 작업 전 SHA-256 `89c7e623deadd4648ffec837a9ef6020cefe67e91e32cb0157ebe53aba71e28c`와 일치함을 확인했다. 원격 원본과 분석본 v4에 변경은 없다. 후속 소스 조회는 별도 임시 경로에 격리했다.
 

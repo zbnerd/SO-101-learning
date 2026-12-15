@@ -1,0 +1,103 @@
+{
+  "source_sha256": "dbbf89e185c01552d4f16221406679bd03d41c84f8c1310cdccee5de8a9d159c",
+  "act_sha256": "80150111e6b75ad7af97a98bfc766400b0aedc96ff2632cea0090d6331ffb701",
+  "bc_sha256": "88ad7f665df03ecd89f3871c61319570deb0b1c96ec9fc853875c486385bce95",
+  "encoder_sha256": "6389f8d09d8fc4983c687f2cd97a1699a4959d3194425c9e6c1dc96cabb1c9be",
+  "act_run_sha256": "f3a9bfec153276a41a7062af8c3117bdc539a50ce7440c00d5904b024d7df187",
+  "split_sha256": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "chunks_sha256": "f6bf1824fc33a524fdd17829b2ee4c15713fbdb0a478967481997ebcaf65b730",
+  "configs": {
+    "history": [
+      8,
+      8,
+      false
+    ],
+    "current_rgb": [
+      8,
+      0,
+      true
+    ],
+    "rgb8": [
+      8,
+      8,
+      true
+    ],
+    "rgb16": [
+      16,
+      8,
+      true
+    ]
+  },
+  "models": {
+    "history": {
+      "parameters": 199558,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_loss_gap": 0.0
+    },
+    "current_rgb": {
+      "parameters": 382998,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_loss_gap": 0.0
+    },
+    "rgb8": {
+      "parameters": 386070,
+      "shape": [
+        4,
+        8,
+        6
+      ],
+      "masked_loss_gap": 0.0
+    },
+    "rgb16": {
+      "parameters": 386070,
+      "shape": [
+        4,
+        16,
+        6
+      ],
+      "masked_loss_gap": 0.0
+    }
+  },
+  "steps": [
+    4,
+    8,
+    16
+  ],
+  "training_steps": 32,
+  "alpha_last": 0.002264038659632206,
+  "valid_steps": [
+    16,
+    16,
+    6,
+    1
+  ],
+  "inverse_max_abs": 4.470348358154297e-07,
+  "commands": 22881,
+  "mean": [
+    0.006399494595825672,
+    -0.023654388263821602,
+    -0.03458578512072563,
+    -0.00794215127825737,
+    0.0005409183795563877,
+    -0.060780834406614304
+  ],
+  "sd": [
+    0.14977526664733887,
+    0.13563424348831177,
+    0.14489544928073883,
+    0.2966668903827667,
+    0.1384335309267044,
+    0.457585871219635
+  ],
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "seconds": 11.015856654000004
+}

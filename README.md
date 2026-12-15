@@ -10,9 +10,13 @@ CPU 실험은 Kaggle CLI에서 자동 실행합니다. GPU 실험은 Codex가 �
 
 Phase 5d의 12회 학습과 고정 후보 Test 평가를 마쳤습니다. [검증 곡선](figures/phase05/validation_sensitivity.png)에서 시드별 차이를 확인할 수 있습니다. 원래의 학습과 Test를 다시 실행하지 않습니다.
 
-Phase 5e·5f 영상 후보 8,408개의 마스크 복원과 추적 비교를 마쳤습니다. [Phase 6 행동 복제](reports/phase06_behavior_cloning.md)는 선형 모델과 신경망의 입력 점검까지 진행했습니다.
+Phase 5e·5f 영상 후보 8,408개의 마스크 복원과 추적 비교를 마쳤습니다. [Phase 6 행동 복제](reports/phase06_behavior_cloning.md)에서 21개 학습 결과를 회수하고 고정한 후보를 Test 4개 에피소드에서 비교했습니다. 관절 이력에 두 카메라를 더하자 전체 명령 RMSE는 4.80% 줄고 팔 5축 오차는 1.77% 늘었습니다.
 
-다음 실행은 [Phase 6b 행동 복제 노트북 v1](https://www.kaggle.com/code/geekdele/so101-phase06-bc-gpu/edit)입니다. GPU 잔여량과 중복 실행 여부를 확인하고 웹 Draft에서 **GPU T4 x2 → Run All**을 한 번 실행합니다. 21개 결과와 학습 곡선을 확인한 뒤 **Save Version → Quick Save → Advanced Settings → Save Output**에서 이번 버전의 출력을 포함해 저장합니다. 체크포인트는 Kaggle에 유지합니다.
+[Phase 7 ACT](reports/phase07_act.md)에서는 두 T4의 24개 학습과 최종 Test 검증을 마쳤습니다. CVAE를 제거한 K=8 모델의 6시점 RMSE가 0.134659로 시점별 Ridge보다 1.89% 낮았습니다. 팔 오차는 6.51% 높아 Ridge도 유지합니다.
+
+[Phase 8 Diffusion Policy](reports/phase08_diffusion_policy.md)의 CPU 입력과 복원 검사를 마쳤습니다. 다음 실행은 [Phase 8b 비공개 노트북 v1](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/edit)입니다. GPU 잔여량과 중복 실행 여부를 확인하고 웹 Draft에서 **GPU T4 x2 → Run All**을 한 번 실행합니다. 12개 결과와 학습 곡선을 확인한 뒤 **Save Version → Quick Save → Advanced Settings → Save Output**에서 이번 버전의 출력을 포함해 저장합니다. 체크포인트는 Kaggle에 유지합니다.
+
+Phase 6~8은 단일 지시 영상 43개 에피소드로 진행하는 초기 검증입니다. [Phase 9](DESIGN.md)에서 데이터를 확장하고 BC·ACT·Diffusion Policy를 입력별 전체 유효 Train 시점으로 학습한 뒤 MuJoCo에서 작업 성공률을 비교합니다.
 
 ## 기존 시뮬레이션 스모크 도구
 
