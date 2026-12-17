@@ -239,3 +239,6 @@ MUJOCO_LOG.TXT
 /results/phase09-pulse-v1/*
 !/results/phase09-pulse-v1/*.json
 !/results/phase09-pulse-v1/*.csv
+
+/figures/phase09/control_replay/
+/results/phase09_playback/

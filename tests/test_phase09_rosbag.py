@@ -84,7 +84,7 @@ class RosbagCompatibility(unittest.TestCase):
 
         with TemporaryDirectory() as work:
             root = Path(work)
-            log = PlaybackCSV(root)
+            log = PlaybackCSV(root,sources=root/"sources")
             curve = np.zeros((1441,34))
             log.begin("bc",11,curve,0)
             log.through(0,1.)
@@ -93,7 +93,7 @@ class RosbagCompatibility(unittest.TestCase):
             log.begin("bc",11,curve,14)
             log.through(1440,.25)
             log.close()
-            file, = root.rglob("playback_*.csv")
+            file, = root.glob("playback_bc_original_seed_11_*.csv")
             with file.open() as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual([int(r["frame"]) for r in rows],list(range(1441)))
@@ -102,4 +102,38 @@ class RosbagCompatibility(unittest.TestCase):
             log.begin("bc",11,curve,888)
             log.through(890,1.)
             log.close()
-            self.assertEqual(len(list(root.rglob("playback_*.csv"))),2)
+            self.assertEqual(len(list(root.glob("playback_*.csv"))),2)
+
+    def test_flat_playback_folder_keeps_source_and_variants_separate(self):
+        import csv
+        import numpy as np
+        from phase09_player import PlaybackCSV
+
+        with TemporaryDirectory() as work:
+            root=Path(work)
+            source=root/"input"/"bc"/"seed_11"
+            source.mkdir(parents=True)
+            sensor=source/"joints.csv"
+            raw="model,seed,frame,sim_time_s,bag_time_ns,baseline_only\nbc,11,0,0,0,11\nbc,11,1,0,0,12\n"
+            sensor.write_text(raw)
+            out=root/"output"
+            log=PlaybackCSV(out,sources=root/"input")
+            curve=np.zeros((2,34))
+            extra=(["pad_gap_mm"],np.array([[39.],[38.]]),np.ones((1,12)))
+            for model,seed,condition in (("bc",11,"original"),("bc",11,"J"),("act",71,"h8")):
+                log.begin(model,seed,curve,0,condition,None if condition=="original" else extra)
+                log.through(1,1.)
+                log.close()
+                path,=out.glob(f"playback_{model}_{condition}_seed_{seed}_*.csv")
+                with path.open() as f:
+                    rows=list(csv.DictReader(f))
+                self.assertEqual(len(rows),2)
+                self.assertTrue(all(None not in row for row in rows))
+                if condition=="original":
+                    self.assertEqual(rows[1]["baseline_only"],"12")
+                else:
+                    self.assertNotIn("baseline_only",rows[0])
+                    self.assertEqual(rows[1]["applied_rad_gripper"],"")
+                    self.assertEqual(float(rows[1]["pad_gap_mm"]),38.)
+            self.assertEqual(sensor.read_text(),raw)
+            self.assertEqual(len(list(out.iterdir())),3)
