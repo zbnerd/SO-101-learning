@@ -298,3 +298,11 @@ Kaggle CPU 76.46초의 예비 비교는 저장된 5Hz 학습 BC와 30Hz Diffusio
 2. **이번 다중 클래스 RGB 격자 두 모델의 접근 사용을 기각한다.** [동일 Test](results/phase09-multi-v1/grid_summary.csv)의 F1은 경량 .094와 전이 .123이다. 전이 비용은 72.30초와 p95 15.70ms, 경량은 68.52초와 6.94ms다. 전이로 평균 F1이 상대 30.4% 증가했어도 [과거 영상의 큐브](results/phase09-multi-v1/grid_per_class.csv)가 기존 165/180에서 둘 다 0/180으로 하락했다. 기존 전용 모델은 보존한다. 작은 양성 표본·점수 분포와 분류부를 독립 Validation으로 재검증해야 한다.
 3. **점수만으로 출발하는 방식을 기각한다.** [260개 요청](results/phase09-multi-v1/choices_by_class.csv)에서 깊이 점수만 쓰면 위험 대조 134건 중 미지 2건, 가림 14건을 잘못 허용했다. 마스크·높이·점수 검사를 묶어 0건으로 줄였고 정상 102개 중 2개를 추가 보류했다. 3회 관측과 정면 확인은 정적 시험에서 추가 이득이 없었다. 통합 시험에서 쓴 보수적 구성을 유지하되 4회 관측 p95 245.72ms라 30Hz 재인식 채택은 보류한다.
 4. **다중 객체 접근은 정지한 큐브 조건만 조건부 채택한다.** [단독](results/phase09-multi-v1/reaches.csv)에서 17종 중 큐브 29/30과 케이스 9/10이 기준을 통과했다. 복수 9/10과 7/10, [큐브 ID 지정](results/phase09-multi-v1/by_id.csv) 10/10이다. [정지 대조](results/phase09-multi-v1/idle.csv)에서 복수 실패 4건의 주변 물체 이동이 재현돼도 기존 점수는 바꾸지 않는다. 다음 비교는 안정화 이전과 이후의 이동, 높은 물체의 경로 거부, 다른 생활용품의 독립 형상이다. 실물 파지 가능성, 동적 추적과 언어 지정은 추가 검증이 필요하다.
+## 2026-12-18 · Phase 9g · phase09-stability-v1
+
+[이전 기준](reports/phase09_multi.md) · [후속 수식·관측·한계](reports/phase09_stability.md) · [검증 범위](GAP_ANALYSIS.md)
+
+- **접지 설정 조건부 채택.** [첫 검증](results/phase09-stability-v1/stability.csv)에서 구름 마찰만 늘려도 펜의 하강이 11.94mm 남았다. [다중 접촉과 구름 저항](results/phase09-stability-v1/support.csv)은 새 Test에서 초기 2mm 기준 0/40→40/40이다. 시간상수까지 변경할 필요는 입증되지 않았다. 펜과 튜브 강체의 시뮬레이션에 한정한다. 다른 접촉과 실물 회전 저항의 정합은 추가 검증이 필요하다.
+- **상단 목표와 기울기 조건부 채택.** [기존 거부 37건](results/phase09-stability-v1/clearance.csv)에서 수치 IK는 원 목표의 FK 오차가 작지만 계산 중앙값 9.61ms와 통과 4건이었다. k-NN은 3.83ms, 표 준비 42.48초였다. 병·컵은 [상단 목표](results/phase09-stability-v1/stable_summary.csv)로 분리했다. 컵 19/20, 병 13/20이었다. [병 후속](results/phase09-stability-v1/pitch.csv)에서 기울기만 바꾼 k-NN은 12/20→18/20이었다. 컵 0.16rad, 병 0.44rad에서 열린 집게 상단 정지에 한해 채택한다. 기존 중심 목표나 파지로 확대하지 않는다.
+- **펜의 통합 통과는 보류한다.** 16/20이고 [가림 보류 4회](results/phase09-stability-v1/pen_visibility.csv)에서 실제 가시 픽셀 감소는 없었다. 기존 거부를 무효화하지 않는다. 별도 시점 확인과 경로 검증을 거쳐야 한다.
+- **색 렌더 생략 조건부 채택.** [출력과 비용](results/phase09-stability-v1/observe_cost.json)에서 102쌍 모두 동일하고 p95 237.48→96.72ms다. 정지 깊이 경로에 한정한다. RGB·융합·시각 서보에는 해당하지 않는다. 기존 경량 격자와 동결 특징부의 실패를 YOLO 전체 미세조정에 일반화하지 않는다.

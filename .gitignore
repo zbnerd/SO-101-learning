@@ -287,3 +287,9 @@ MUJOCO_LOG.TXT
 /results/phase09-multi-v1/*
 !/results/phase09-multi-v1/*.csv
 !/results/phase09-multi-v1/*.json
+
+# Phase 9g paired diagnostics only.
+!/results/phase09-stability-v1/
+/results/phase09-stability-v1/*
+!/results/phase09-stability-v1/*.csv
+!/results/phase09-stability-v1/*.json

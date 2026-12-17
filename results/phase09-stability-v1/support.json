@@ -1,0 +1,11 @@
+{
+  "choice": "multi_roll",
+  "confirmed": [
+    "pen",
+    "yellow_tube"
+  ],
+  "source": "e1717a1768f01d6e21b03004181f09c29aa36c82d1cbc687a42032bafbce3241",
+  "previous": "9faa509eca019a4557185092b19e9bdf058d3d3c07c2e80cd6ed4ca70f50a99c",
+  "csv": "b39036bb3ffba2cd145ba9860788efed14675ea6bc3be0c2f0a6d76e550cbc6f",
+  "elapsed": 55.20353200400001
+}

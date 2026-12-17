@@ -1,0 +1,10 @@
+{
+  "cases": 37,
+  "source": "dcb2624fabc2dcfa4f7f010d72aa955011f0b6d2b1037fa6c3f1bd7c3f758453",
+  "previous": "142d01141c19c58bf38ace4cf31e9d3a8969ac91ca07d5e333fa8513ff1d3855",
+  "csv": "5cadb23a66a4cad4900762f138031391e9c7d0ce93323d9b1b14830690d7cbf0",
+  "bank_s": 42.482816007,
+  "scipy": "1.16.3",
+  "timestep": 0.0016666666666666668,
+  "integrator": 3
+}
