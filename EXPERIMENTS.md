@@ -260,3 +260,13 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 |17|E 시계열 예측 Train 32·Val 8·Test 16시드|300ms XY 유지 7.308·Transformer 3.438·결합 3.209mm, 방향 단독 우세|
 
 시각화 코드 초판의 인자명 충돌은 입력 파일명과 물체 필터명을 분리해 해결했다. 비활성 물체가 영향을 줄 수 있는 기존 결과는 소급 변경하지 않는다.
+
+## 2026-12-18 · Phase 9i 정적 큐브, phase09-contact-v1
+
+[실험 상세](reports/phase09_contact.md) · [버전별 소스와 결과](reports/phase09_contact_files.md) · [채택 근거](DECISIONS.md)
+
+- Kaggle 비공개 CPU, MuJoCo 3.3.7, 30Hz×20 적분, GPU 사용 없음. 시작 전 CLI quota는 GPU 5.63/45시간 사용, 39.37시간 잔여로 표시됐다. 사용자 계획상의 예산 30시간은 별도다. 원본 영상·가중치 변경이나 학습 없음.
+- [v1](results/phase09-contact-v1/rejected_v1_ik_levels.csv)은 회전축과 피치 축 합산 오류, 초기 물체가 남은 오류로 기각. [v2](results/phase09-contact-v1/ik_levels.csv)는 54/54 IK, 14mm에서 2건 간섭. [개구](results/phase09-contact-v1/aperture.csv) 49조건 접촉 0.
+- [v3](results/phase09-contact-v1/v3_contact.csv) 4배치에서 고정 폐쇄 3건 경로 거부, 1건 출발 보류. [v4](results/phase09-contact-v1/v4_contact.csv)는 68mm 재인식, 접촉 반응을 고려한 대리 상자, 6배치 중 5개 폐쇄. 고정 팔 3방식은 각 0/6 통과, 중심 보정과 적응형은 각 5/6 통과.
+- [v5 Validation](results/phase09-contact-v1/v5_contact.csv) 시드 2301000~2301005. 같은 6배치, 7방식, 빈 대조 35개. 양쪽 접촉 35건, 빈 대조 35건을 구분했다. gentle과 centered의 밀림 중앙값 6.70mm와 0.96mm로 팔 보정의 효과를 분리했다. adaptive를 우선 후보로 고정했다.
+- [v6 독립 Test](results/phase09-contact-v1/contact.csv) 2311000~2311015, 7개 방법을 동일 16개 배치에 적용했다. 적응형은 14/16 통과, 1건 초기 장면 보류, 1건 정면 재추정 불일치. [빈 대조](results/phase09-contact-v1/empty.csv)와 실행한 폐쇄 각각 100건을 구분했다. 비교 영상은 2311000의 [재생 오차 0m](results/phase09-contact-v1/replay.json). 이후 인양·유지·운반은 실행하지 않았다.

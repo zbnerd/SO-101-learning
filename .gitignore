@@ -304,3 +304,8 @@ MUJOCO_LOG.TXT
 /results/phase09-pregrasp-v1/*
 !/results/phase09-pregrasp-v1/*.csv
 !/results/phase09-pregrasp-v1/*.json
+
+!/results/phase09-contact-v1/
+/results/phase09-contact-v1/*
+!/results/phase09-contact-v1/*.csv
+!/results/phase09-contact-v1/*.json

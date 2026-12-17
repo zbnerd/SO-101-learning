@@ -1,0 +1,14 @@
+{
+  "seed": 2311000,
+  "methods": [
+    "visual",
+    "adaptive"
+  ],
+  "frame_counts": [
+    128,
+    138
+  ],
+  "decoded": 138,
+  "max_error_m": 0.0,
+  "sha": "b990fda24cf9a6f640f8d8a073ad74a03d6817f779dacf4f27da7fab1427e8f4"
+}

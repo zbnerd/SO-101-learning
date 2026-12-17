@@ -2,7 +2,9 @@
 
 [물체별 기능·9i 진입 판단](CAPABILITY_MATRIX.md) · [9h 후속 실험과 파일 색인](reports/phase09_pregrasp_files.md) · [안경 가림 분석](reports/phase09_prepose.md) · [Transformer 비교](reports/phase09_transformer.md) · [통합 시험](reports/phase09_integration.md)
 
-현재 카메라 기반 제어의 종료점은 열린 집게의 상단 정지다. 정적 큐브의 다음 단계 연구 가능성과 실제 파지 성공은 별도로 다룬다.
+[Phase 9i 정적 큐브 정밀 하강과 접촉 판정](reports/phase09_contact.md) · [코드, 지표, 그림 및 비공개 영상 위치](reports/phase09_contact_files.md)
+
+정적 단독 큐브는 카메라 기반 접근과 집게 폐쇄 후의 접촉 판정에서 멈춘다. 다른 물체는 상단 정지까지 물체별로 검증했다. 인양과 파지 안정성은 미검증이다.
 
 [23단계 로봇 동작](PIPELINE.md) · [기능별 검증 현황과 누락](GAP_ANALYSIS.md) · [Phase 9d~9g 검출과 접근](reports/phase09_perception.md)
 

@@ -1,0 +1,30 @@
+{
+  "split": "validation",
+  "seeds": [
+    2301000,
+    6
+  ],
+  "methods": [
+    "oracle",
+    "fixed",
+    "visual",
+    "centered",
+    "adaptive"
+  ],
+  "rate": 30,
+  "substeps": 20,
+  "limits": [
+    2.01,
+    6.1,
+    80.0
+  ],
+  "force_max": 12.0,
+  "touch": 0.15,
+  "mj": "3.3.7",
+  "np": "2.1.3",
+  "scripts": {
+    "phase09_jaw.py": "dd248f1395855c508892d6529d0f868795de1015f76be91b0d38356f36e66710",
+    "phase09_pinch.py": "848cf9ff5a0bbfdfa5e5895a24ca08dd3027fdfb5d4b4055447997be39d1e964",
+    "phase09_contact.py": "055bca7a30ec3ab61f7115435b01c63b80dccbd206573f7698974485367b06c0"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "1": {
+    "notebook": "geekdele/so101-phase09-cube-contact/1",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "e3a8e4cbb0bf6ad695534e5ad05c656ff53b0fe9e1630b5b8ab616b3ea931fe8",
+    "files": {
+      "aperture.csv": "ab769e0b7781d87742ac023d60bfc8053f44d1e87b54d36f0b0d0354983a1836",
+      "ik_levels.csv": "34910f7673bf3f06459f2dbc338a10bdd319540070f244ab8f6ed995d5ee7f70",
+      "jaw.json": "4d5ec28bbde2765c74797d80270fd6a9defda64fcf371f4bb0c155db099e3507"
+    }
+  },
+  "2": {
+    "notebook": "geekdele/so101-phase09-cube-contact/2",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "54528480c9928a9e43b0798c94115ee69e449e2c28254546b649d4dd2fbe19f2",
+    "files": {
+      "aperture.csv": "55154c57576e2a9375048fa334d8dac9380028a0390c0348c07756e640786f07",
+      "ik_levels.csv": "41b463a573ce7096c31182b81a3f45c13a14fd4a36007eebc1c6aca537613813",
+      "jaw.json": "4d5ec28bbde2765c74797d80270fd6a9defda64fcf371f4bb0c155db099e3507",
+      "pads.csv": "2309aab4ddd4e023d4bbc6cf6204681f90c759859de90c3177a01116dd17d636"
+    }
+  },
+  "3": {
+    "notebook": "geekdele/so101-phase09-cube-contact/3",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "0275a49e0a3836428fbc178cd1dc536e166cb4ccc764424b175a937ac361811c",
+    "files": {
+      "contact.csv": "d8661ca19a74ba6c3c7cfc47017273e03bebe7021ab11162181bf89fad20368f",
+      "contact.json": "3275701a3f5ad3cd700d2e34e652c940fb6e43dc7226b37a24ce13d0dbb5824e",
+      "pinch_trace.csv": "82ee41a62e050e23a76069446369d61955b594e5499049c4a0779e4a52b5f4df"
+    }
+  },
+  "4": {
+    "notebook": "geekdele/so101-phase09-cube-contact/4",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "951fb9b1880e87f7905aab729491b4fee5c54f59e0d91a4fc8854cc76bea8bf7",
+    "files": {
+      "contact.csv": "ccc29f3986cb792d18e02d4a0e17573748c9b7e9ca7cdc030a2fa809d3a81104",
+      "contact.json": "f2159e355424d9a427869f0ad589433a91839d469ee35bf9bc35297c7dd80c18",
+      "pinch_trace.csv": "a378c7e24820183396b1f2796a9edfa4570187dfca69a128bab4e387325e22e4"
+    }
+  },
+  "5": {
+    "notebook": "geekdele/so101-phase09-cube-contact/5",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "9aa4558d54c6f56f60ea08ffa7152ad85b1a84ad12efc2dd66b06d304289b559",
+    "files": {
+      "contact.csv": "10bdb020c256d7a461ed7b9bcd7d0483253136bb9f92963e46b2a88b3246e743",
+      "contact.json": "5abdb1517901423c594dcde87ebe764a4d3df575b6a0941d8f7919f974b1b3be",
+      "empty.csv": "1dc3ebf7b25251d5a81dc5174b0a1a438d87664ea4f465a42ac4677f357593d2",
+      "pinch_trace.csv": "c87c8022a3ef2b355930e28e4e7e6df693a882b14938b472275e88e78edc2aaf"
+    }
+  },
+  "6": {
+    "notebook": "geekdele/so101-phase09-cube-contact/6",
+    "kernel_inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "code_sha256": "cd7068d71e597163c0d8da221ada93630fa106f5bb687a512cde303f2cdba9cb",
+    "files": {
+      "contact.csv": "c1c5357ccd89189f7bd4362ec708ff05ef4cd9bc342a390da800e2b9cbe26ace",
+      "contact.json": "81b23469b28316ee638135dcecca371b77b29c4c1977cd00d98f87fcd5dc2b02",
+      "empty.csv": "9941a6d229672fe557545dd9b09cf448b29a5d43e354be00b8168cd5d4a2006a",
+      "pinch_trace.csv": "ba725556802b249a0b89a1665929c6c69249057343989fa5928494daca58efea",
+      "replay.json": "ac6d4db12671a702443cbe0cd200c8a4be6de0d10979d0fbe13099342c28ce78"
+    }
+  }
+}
