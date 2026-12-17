@@ -257,3 +257,21 @@ MUJOCO_LOG.TXT
 /results/phase09-prelimit-v1/*
 !/results/phase09-prelimit-v1/*.csv
 !/results/phase09-prelimit-v1/prelimit.json
+
+# Phase 9c BC wrist command and input comparisons
+!/results/phase09-wrist-probe-v1/
+/results/phase09-wrist-probe-v1/*
+!/results/phase09-wrist-probe-v1/*.csv
+!/results/phase09-wrist-probe-v1/wrist.json
+!/results/phase09-wrist-input-v1/
+/results/phase09-wrist-input-v1/*
+!/results/phase09-wrist-input-v1/*.csv
+!/results/phase09-wrist-input-v1/input.json
+
+# Phase 9c reach diagnostics. Per-frame simulator logs stay local or on Kaggle.
+!/results/phase09-hover-v*/
+/results/phase09-hover-v*/*
+!/results/phase09-hover-v*/hover.json
+!/results/phase09-hover-v*/cases.csv
+!/results/phase09-hover-v1/original.csv
+!/results/phase09-hover-v*/summary.json

@@ -1,0 +1,17 @@
+{
+  "source": "de005d7d43a4e9048575188529de90268e9ac80eae2e6cf37014536cb01e2770",
+  "scene": "a5f025bfeeb5cd52f951fb9ac2928105f5fab8922d3c1b1c00e9ffdf5ffe5231",
+  "geometry": "b9c6900afe3f4a87a8b2d38897eded4f12a8fd4a6cda488869b4f3d79c45030d",
+  "pick": "5d7915d250c1c313395ddcc06c9cfca4ed0c72b401f9c5e984133bffbf448d7a",
+  "fps": 30,
+  "substeps": 20,
+  "mujoco": "3.3.7",
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "k": 12,
+  "candidates": 57265,
+  "bank": 20013,
+  "train_seed": 9304,
+  "setup_seconds": 29.597857422000004,
+  "seconds": 34.314530039999966
+}

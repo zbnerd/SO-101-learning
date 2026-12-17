@@ -184,3 +184,8 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 ## 2026-12-17 · Phase 9c · 하한 진입 전 짝별 재분석
 
 [phase09-prelimit-v1](https://www.kaggle.com/code/geekdele/so101-phase09-prelimit/versions/1) · Kaggle CPU 15.97초. 기존 BC 8 epoch 센서 기록 20쌍을 대조했다. 하한 전 가속도 RMS는 A 27.40 → 2.65, C 21.95 → 1.96rad/s²였다. 최초 팔 명령 제한 영향 전 공통 0.167초에서도 각각 90.6%, 90.9% 줄었다. 지연 조건의 범위 제한 후 현재 목표와 전달 목표가 90° 넘게 엇갈린 비율은 G 88.0%, F 83.4%였다. [상세 보고서](reports/phase09_prelimit.md) · [구간별 수치](results/phase09-prelimit-v1/paired.csv) · [방향 집계](results/phase09-prelimit-v1/direction.csv) · [그래프](figures/phase09/prelimit.png)
+
+## 2026-12-17 · Phase 9c · 손목 하강 원인과 큐브 접근 검증
+
+- [wrist-probe v1과 wrist-input v1](reports/phase09_wrist.md) · Kaggle CPU 111.72초와 84.20초. 팔 이력 제거 후 손목 하향 목표 2,825/3,000. 4초 내 어깨 하한 진입은 기준 10/10, 손목 목표 유지 3/10, 손목 입력 고정 4/10, 팔꿈치 입력 고정 0/10이었다. 팔꿈치 입력 고정 6회는 팔꿈치가 약 −96.8°로 끝났다.
+- [hover v1과 v2](reports/phase09_hover.md) · Kaggle CPU 34.31초와 68.30초. 기존 네 정책은 20회 중 같은 물체 위에 세 프레임 연속 머문 사례가 없었다. 열린 집게 정지 기준선 v1에서 검출 23/30, 동작 2/30, 당시 거리 판정 통과 0/30이었다. v2 새 배치에서 단독 큐브 30/30 정지, 부재 30회 및 가림 15회 접근 명령 0회였다. 다른 물체만 있는 10회는 보류로 분류했다.

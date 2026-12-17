@@ -1,0 +1,16 @@
+{
+  "source": "9ba25a02239a8a054eff15b58397c6d39a18660e94050b0cce6f4473dd942849",
+  "prior": "3b16599546e76ff03ebdffddb2bec2fb6e8480493cdf88f664bc06d0073b1c90",
+  "weights": {
+    "file": "video_bc_best.pt",
+    "sha256": "ec072e3eca9be1c631881cfc350560426bca21c6662a579b860779e52cbdf0d1",
+    "epoch": 8
+  },
+  "steps": 120,
+  "fps": 30,
+  "substeps": 20,
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "torch": "2.11.0+cpu",
+  "seconds": 84.20283575600001
+}

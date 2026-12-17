@@ -1,0 +1,62 @@
+{
+  "sha256": {
+    "motion.csv": "f16cdbe5fa975c044b0fd4ce1146e098dfa5d81a2241b9113dc66f812e56a69b",
+    "cases.csv": "81572e30d7d25a5765db2562d43185030a94088afe311d83e657201570e12855",
+    "hover.json": "16572136fb5eaf311261b6ba2c4f170318dfb08386af1ef23f36f054d0991516"
+  },
+  "diagnostic": {
+    "cases": 75,
+    "positive": 30,
+    "passed": 0,
+    "frames": 180,
+    "false_approach": 0,
+    "decision": {
+      "behind_arm": {
+        "defer": 15
+      },
+      "bin": {
+        "absent": 10
+      },
+      "empty": {
+        "absent": 10
+      },
+      "other": {
+        "absent": 10
+      },
+      "single": {
+        "defer": 7,
+        "visible": 23
+      }
+    },
+    "err_mm": {
+      "n": 23,
+      "mean_abs": 2.33909545948705,
+      "max_abs": 4.346129508586816
+    },
+    "ground_mm": {
+      "n": 23,
+      "mean_abs": 3.247063710495963,
+      "max_abs": 6.670972728405619
+    },
+    "center_mm": {
+      "n": 23,
+      "mean_abs": 1.2681781367894722,
+      "max_abs": 3.448444388127552
+    },
+    "final_xy_mm": {
+      "n": 2,
+      "mean_abs": 0.909192682748029,
+      "max_abs": 1.5451648218978487
+    },
+    "final_dz_mm": {
+      "n": 2,
+      "mean_abs": 1.4486917492970708,
+      "max_abs": 1.6606663302457387
+    },
+    "last15_max_abs_xy_mm": 1.5451648218978487,
+    "last15_max_abs_dz_mm": 1.6606664654217618,
+    "last15_max_abs_step_mm": 3.1386043277784487e-06,
+    "min_gap_mm": 0.0,
+    "api_under_1mm": 7
+  }
+}
