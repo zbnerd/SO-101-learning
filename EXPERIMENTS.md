@@ -189,3 +189,16 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 
 - [wrist-probe v1과 wrist-input v1](reports/phase09_wrist.md) · Kaggle CPU 111.72초와 84.20초. 팔 이력 제거 후 손목 하향 목표 2,825/3,000. 4초 내 어깨 하한 진입은 기준 10/10, 손목 목표 유지 3/10, 손목 입력 고정 4/10, 팔꿈치 입력 고정 0/10이었다. 팔꿈치 입력 고정 6회는 팔꿈치가 약 −96.8°로 끝났다.
 - [hover v1과 v2](reports/phase09_hover.md) · Kaggle CPU 34.31초와 68.30초. 기존 네 정책은 20회 중 같은 물체 위에 세 프레임 연속 머문 사례가 없었다. 열린 집게 정지 기준선 v1에서 검출 23/30, 동작 2/30, 당시 거리 판정 통과 0/30이었다. v2 새 배치에서 단독 큐브 30/30 정지, 부재 30회 및 가림 15회 접근 명령 0회였다. 다른 물체만 있는 10회는 보류로 분류했다.
+
+## 2026-12-18 · phase09-perception-v1 · Kaggle CPU
+
+[실행 버전·조건·재현](reports/phase09_perception.md) · [학습·검출·허가·정지 그래프](figures/phase09/perception.png) · [결정](DECISIONS.md)
+
+| 실행 | 사전 조건과 결과 |
+|---|---|
+| detection-scenes v1 | 독립 geom ID 상자와 상단 RGB. [640/128/240 분할](results/phase09-perception-v1/scenes.json), 기존 75장과 중복 검사 |
+| grid-yolo v1 | 시드 91517, 24 epoch, Validation으로 23 epoch와 0.60/0.90 고정. [전체 검출](results/phase09-perception-v1/detection.json), [조건별](results/phase09-perception-v1/strata.csv), [학습 곡선](results/phase09-perception-v1/learning.csv). 일반 장면 클래스별 P·R·AP50 ≥0.90 통과 |
+| localization v1 | [실패 기록](results/phase09-perception-v1/permission_v1.csv). 단독·동반·새 거리 21·21·20/30으로 각각 27회 미달, 원통 2회 오허가. 동작 중단 |
+| localization v2 | [새 240장](results/phase09-perception-v1/permission_v2.csv). 30·27·30/30, 위험 0/150. 허용한 큐브·통 p95 5.48·5.63mm로 10·20mm 기준 통과 |
+| detect-reach v1 | [105시도](results/phase09-perception-v1/approach.csv). 단독 29/30, 음성 접근 0/45, 통 동반 30/30. 정지 전에 6015 보류 |
+| detection-audit v1 | [동작 재생 없이 궤적 검산](results/phase09-perception-v1/audit.json). 59회 5,310프레임 일치. 단독 1회 저신뢰와 독립 허가 시험의 가시성 보류 3회 확인 |

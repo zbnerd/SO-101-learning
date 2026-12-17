@@ -1,0 +1,72 @@
+{
+  "trace": "3fa1e4b71939c335f9edbca219dd8af7c79e01ae13d703c50b851d2032dbb4ef",
+  "runs": 59,
+  "frames": 5310,
+  "worst_xy_dz_step_mm": [
+    9.759768059676306,
+    3.730579933556223,
+    2.6917007855420304e-05
+  ],
+  "min_gap_mm": 39.44722159233469,
+  "max_shift_mm": 0.9301204047176166,
+  "checkpoint": "d0655f903c0daf24390a610aaba95d0a0f04fff474182faa66e2d70fb1a8ef5b",
+  "cuts": [
+    0.6,
+    0.9
+  ],
+  "source": "1082712ebdcdbd919bfd19981e4ce7ca3aa741ee08d37c67e6349fe105699a8f",
+  "refusals": [
+    {
+      "seed": 6015,
+      "orange_pixels": 11,
+      "ambiguous": false,
+      "best": [
+        0.5669102072715759,
+        null
+      ],
+      "counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 510005,
+      "orange_pixels": 11,
+      "ambiguous": true,
+      "best": [
+        0.8629427552223206,
+        0.9682652354240417
+      ],
+      "counts": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 510014,
+      "orange_pixels": 12,
+      "ambiguous": true,
+      "best": [
+        0.9838151931762695,
+        0.966241717338562
+      ],
+      "counts": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 510017,
+      "orange_pixels": 9,
+      "ambiguous": true,
+      "best": [
+        0.65643709897995,
+        0.9697397351264954
+      ],
+      "counts": [
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "source": "b599abc4259d14f8f089a374877e732f29d5220012a1e7a254feac643c00491e",
+  "hover": "6d222dd641434a474d57aea6887d542485ffd224365f71095e935987a4679f64",
+  "localization": "4fd034fb0348dcdd90b5b39b9089fdbfb5f215dc3b2ccc2f44f515acc225253c",
+  "guard": "2fd2c8f6fc37f5ab4467e72b567fe404f166d0f8e0041a26ec96c83c8b613ff8",
+  "mujoco": "3.3.7",
+  "bank": [
+    43366,
+    29088
+  ],
+  "setup_s": 52.21769343099999,
+  "single": {
+    "attempts": 30,
+    "commands": 29,
+    "success": 29
+  },
+  "empty": {
+    "attempts": 10,
+    "commands": 0,
+    "success": 0
+  },
+  "bin": {
+    "attempts": 10,
+    "commands": 0,
+    "success": 0
+  },
+  "other": {
+    "attempts": 10,
+    "commands": 0,
+    "success": 0
+  },
+  "behind_arm": {
+    "attempts": 15,
+    "commands": 0,
+    "success": 0
+  },
+  "pair": {
+    "attempts": 30,
+    "commands": 30,
+    "success": 30
+  },
+  "total_s": 71.200034985,
+  "trace": "3fa1e4b71939c335f9edbca219dd8af7c79e01ae13d703c50b851d2032dbb4ef",
+  "cases": "bfe51ab6f55b427311271911d758bd651c0aea999e1c109f0253f05a02f23647"
+}

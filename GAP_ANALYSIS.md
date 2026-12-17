@@ -1,0 +1,53 @@
+# SO-101 · 어떤 동작을 스스로 할 수 있는가
+
+2026-12-18 · [실행 계약](PIPELINE.md) · [알고리즘 비교](DESIGN.md) · [검출·정지 실험](reports/phase09_perception.md) · [판단 기록](DECISIONS.md)
+
+기준은 상단 카메라로 주황 큐브와 원형 플라스틱 통을 관측하는 MuJoCo 작업이다. 실기 보정이나 임의 물체로의 일반화는 포함하지 않는다. 한 단계의 검증 완료가 그 뒤 단계의 완료를 뜻하지 않는다.
+
+| 상태 | 판정 근거 |
+|---|---|
+| 미구현 | 해당 입력에서 필요한 출력을 만드는 실행 경로가 없다. |
+| 구현 완료, 미검증 | 실행 코드는 있으나 해당 기준의 실험 근거가 없다. |
+| 부분 검증 | 일부 조건만 확인했거나 실패했다. Oracle 동작과 평가 전용 신호도 사용 범위를 구별한다. |
+| 독립 검증 완료 | 명시한 범위에서 독립 시험을 통과했다. 다음 모듈과의 연결 증거가 남아 있다. |
+| 통합 검증 완료 | 명시한 조건에서 앞뒤 모듈을 실제로 연결해 성공 조건을 검증했다. |
+
+## 23단계별 점검
+
+아래의 [인식](research/phase09_detection.py), [좌표·허가](research/phase09_localize.py), [접근](research/phase09_detect_reach.py), [정지](research/phase09_hover.py), [Oracle](research/phase09_pick.py), [정책](research/phase09_policy.py), [접촉](research/phase09_telemetry.py)은 서로 다른 실행 경로다.
+
+| # | 기능 | 상태 | 구현·실험 근거 | 빠진 연결 또는 다음 확인 |
+|---:|---|---|---|---|
+| 1 | 초기 관절과 TCP | 통합 검증 완료 | [초기화](research/phase09_detection_scenes.py)에서 HOME·base 검사, 접근에서 패드 중점 사용 | 시작 자세 한 종류, 실기 영점 미검증 |
+| 2 | 카메라 관측 | 통합 검증 완료 | [카메라](results/phase09-scene-check-v1/scene_check.json), [기존 정책 관측](reports/phase09_simulation.md)과 상단 RGB 입력 | 새 검출기는 손목·정면 융합 미사용 |
+| 3 | YOLO 존재 판단 | 부분 검증 | [검출 결과](results/phase09-perception-v1/strata.csv), [허가](results/phase09-perception-v1/permission_v2.csv) | 완전 가림과 진짜 부재에서 모두 접근을 막지만 둘을 구별하지 못한다. 부분 가림 16/30 검출 |
+| 4 | 대상·통 검출 | 통합 검증 완료 | [YOLO](research/phase09_yolo.py), [일반 장면 두 클래스](results/phase09-perception-v1/detection.json), 접근의 단일 후보 검사 | 주황 큐브 한 개와 고정 규격 통에 한정. 복수 후보 선택과 다른 색·재질 미검증 |
+| 5 | 3D 기준점 | 부분 검증 | [위치 오차](results/phase09-perception-v1/localization_v2.json), 좌표·허가의 position | 상단 평면과 높이를 알고 있을 때만 가능. 깊이·기울기를 영상으로 측정하지 않았다 |
+| 6 | 카메라 → 베이스 | 통합 검증 완료 | [고정 카메라](research/phase09_objects.py), 정지의 project와 base 일치 검사 | 좌표축이 고정된 시뮬레이터 한정. 외부 보정 오차 시험 필요 |
+| 7 | TCP 상대 위치 | 통합 검증 완료 | [기존 정지](results/phase09-hover-v2/cases.csv)와 접근의 plan 입력 | 첫 관측만 사용, 이동 중 재계산 없음 |
+| 8 | 파지점과 방향 | 부분 검증 | [정답 위치·물체별 자세 대조](reports/phase09_simulation.md), 상단 접근용 고정 기울기 | 인식한 형상으로 파지 방향·폭을 결정하는 경로 없음 |
+| 9 | 목표 관절 계산 | 통합 검증 완료 | [도달 검사](results/phase09-reach-v1/probes.json), 정지의 bank·plan, 접근의 범위 검사 | 제한된 상단 목표만 검증. 임의 6D 자세·실기 IK 미검증 |
+| 10 | 경로와 충돌 회피 | 부분 검증 | 정지의 보간과 [접촉 기록](reports/phase09_telemetry.md) | 사후 접촉 검사는 가능. 장애물에 따른 사전 경로 검사·재계획 없음 |
+| 11 | 열린 집게 상단 정지 | 통합 검증 완료 | [색상 30/30](reports/phase09_hover.md)과 [새 접근 결과](results/phase09-perception-v1/approach.csv) | 아래 범위만 인정. 가시성 거부, 시작 자세 변화와 다물체 경로 확인 필요 |
+| 12 | 재인식과 보정 | 미구현 | 접근에서 최초 한 장으로 전체 명령을 고정한다 | 정지 뒤 새 영상과 물체 ID 재연결, 오차 수렴·이탈 시험 |
+| 13 | 정밀 하강 | 부분 검증 | Oracle drive의 고정 경로 | 영상 보정 후 하강, 가림·조기 접촉 시 정지 없음 |
+| 14 | 그리퍼 닫기 | 부분 검증 | [개구와 힘 진단](reports/phase09_response.md), Oracle 폐쇄, 정책 명령 | 접근 성공과 폐쇄 시점·힘 제한 미연결 |
+| 15 | 파지 판단 | 부분 검증 | [접촉력 기록](reports/phase09_telemetry.md), Oracle evaluate의 채점 | 센서만으로 동일 물체 파지와 빈 집게를 판별해 전이하는 제어 없음 |
+| 16 | 들어 올리기 | 부분 검증 | [Oracle v3](results/phase09-pick-v3/pick.json) 파지 20/20, [학습 정책](reports/phase09_simulation.md) 각 0/20 | 카메라 접근과 미연결 |
+| 17 | 파지 유지 확인 | 부분 검증 | 기존 평가의 25mm 초과 상승 3표본과 접촉 기록 | 운반 중 미끄러짐·낙하를 판별하는 실시간 피드백 없음 |
+| 18 | 목적지 재인식 | 미구현 | 최초 통 중심 추정만 확인 | 물체를 든 시점의 재검출·빈 공간 추정 필요 |
+| 19 | 운반 | 부분 검증 | Oracle의 통 좌표 기반 경유점 | 영상 통 위치·파지 유지·경로 안전 미연결 |
+| 20 | 내려놓기 | 부분 검증 | Oracle의 고정 배치점 | 원형 통 내부와 이미 놓인 물체의 높이 미반영 |
+| 21 | 개방과 해제 | 부분 검증 | Oracle drive의 개방·대기와 [실험 대조](reports/phase09_simulation.md) | 실제 분리 확인에 따른 재시도 없음 |
+| 22 | 안착·작업 판정 | 부분 검증 | Oracle v3 안착 17/20, 전체 3/5. [정책](results/phase09-roll-bc-v1/bc.json) 전체 0/5 | 평가용 정답에 의존. 카메라로 안착·남은 물체 확인 필요 |
+| 23 | 복귀·반복 | 부분 검증 | Oracle drive의 계획된 다물체 순서 | 새 관측으로 다음 대상을 결정하고 실패 복구하는 FSM 없음 |
+
+## 별도로 보존하는 근거
+
+- Phase 1~4의 관절 표현·시계열 연구와 [응답 보정](reports/phase09_response.md), [주파수 분석](reports/phase09_spectrum.md), [제한 전 분석](reports/phase09_prelimit.md), [손목 진단](reports/phase09_wrist.md)은 모델 입력과 동작을 설명한다. 이 결과로 검출·접근 능력을 판정하지 않는다.
+- [Phase 5](reports/phase05_computer_vision.md)의 YOLO11n-seg 후보에는 독립 실물 정답이 없었다. [BC](reports/phase06_behavior_cloning.md), [ACT](reports/phase07_act.md), [Diffusion](reports/phase08_diffusion_policy.md), [전체 학습](reports/phase09_mujoco.md), [혼합](reports/phase09_hybrid.md)은 새 인식기의 상자를 입력받지 않는다.
+- 9c의 네 정책은 시드당 물체 4개, 5시드에서 각각 전체 성공 0/5였다. [고정 명령 대조](research/phase09_fixed.py)와 실제 좌표를 아는 Oracle의 직사각형 통 결과를 이번 원형 통 접근과 합산하지 않는다. [기존 정책 상단 통과 진단](results/phase09-hover-v1/original.csv)도 별도다.
+
+## 현재 중단 지점
+
+[통합 재검산](results/phase09-perception-v1/audit.json)에서 기존 30개 단독 배치의 29개와 별도 통 동반 30개가 상단 정지에 성공했다. 6015는 검출 점수가 부족해 출발하지 않았다. 45개 대조에 접근하지 않았다. 최초 관측만 이용한 정적 동작에 한해 11단계까지 연결한 증거다. 8·10단계의 범용 파지 자세와 경로 안전성은 미완성이다. 다음 확인 대상은 3·4단계의 부분 가림과 6015 같은 저신뢰 장면이다. 12단계부터의 시각 재보정과 하강은 시작하지 않았다. Phase 10 진입은 보류한다.

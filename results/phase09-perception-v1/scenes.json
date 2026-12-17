@@ -1,0 +1,48 @@
+{
+  "mujoco": "3.3.7",
+  "numpy": "2.1.3",
+  "scene": "a5f025bfeeb5cd52f951fb9ac2928105f5fab8922d3c1b1c00e9ffdf5ffe5231",
+  "source": "9f8dbaefc948fcfa58dde743a98a730ed89cbc8012eff9135b7830c6d4e691a0",
+  "hover": "6d222dd641434a474d57aea6887d542485ffd224365f71095e935987a4679f64",
+  "splits": {
+    "train": [
+      100000,
+      80
+    ],
+    "validation": [
+      200000,
+      16
+    ],
+    "test": [
+      300000,
+      30
+    ]
+  },
+  "labels": {
+    "train": {
+      "images": 640,
+      "sha256": "b3a6c315971733517b570a22e9af386c78a545068599c4c1e083f1bdf6d3b267",
+      "boxes": [
+        480,
+        560
+      ]
+    },
+    "validation": {
+      "images": 128,
+      "sha256": "e79e2745708525d7107374d2446657b08c1c92e7daca04a7d77122a45c63e264",
+      "boxes": [
+        96,
+        112
+      ]
+    },
+    "test": {
+      "images": 240,
+      "sha256": "6e5a15146fd4a7c3ef2fe62335293487d179e5999f64c8b3428a1e3362595cfa",
+      "boxes": [
+        180,
+        210
+      ]
+    }
+  },
+  "duplicates_rejected": 0
+}

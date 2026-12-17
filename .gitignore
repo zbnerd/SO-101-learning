@@ -275,3 +275,9 @@ MUJOCO_LOG.TXT
 !/results/phase09-hover-v*/cases.csv
 !/results/phase09-hover-v1/original.csv
 !/results/phase09-hover-v*/summary.json
+
+# Phase 9d–9g. Public metrics only. Images for training and weights stay on Kaggle.
+!/results/phase09-perception-v1/
+/results/phase09-perception-v1/*
+!/results/phase09-perception-v1/*.json
+!/results/phase09-perception-v1/*.csv
