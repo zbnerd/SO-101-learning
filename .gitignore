@@ -293,3 +293,9 @@ MUJOCO_LOG.TXT
 /results/phase09-stability-v1/*
 !/results/phase09-stability-v1/*.csv
 !/results/phase09-stability-v1/*.json
+
+# Phase 9h static regression, moving observations and simulation metrics.
+!/results/phase09-servo-v1/
+/results/phase09-servo-v1/*
+!/results/phase09-servo-v1/*.csv
+!/results/phase09-servo-v1/*.json

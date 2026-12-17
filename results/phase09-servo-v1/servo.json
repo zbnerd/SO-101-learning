@@ -1,0 +1,42 @@
+{
+  "end": 24,
+  "deadband": 2.0,
+  "track_csv": "f5b71fc36ac3b7b9c8e04a49bc913690942fc48cfda12861e4ee5a3614274db6",
+  "hz": 5,
+  "qualified": true,
+  "video": true,
+  "video_seed": 1130200,
+  "attempts": 272,
+  "snapshots": 689,
+  "samples": 22680,
+  "examples": {
+    "static": 1130000,
+    "bias5": 1130100,
+    "bias10": 1130200,
+    "shift": 1130300,
+    "noise": 1130400,
+    "partial": 1130500,
+    "hidden": 1130600,
+    "pair": 1130700,
+    "return": 1130800
+  },
+  "sources": {
+    "phase09_track.py": "318a923971a43bf2ca73fdbcbef97e79326475dc0f13da5b5fbb47ef932f4a7a",
+    "phase09_feedback.py": "d7b48d6391c34a5baa65e76fc9d001e5e9786e97bb451576d7808e980a3e95ca",
+    "phase09_servo.py": "ca98d7c809ad59e1a77b14192c812e6415a53a03a669a9e1cb4d15a3a7a697af"
+  },
+  "bank_s": 45.83604617200001,
+  "mj": "3.3.7",
+  "numpy": "2.1.3",
+  "files": {
+    "servo_val_events.csv": "b6fb443d23ec0f553d44321e09316bd9cab287befa237a80db6298f71478142c",
+    "servo_events.csv": "551839d6903ba61e41767b17f00e9d857a545126e428b91897266cb99e6e9bae",
+    "servo.csv": "ad8480635c856d4139c463ed33f8f7452badfab080c53e60ef963939a0350eca",
+    "servo_steps.csv": "d392fa76240e6c11b5ba7e626302ecc790c7f00fd4a917c96b2c60c254d22482",
+    "servo_val_steps.csv": "35544e12d81db1184918a7d2bd509fc378534d9db910f3cc6a5727bf7ac46769",
+    "servo_val.csv": "2082790848c49c4b146915893b8eaa0771a5c4cc2f7060c9045964dc34045e99",
+    "servo_compare.mp4": "2e1d2193ccdad1c5c3bab754b5c569b34a3b2d226d274084c5cdd8b04c71b3f5",
+    "servo_lock.json": "6ef72c18cc51f2a59ccc0c43b3224165e0a7c5fbf4aca91cd3bc7d1f6984a5e9",
+    "servo_example.csv": "087face27e379e5e436b9eea454cfad4975d211478ee40c92c4b184de20cead8"
+  }
+}

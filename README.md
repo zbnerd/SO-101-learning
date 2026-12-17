@@ -4,6 +4,8 @@
 
 [다중 객체 상세 보고서](reports/phase09_multi.md) · [실행 버전과 파일 경로](reports/phase09_multi_files.md)
 
+[Phase 9h 이동 중 큐브 재인식과 위치 보정](reports/phase09_servo.md) · [Kaggle 버전과 파일 위치](reports/phase09_servo_files.md) · [조건별 결과표](results/phase09-servo-v1/servo_summary.csv)
+
 [Phase 9g 접지와 경로 진단](reports/phase09_stability.md)에서 튜브 20/20, 컵 19/20, 병 18/20을 기록했습니다. 병과 컵은 상단 50mm를 기준으로 삼은 별도 시험입니다. [후속 산출물](reports/phase09_stability_files.md)
 
 앞선 MuJoCo 연구에서 깊이 영상으로 17종의 물체와 2종의 통을 구분했습니다. 단독 접근 기준은 큐브와 케이스만 통과했습니다. 동일한 색의 두 큐브 중 지정한 쪽에 정지한 결과는 10/10입니다. 실물 검출과 파지는 검증하지 않았습니다.
