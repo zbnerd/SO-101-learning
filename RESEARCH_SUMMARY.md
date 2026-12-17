@@ -44,3 +44,5 @@
 [Phase 9c 응답과 초기 증폭](reports/phase09_response.md) · 첫 팔 명령만 절반으로 줄이면 두 번째 목표 거리가 20/20회 작아졌다. 이력만 절반으로 바꿔도 33.64% 감소했다. 첫 명령을 0으로 둬도 네 구간 내 최고 속도 초과는 20/20이었다. 팔 응답을 시연에 맞추면 초기 수평 이탈이 줄었으나 BC 파지는 0/20이다. 그리퍼 응답을 빠르게 하면 닫힘이 더 일찍 나타났다. [첫 명령과 이력 비교](figures/phase09/pulse.png) · [접근과 닫힘](figures/phase09/approach.png)
 
 [Phase 9c BC 진동](reports/phase09_spectrum.md) · 팔 지연만 추가한 G에서 5/5배치에 약 6Hz 진동이 생겼다. 감쇠를 키운 F에서도 남아 현재 폐루프의 3프레임 지연을 기각했다. 팔 이력을 지우자 첫 10초의 6Hz 부근 속도 RMS가 F에서 99.6%, G에서 11.9% 감소했다. 팔 이력의 영향은 감쇠에 따라 달랐다. [비교 그래프](figures/phase09/spectrum.png) · [결정 근거](DECISIONS.md)
+
+[Phase 9c 하한 진입 전 비교](reports/phase09_prelimit.md) · 두 실행 중 먼저 어깨 하한에 접근한 시점 직전까지만 봐도 팔 이력을 지운 쪽의 가속도 RMS가 A 90.3%, C 91.1% 낮았다. 초기 움직임은 작아졌지만 10초 동안 하한에 오래 머물러 제어 적용은 기각했다. [그래프](figures/phase09/prelimit.png)

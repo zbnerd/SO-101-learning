@@ -251,3 +251,9 @@ MUJOCO_LOG.TXT
 !/results/phase09-delay-mask-v1/
 /results/phase09-delay-mask-v1/*
 !/results/phase09-delay-mask-v1/mask_*.json
+
+# Phase 9c synchronized pre-limit summaries
+!/results/phase09-prelimit-v1/
+/results/phase09-prelimit-v1/*
+!/results/phase09-prelimit-v1/*.csv
+!/results/phase09-prelimit-v1/prelimit.json

@@ -180,3 +180,7 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 
 - [phase09-spectrum-v1](results/phase09-spectrum-v1/per_run.csv)에서 기존 48초 BC 녹화 40개와 Validation 시연 5개의 응답을 30Hz로 재분석했다. 지연만 추가한 G는 6.02~6.08Hz, 감쇠도 키운 F는 6.02~6.04Hz였다. F의 가속도 RMS는 38.81rad/s², 손과 통·탁자 접촉 전후를 제외하면 38.86rad/s²였다. [12초 구간](results/phase09-spectrum-v1/windows.csv) · [그림](figures/phase09/spectrum.png)
 - [phase09-delay-mask-v1](https://www.kaggle.com/code/geekdele/so101-phase09-delay-mask/versions/1)은 Kaggle CPU에서 BC 팔 과거 변위 40개만 0으로 둔 A·C·G·F × 5배치 × 300명령으로 총 188.40초가 걸렸다. G는 5/5회 6Hz, F는 5/5회 7.5Hz였다. F의 5Hz 이상 속도 RMS는 같은 길이의 대조군보다 89.3% 낮았다. 10초 진단의 파지 판정은 생략했다. [저장값](results/phase09-delay-mask-v1/) · [분석과 재현](reports/phase09_spectrum.md)
+
+## 2026-12-17 · Phase 9c · 하한 진입 전 짝별 재분석
+
+[phase09-prelimit-v1](https://www.kaggle.com/code/geekdele/so101-phase09-prelimit/versions/1) · Kaggle CPU 15.97초. 기존 BC 8 epoch 센서 기록 20쌍을 대조했다. 하한 전 가속도 RMS는 A 27.40 → 2.65, C 21.95 → 1.96rad/s²였다. 최초 팔 명령 제한 영향 전 공통 0.167초에서도 각각 90.6%, 90.9% 줄었다. 지연 조건의 범위 제한 후 현재 목표와 전달 목표가 90° 넘게 엇갈린 비율은 G 88.0%, F 83.4%였다. [상세 보고서](reports/phase09_prelimit.md) · [구간별 수치](results/phase09-prelimit-v1/paired.csv) · [방향 집계](results/phase09-prelimit-v1/direction.csv) · [그래프](figures/phase09/prelimit.png)
