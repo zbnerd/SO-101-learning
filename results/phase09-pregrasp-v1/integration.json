@@ -1,0 +1,15 @@
+{
+  "video_frames": 310,
+  "sim_hz": 30,
+  "vision_hz": 5,
+  "video_sha": "12d331fc30e3a73ea4e5fbdc8bae7f5bdc200352f208eb31ad1d271b27fa6e82",
+  "max_corrections": 2,
+  "disturbances": {
+    "early": 6,
+    "middle": 18,
+    "late": 30,
+    "turn": 18,
+    "pen_turn": 18,
+    "combined": 18
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "4": {
+    "notebook": "geekdele/so101-phase09-reobserve/4",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_presence.py",
+    "code_sha256": "73f6bdb40ceabddbf5f4d621558477d578d2d9f1421c92a89cbf191bc5800ba2",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "jaw_fk.csv": "803968308858d0343c231dd247c0845b452572688a071f08d1f590f7f542963c",
+      "presence.csv": "2a12322d02be6ad33888db0253042b1309438cc6862cb27f1f82d9d8d40378e8",
+      "presence.png": "938f97fc16e543931304a9d7dfe026fcf8616afc25ef19274c25655c4e0dc7a9",
+      "rig.json": "867a8cc408fac52b7a66d7dd82cb409cc230360924dd6db06b82f2397ef2cfcc"
+    }
+  },
+  "5": {
+    "notebook": "geekdele/so101-phase09-reobserve/5",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_generalize.py",
+    "code_sha256": "02e15600dccc2c3b15d18da32ca33d187a2975e4ae71cb60c60e1dd80c0f0592",
+    "kernel_sources": [
+      "geekdele/so101-phase05-yolo-check",
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-domain",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-multi-grid"
+    ],
+    "model_sources": [
+      "ultralytics/yolo11-seg/PyTorch/default/1"
+    ],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "fresh_matrix.csv": "74895ad29a1d78e34688c6ee68614f2075a9575a8d5d891dbe6d52b0a2a7ac70",
+      "fresh_per_class.csv": "59c55a0679b6743c87eea6e1e97971b895d05aa5cb1000c415eaa0fb359a168f",
+      "fresh_strata.csv": "e6d6e246ec06e56ca0e426b43f2d246e0f48d8561fe4c69936fccad5ca526483",
+      "fresh_summary.csv": "90c7fe2f9d382a40bdc592e468bd311a163ed2656337336a64103c0b4adf28f7",
+      "grid_lock.json": "2716e92528911156129aad7be4ab78bc566394943af398d3d7d5bfd15d2155aa",
+      "grid_sweep.csv": "bd5c8348740d65bd43b95694c17f44bd053e35c7ae086d3ef4108b31897800ea",
+      "support_counts.csv": "c2eb75ba1b49db0cade3a23cc44434c182130a330278daf5736bfe9cab69cf30",
+      "train_counts.csv": "76a3caa92dc45c4cf7140eb527fc23d493eb5b82c6e79592e6409e919fbd2138"
+    }
+  },
+  "6": {
+    "notebook": "geekdele/so101-phase09-reobserve/6",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_posecheck.py",
+    "code_sha256": "adece318f437e31cf34a5bc8b0e57c841705e28e81ea0fe391342468af5bc5b8",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "candidates.json": "94a46085b3137d17676d70ad914792e73fe35479c02b385f69eac1cc06f23d43",
+      "contacts.png": "409e64ea2f0f67d849e1e72229bd1de36a295b7a146e29d5d06964c9350599d2",
+      "rotation.csv": "d81e03f86d1f539bdbf424cb3e8b532edc46f7f451950e1167c8dcc8711b1d2a"
+    }
+  },
+  "7": {
+    "notebook": "geekdele/so101-phase09-reobserve/7",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "error",
+    "entry": "phase09_routecheck.py"
+  },
+  "8": {
+    "notebook": "geekdele/so101-phase09-reobserve/8",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_routecheck.py",
+    "code_sha256": "7d07d079e735f0984515f24bd9b765fe58cdc186c2dda6ac82a63e7542b82d63",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "glasses.csv": "6cd6eaf37870dadc967de6489d8a16439cda1194669c05b382b28ecab47b3ca4",
+      "glasses.png": "0c72527fadfb0b3aee9a20cd191c819b27ee497c0eab5f95367d4ff6a4c900d0",
+      "path_checks.csv": "7d38472300d4cab52e78c571c268d1fae533bc6f5d41945a080fd7b7cf91c175",
+      "route_trace.csv": "5be2a44162df4364407d15b3fc26563bdc90a057afc67343782c967bc0ea4588",
+      "routes.csv": "f27a3629ada648c8569407dcef499c36370879dcde276e9ad1f9c3b2a124f4e0"
+    }
+  },
+  "9": {
+    "notebook": "geekdele/so101-phase09-reobserve/9",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_watchcheck.py",
+    "code_sha256": "c573e14be65007b0edeed0c2566de94049f5f3e8f35fcb5c3adb1d20ba9b66cd",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "identity.csv": "d9cd8738b1fbc3df4065af67884798acf378153539b9172d47072fb940319887",
+      "schedule.csv": "64e3092b9b34dcfc9d70b1f513046c3b031a0ea42fa2796e199d6ff5cf20d077",
+      "watchdog.json": "00d1caa387bfc74fb7ad06efc7de91fac5a26369d0f6bfe24bc605f911d0b270"
+    }
+  },
+  "10": {
+    "notebook": "geekdele/so101-phase09-reobserve/10",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_recheck.py",
+    "code_sha256": "33d311cffa64df5206afa9545b9619841a5db36fbfac6f4acf9c64fed946b700",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "detours.csv": "1376631dd20db431d030b96adfda6f9b5c1b8dbd75d6953f1373d09bb8f7b980",
+      "recheck.csv": "207422b1cd4a0f5e31606c746cbf3383484dbea1e9d6cad6349b07d40bc0f386"
+    }
+  },
+  "11": {
+    "notebook": "geekdele/so101-phase09-reobserve/11",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [
+      "open_comparison.mp4"
+    ],
+    "status": "complete",
+    "entry": "phase09_integration.py",
+    "code_sha256": "a74608a673fe5421c0dfad910ade5e5e87a504f41fa7fa4615862fd1e43eda9e",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "integrated.csv": "48817eff618339787a6988bf1cfd1e5204035d861f0eb876a9277b659d2d254b",
+      "integrated_trace.csv": "e1d848acb8a7280fadeb3fa9d04de0b1cfd78aeba296d1ab5d526cacbe273347",
+      "integration.json": "07c4d05f8b8e7b8b86f2c110d800175d48542bc2317252c520d66bc9007088e1",
+      "updates.csv": "f646b366f70c984b094e0185cd344e5e26796b3acccb32d437f47b02190b5217"
+    }
+  },
+  "12": {
+    "notebook": "geekdele/so101-phase09-reobserve/12",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_recovery.py",
+    "code_sha256": "3c863228576e480fbe96a4cfd42d0c1a1f09269dc25439fe1611873c094df41b",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "front_validation.csv": "5c8e8d1eb50f4999878e5b9b36eed66ce805451299cc8d48801100078f2b7736"
+    }
+  },
+  "13": {
+    "notebook": "geekdele/so101-phase09-reobserve/13",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [
+      "fusion.mp4"
+    ],
+    "status": "complete",
+    "entry": "phase09_recovery.py",
+    "code_sha256": "77a51d8866efe094d39ac25d08a760f6b348cbc9a531a7cf3bcc7b1734a0ed6f",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "front_same_view.csv": "7f3c5d915340738d912aafaca250c6c23922ebfec45995a133b5b81505bb2dc5",
+      "fusion.csv": "dc998d4dc54242a8cda1a5e612c2f7aab34022c067de7d468f2896180b9a28ad",
+      "fusion.json": "96076e5cb80aff36d088b304ce983302f7c9dd84a3d6e5a5db0cd208042ec425",
+      "fusion_events.csv": "295b723f13f19398fb463f574b241b83670ac4b9fc3071e2f34cac05ec795cad",
+      "fusion_trace.csv": "f48a52bf7d427fdda505f3334173fce81528c674799f827f16e1f26050a88674"
+    }
+  },
+  "14": {
+    "notebook": "geekdele/so101-phase09-reobserve/14",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [],
+    "status": "complete",
+    "entry": "phase09_foreground.py",
+    "code_sha256": "9b8149813cfcee5c45cbc850a5f53c219ad2e38aeeb344d963afce8c956222a2",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "foreground.csv": "79ea0b48cd9bf02ddd8d689ab279a5479100436653644a689af57e05bdb76b4b"
+    }
+  },
+  "15": {
+    "notebook": "geekdele/so101-phase09-reobserve/15",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [
+      "cnn_patch.pt",
+      "resnet_patch.pt",
+      "vit_patch.pt"
+    ],
+    "status": "complete",
+    "entry": "phase09_patchstudy.py",
+    "code_sha256": "16979af9c6bd664727cdd73d63e9b1937365e662ab80b073460b74a51fb9d30a",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-domain",
+      "geekdele/so101-phase09-region-test"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "patch.json": "339e1fa7f4f4995303a2da0431c1d4e16f8b8af88097cf5b89c740990ae0ba05",
+      "patch_accuracy.csv": "d78380bd995e9a26e5e89f670558c81a778bc12691c0333d25452a52ac59b8f1",
+      "patch_classes.csv": "1896c60a02682fdca88efe71a2d51bca18507ee02f627479edfc9ebeb6408daf",
+      "patch_history.csv": "87fc473a9179a4d5982bc76a516cf03c580de66ed5da5c98f28f210051987399"
+    }
+  },
+  "16": {
+    "notebook": "geekdele/so101-phase09-reobserve/16",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [
+      "parked.mp4"
+    ],
+    "status": "complete",
+    "entry": "phase09_workcell.py",
+    "code_sha256": "941af012114f3a1cc6ec6b67acd303dda684e3bdae37b3997ae812aa5188bc98",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "front_same_view.csv": "7f3c5d915340738d912aafaca250c6c23922ebfec45995a133b5b81505bb2dc5",
+      "parked.csv": "077c2a77545504b2668649c20b31317073492173ee4ee9f7d0f8a145e0dd4087",
+      "parked.json": "ff50d1b6cf47e9b1906f88d52c9a11ef3588dc2c02a61340153d27dc53f14c8d",
+      "parked_events.csv": "4c166b6c94c63f86af8a793aa369fb80a7668577e12ce14a95834d94e8357307",
+      "parked_trace.csv": "2010b227a0f0447685a73bf723ea65971043348dcf30f3b6f959ef8e1c6ff9ab"
+    }
+  },
+  "17": {
+    "notebook": "geekdele/so101-phase09-reobserve/17",
+    "output_dir": "/kaggle/working/",
+    "kaggle_only": [
+      "temporal_vision.pt",
+      "temporal_joints.pt",
+      "temporal_tcp.pt",
+      "temporal_both.pt"
+    ],
+    "status": "complete",
+    "entry": "phase09_temporal.py",
+    "code_sha256": "0f95f7d656a7e92e617bcdaccdcff4d373aba36720a3d295dee8e1ad79878967",
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "sha256": {
+      "temporal.csv": "7af766ff05a013fb3185b5cb997489504b3970afac183132a622999b97026b08",
+      "temporal.json": "15d46e339627989f47d7423ab6deb25f199f02537ee6586c82ddeb4ddf2bce86",
+      "temporal_history.csv": "1e9fc633f2a16e8fca4ce7bdda8b6f9900a266f9b24c712115ed5a85a2af702f"
+    }
+  }
+}

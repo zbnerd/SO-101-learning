@@ -1,0 +1,6 @@
+seed,deg,label,status,confirmed,visible_px,full_px,hidden_px,raised_px,arm_px,inside_px,mask_px
+1910700,0,glasses,occluded,1,261,261,0,1,1,0,261
+1910701,30,glasses,occluded,1,258,259,1,20,20,0,258
+1910702,45,glasses,occluded,1,264,266,2,16,16,0,264
+1910703,60,glasses,occluded,1,261,261,0,7,7,0,261
+1910704,90,glasses,visible,1,259,259,0,0,0,0,259

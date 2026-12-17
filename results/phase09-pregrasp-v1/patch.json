@@ -1,0 +1,26 @@
+{
+  "models": {
+    "cnn": {
+      "epoch": 11,
+      "seconds": 2.9955661110000165,
+      "sha": "5ef85c512d0096f02552d6046ed2598033b0a54c53f5b0299a4db7c1b36191ab",
+      "parameters": 21428
+    },
+    "resnet": {
+      "epoch": 12,
+      "seconds": 2.536116657999969,
+      "sha": "c845c75659d5794270ed6529a8d91e420411fa96d8d0fda688ef55a112c596fb",
+      "parameters": 21428
+    },
+    "vit": {
+      "epoch": 12,
+      "seconds": 3.2197773560000087,
+      "sha": "9fb937ff2fdd8d6fed76cc8295eefdc3029d38402d22428da86e14a77c7ec448",
+      "parameters": 14356
+    }
+  },
+  "seed": 2170000,
+  "torch": "2.11.0+cpu",
+  "proposals": 1651,
+  "peak_mib": 597.546875
+}

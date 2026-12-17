@@ -1,0 +1,14 @@
+episode,camera,sample_index_0_3,label,x0,y0,x1,y1,flags
+20,overhead,0,glasses,125,111,145,151,visible
+20,overhead,0,pliers,89,93,119,110,probable
+20,overhead,2,glasses,126,114,146,151,arm_overlap
+20,wrist,1,tool_handle,86,0,160,180,truncated
+20,wrist,2,glasses,107,0,206,180,truncated
+21,overhead,0,glasses,146,95,171,125,visible
+21,overhead,0,tin,112,102,122,131,probable
+21,wrist,1,tin,79,14,218,180,truncated
+21,wrist,2,glasses_frame,119,0,186,180,uncertain
+22,overhead,0,glasses,145,102,176,136,visible
+22,overhead,0,pen,89,93,119,108,probable
+22,wrist,1,pen,103,0,145,180,truncated
+22,wrist,2,glasses,60,0,222,180,truncated

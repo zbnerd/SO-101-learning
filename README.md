@@ -1,5 +1,9 @@
 # SO-101 Robot Learning
 
+[물체별 기능·9i 진입 판단](CAPABILITY_MATRIX.md) · [9h 후속 실험과 파일 색인](reports/phase09_pregrasp_files.md) · [안경 가림 분석](reports/phase09_prepose.md) · [Transformer 비교](reports/phase09_transformer.md) · [통합 시험](reports/phase09_integration.md)
+
+현재 카메라 기반 제어의 종료점은 열린 집게의 상단 정지다. 정적 큐브의 다음 단계 연구 가능성과 실제 파지 성공은 별도로 다룬다.
+
 [23단계 로봇 동작](PIPELINE.md) · [기능별 검증 현황과 누락](GAP_ANALYSIS.md) · [Phase 9d~9g 검출과 접근](reports/phase09_perception.md)
 
 [다중 객체 상세 보고서](reports/phase09_multi.md) · [실행 버전과 파일 경로](reports/phase09_multi_files.md)
