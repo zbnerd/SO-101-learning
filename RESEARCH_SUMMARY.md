@@ -38,3 +38,7 @@
 기존 Kaggle 분석본 v4 분할 코드로 4,367개 에피소드와 2,465,943프레임의 분할을 재현했다. 각 분할의 에피소드·프레임·영상 후보 집계가 기존 보고와 일치하며 중복 검사를 통과했다. 고정 ID와 PCA 파라미터는 `geekdele/so101-phase01-pca/1` 출력에 보관한다. 후속 실험에서 이 ID를 사용한다.
 
 [Phase 1 상세 보고서](reports/phase01_pca.md) · [Phase 2 상세 보고서](reports/phase02_clustering.md) · [Phase 3 상세 보고서](reports/phase03_autoencoder.md) · [Phase 4 상세 보고서](reports/phase04_dynamics_model.md) · [Phase 5 상세 보고서](reports/phase05_computer_vision.md) · [실험 기록](EXPERIMENTS.md) · [채택 근거](DECISIONS.md)
+
+[Phase 9c의 실패 기록](reports/phase09_telemetry.md) · MuJoCo rosbag2 20개, 28,800개 명령, 두 카메라 영상과 CSV를 보존했다. 양 턱의 물체 법선력이 동시에 양수였던 때는 총 4시점이었다. 모델 개선 시 최초 실패와 같은 배치에서 비교한다.
+
+[Phase 9c 응답과 초기 증폭](reports/phase09_response.md) · 첫 팔 명령만 절반으로 줄이면 두 번째 목표 거리가 20/20회 작아졌다. 이력만 절반으로 바꿔도 33.64% 감소했다. 첫 명령을 0으로 둬도 네 구간 내 최고 속도 초과는 20/20이었다. 팔 응답을 시연에 맞추면 초기 수평 이탈이 줄었으나 BC 파지는 0/20이다. 그리퍼 응답을 빠르게 하면 닫힘이 더 일찍 나타났다. [첫 명령과 이력 비교](figures/phase09/pulse.png) · [접근과 닫힘](figures/phase09/approach.png)

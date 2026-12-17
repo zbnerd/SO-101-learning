@@ -79,3 +79,13 @@ make report
 | [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md) | 단계별 진행 상황과 보고서 |
 | [세션 관리](docs/KAGGLE_SESSION_MANAGEMENT.md) | 승인, 예산, 장애 진단, 체크포인트와 재개 |
 | [데이터 관리](docs/DATASET_MANAGEMENT.md) | CPU 게시, 데이터 재사용, 버전과 무결성 검증 |
+
+## MuJoCo 재생 CSV와 rosbag2
+
+학습 정책 재생기에서 **재생**을 누르면 `results/phase09_telemetry/<모델>/seed_<번호>/playback_*.csv`에 시점별로 기록됩니다. **CSV 기록 중** 또는 **CSV 저장됨**을 클릭하면 해당 폴더를 엽니다. 일시정지 후 재개하면 같은 파일에 이어 쓰고, 위치 이동·모델 변경·시드 변경 후 재생하면 새 파일을 만듭니다. 표시가 건너뛴 프레임도 30Hz 기준으로 보존합니다.
+
+이 작업 공간에는 모델·시드별 측정 CSV가 있습니다. 새로 복제한 환경에서는 [비공개 분석 출력](https://www.kaggle.com/code/geekdele/so101-phase09-bag-report/versions/1)의 `bc_seed_11_csv.zip` 등을 해당 폴더에 풀면 명령·토크·접촉력도 재생 CSV에 포함됩니다. 별도 CSV가 없을 때는 기존 그래프에 들어 있는 관절과 물체 자세만 기록합니다. [Kaggle 파일과 토픽 안내](reports/phase09_telemetry.md)
+
+## Phase 9c 제어 실험
+
+[첫 33ms 명령을 바꾼 실험과 시연 재생](reports/phase09_response.md)에서 네 정책의 관절 이력 의존성, 팔과 그리퍼의 응답, 접근과 파지 실패를 확인할 수 있습니다. [개입 그래프](figures/phase09/pulse.png) · [접근 거리 그래프](figures/phase09/approach.png) · [모델별 수치](results/phase09-pulse-v1/pulse.csv)

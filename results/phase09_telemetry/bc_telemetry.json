@@ -1,0 +1,404 @@
+{
+  "kind": "bc",
+  "episodes": [
+    {
+      "seed": 11,
+      "archive": "bc_seed_11.zip",
+      "size": 35084663,
+      "archive_sha256": "e87a2cba2134e4294888d202556f325eff1bd26072e10768e7f38c8b11d024ff",
+      "mcap_sha256": "78358109f2c08fb3093866b4a196f92457360deded791bfb163df10af70cc31c",
+      "pose_max_abs": 4.999919542975073e-07,
+      "recomputed_max_rad": 0.0,
+      "mismatched_commands": 0,
+      "clipped_frames": [
+        807,
+        1274
+      ],
+      "original_clipped": [
+        807,
+        1274
+      ],
+      "first_clips": [
+        5,
+        9
+      ],
+      "by_joint": [
+        [
+          44,
+          305,
+          160,
+          217,
+          112,
+          219
+        ],
+        [
+          243,
+          402,
+          317,
+          481,
+          207,
+          768
+        ]
+      ],
+      "jaw_peak_N": [
+        4.736163117318912,
+        4.9718499623258685
+      ],
+      "counts": {
+        "/so101_sim/run": 1,
+        "/so101_sim/bin/pose": 1,
+        "/so101_sim/mujoco/integration": 1441,
+        "/so101_sim/joint_states": 1441,
+        "/so101_sim/joint_acceleration": 1441,
+        "/so101_sim/actuator_force": 1441,
+        "/so101_sim/native/state": 1441,
+        "/so101_sim/tcp/pose": 1441,
+        "/so101_sim/objects/glasses/pose": 1441,
+        "/so101_sim/objects/glasses/twist": 1441,
+        "/so101_sim/objects/block/pose": 1441,
+        "/so101_sim/objects/block/twist": 1441,
+        "/so101_sim/objects/can/pose": 1441,
+        "/so101_sim/objects/can/twist": 1441,
+        "/so101_sim/objects/brick/pose": 1441,
+        "/so101_sim/objects/brick/twist": 1441,
+        "/so101_sim/contacts": 1441,
+        "/so101_sim/gripper": 1441,
+        "/so101_sim/distance": 1441,
+        "/so101_sim/camera/top/image_raw/compressed": 1440,
+        "/so101_sim/camera/wrist/image_raw/compressed": 1440,
+        "/so101_sim/policy/bc/raw": 1440,
+        "/so101_sim/policy/bc/residual": 1440,
+        "/so101_sim/native/target": 1440,
+        "/so101_sim/native/bounded": 1440,
+        "/so101_sim/limit_mask": 1440,
+        "/so101_sim/targets/before_sim_limits": 1440,
+        "/so101_sim/targets/applied": 1440
+      },
+      "contact_frames": [
+        3,
+        1
+      ]
+    },
+    {
+      "seed": 23,
+      "archive": "bc_seed_23.zip",
+      "size": 34483702,
+      "archive_sha256": "ad3414561bfd41572c9ab2a8903aa25d77966f81905c9c1128deaf861a813fa7",
+      "mcap_sha256": "81e0bc63ba4b4df9197e0b787627057c1a5ec2d88df65f45dd4a71fe8e2842b1",
+      "pose_max_abs": 4.999915337311478e-07,
+      "recomputed_max_rad": 0.0,
+      "mismatched_commands": 0,
+      "clipped_frames": [
+        816,
+        1268
+      ],
+      "original_clipped": [
+        816,
+        1268
+      ],
+      "first_clips": [
+        5,
+        8
+      ],
+      "by_joint": [
+        [
+          62,
+          290,
+          162,
+          219,
+          101,
+          259
+        ],
+        [
+          269,
+          367,
+          232,
+          484,
+          195,
+          832
+        ]
+      ],
+      "jaw_peak_N": [
+        3.081203696866646,
+        17.711480984086457
+      ],
+      "counts": {
+        "/so101_sim/run": 1,
+        "/so101_sim/bin/pose": 1,
+        "/so101_sim/mujoco/integration": 1441,
+        "/so101_sim/joint_states": 1441,
+        "/so101_sim/joint_acceleration": 1441,
+        "/so101_sim/actuator_force": 1441,
+        "/so101_sim/native/state": 1441,
+        "/so101_sim/tcp/pose": 1441,
+        "/so101_sim/objects/glasses/pose": 1441,
+        "/so101_sim/objects/glasses/twist": 1441,
+        "/so101_sim/objects/block/pose": 1441,
+        "/so101_sim/objects/block/twist": 1441,
+        "/so101_sim/objects/can/pose": 1441,
+        "/so101_sim/objects/can/twist": 1441,
+        "/so101_sim/objects/brick/pose": 1441,
+        "/so101_sim/objects/brick/twist": 1441,
+        "/so101_sim/contacts": 1441,
+        "/so101_sim/gripper": 1441,
+        "/so101_sim/distance": 1441,
+        "/so101_sim/camera/top/image_raw/compressed": 1440,
+        "/so101_sim/camera/wrist/image_raw/compressed": 1440,
+        "/so101_sim/policy/bc/raw": 1440,
+        "/so101_sim/policy/bc/residual": 1440,
+        "/so101_sim/native/target": 1440,
+        "/so101_sim/native/bounded": 1440,
+        "/so101_sim/limit_mask": 1440,
+        "/so101_sim/targets/before_sim_limits": 1440,
+        "/so101_sim/targets/applied": 1440
+      },
+      "contact_frames": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 37,
+      "archive": "bc_seed_37.zip",
+      "size": 33698401,
+      "archive_sha256": "e7b256fac466280682b75e58447f50f14c93493ba71a27a6bc0cc974b5b96511",
+      "mcap_sha256": "01a2ec5f1ff9f7f83bfb4a944d4d61cb6e82860b772da60c8be183ccbe386d35",
+      "pose_max_abs": 4.999968753179127e-07,
+      "recomputed_max_rad": 0.0,
+      "mismatched_commands": 0,
+      "clipped_frames": [
+        762,
+        1253
+      ],
+      "original_clipped": [
+        762,
+        1253
+      ],
+      "first_clips": [
+        4,
+        6
+      ],
+      "by_joint": [
+        [
+          74,
+          275,
+          222,
+          147,
+          90,
+          191
+        ],
+        [
+          306,
+          329,
+          302,
+          414,
+          215,
+          774
+        ]
+      ],
+      "jaw_peak_N": [
+        0.0,
+        0.0
+      ],
+      "counts": {
+        "/so101_sim/run": 1,
+        "/so101_sim/bin/pose": 1,
+        "/so101_sim/mujoco/integration": 1441,
+        "/so101_sim/joint_states": 1441,
+        "/so101_sim/joint_acceleration": 1441,
+        "/so101_sim/actuator_force": 1441,
+        "/so101_sim/native/state": 1441,
+        "/so101_sim/tcp/pose": 1441,
+        "/so101_sim/objects/glasses/pose": 1441,
+        "/so101_sim/objects/glasses/twist": 1441,
+        "/so101_sim/objects/block/pose": 1441,
+        "/so101_sim/objects/block/twist": 1441,
+        "/so101_sim/objects/can/pose": 1441,
+        "/so101_sim/objects/can/twist": 1441,
+        "/so101_sim/objects/brick/pose": 1441,
+        "/so101_sim/objects/brick/twist": 1441,
+        "/so101_sim/contacts": 1441,
+        "/so101_sim/gripper": 1441,
+        "/so101_sim/distance": 1441,
+        "/so101_sim/camera/top/image_raw/compressed": 1440,
+        "/so101_sim/camera/wrist/image_raw/compressed": 1440,
+        "/so101_sim/policy/bc/raw": 1440,
+        "/so101_sim/policy/bc/residual": 1440,
+        "/so101_sim/native/target": 1440,
+        "/so101_sim/native/bounded": 1440,
+        "/so101_sim/limit_mask": 1440,
+        "/so101_sim/targets/before_sim_limits": 1440,
+        "/so101_sim/targets/applied": 1440
+      },
+      "contact_frames": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 53,
+      "archive": "bc_seed_53.zip",
+      "size": 35044483,
+      "archive_sha256": "37976fbe87af6bfc1962a0bdcff5194499ba5112ca50c68295d59fe2db1e323c",
+      "mcap_sha256": "8f2472ae56c73a047f10ef0c16d4c8c8212c758eaed4972ae4b45e50c5c7a31e",
+      "pose_max_abs": 4.999860251375665e-07,
+      "recomputed_max_rad": 0.0,
+      "mismatched_commands": 0,
+      "clipped_frames": [
+        774,
+        1274
+      ],
+      "original_clipped": [
+        774,
+        1274
+      ],
+      "first_clips": [
+        6,
+        6
+      ],
+      "by_joint": [
+        [
+          84,
+          315,
+          134,
+          203,
+          110,
+          198
+        ],
+        [
+          296,
+          382,
+          283,
+          542,
+          215,
+          724
+        ]
+      ],
+      "jaw_peak_N": [
+        0.0,
+        18.812953421551622
+      ],
+      "counts": {
+        "/so101_sim/run": 1,
+        "/so101_sim/bin/pose": 1,
+        "/so101_sim/mujoco/integration": 1441,
+        "/so101_sim/joint_states": 1441,
+        "/so101_sim/joint_acceleration": 1441,
+        "/so101_sim/actuator_force": 1441,
+        "/so101_sim/native/state": 1441,
+        "/so101_sim/tcp/pose": 1441,
+        "/so101_sim/objects/glasses/pose": 1441,
+        "/so101_sim/objects/glasses/twist": 1441,
+        "/so101_sim/objects/block/pose": 1441,
+        "/so101_sim/objects/block/twist": 1441,
+        "/so101_sim/objects/can/pose": 1441,
+        "/so101_sim/objects/can/twist": 1441,
+        "/so101_sim/objects/brick/pose": 1441,
+        "/so101_sim/objects/brick/twist": 1441,
+        "/so101_sim/contacts": 1441,
+        "/so101_sim/gripper": 1441,
+        "/so101_sim/distance": 1441,
+        "/so101_sim/camera/top/image_raw/compressed": 1440,
+        "/so101_sim/camera/wrist/image_raw/compressed": 1440,
+        "/so101_sim/policy/bc/raw": 1440,
+        "/so101_sim/policy/bc/residual": 1440,
+        "/so101_sim/native/target": 1440,
+        "/so101_sim/native/bounded": 1440,
+        "/so101_sim/limit_mask": 1440,
+        "/so101_sim/targets/before_sim_limits": 1440,
+        "/so101_sim/targets/applied": 1440
+      },
+      "contact_frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "seed": 71,
+      "archive": "bc_seed_71.zip",
+      "size": 35001665,
+      "archive_sha256": "511a6335b903a049ca629e93dad5113a45022f49db2c4c7d2530615ea7dfca49",
+      "mcap_sha256": "e817af7a668bc7f9272bb5e67ae6d095cd78f94319f06cf7e8e143d1eb9ad81a",
+      "pose_max_abs": 4.999220055701414e-07,
+      "recomputed_max_rad": 0.0,
+      "mismatched_commands": 0,
+      "clipped_frames": [
+        779,
+        1286
+      ],
+      "original_clipped": [
+        779,
+        1286
+      ],
+      "first_clips": [
+        5,
+        5
+      ],
+      "by_joint": [
+        [
+          70,
+          313,
+          167,
+          190,
+          95,
+          174
+        ],
+        [
+          349,
+          405,
+          370,
+          432,
+          211,
+          726
+        ]
+      ],
+      "jaw_peak_N": [
+        5.70912898742596,
+        0.0
+      ],
+      "counts": {
+        "/so101_sim/run": 1,
+        "/so101_sim/bin/pose": 1,
+        "/so101_sim/mujoco/integration": 1441,
+        "/so101_sim/joint_states": 1441,
+        "/so101_sim/joint_acceleration": 1441,
+        "/so101_sim/actuator_force": 1441,
+        "/so101_sim/native/state": 1441,
+        "/so101_sim/tcp/pose": 1441,
+        "/so101_sim/objects/glasses/pose": 1441,
+        "/so101_sim/objects/glasses/twist": 1441,
+        "/so101_sim/objects/block/pose": 1441,
+        "/so101_sim/objects/block/twist": 1441,
+        "/so101_sim/objects/can/pose": 1441,
+        "/so101_sim/objects/can/twist": 1441,
+        "/so101_sim/objects/brick/pose": 1441,
+        "/so101_sim/objects/brick/twist": 1441,
+        "/so101_sim/contacts": 1441,
+        "/so101_sim/gripper": 1441,
+        "/so101_sim/distance": 1441,
+        "/so101_sim/camera/top/image_raw/compressed": 1440,
+        "/so101_sim/camera/wrist/image_raw/compressed": 1440,
+        "/so101_sim/policy/bc/raw": 1440,
+        "/so101_sim/policy/bc/residual": 1440,
+        "/so101_sim/native/target": 1440,
+        "/so101_sim/native/bounded": 1440,
+        "/so101_sim/limit_mask": 1440,
+        "/so101_sim/targets/before_sim_limits": 1440,
+        "/so101_sim/targets/applied": 1440
+      },
+      "contact_frames": [
+        2,
+        0
+      ]
+    }
+  ],
+  "reference_sha256": "b096660ca95f2d23be6119b254e606ce8bd5254add5551b8d0e88060a2371b54",
+  "wheel_manifest": "5b10daed3ab6dd78e856b27008b11e22ad8611ac20be005d1f0b679324b88e18",
+  "source_sha256": "1cff7d068bce4a5c7e6b2358b967e4cbabcd71511a75240d8357e9a28086fcd5",
+  "writer_sha256": "bb0960230246748d2943199b95d32c8fe2364649a80c116f8dddf001667414d7",
+  "mujoco": "3.3.7",
+  "rosbags": "0.11.11",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cpu",
+  "seconds": 312.727290774
+}

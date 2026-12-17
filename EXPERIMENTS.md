@@ -157,3 +157,21 @@
 | data-so101-blue-cube-13510780bd-02 | geekdele/so101-data-manager/2 | COMPLETE | 19.299 | — | — |
 | mount-so101-blue-cube-13510780bd-01 | geekdele/so101-data-mount-check/1 | COMPLETE | 7.242 | — | — |
 | phase0-smoke-001 | geekdele/so101-robot-learning/2 | ERROR | 84.533 | 0.03 | python-import-conflict:huggingface_hub.ResolvedRevision |
+
+## 2026-12-17 · Phase 9c MuJoCo rosbag2
+
+[상세 보고서와 산출물](reports/phase09_telemetry.md) · Kaggle CPU `phase09-bag-bc/1`, `bag-act/1`, `bag-diffusion/1`, `bag-hybrid/2`에서 원본 명령을 보존하고 총 20개 MCAP을 작성했다. 혼합 v1은 같은 이름의 입력 두 개 때문에 중단됐다. 해시로 선택한 v2로 복구했다. 28,800시점의 재계산 명령 최대 차이 4.49×10⁻⁷rad. `phase09-bag-report/1`에서 시드별로 CSV 6개와 영상 2개를 내보냈다.
+
+## 2026-12-17 · Phase 9c · 동역학, 초기 자세와 관절 이력
+
+[실행 조건·코드·그래프·회수 내역](reports/phase09_response.md) · 기존 영상 Train 34개, Validation 5개, Test 미사용. 모든 폐루프는 같은 시드 11·23·37·53·71, 30Hz와 600Hz 물리를 사용했다. 재학습 없이 기존 가중치를 사용했다.
+
+| 실험 | 범위와 실제 결과 |
+|---|---|
+| phase09-response-v1, match-v1 | Kaggle CPU 111.01초와 42.20초. 팔 지연 3과 kv 4배에서 시연 대비 속도 RMSE 0.2234 → 0.1163rad/s. 그리퍼 힘 제한만 2배로 바꾸면 추적 시차 6 → 4 |
+| phase09-initial-v1, poses-v1, history-v1 | Kaggle CPU 20 + 100 + 75회 각 3초. 39개 모두 0·8번 동시 사용 조건을 통과하지 못했다. 유효 구간 실제 이력과 시작 이력만 제거한 조건의 팔 RMS 6.554°와 6.395° |
+| phase09-ablation-ab/c/d/e/f/g 각 v1 | Kaggle CPU, 조건별 5개 배치 × 48초. A는 기존 폐루프의 저장 명령 검증. E의 H8 P99 초과 35/7,200, F의 손 충돌 43/7,200. 모두 파지 0/20 |
+| phase09-pulse-v1 | 로컬 CPU. 100회 × 4구간에서 첫 팔 목표를 절반으로 줄이면 다음 목표 RMS 1.883° → 1.174°. 별도 40회 × 90시점 이력 제거 대조. [개입별 결과](results/phase09-pulse-v1/pulse.csv) |
+| phase09-pulse-v1의 F·J | 로컬 CPU. 각 5개 배치 × 48초, 153.25초와 149.31초. J에서 닫힘이 모두 앞당겨지고 손 충돌 43 → 212프레임, 양쪽 모두 파지 0/20 |
+
+poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료됐다. feedback 두 번과 ablation-j 한 번은 Kaggle 제출 단계에서 429로 거절됐다. 사용자 요청으로 후속 실험만 로컬 CPU에서 진행했다. 로컬 EGL 초기화 실패 뒤 OSMesa로 복구했다. [기존 센서 집계](results/phase09-response-v1/approach.csv) · [보정별 센서 집계](results/phase09-response-v1/approach_servo.csv)

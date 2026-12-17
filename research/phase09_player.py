@@ -1,10 +1,13 @@
-"""Replay the 30 Hz closed-loop Kaggle trials. Use --ik for the original scripted demo."""
+"""Replay closed-loop trials. --bag DIR opens recorded MuJoCo states, --ik the IK demo."""
+import argparse
+import csv
+from datetime import datetime
 import gzip
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
-import sys
 from time import perf_counter
 import tkinter as tk
 from tkinter import ttk
@@ -17,6 +20,7 @@ import phase09_objects as obj
 
 ROOT = Path(__file__).resolve().parents[1]
 PLOTS = ROOT/"figures/phase09"
+CSV_ROOT = ROOT/"results/phase09_telemetry"
 POLICIES = {"bc":"BC  ·  8 epoch", "diffusion":"Diffusion  ·  29 epoch",
             "hybrid":"BC 80% + Diffusion 20%", "act":"ACT  ·  초기 5Hz 학습"}
 DARK, CARD, WHITE, MUTED, GREEN = "#0d1520","#172435","#eaf3ff","#9eafc5","#65dfce"
@@ -25,6 +29,64 @@ PHASE = dict(ready="시작 자세",approach="접근",lower="내려가기",settle
              lift="들어 올리기",transfer="통으로 이동",place="통 위 정렬",release="놓기",
              withdraw="물러나기",settled="최종 상태")
 PHASE["return"]="복귀"
+
+
+class PlaybackCSV:
+    """Write each traversed control frame, including frames skipped by display timing."""
+    def __init__(self, root):
+        self.root=root
+        self.file=None
+
+    def begin(self, kind, seed, curve, frame):
+        if self.file is not None:
+            return
+        folder=self.root/kind/f"seed_{seed}"
+        folder.mkdir(parents=True,exist_ok=True)
+        self.curve=curve
+        self.kind,self.seed=kind,seed
+        self.next_frame=frame
+        self.tables=[]
+        columns=["model","seed","frame","sim_time_s","bag_time_ns","speed"]
+        for name in ("joints","actions","gripper"):
+            path=folder/f"{name}.csv"
+            if not path.is_file():
+                continue
+            with path.open(newline="") as f:
+                reader=csv.reader(f)
+                fields=next(reader)
+                rows=list(reader)
+            if len(rows)!=len(curve)-(name=="actions") or any(
+                    r[:3]!=[kind,str(seed),str(i)] or len(r)!=len(fields) for i,r in enumerate(rows)):
+                raise ValueError(f"프레임이 일치하지 않습니다. {path}")
+            columns.extend(fields[5:])
+            self.tables.append((rows,len(fields)-5))
+        if not self.tables:
+            columns.extend("q_rad_"+n for n in ("shoulder_pan","shoulder_lift","elbow_flex","wrist_flex","wrist_roll","gripper"))
+        columns.extend(f"{item}_{k}" for item in obj.ITEMS for k in ("x","y","z","qw","qx","qy","qz"))
+        path=folder/datetime.now().strftime("playback_%Y%m%d_%H%M%S_%f.csv")
+        self.file=path.open("x",newline="")
+        self.writer=csv.writer(self.file)
+        self.writer.writerow(columns)
+        print(f"재생 CSV 저장 중  {path}",flush=True)
+
+    def through(self, frame, speed):
+        if self.file is None or frame<self.next_frame:
+            return
+        for i in range(self.next_frame,frame+1):
+            ns=10**9+(i*10**9+15)//30 if self.kind!="ik" else ""
+            row=[self.kind,self.seed,i,f"{i/30:.9f}",ns,speed]
+            for rows,width in self.tables:
+                row.extend(rows[i][5:] if i<len(rows) else [""]*width)
+            row.extend(self.curve[i,6:] if self.tables else self.curve[i])
+            self.writer.writerow(row)
+        self.next_frame=frame+1
+        self.file.flush()
+
+    def close(self):
+        if self.file is not None:
+            self.file.close()
+            self.file=None
+            self.tables=[]
 
 
 def read_tracks(ik):
@@ -53,8 +115,47 @@ def read_tracks(ik):
     return records
 
 
+def read_bag(path, model):
+    """Read CDR without publishing to ROS. Restore qpos from mjSTATE_INTEGRATION."""
+    from rosbag2_py import ConverterOptions, SequentialReader, StorageFilter, StorageOptions
+    from rclpy.serialization import deserialize_message
+    from std_msgs.msg import Float64MultiArray, String
+
+    reader=SequentialReader()
+    reader.open(StorageOptions(uri=str(path),storage_id="mcap"),ConverterOptions("cdr","cdr"))
+    keys=("run","mujoco/integration","gripper","limit_mask")
+    prefix="/so101_sim/"
+    reader.set_filter(StorageFilter(topics=[prefix+k for k in keys]))
+    rows={k:[] for k in keys}
+    state=mj.mjtState.mjSTATE_INTEGRATION
+    size=mj.mj_stateSize(model,state)
+    data=mj.MjData(model)
+    while reader.has_next():
+        name,raw,ns=reader.read_next()
+        key=name.removeprefix(prefix)
+        i=len(rows[key])
+        if ns!=10**9+(i*10**9+15)//30:
+            raise ValueError(f"시각 불일치 {key} {i}")
+        if key=="run":
+            value=json.loads(deserialize_message(raw,String).data)
+        else:
+            value=np.asarray(deserialize_message(raw,Float64MultiArray).data)
+            if not np.isfinite(value).all():
+                raise ValueError(f"유효하지 않은 값 {key} {i}")
+            if key=="mujoco/integration":
+                if value.shape!=(size,):
+                    raise ValueError("MuJoCo 상태 크기가 일치하지 않습니다.")
+                mj.mj_setState(model,data,value,state)
+                if abs(data.time-i/30)>1e-6:
+                    raise ValueError("MCAP 시각과 물리 시계가 일치하지 않습니다.")
+                value=data.qpos.copy()
+        rows[key].append(value)
+    meta,=rows["run"]
+    return meta,*(np.asarray(rows[k]) for k in keys[1:])
+
+
 class Player:
-    def __init__(self, window, ik=False):
+    def __init__(self, window, ik=False, bag=None, csv_root=CSV_ROOT):
         self.window=window
         self.playing=False
         self.step=0
@@ -62,6 +163,7 @@ class Player:
         self.photo=None
         self.dirty=True
         self.ik=ik
+        self.log=PlaybackCSV(csv_root)
         self.records=read_tracks(ik)
         self.meta,self.curves=next(iter(self.records.values()))
         self.runs=self.meta["episodes"]
@@ -69,6 +171,20 @@ class Player:
         if not (root/"robotstudio_so101/so101.xml").is_file():
             raise FileNotFoundError(f"SO-101 XML·메시 캐시가 필요합니다. {root}")
         self.model=obj.build(mj,root,circular=not ik)
+        self.bag=None
+        if bag is not None:
+            meta,curve,loads,masks=read_bag(bag,self.model)
+            kind=meta["model"]
+            recorded,curves=self.records[kind]
+            index=next(i for i,r in enumerate(recorded["episodes"]) if r["scene"]==meta["scene"])
+            score=recorded["episodes"][index]["scores"]
+            if (meta["mujoco"]!=mj.__version__ or meta["revision"]!=recorded["revision"] or
+                    meta["command_sha256"]!=score["commands_sha256"] or
+                    loads.shape!=(1441,3) or masks.shape!=(1440,12) or
+                    curve.shape!=curves[index].shape or not np.allclose(curve,curves[index],rtol=0,atol=5.001e-7)):
+                raise ValueError("선택한 기록과 Phase 9c의 시드·명령·궤적이 일치하지 않습니다.")
+            curves[index]=curve
+            self.bag=(kind,index,loads,masks)
         self.data=mj.MjData(self.model)
         self.model.vis.quality.offsamples=1
         self.renderer=mj.Renderer(self.model,height=600,width=900)
@@ -80,11 +196,15 @@ class Player:
         self.options.sitegroup[:]=0
         self.pads=[self.model.geom(n).id for n in ("left_pad","right_pad")]
         self.object_ids=[self.model.body(n).id for n in obj.ITEMS]
-        window.title("SO-101   |   MuJoCo   ·   "+("역기구학(IK) 시연" if ik else "학습 정책 비교   ·   Pick & Place"))
+        window.title("SO-101   |   MuJoCo   ·   "+("역기구학(IK) 시연" if ik else "학습 정책 비교   ·   CSV 자동 저장"))
         window.configure(bg=DARK)
         window.geometry("1210x795")
         window.minsize(1000,750)
         self.ui()
+        if self.bag:
+            self.policy.current(list(POLICIES).index(self.bag[0]))
+            self.selector.current(self.bag[1])
+            self.change_policy()
         self.choose()
         window.protocol("WM_DELETE_WINDOW",self.close)
         window.bind("<space>",lambda _:self.toggle())
@@ -129,12 +249,18 @@ class Player:
         lab(head,"카메라",11,MUTED).pack(side="right")
         caption = ("역기구학(IK) 재생   ·   물체와 통의 초기 좌표 사용   ·   학습 정책 미사용" if self.ik else
                    "Kaggle 폐루프 결과 재생   ·   30Hz 관절 이력 + 상단·손목 영상   ·   모델 변경 시 같은 시점 유지")
-        lab(w,caption+"   |   드래그로 회전 / 휠로 확대",10,MUTED).pack(side="bottom",anchor="w",padx=22,pady=(2,14))
+        self.caption=caption+"   |   드래그로 회전 / 휠로 확대"
+        self.footer=lab(w,self.caption,10,MUTED)
+        self.footer.pack(side="bottom",anchor="w",padx=22,pady=(2,14))
         controls=tk.Frame(w,bg=DARK)
         controls.pack(side="bottom",fill="x",padx=22,pady=12)
         self.start=btn(controls,"▶ 재생",self.toggle,True)
         self.start.pack(side="left")
         btn(controls,"처음",lambda:self.seek(0)).pack(side="left",padx=7)
+        self.csv_status=lab(controls,"CSV 자동 저장",9,GREEN)
+        self.csv_status.pack(side="left")
+        self.csv_status.configure(cursor="hand2")
+        self.csv_status.bind("<Button-1>",self.open_csv_folder)
         self.speed=drop(controls,["1×","0.5×","0.25×","2×","4×"],6,self.speed_change)
         self.speed.pack(side="right",padx=(14,0))
         self.time=lab(controls,"",11)
@@ -247,17 +373,31 @@ class Player:
     def speed_change(self,*_):
         self.origin=perf_counter()-self.step/self.rate()
 
+    def open_csv_folder(self,*_):
+        kind="ik" if self.ik else self.meta["kind"]
+        folder=self.log.root/kind/f"seed_{self.run['scene']['seed']}"
+        folder.mkdir(parents=True,exist_ok=True)
+        subprocess.Popen(["xdg-open",str(folder.resolve())])
+
     def rate(self):
         return self.meta["fps"]*float(self.speed.get()[:-1])
 
     def toggle(self):
         if self.step==self.last:
+            self.log.close()
             self.step=0
+        if not self.playing:
+            kind="ik" if self.ik else self.meta["kind"]
+            self.log.begin(kind,self.run["scene"]["seed"],self.curve,self.step)
+            self.log.through(self.step,self.rate()/self.meta["fps"])
         self.playing=not self.playing
         self.speed_change()
         self.start.configure(text="Ⅱ 정지" if self.playing else "▶ 재생")
+        self.csv_status.configure(text="CSV 기록 중" if self.playing else "CSV 저장됨")
 
     def seek(self,value):
+        self.log.close()
+        self.csv_status.configure(text="CSV 자동 저장")
         self.playing=False
         self.start.configure(text="▶ 재생")
         self.step=max(0,min(self.last,round(float(value))))
@@ -289,6 +429,15 @@ class Player:
             dist=np.linalg.norm(d.xpos[self.object_ids]-d.geom_xpos[self.pads].mean(0),axis=1)
             title=f"{obj.TITLES[dist.argmin()]}  ·  {dist.min()*100:.1f} cm"
         self.stage.configure(text=title)
+        if self.bag:
+            kind,index,loads,masks=self.bag
+            caption=self.caption
+            if self.meta["kind"]==kind and self.selector.current()==index:
+                angle,left,right=loads[self.step]
+                clip="종료" if self.step==len(masks) else f"관절 제한 {int(masks[self.step,6:].sum())}축"
+                caption=(f"ROS 2 MCAP   ·   프레임 {self.step}   ·   그리퍼 {np.rad2deg(angle):.1f}°"
+                         f"   ·   물체 접촉력  고정 턱 {left:.2f} N / 이동 턱 {right:.2f} N   ·   {clip}")
+            self.footer.configure(text=caption)
         freq=self.meta["fps"]
         self.time.configure(text=f"{self.step/freq:.1f} / {self.last/freq:.1f} s")
         self.progress.set(self.step)
@@ -297,21 +446,30 @@ class Player:
     def update(self):
         if self.playing:
             new=min(self.last,int((perf_counter()-self.origin)*self.rate()))
+            self.log.through(new,self.rate()/self.meta["fps"])
             self.dirty=self.dirty or new!=self.step
             self.step=new
             if new==self.last:
                 self.seek(new)
+                self.csv_status.configure(text="CSV 저장됨")
         if self.dirty:
             self.draw()
         self.timer=self.window.after(10,self.update)
 
     def close(self):
+        self.log.close()
         self.window.after_cancel(self.timer)
         self.renderer.close()
         self.window.destroy()
 
 
 if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--ik",action="store_true")
+    mode.add_argument("--bag",type=Path,help="압축 해제한 시드별 rosbag2 폴더")
+    parser.add_argument("--csv-dir",type=Path,default=CSV_ROOT,help="재생 CSV와 시드별 측정 CSV 위치")
+    args=parser.parse_args()
     window=tk.Tk()
-    player=Player(window,ik="--ik" in sys.argv)
+    player=Player(window,ik=args.ik,bag=args.bag,csv_root=args.csv_dir)
     window.mainloop()
