@@ -10,8 +10,16 @@
 | 5e~5f 검출·분할·추적 | 두 T4의 1,292장 추론과 8,408개 마스크 복원 확인 | 인접 프레임 ID 연결률의 클립 평균은 상단 93.73%, 손목 71.41%. 상단 15프레임 ID 115개 중 87개는 중심 반경 5px 이내였다. 독립 라벨과 좌표 보정값이 없어 탐색용으로 한정한다. |
 | 6 행동 복제 | [T4 두 장에서 21개 학습 및 CPU Test 완료](reports/phase06_behavior_cloning.md) | 단일 지시의 5Hz 관측 444개에서 H8 MLP 대비 H8 + CNN의 Test RMSE가 0.070412에서 0.067031로 4.80% 감소했다. 그리퍼 7.10% 개선, 팔 1.77% 악화. 오프라인 비교용으로 조건부 채택했다. |
 | 7 ACT | [24개 학습과 고정 Test 평가 완료](reports/phase07_act.md) | 5Hz 관측에서 30Hz 명령 6개씩 평가했다. CVAE 제거 K=8은 Test RMSE 0.134659로 Ridge 대비 1.89%, BC 반복 대비 8.29% 감소했다. Ridge 대비 팔은 6.51% 악화해 오프라인 비교용으로 조건부 채택했다. |
-| 8 Diffusion Policy | [CPU 검사 완료](reports/phase08_diffusion_policy.md) · [8b 웹 실행 대기](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/edit) | 패딩 변경에 의한 손실 차이 0, 잡음 역산 최대 오차 4.47×10⁻⁷. 6개와 12개씩 적용한 명령 시각 22,881개가 일치했다. GPU 학습과 Test는 아직 수행하지 않았다. |
-| 9 전체 Train 학습 및 MuJoCo | [설계 반영, 실행 전](DESIGN.md) | 추가 영상 정합성을 확인하고 세 정책을 입력별 전체 Train으로 학습한다. 30Hz 폐루프에서 Pick & Place 성공률을 비교한다. |
+| 8a~8b Diffusion Policy | [T4 두 장에서 12개 학습 및 검증 완료](reports/phase08_diffusion_policy.md) | H8 관절 전용 모델의 8회 복원 Validation RMSE 0.205266, p95 17.583ms. ACT 대비 오차가 46.33% 높아 내부 비교용으로만 채택했다. 4회 복원은 0.199095, 8.724ms였다. |
+| 8c 활성함수 비교 | [9개 신규 학습 및 SiLU 3개 대조 완료](reports/phase08_activation.md) | GELU의 Validation RMSE 0.203784로 SiLU 대비 0.72% 감소. 세 시드 모두 개선했으나 p95는 0.128ms 늘었다. 후속 비교용 조건부 채택. |
+| 8d 학습률과 옵티마이저 | [GPU v2 검증 완료](reports/phase08_optimization.md) | Adam 0.001의 Validation RMSE 0.199891, 8c 대비 1.91% 개선. 같은 학습률 AdamW 대비 개선은 0.26%로 작아 관절 확산 모델용 조건부 채택. 추가 최적화는 전체 학습 후로 연기했다. |
+| 9a 전체 입력 검증 | [현재 보유분 검증 완료](reports/phase09_mujoco.md) | Train 관절 3,493개·1,974,306프레임, 두 카메라 34개·23,289쌍 전체를 30Hz로 준비했다. 영상의 장면 수와 단일 지시 제약은 유지된다. |
+| 9b 전체 학습 | [T4 두 장에서 6개 모델 학습 확인](reports/phase09_mujoco.md) | 같은 30Hz 검증 시점에서 관절 BC 0.062411, 영상 BC 0.057646이 각 입력 조건의 최저 RMSE였다. 영상 BC는 8 epoch 이후 검증 오차가 4회 연속 증가했다. [가중치 마운트 검사](results/phase09-artifacts-v1/artifacts.json)에서 6개 모두 미확인이다. |
+| 9b 영상 Diffusion 학습 기간 | [30 epoch 학습](figures/phase09/epochs.png) 및 [저장본 복원 검증](results/phase09-diffusion-replay-v1/diffusion_replay.json) | 같은 실행의 14→30 epoch에서 0.092990→0.079625로 14.37% 개선했다. 29 epoch의 0.078030을 확산 후보로 조건부 채택했다. |
+| 9b BC + Diffusion | [전체 영상 BC 복원과 혼합 비교](reports/phase09_hybrid.md) · [학습 곡선](figures/phase09/hybrid.png) | BC 8 epoch 0.057666, BC 80% + Diffusion 20% 0.056731. 첫 명령 RMSE는 1.62% 개선됐고 p95는 1.76→20.70ms로 늘었다. 5개 검증 시연 중 4개에서 개선됐다. |
+| 9b 저장본 복원 | [Kaggle CPU 검증](results/phase09-hybrid-replay-v1/hybrid_replay.json) · [변화량 비교](figures/phase09/hybrid_replay.png) | BC와 혼합의 명령 차분 RMSE는 0.038545와 0.038939였다. 변화량 오차와 지연을 고려해 BC를 제어 검증의 첫 후보로 유지한다. |
+| 9c MuJoCo 환경 | [무부하 재생과 IK 대조](reports/phase09_simulation.md) | 기록 재생에서 추가 시차 4프레임으로 검증 RMSE가 3.045°에서 1.549°로 감소했다. 좌표를 아는 IK의 사각 통 성공 3/5는 학습 모델 평가에서 제외한다. |
+| 9c 학습 정책 | [원통형 통 폐루프 평가](reports/phase09_simulation.md) | BC·Diffusion·80 대 20 혼합·초기 ACT 각각 0/5. BC 첫 3초의 과거 변위를 0으로 입력하자 팔 각도 변화 RMS가 6.921°에서 0.517°로 감소했다. 작업 성공 개선은 미확인이다. |
 
 [시드별 Validation 민감도](figures/phase05/validation_sensitivity.png) · [고정 후보 Test 비교](figures/phase05/gripper_test.png)
 
@@ -19,7 +27,13 @@
 
 [ACT 학습 곡선](figures/phase07/act_learning.png) · [ACT Test 비교](figures/phase07/act_test.png) · [확산 모델 CPU 검사](results/phase08-diffusion-check-v1/diffusion_check.json)
 
-**학습 규모** · 현재 Phase 6~8의 초기 비교는 Train 34개 영상 시연 중 5Hz 공통 관측 3,827개를 사용한다. Phase 7의 22,881개는 이 관측들에 대응하는 30Hz 명령 수다. Phase 9에서는 관절 전용 모델에 기존 Train 3,493개 시연·1,974,306프레임을, 영상 모델에 기존 Train 34개 시연·23,289쌍을 기준으로 추가 시연까지 포함한다. 입력이 유효한 30Hz 시점의 실제 사용률과 제외 사유를 기록한다. Validation과 Test를 학습에 넣지 않는다.
+[확산 모델 학습 곡선](figures/phase08/diffusion_learning.png) · [활성함수 검사 결과](results/phase08-activation-check-v1/activation_check.json)
+
+[활성함수 비교 그래프](figures/phase08/activation_learning.png) · [학습률·옵티마이저 검사](results/phase08-optimization-check-v1/optimization_check.json)
+
+[학습률·옵티마이저 비교](figures/phase08/optimization_learning.png) · [30Hz 전체 관절 그래프](figures/phase09/joint_controls.png) · [영상 시점 관절 기준선](figures/phase09/video_controls.png)
+
+**학습 규모** · 6~8의 5Hz Train 관측은 3,827개였다. 9b 영상 Train은 같은 34개 시연에서 30Hz 23,289시점으로 6.09배 늘었다. 관절 Train은 919개 작업 ID의 1,974,306시점이다. 두 표본은 일부가 겹쳐 합산하지 않는다. [6개 곡선](figures/phase09/full_learning.png) · [78개 epoch와 최종 비교표](results/phase09-full-gpu-v3/rendered_metrics.json)
 
 기존 Kaggle 분석본 v4 분할 코드로 4,367개 에피소드와 2,465,943프레임의 분할을 재현했다. 각 분할의 에피소드·프레임·영상 후보 집계가 기존 보고와 일치하며 중복 검사를 통과했다. 고정 ID와 PCA 파라미터는 `geekdele/so101-phase01-pca/1` 출력에 보관한다. 후속 실험에서 이 ID를 사용한다.
 

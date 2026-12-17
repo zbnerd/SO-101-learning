@@ -1,0 +1,11 @@
+{
+  "trajectory_sha256": "2b464bf88ca4729c6f3fb355c9363c3f35932656e22488f618b1bfde87d3999d",
+  "source_sha256": "84415c4639a726f631346fe2237f857249a6889ad98b3135859d55d198839526",
+  "frames": 395,
+  "fps": 30,
+  "sample_stride": 3,
+  "display_frames": 133,
+  "rmse": 1.6866563630738418,
+  "delay": 4,
+  "seconds": 74.46045490900002
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SO-101 · MuJoCo 궤적 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c131e;color:#f1f6ff;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,96vw,168vh);margin:0 auto;padding:18px 0}
+header,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:16px}small,.muted,footer{color:#afbbc9;font-size:13px}small{letter-spacing:1.8px;font-weight:700;color:#72ddd2}h1{font-size:clamp(20px,2vw,28px);margin:3px 0 0}
+strong{font-size:22px}header>div:last-child{text-align:right}header span{display:block}
+section{display:grid;grid-template-columns:1.53fr 1fr;gap:16px}
+figure{position:relative;margin:0;aspect-ratio:4/3;background:#192433;border-radius:12px;overflow:hidden}
+figure img{width:100%;height:100%;display:block}
+figcaption{position:absolute;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;inset:0;pointer-events:none}
+figcaption div{padding:10px 8px;box-shadow:inset 0 0 0 1px #0c131e}
+.tag{font-size:clamp(11px,1vw,14px);padding:5px 9px;background:#0a1324e8;border-radius:6px;font-weight:650}
+.teal{color:#5ee1cf}.gold{color:#ffbc68}
+aside{contain:size;min-width:0;background:#162130;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.legend{border-bottom:1px solid #3b4858;padding-bottom:9px;font-weight:600;font-size:13px}
+.legend span:first-child,.joint b{flex:1}
+.joint{flex:1;min-height:0;padding-top:7px;display:flex;flex-direction:column;gap:2px}
+.joint .row{font-size:clamp(12px,1vw,15px)}.row span,.legend span:not(:first-child){text-align:right;width:19%}
+button,select{color:#f1f6ff;background:#253549;border:1px solid #43546c;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+button:hover,select:hover{background:#354963}#toggle{color:#052221;background:#65dfd0;border-color:#65dfd0;min-width:74px;font-weight:700}
+canvas{width:100%;height:0;min-width:0;flex:1;display:block;cursor:crosshair;min-height:22px}
+nav{margin:14px 0 10px;font-size:14px}input{flex:1;min-width:65px;accent-color:#5ee1cf;cursor:pointer}output{font-family:monospace;white-space:nowrap}footer{line-height:1.65}
+@media(max-width:840px){section{grid-template-columns:1fr}aside{min-height:390px}main{width:94vw}nav{flex-wrap:wrap;position:sticky;bottom:0;background:#0c131ef5;padding:10px 0}input{order:-1;flex-basis:100%}button,select{padding:7px}small{letter-spacing:1px}header .muted{font-size:11px}}
+</style>
+<main>
+<header><div><small>SO-101 &nbsp; / &nbsp; PHASE 9C</small><h1>안경을 집어 플라스틱 통에 넣기</h1></div>
+<div><span class="muted">이 시연의 6축 RMSE</span><strong id="score"></strong></div></header>
+<section>
+<figure><img id="panels" alt="실측 자세 재구성, 무부하 재생, 상단과 손목 카메라 화면">
+<figcaption><div><span class="tag teal">실측 자세 복원</span></div><div><span class="tag gold">MuJoCo · 명령 재생</span></div>
+<div><span class="tag">상단 카메라</span></div><div><span class="tag">손목 카메라</span></div></figcaption></figure>
+<aside id="curves"><div class="legend"><span>관절 각도</span><span class="teal">기록</span><span class="gold">재생</span><span>재생−기록</span></div></aside>
+</section>
+<nav><button id="toggle">▶ 재생</button><button id="prev" aria-label="이전 그림">◀</button><button id="next" aria-label="다음 그림">▶</button>
+<input id="seek" aria-label="시연 시점" type="range" min="0" step="1" value="0"><output id="clock"></output>
+<select id="speed" aria-label="속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<button id="repeat" aria-pressed="true">반복 켬</button></nav>
+<footer><a class="teal" href="real_views.jpg" target="_blank" rel="noopener">실제 상단·손목 영상 8쌍 보기 ↗</a> · 첫 검증 시연 · 기본 MuJoCo 관절 한계 · 추가 지연 4프레임 · 각도 30Hz, 화면 10Hz<br>
+네 화면 모두 렌더링입니다. 왼쪽 위는 실제 관절 상태를 복원했고, 나머지는 물체 없이 명령을 재생한 결과입니다. 학습 정책은 실행하지 않습니다.
+<br>스페이스로 재생과 정지, 방향키로 한 화면씩 이동할 수 있습니다. 그래프를 누르면 그 시점으로 이동합니다.</footer>
+</main>
+<script type="application/json" id="payload">__PLOT_DATA__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const {steps,panels,recorded,simulated,info}=data, N=steps.length, end=steps[N-1];
+const names=['어깨 회전','어깨 들기','팔꿈치 굽힘','손목 굽힘','손목 회전','그리퍼'];
+let index=0,playing=false,repeat=true,stamp=0,raf=0;
+const charts=names.map((name,k)=>{
+ const el=document.createElement('div');el.className='joint';
+ el.innerHTML='<div class="row"><b>'+name+'</b><span class="teal"></span><span class="gold"></span><span></span></div><canvas></canvas>';
+ $('curves').appendChild(el);
+ const cv=el.querySelector('canvas'), all=[...recorded,...simulated].map(v=>v[k]);
+ cv.onclick=e=>jump(Math.round((N-1)*e.offsetX/cv.clientWidth));
+ return {cv,cols:el.querySelectorAll('span'),low:Math.min(...all),high:Math.max(...all)};
+});
+$('seek').max=N-1;$('score').textContent=info.rmse.toFixed(3)+'°';
+function show(i){
+ index=Math.max(0,Math.min(i,N-1));const n=steps[index];
+ $('seek').value=index;$('clock').textContent=(n/info.fps).toFixed(2)+' / '+(end/info.fps).toFixed(2)+' s';
+ $('panels').src='data:image/jpeg;base64,'+panels[index];
+ charts.forEach(({cv,cols,low,high},k)=>{
+  const a=recorded[n][k],b=simulated[n][k];
+  [a,b,b-a].forEach((v,j)=>cols[j].textContent=(j===2&&v>0?'+':'')+v.toFixed(1)+'°');
+  const ratio=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*ratio;cv.height=h*ratio;
+  const c=cv.getContext('2d');c.scale(ratio,ratio);
+  const x=t=>2+(w-4)*t/end,y=v=>4+(h-8)*(high-v)/Math.max(high-low,.001);
+  c.lineWidth=1;c.strokeStyle='#839ab5';c.beginPath();c.moveTo(x(n),0);c.lineTo(x(n),h);c.stroke();
+  [recorded,simulated].forEach((rows,j)=>{
+   c.strokeStyle=c.fillStyle=j?'#ffbc68':'#5ee1cf';c.lineWidth=1.5;c.beginPath();
+   rows.forEach((row,t)=>c.lineTo(x(t),y(row[k])));c.stroke();
+   c.beginPath();c.arc(x(n),y(rows[n][k]),3,0,Math.PI*2);c.fill();
+  });
+ });
+}
+function tick(now){
+ const t=(now-stamp)*Number($('speed').value)*info.fps/1000;
+ if(t>=end+1){if(!repeat){show(N-1);pause();return}stamp=now;show(0)}
+ else {let j=index;while(j<N-1 && steps[j+1]<=t)j++;if(j!==index)show(j)}
+ raf=requestAnimationFrame(tick);
+}
+function pause(){playing=false;cancelAnimationFrame(raf);$('toggle').textContent='▶ 재생'}
+function resetTime(){stamp=performance.now()-steps[index]*1000/(info.fps*Number($('speed').value))}
+function toggle(){if(playing){pause();return}if(index===N-1)show(0);playing=true;resetTime();$('toggle').textContent='Ⅱ 정지';raf=requestAnimationFrame(tick)}
+function jump(i){pause();show(i)}
+$('toggle').onclick=toggle;$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);
+$('seek').oninput=e=>jump(Number(e.target.value));$('speed').onchange=resetTime;
+$('repeat').onclick=()=>{repeat=!repeat;$('repeat').textContent=repeat?'반복 켬':'반복 끔';$('repeat').setAttribute('aria-pressed',repeat)};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();jump(index+(e.code==='ArrowLeft'?-1:1))}
+});
+window.addEventListener('resize',()=>show(index));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+show(0);
+</script>
+</html>

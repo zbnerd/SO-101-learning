@@ -14,9 +14,33 @@ Phase 5e·5f 영상 후보 8,408개의 마스크 복원과 추적 비교를 마�
 
 [Phase 7 ACT](reports/phase07_act.md)에서는 두 T4의 24개 학습과 최종 Test 검증을 마쳤습니다. CVAE를 제거한 K=8 모델의 6시점 RMSE가 0.134659로 시점별 Ridge보다 1.89% 낮았습니다. 팔 오차는 6.51% 높아 Ridge도 유지합니다.
 
-[Phase 8 Diffusion Policy](reports/phase08_diffusion_policy.md)의 CPU 입력과 복원 검사를 마쳤습니다. 다음 실행은 [Phase 8b 비공개 노트북 v1](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/edit)입니다. GPU 잔여량과 중복 실행 여부를 확인하고 웹 Draft에서 **GPU T4 x2 → Run All**을 한 번 실행합니다. 12개 결과와 학습 곡선을 확인한 뒤 **Save Version → Quick Save → Advanced Settings → Save Output**에서 이번 버전의 출력을 포함해 저장합니다. 체크포인트는 Kaggle에 유지합니다.
+[Phase 8 Diffusion Policy](reports/phase08_diffusion_policy.md)의 기본 학습 12건을 검증했습니다. 관절 이력 모델의 Validation RMSE가 0.205266으로 확산 모델 중 가장 낮았습니다. 같은 명령에서 ACT는 0.140272였습니다.
 
-Phase 6~8은 단일 지시 영상 43개 에피소드로 진행하는 초기 검증입니다. [Phase 9](DESIGN.md)에서 데이터를 확장하고 BC·ACT·Diffusion Policy를 입력별 전체 유효 Train 시점으로 학습한 뒤 MuJoCo에서 작업 성공률을 비교합니다.
+[8c 잔차 블록 활성함수 비교](reports/phase08_activation.md)에서 GELU가 세 시드 모두 SiLU보다 낮은 Validation RMSE를 기록했습니다. 평균 0.205266에서 0.203784로 0.72% 감소해 다음 최적화의 기준으로 정했습니다.
+
+[8d 비교](reports/phase08_optimization.md)에서 Adam 0.001의 Validation RMSE가 0.199891이었습니다. 이후 최적화는 전체 학습 뒤로 미뤘습니다.
+
+**[Phase 9 전체 Train 학습](reports/phase09_mujoco.md)** · Kaggle CPU에서 관절 Train 3,493개 시연·1,974,306프레임과 영상 Train 34개 시연·23,289쌍의 30Hz 입력을 준비했습니다. 전체 관절 Ridge H8의 Validation RMSE는 0.084735였습니다. 과거 모델 6개의 복원 검사를 통과했습니다.
+
+[Phase 9b 전체 학습 결과](reports/phase09_mujoco.md)에서 관절 BC와 영상 BC의 최저 Validation RMSE는 각각 0.062411과 0.057646입니다. 영상 BC는 8 epoch 이후 과적합 징후가 나타났고 영상 Diffusion은 14 epoch에서 0.092996으로 최저였습니다. [실제 학습 곡선](figures/phase09/full_learning.png)과 [화면에서 복구한 지표](results/phase09-full-gpu-v3/rendered_metrics.json)를 보존했습니다. v3에서 가중치가 마운트되지 않아 Test와 MuJoCo 평가는 보류했습니다.
+
+[영상 Diffusion 30 epoch 실험](figures/phase09/epochs.png)에서는 29 epoch가 최저점이었습니다. [전체 영상 BC와 혼합한 결과](reports/phase09_hybrid.md)에서 BC 80%와 Diffusion 20%가 BC 단독 대비 30Hz 첫 명령 검증 RMSE를 0.057666에서 0.056731로 1.62% 줄였습니다. 추론 p95는 1.76ms에서 20.70ms로 증가했습니다.
+
+[GPU v2 저장본](https://www.kaggle.com/code/geekdele/so101-phase09-bc-hybrid/versions/2) · [학습 및 혼합 그래프](figures/phase09/hybrid.png) · [평가 지표](results/phase09-bc-hybrid-v2/hybrid.json) · [모델 참조 및 비율](results/phase09-bc-hybrid-v2/policy.json)
+
+[저장본 복원과 명령 변화 검증](figures/phase09/hybrid_replay.png)에서 혼합의 명령 차분 RMSE가 BC보다 1.02% 높았습니다. 30Hz 제어 검증은 BC 8 epoch를 첫 후보로 삼습니다. 저장한 가중치는 Kaggle에 유지하며 이번 비교를 위해 다시 학습할 필요는 없습니다.
+
+## Phase 9c · 학습한 정책의 MuJoCo 결과 보기
+
+프로젝트 루트에서 아래 명령을 실행합니다. 현재 로컬 Linux 가상 환경에는 MuJoCo 3.3.7, NumPy, Pillow와 Tk가 설치돼 있습니다. EGL과 [SO-101 시뮬레이션 자산](https://huggingface.co/lerobot/so101-tabletop-mujoco/tree/4684f500b94d07194f2c860314c4e27cb9349e8c)의 해당 리비전이 로컬 Hugging Face 기본 캐시에 필요합니다.
+
+```sh
+./.venv/bin/python research/phase09_player.py
+```
+
+- **배치 시드**에서 11·23·37·53·71을 고릅니다. 원통형 통과 안경·큐브·파란 원통·노란 블록의 초기 위치가 바뀝니다.
+- **모델**에서 BC, Diffusion, 80 대 20 혼합, 초기 ACT를 선택하면 같은 시점에 멈춰 비교할 수 있습니다. 물체 이름을 누르면 손과 물체의 중심이 가장 가까웠던 시점으로 이동합니다. 스페이스로 재생·정지하고 방향키로 한 프레임씩 이동합니다.
+- [학습 정책 평가](reports/phase09_simulation.md)에서 네 정책 모두 0/5였습니다. Kaggle에서 정책이 매번 새 영상과 관절 이력으로 직접 만든 동작을 로컬에서 재생합니다. 가중치 다운로드나 실기 연결은 없습니다. 별도의 사각 통 역기구학 시연은 실행 명령 끝에 `--ik`를 붙입니다.
 
 ## 기존 시뮬레이션 스모크 도구
 

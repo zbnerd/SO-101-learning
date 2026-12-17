@@ -1,0 +1,777 @@
+{
+  "source_sha256": "bb895b019f1a18116ce241b13e6f3966936a3fec139c571d5b0022315d7e2ad0",
+  "policy_sha256": "16028f185152a1a9a6d62afbe08b23bf6c0ef1f394034767739ae273639f2ab7",
+  "weights": {
+    "file": "video_bc_best.pt",
+    "sha256": "ec072e3eca9be1c631881cfc350560426bca21c6662a579b860779e52cbdf0d1",
+    "epoch": 8
+  },
+  "history_p99": 5.205439567565918,
+  "history_max": 7.920942783355713,
+  "frames": 90,
+  "axes": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "native": [
+    [
+      -100.0,
+      100.0
+    ],
+    [
+      -100.0,
+      100.0
+    ],
+    [
+      -100.0,
+      100.0
+    ],
+    [
+      -100.0,
+      100.0
+    ],
+    [
+      -100.0,
+      100.0
+    ],
+    [
+      0.0,
+      100.0
+    ]
+  ],
+  "sim_rad": [
+    [
+      -1.91986,
+      1.91986
+    ],
+    [
+      -1.7453293,
+      1.7453293
+    ],
+    [
+      -1.69,
+      1.69
+    ],
+    [
+      -1.65806,
+      1.65806
+    ],
+    [
+      -2.7438473,
+      2.8412063
+    ],
+    [
+      -0.1,
+      1.7
+    ]
+  ],
+  "benchmark_rad": [
+    [
+      -2.007128639793479,
+      2.129301687433082
+    ],
+    [
+      -1.8413223608540177,
+      1.778490507782222
+    ],
+    [
+      -1.7802358370342162,
+      1.5751596499248823
+    ],
+    [
+      -1.800307123432151,
+      1.7671458676442586
+    ],
+    [
+      -2.9321531433504737,
+      2.9321531433504737
+    ],
+    [
+      -0.22252947962927702,
+      2.0158552860534504
+    ]
+  ],
+  "train_target_clipped": 16146,
+  "episodes": [
+    {
+      "seed": 11,
+      "variant": "baseline",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": 9,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -98.698974609375,
+        "before_deg": -101.817487551511,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 51,
+      "limited": 69,
+      "limit_per_axis": [
+        15,
+        18,
+        22,
+        13,
+        16,
+        49
+      ],
+      "history_peak": 16.10697949483194,
+      "arm_rms_step_deg": 6.6323628569764,
+      "first_command": [
+        -0.005766169485344463,
+        -1.0274698866795458,
+        1.0335791802102416,
+        0.589421301213861,
+        0.04156275901046218,
+        0.4583414854318496
+      ]
+    },
+    {
+      "seed": 11,
+      "variant": "benchmark",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": null,
+      "example": null,
+      "over_p99": 87,
+      "over_max": 81,
+      "native": 74,
+      "limited": 0,
+      "limit_per_axis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 16.28827331978504,
+      "arm_rms_step_deg": 6.5554202501148335,
+      "first_command": [
+        -0.005766169485344463,
+        -1.0274698866795458,
+        1.0335791802102416,
+        0.589421301213861,
+        0.04156275901046218,
+        0.4583414854318496
+      ]
+    },
+    {
+      "seed": 11,
+      "variant": "zero_motion",
+      "first_history": null,
+      "first_native": null,
+      "first_limit": 73,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -97.49324798583984,
+        "before_deg": -100.56883176028074,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 0,
+      "over_max": 0,
+      "native": 0,
+      "limited": 17,
+      "limit_per_axis": [
+        0,
+        17,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 1.725315049644792,
+      "arm_rms_step_deg": 0.552044976363022,
+      "first_command": [
+        -0.005766169485344463,
+        -1.0274698866795458,
+        1.0335791802102416,
+        0.589421301213861,
+        0.04156275901046218,
+        0.4583414854318496
+      ]
+    },
+    {
+      "seed": 11,
+      "variant": "frozen_rgb",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": 9,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -101.03644561767578,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 48,
+      "limited": 70,
+      "limit_per_axis": [
+        13,
+        24,
+        9,
+        20,
+        7,
+        50
+      ],
+      "history_peak": 16.46465878677204,
+      "arm_rms_step_deg": 6.844810640334833,
+      "first_command": [
+        -0.005766169485344463,
+        -1.0274698866795458,
+        1.0335791802102416,
+        0.589421301213861,
+        0.04156275901046218,
+        0.4583414854318496
+      ]
+    },
+    {
+      "seed": 23,
+      "variant": "baseline",
+      "first_history": 4,
+      "first_native": 5,
+      "first_limit": 8,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -104.02623748779297,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 86,
+      "over_max": 86,
+      "native": 52,
+      "limited": 73,
+      "limit_per_axis": [
+        10,
+        24,
+        14,
+        15,
+        8,
+        60
+      ],
+      "history_peak": 16.39483836580762,
+      "arm_rms_step_deg": 7.043140947368521,
+      "first_command": [
+        -0.009395344814147628,
+        -1.0286911208129517,
+        1.0300891046751421,
+        0.5931675677243626,
+        0.04099218637709301,
+        0.46104536925105244
+      ]
+    },
+    {
+      "seed": 23,
+      "variant": "benchmark",
+      "first_history": 4,
+      "first_native": 5,
+      "first_limit": null,
+      "example": null,
+      "over_p99": 86,
+      "over_max": 86,
+      "native": 83,
+      "limited": 0,
+      "limit_per_axis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 16.123051501190062,
+      "arm_rms_step_deg": 6.843387518530673,
+      "first_command": [
+        -0.009395344814147628,
+        -1.0286911208129517,
+        1.0300891046751421,
+        0.5931675677243626,
+        0.04099218637709301,
+        0.46104536925105244
+      ]
+    },
+    {
+      "seed": 23,
+      "variant": "zero_motion",
+      "first_history": null,
+      "first_native": null,
+      "first_limit": 74,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -97.04733276367188,
+        "before_deg": -100.10703999613668,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 0,
+      "over_max": 0,
+      "native": 0,
+      "limited": 16,
+      "limit_per_axis": [
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 1.5837954448899507,
+      "arm_rms_step_deg": 0.5365710440867381,
+      "first_command": [
+        -0.009395344814147628,
+        -1.0286911208129517,
+        1.0300891046751421,
+        0.5931675677243626,
+        0.04099218637709301,
+        0.46104536925105244
+      ]
+    },
+    {
+      "seed": 23,
+      "variant": "frozen_rgb",
+      "first_history": 4,
+      "first_native": 5,
+      "first_limit": 8,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -104.20087432861328,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 86,
+      "over_max": 86,
+      "native": 42,
+      "limited": 71,
+      "limit_per_axis": [
+        14,
+        25,
+        6,
+        14,
+        8,
+        47
+      ],
+      "history_peak": 16.40120348577876,
+      "arm_rms_step_deg": 7.353005395334155,
+      "first_command": [
+        -0.009395344814147628,
+        -1.0286911208129517,
+        1.0300891046751421,
+        0.5931675677243626,
+        0.04099218637709301,
+        0.46104536925105244
+      ]
+    },
+    {
+      "seed": 37,
+      "variant": "baseline",
+      "first_history": 3,
+      "first_native": 4,
+      "first_limit": 6,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -101.18571472167969,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 52,
+      "limited": 75,
+      "limit_per_axis": [
+        41,
+        14,
+        18,
+        9,
+        9,
+        39
+      ],
+      "history_peak": 15.980537039845615,
+      "arm_rms_step_deg": 7.104055630901138,
+      "first_command": [
+        -0.004928228938835605,
+        -1.0356672277413406,
+        1.0342020005249006,
+        0.5929610621162671,
+        0.045368717181055646,
+        0.46278898409309505
+      ]
+    },
+    {
+      "seed": 37,
+      "variant": "benchmark",
+      "first_history": 3,
+      "first_native": 4,
+      "first_limit": null,
+      "example": null,
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 81,
+      "limited": 0,
+      "limit_per_axis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 16.074623033081167,
+      "arm_rms_step_deg": 7.199086041700914,
+      "first_command": [
+        -0.004928228938835605,
+        -1.0356672277413406,
+        1.0342020005249006,
+        0.5929610621162671,
+        0.045368717181055646,
+        0.46278898409309505
+      ]
+    },
+    {
+      "seed": 37,
+      "variant": "zero_motion",
+      "first_history": null,
+      "first_native": null,
+      "first_limit": 74,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -97.37164306640625,
+        "before_deg": -100.44289717118819,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 0,
+      "over_max": 0,
+      "native": 0,
+      "limited": 16,
+      "limit_per_axis": [
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 1.3710832072334886,
+      "arm_rms_step_deg": 0.4388594691269721,
+      "first_command": [
+        -0.004928228938835605,
+        -1.0356672277413406,
+        1.0342020005249006,
+        0.5929610621162671,
+        0.045368717181055646,
+        0.46278898409309505
+      ]
+    },
+    {
+      "seed": 37,
+      "variant": "frozen_rgb",
+      "first_history": 3,
+      "first_native": 4,
+      "first_limit": 6,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -102.17107391357422,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 42,
+      "limited": 68,
+      "limit_per_axis": [
+        20,
+        23,
+        18,
+        8,
+        7,
+        28
+      ],
+      "history_peak": 15.251494654992923,
+      "arm_rms_step_deg": 6.946184871405128,
+      "first_command": [
+        -0.004928228938835605,
+        -1.0356672277413406,
+        1.0342020005249006,
+        0.5929610621162671,
+        0.045368717181055646,
+        0.46278898409309505
+      ]
+    },
+    {
+      "seed": 53,
+      "variant": "baseline",
+      "first_history": 4,
+      "first_native": 6,
+      "first_limit": 6,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -100.10836029052734,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 86,
+      "over_max": 83,
+      "native": 43,
+      "limited": 73,
+      "limit_per_axis": [
+        19,
+        22,
+        12,
+        13,
+        8,
+        62
+      ],
+      "history_peak": 15.998600655920637,
+      "arm_rms_step_deg": 6.720192557459369,
+      "first_command": [
+        -0.00712876150235231,
+        -1.0373595250860965,
+        1.0232236904863905,
+        0.5945697944411523,
+        0.04362427628351079,
+        0.46287859838186707
+      ]
+    },
+    {
+      "seed": 53,
+      "variant": "benchmark",
+      "first_history": 4,
+      "first_native": 6,
+      "first_limit": null,
+      "example": null,
+      "over_p99": 86,
+      "over_max": 85,
+      "native": 75,
+      "limited": 0,
+      "limit_per_axis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 15.931347417475033,
+      "arm_rms_step_deg": 6.600821478028131,
+      "first_command": [
+        -0.00712876150235231,
+        -1.0373595250860965,
+        1.0232236904863905,
+        0.5945697944411523,
+        0.04362427628351079,
+        0.46287859838186707
+      ]
+    },
+    {
+      "seed": 53,
+      "variant": "zero_motion",
+      "first_history": null,
+      "first_native": null,
+      "first_limit": 45,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -98.4553451538086,
+        "before_deg": -101.56518381642773,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 0,
+      "over_max": 0,
+      "native": 0,
+      "limited": 45,
+      "limit_per_axis": [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 1.87167684904291,
+      "arm_rms_step_deg": 0.5466747294028024,
+      "first_command": [
+        -0.00712876150235231,
+        -1.0373595250860965,
+        1.0232236904863905,
+        0.5945697944411523,
+        0.04362427628351079,
+        0.46287859838186707
+      ]
+    },
+    {
+      "seed": 53,
+      "variant": "frozen_rgb",
+      "first_history": 4,
+      "first_native": 6,
+      "first_limit": 6,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -100.77059173583984,
+        "before_deg": -103.16483516483517,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 86,
+      "over_max": 81,
+      "native": 49,
+      "limited": 73,
+      "limit_per_axis": [
+        13,
+        24,
+        2,
+        32,
+        11,
+        47
+      ],
+      "history_peak": 15.812773544203605,
+      "arm_rms_step_deg": 6.496549458693943,
+      "first_command": [
+        -0.00712876150235231,
+        -1.0373595250860965,
+        1.0232236904863905,
+        0.5945697944411523,
+        0.04362427628351079,
+        0.46287859838186707
+      ]
+    },
+    {
+      "seed": 71,
+      "variant": "baseline",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": 5,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -98.65643310546875,
+        "before_deg": -101.77343138307006,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 57,
+      "limited": 73,
+      "limit_per_axis": [
+        13,
+        31,
+        7,
+        18,
+        8,
+        56
+      ],
+      "history_peak": 16.362899462368997,
+      "arm_rms_step_deg": 7.089250108728726,
+      "first_command": [
+        -0.0058036353916041256,
+        -1.0406327662793657,
+        1.0281864171360218,
+        0.5957558607421948,
+        0.03449649602109936,
+        0.45605843441132493
+      ]
+    },
+    {
+      "seed": 71,
+      "variant": "benchmark",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": null,
+      "example": null,
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 75,
+      "limited": 0,
+      "limit_per_axis": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 16.38194146175213,
+      "arm_rms_step_deg": 7.290112251760778,
+      "first_command": [
+        -0.0058036353916041256,
+        -1.0406327662793657,
+        1.0281864171360218,
+        0.5957558607421948,
+        0.03449649602109936,
+        0.45605843441132493
+      ]
+    },
+    {
+      "seed": 71,
+      "variant": "zero_motion",
+      "first_history": null,
+      "first_native": null,
+      "first_limit": 44,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -97.36700439453125,
+        "before_deg": -100.43809334220467,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 0,
+      "over_max": 0,
+      "native": 0,
+      "limited": 46,
+      "limit_per_axis": [
+        0,
+        46,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_peak": 1.7328710695486178,
+      "arm_rms_step_deg": 0.5016989545666227,
+      "first_command": [
+        -0.0058036353916041256,
+        -1.0406327662793657,
+        1.0281864171360218,
+        0.5957558607421948,
+        0.03449649602109936,
+        0.45605843441132493
+      ]
+    },
+    {
+      "seed": 71,
+      "variant": "frozen_rgb",
+      "first_history": 3,
+      "first_native": 5,
+      "first_limit": 5,
+      "example": {
+        "joint": "shoulder_lift",
+        "raw": -98.91907501220703,
+        "before_deg": -102.04542449615815,
+        "after_deg": -100.00000275052231
+      },
+      "over_p99": 87,
+      "over_max": 86,
+      "native": 49,
+      "limited": 75,
+      "limit_per_axis": [
+        16,
+        36,
+        6,
+        14,
+        7,
+        52
+      ],
+      "history_peak": 16.385262624683175,
+      "arm_rms_step_deg": 7.2559851940338795,
+      "first_command": [
+        -0.0058036353916041256,
+        -1.0406327662793657,
+        1.0281864171360218,
+        0.5957558607421948,
+        0.03449649602109936,
+        0.45605843441132493
+      ]
+    }
+  ],
+  "seconds": 61.393209221999996
+}

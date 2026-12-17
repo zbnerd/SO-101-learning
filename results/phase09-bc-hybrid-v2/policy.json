@@ -1,0 +1,10 @@
+{
+  "bc_file": "video_bc_best.pt",
+  "bc_sha256": "ec072e3eca9be1c631881cfc350560426bca21c6662a579b860779e52cbdf0d1",
+  "diffusion_source": "geekdele/so101-phase09-diffusion-epochs/2",
+  "diffusion_file": "epoch_29.pt",
+  "diffusion_sha256": "c2c0a12bd069ff9114a131389122ffe0b74319b0c64345a43e41c3d24650a211",
+  "selected_alpha": 0.2,
+  "interior_alpha": 0.2,
+  "output": "q_t + (1-alpha)*bc_residual + alpha*diffusion_residual_0"
+}

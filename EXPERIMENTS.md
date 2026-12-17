@@ -43,6 +43,33 @@
 | `phase07-act-test-v1` | Kaggle CPU, 17개 Validation 재현 검사 후 고정된 4개 Test 시연의 444개 관측 및 2,655개 명령 평가 | 최대 편차 0.000002143 미만. RMSE는 CVAE 제거 ACT 0.134659, Ridge 0.137253, H8 + CNN 반복 0.146825. 최대 RSS 4,044.10MiB, 그래프 전 256.33초. |
 | `phase08-diffusion-check-v1` | Kaggle CPU, 4개 Train 관측, 네 가지 구성 및 4·8·16회 복원, 6·12개 명령 적용 범위 | 11.02초. 입력한 잡음으로 역산한 최대 오차 4.47×10⁻⁷, 패딩 변경에 의한 손실 차이 0, 유한 기울기와 22,881개 명령의 시각 일치. 파라미터 갱신 없음. |
 | `phase08-diffusion-gpu-v1` | 2026-12-15 비공개 웹 Draft용 T4 x2, 4개 모델 × 3개 시드, 공통 잡음 시드 803·804·805 | CLI `--no-run`으로 저장. 18개 셀과 입력 5개를 원격 저장본과 대조했다. 학습 전이다. |
+| `phase08-diffusion-gpu-v2` | 2026-12-15 웹 Draft T4 x2, 4조건 × 3시드, 125 epoch | 각 장치에서 3,750회 갱신, 두 작업자의 가중치 일치 확인. history 8회 복원 Validation RMSE 0.205266, p95 17.583ms. 4회는 0.199095와 8.724ms. 전체 그래프 전 341.61초. |
+| `phase08-activation-check-v1` | Kaggle CPU, 시드 43·44·45의 4가지 초기화 대조, Train 128개 기울기 및 SiLU 기존 가중치 재현 | 199,558개 모수의 시드별 초기 지문 일치. Validation 잡음별 점수 9개 최대 재현 편차 2.06×10⁻⁹ 미만. 14.12초. 학습과 Test 미실행. |
+| `phase08-activation-gpu-v1` | 8c 비공개 T4 x2 웹 Draft, 잔차 블록 네 곳에 ReLU·GELU·Mish 각 3시드, SiLU 기존 3건 재사용 | 실행 없이 저장. 20개 셀과 7개 입력을 대조했다. 저장 시점 출력 없음, GPU 잔여량 27.21/30시간. |
+| `phase08-activation-gpu-v2` | 2026-12-15 웹 Draft T4 x2, ReLU·GELU·Mish 각 3시드, SiLU 3건 재사용 | 새 학습 117 epoch, 작업자별 3,510회 갱신. GELU Validation RMSE 0.203784로 SiLU 0.205266보다 0.72% 감소했다. GELU p95 17.691ms. 그래프 전 135.23초. |
+| `phase08-optimization-check-v1` | Kaggle CPU, 8c GELU 3개 가중치와 잡음 3개, 학습률 3개와 옵티마이저 3개의 2회 갱신 대조 | 검증 RMSE 9개 최대 재현 편차 4.61×10⁻⁹ 미만. 예제 벡터의 18회 갱신 모두 float64 수식과 차이 0. 25.86초. 모델 학습과 Test 미실행. |
+| `phase08-optimization-gpu-v1` | 비공개 T4 x2 웹 Draft용. AdamW 학습률을 먼저 선택하고 Adam·RMSprop과 비교 | 실행 없이 저장하고 21개 셀과 입력 9개를 확인했다. 기존 3건 재사용, 12건 신규 학습 예정. 저장 당시 출력 없음. GPU 잔여량 27.15/30시간. |
+| `phase08-optimization-gpu-v2` | 12월 15일 T4 x2, GELU, AdamW 학습률 3개와 선택 학습률의 세 옵티마이저, 12개 신규·3개 재사용 | 12월 17일 회수. AdamW 0.001의 Validation RMSE 0.200410, Adam 0.199891, RMSprop 0.204252. 신규 153 epoch, 각 T4 4,590회 갱신. 그래프 전 172.55초. |
+| `phase09-full-joint-v1` | 2026-12-17 Kaggle CPU, Train 3,493개·1,974,306개 전 시점, 30Hz | Validation 250,168개에서 Hold 0.164720, Ridge H0 0.157631, H8 0.084735. H8은 178개 검증 작업 ID 모두에서 H0보다 개선했다. 20.30초, RSS 3,302.15 MiB. |
+| `phase09-full-video-v1` | 같은 날 Kaggle CPU, 양쪽 카메라 Train 23,289쌍과 Validation 2,982쌍 디코딩 및 관절 대조 | 영상 대응 시점의 관절 전용 Validation RMSE는 Hold 0.162510, Ridge H0 0.160044, H8 0.069816이었다. 204.25초, RSS 2,462.34 MiB. |
+| `phase09-full-check-v1` | 같은 날 Kaggle CPU, 시드 43의 기존 6개 가중치, 과거 5Hz 검증 490시점, 경계 기울기 검사 | 45.37초. 첫 명령 RMSE 최대 편차 1.653×10⁻⁶ 미만, 기울기 유한. 가중치 갱신과 Test 없음. |
+| `phase09-full-gpu-v1` | 같은 날 비공개 T4 x2 노트북, 시드 43, 관절·영상 각각 BC·ACT·Diffusion Policy | 실행 없이 저장했다. 22개 셀과 7개 입력을 확인했다. 저장 직전 잔여량 26.35/30시간. 학습 결과와 실제 GPU 활용은 출력 회수 후 판단한다. |
+| `phase09-full-gpu-v2/v3` | 2026-12-17 웹 Draft T4 x2, 30Hz 관절·영상 각각 BC·ACT·Diffusion, 시드 43 | 두 버전의 결과 화면 해시가 같아 1회로 집계했다. 78 epoch, 모든 유효 Train 시점 방문. 관절 Validation RMSE 0.062411·0.083931·0.099329, 영상 0.057646·0.063243·0.092996. 기록된 epoch 시간 합 약 1,580.7초. |
+| `phase09-artifacts-v1` | v3 저장본을 비공개 Kaggle CPU에 마운트해 예상 파일명 검사 | 입력 파일 5개 중 가중치 6개와 원본 JSON 2개, 원래 이름의 그래프가 없었다. 별도로 렌더링 HTML과 표시용 PNG에서 출력 표·곡선을 복구했다. 원본 가중치가 필요한 Test·MuJoCo는 보류했다. |
+| `phase09-diffusion-epochs-v1` | 영상 Diffusion 한 모델, 고정 14·30 epoch와 구간별 최저점 비교, 검증 초기 잡음 803 및 보조 804·805 | 22개 셀과 입력 2개를 확인했다. 비공개 T4 x2 노트북을 실행 없이 저장했다. 저장 직전 CLI 잔여 40.22/45시간. 추가 실험은 미측정. |
+| `phase09-diffusion-epochs-v2` | 2026-12-17 웹 Draft T4 ×2, 30Hz 영상 23,289시점 전부, 학습 시드 43, 잡음 803 및 804·805 | 14→30 epoch에서 0.092990→0.079625로 14.37% 개선. 최저점 29에서 0.078030, 세 잡음 평균 0.078553, p95 20.34ms. 각 5,460회 갱신, 406.43초, 각 2,491.39 MiB. Kaggle에 체크포인트 23개 보존. |
+| `phase09-diffusion-replay-v1` | 같은 날 Kaggle CPU, 14·29·30 epoch 재로드와 시연 경계 내 미래 8시점 검증 | 65.18초. 첫 명령 GPU 대비 최대 RMSE 차이 3.19×10⁻⁹ 미만. 29가 8시점 모두 최저. 0→7프레임에서 0.078030→0.275738. |
+| `phase09-hybrid-pilot-v1` | 같은 날 Kaggle CPU, 5Hz 학습 BC 12 epoch와 전체 영상 Diffusion 29 epoch 동결, Validation 5개 시연 2,982시점, 혼합 비율 9개 | 76.46초. BC 70%와 Diffusion 30%가 803에서 0.062437로 초기 BC 0.065249 대비 4.31% 개선. 세 잡음 평균 0.062776. 전체 30Hz BC의 과거 0.057646보다 높음. |
+| `phase09-bc-hybrid-v1` | 같은 날 전체 영상 BC만 시드 43으로 재학습하고 고정 Diffusion 29와 비교할 비공개 T4 ×2 노트북 | 실행 없이 저장. 26개 셀과 입력 5개 대조. CLI 잔여 39.87/45시간. 전체 BC와의 혼합 성능과 지연은 미측정. |
+| `phase09-bc-hybrid-v2` | 2026-12-17 웹 Draft T4 ×2, 30Hz 영상 34개 학습 시연과 5개 검증 시연, 시드 43, BC 단독 재학습과 Diffusion 29 동결 | 12 epoch, 각 2,184회 갱신, 144.02초, 장당 2,488.78 MiB. BC 8 epoch 0.057666, 80 대 20 혼합 0.056731, Diffusion 0.078030. p95 각각 1.76·20.70·20.18ms. Test 미사용. |
+| `phase09-hybrid-replay-v1` | 2026-12-17 Kaggle CPU, BC 8·Diffusion 29·혼합 80 대 20 고정, 검증 2,982시점과 2,977개 연속 쌍, 잡음 803·804·805 | 80.76초. 저장한 BC 두 파일의 모델 텐서 일치, 첫 명령 GPU 대비 최대 RMSE 차이 2.25×10⁻⁹ 미만. 세 잡음 평균 차분 RMSE는 BC 0.038545, 혼합 0.038939, Diffusion 0.075698. |
+| `phase09-scene-check-v1` · `phase09-trajectory-v1` · `phase09-limits-v1` | 2026-12-17 Kaggle CPU, MuJoCo 3.3.7, Train 34·Validation 5 무부하 30Hz | 여섯 축 부호와 두 카메라 확인. 검증 0→4프레임 RMSE 3.045°→1.549°, 범위 변경 후 1.391°. 각각 20.36·32.24·30.70초. |
+| `phase09-playback-v1` · `phase09-scenario-v1` · `phase09-reach-v1` | 첫 검증 시연 395프레임, 실제 카메라 8쌍, 도달 지점 18개 | 재생 RMSE 1.687°. 검은 테 안경이 통 안에 남았다. 높은 접근점에서 손목 경사를 허용했다. |
+| `phase09-pick-v1`~`v3` · `phase09-fixed-v1` | 사각 통, 시드 11·23·37·53·71, IK 대기 및 파지점 변경 | 20개 중 안착 8→10→17, 전체 성공 0→0→3/5. 시드 11 명령을 고정하자 다른 네 배치에서 안착 0/16. |
+| `phase09-roll-bc-v1` · `phase09-roll-diffusion-v1` | 같은 5개 초기 좌표, 원통형 통, 영상 정책별 48초 × 30Hz | BC·초기 ACT·Diffusion·혼합 각각 파지 0/20, 안착 0/20, 작업 0/5. 각 274.80·309.32·236.57·275.55초. |
+| `phase09-interface-v1` · `phase09-onset-v1` | 실제 Train 204시점 명령 대조, BC 5개 배치 첫 90프레임 진단 | 최대 차이 0.0000153 이내. 과거 변위 0 입력으로 명령 제한 363→140/450. 범위 변경만으로 큰 움직임이 남았다. 각각 44.24·61.39초. |
+
+[Phase 9c 실측과 실패 분석](reports/phase09_simulation.md)
 
 [Phase 1 상세 보고서](reports/phase01_pca.md) · [실측 지표 JSON](results/phase01-pca-v1/pca_summary.json) · [재구성 CSV](results/phase01-pca-v1/reconstruction.csv)
 
@@ -81,6 +108,26 @@
 [7c Test 결과](results/phase07-act-test-v1/act_test.json) · [시연과 명령 시점별 그래프](figures/phase07/act_test.png)
 
 [Phase 8 상세](reports/phase08_diffusion_policy.md) · [8a CPU 검사](results/phase08-diffusion-check-v1/diffusion_check.json) · [8b 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/edit)
+
+[8b GPU 지표](results/phase08-diffusion-gpu-v2/diffusion_gpu.json) · [진행 기록](results/phase08-diffusion-gpu-v2/diffusion_progress.json) · [학습 곡선](figures/phase08/diffusion_learning.png)
+
+[8c 활성함수 비교](reports/phase08_activation.md) · [CPU 실측과 기울기](results/phase08-activation-check-v1/activation_check.json) · [8c 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase08-activation-gpu/edit)
+
+[8c GPU 지표](results/phase08-activation-gpu-v2/activation_gpu.json) · [진행 기록](results/phase08-activation-gpu-v2/activation_progress.json) · [활성함수별 학습 곡선](figures/phase08/activation_learning.png)
+
+[8d 상세](reports/phase08_optimization.md) · [가중치와 갱신 수식 검사](results/phase08-optimization-check-v1/optimization_check.json) · [8d 웹 노트북](https://www.kaggle.com/code/geekdele/so101-phase08-optimization-gpu/edit)
+
+[8d GPU 실측](results/phase08-optimization-gpu-v2/optimization_gpu.json) · [진행 기록](results/phase08-optimization-gpu-v2/optimization_progress.json) · [학습 곡선](figures/phase08/optimization_learning.png)
+
+[9a·9b 전체 학습](reports/phase09_mujoco.md) · [관절 CPU](results/phase09-full-joint-v1/full_joint.json) · [영상 CPU](results/phase09-full-video-v1/full_video.json) · [가중치 대조](results/phase09-full-check-v1/full_check.json) · [GPU 웹 Draft](https://www.kaggle.com/code/geekdele/so101-phase09-full-gpu/edit)
+
+[9b 지표 복구본](results/phase09-full-gpu-v3/rendered_metrics.json) · [학습 곡선](figures/phase09/full_learning.png) · [마운트 검사](results/phase09-artifacts-v1/artifacts.json) · [영상 기간 비교 코드](research/phase09_diffusion_epochs.py) · [14·30 epoch 노트북](https://www.kaggle.com/code/geekdele/so101-phase09-diffusion-epochs/edit)
+
+[기간 비교 실측](results/phase09-diffusion-epochs-v2/epochs.json) · [30 epoch 곡선](figures/phase09/epochs.png) · [저장본 검증](results/phase09-diffusion-replay-v1/diffusion_replay.json) · [혼합 보고서](reports/phase09_hybrid.md) · [혼합 실측](results/phase09-hybrid-pilot-v1/hybrid_pilot.json) · [비율별 그래프](figures/phase09/hybrid_pilot.svg) · [영상 BC 복원과 혼합 GPU v1](https://www.kaggle.com/code/geekdele/so101-phase09-bc-hybrid/edit)
+
+[전체 BC 혼합 GPU v2](https://www.kaggle.com/code/geekdele/so101-phase09-bc-hybrid/versions/2) · [BC 진행 기록](results/phase09-bc-hybrid-v2/bc_progress.json) · [혼합 지표](results/phase09-bc-hybrid-v2/hybrid.json) · [정책 구성](results/phase09-bc-hybrid-v2/policy.json) · [학습과 비율별 곡선](figures/phase09/hybrid.png)
+
+[혼합 정책 CPU 재현 코드](research/phase09_hybrid_replay.py) · [시연별 차분 오차](results/phase09-hybrid-replay-v1/hybrid_replay.json) · [명령 변화 그래프](figures/phase09/hybrid_replay.png)
 
 2026-12-14 로컬 보존 확인. 5e 소스 조회에서 출력 경로를 생략해 Kaggle CLI가 기존 로컬 노트북 파일에 썼다. Kaggle 원본 v1에서 복구하고 작업 전 SHA-256 `89c7e623deadd4648ffec837a9ef6020cefe67e91e32cb0157ebe53aba71e28c`와 일치함을 확인했다. 원격 원본과 분석본 v4에 변경은 없다. 후속 소스 조회는 별도 임시 경로에 격리했다.
 

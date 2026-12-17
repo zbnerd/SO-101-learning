@@ -1,0 +1,17 @@
+{
+  "source": "geekdele/so101-phase09-full-gpu",
+  "files": 5,
+  "weights": {
+    "joint_bc.pt": null,
+    "joint_act.pt": null,
+    "joint_diffusion.pt": null,
+    "video_bc.pt": null,
+    "video_act.pt": null,
+    "video_diffusion.pt": null
+  },
+  "reports": {
+    "full_gpu.json": null,
+    "full_progress.json": null,
+    "full_learning.png": null
+  }
+}

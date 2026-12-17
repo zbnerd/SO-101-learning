@@ -166,3 +166,89 @@ Test 전에 재현성, 시드·에피소드별 편차, 그리퍼와 팔 오차, 
 **Diffusion Policy는 추가 검증 필요.** [phase08-diffusion-check-v1](results/phase08-diffusion-check-v1/diffusion_check.json)에서 잡음 역산 최대 오차 4.47×10⁻⁷, 패딩 변경 시 손실 차이 0, 6·12개 명령 적용 범위의 일치를 확인했다. Kaggle CPU 11.02초다. [phase08-diffusion-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase08-diffusion-gpu/versions/1)은 코드만 저장했다.
 
 [7b](results/phase07-act-gpu-v2/act_gpu.json)의 ACT 0.140272, 시점별 Ridge 0.140812와 같은 명령에서 비교한다. [8b 설계](reports/phase08_diffusion_policy.md)에 따라 복원 8회, 실행 길이 6으로 고정하고 초기 잡음 803·804·805로 각각 채점한 Validation RMSE 평균으로 가중치를 선택한다. 학습 시드 43·44·45의 평균으로 후보를 정한다. 복원 횟수를 바꾼 경우와 12개 실행은 비용·민감도 확인용이다. 예측 분산, 시드 안정성, 팔과 그리퍼별 오차 및 지연을 검토해 최종 평가 범위를 정한다.
+
+## 2026-12-15 · Phase 8b · 활성함수를 비교할 기준 모델
+
+**관절 이력 H8·K=8인 history를 확산 모델 내부 비교에 조건부 채택한다.** [phase08-diffusion-gpu-v2](results/phase08-diffusion-gpu-v2/diffusion_gpu.json)에서 사전 고정한 8회 복원·6개 명령의 Validation RMSE는 history 0.205266, rgb8 0.207172, rgb16 0.257839, current_rgb 0.284377이었다. history의 p95는 17.583ms, 최대 할당량은 1,246MiB였다. rgb8과의 차이 0.001906은 history의 학습 시드 표준편차 0.006194보다 작다. 영상이 불필요하다고 일반화하지 않는다.
+
+ACT 0.140272 대비 명령 RMSE가 46.33% 높아 현 설정으로 ACT를 대체하는 안은 기각한다. 4회 복원은 0.199095와 p95 8.724ms로 개선됐지만 복원 횟수까지 동시에 바꾸지 않는다. [곡선](figures/phase08/diffusion_learning.png)에서 잡음 MSE와 명령 RMSE의 추이가 달랐다. 8c에서는 SiLU 기준의 시드 43·44·45별 7·14·10 epoch를 고정한다. 추가 최적화와 후보 선정에는 Validation만 사용하며 이미 평가한 Test로 튜닝하지 않는다.
+
+## 2026-12-15 · Phase 8c · 잔차 블록 활성함수 비교 기준 고정
+
+[phase08-activation-check-v1](results/phase08-activation-check-v1/activation_check.json)의 CPU 14.12초 검사에서 SiLU 선택 가중치 3개의 Validation 잡음별 RMSE 9개를 최대 편차 2.06×10⁻⁹ 미만으로 재현했다. 초기 모델 4개의 시드별 가중치 지문과 199,558개 모수 수가 같았다. 초기 ReLU에서 국소 도함수가 거의 0인 비율은 블록별 약 49.54~49.95%였으나 첫 블록의 입력 기울기 RMS는 2.457×10⁻⁵였다. 이 초기 검사만으로 기울기 소실이나 성능 우열을 판정할 수 없다.
+
+**SiLU를 재사용 기준으로 채택하고 대안 세 가지는 추가 검증 필요로 둔다.** [phase08-activation-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase08-activation-gpu/versions/1)은 코드만 저장했다. 같은 시드와 잡음에서 네 잔차 블록의 함수만 바꾸고 세 학습 시드 평균 Validation RMSE로 후보를 정한다. 시드별 차이, 팔·그리퍼, MAE, 비용과 기울기를 함께 검토한다. 기존 가중치의 추론 지연은 같은 세션에서 다시 측정한다. 새 최적화는 기존 Test와 분리한다. [실험 설계와 한계](reports/phase08_activation.md)
+
+## 2026-12-15 · Phase 8c · GELU를 후속 최적화에 조건부 채택
+
+[phase08-activation-gpu-v2](results/phase08-activation-gpu-v2/activation_gpu.json)는 H8 관절 이력 모델에서 네 잔차 블록의 함수만 바꿨다. 같은 세 시드의 Validation 명령 RMSE 평균은 GELU 0.203784, Mish 0.204758, ReLU 0.205130, SiLU 0.205266이었다. **GELU는 8d 기준으로 조건부 채택한다.** SiLU보다 0.001483(0.72%) 낮았고 세 시드 모두에서 감소했다. MAE 1.38%, 팔 1.01%, 그리퍼 0.58% 개선과 달리 Shoulder Pan은 0.55% 악화했고 p95는 17.564→17.691ms로 늘었다. [학습 곡선](figures/phase08/activation_learning.png)의 최저 epoch와 종료 시점은 시드별로 네 함수에서 같았다.
+
+Mish와 ReLU는 각각 세 시드 중 한 개에서만 개선해 주 후보로 선택하지 않았다. SiLU는 대조군으로 유지한다. 다섯 시연을 반복 사용했고 ACT 대비 오차가 여전히 45.28% 높아 정책 교체 근거는 부족하다. 미사용 시연과 실제 제어 비용을 확인한 후 재검토한다. [관절별 지표 및 기울기](reports/phase08_activation.md)
+
+## 2026-12-15 · Phase 8d · 학습률을 먼저 고정하는 기준
+
+**최적화 결과는 추가 검증 필요.** [phase08-optimization-check-v1](results/phase08-optimization-check-v1/optimization_check.json)에서 GELU 7·14·10 epoch의 잡음별 검증 RMSE를 최대 편차 4.61×10⁻⁹ 미만으로 재현했다. CPU 25.86초, 예제 벡터 갱신 수식 18개 차이는 0이었다. [phase08-optimization-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase08-optimization-gpu/versions/1)은 코드만 저장했다.
+
+[8d 보고서](reports/phase08_optimization.md)의 1단계에서 AdamW 0.0005 결과를 재사용해 0.0001·0.001과 비교한다. 같은 세 학습 시드에서 세 잡음별 Validation RMSE를 평균하고 최소인 학습률을 고정한다. 2단계에서 같은 학습률로 Adam과 RMSprop을 비교한다. 각 시드의 차이, 초기 갱신 안정성, 팔·그리퍼 오차와 비용을 검토한다. AdamW에서 고른 값이 다른 방식의 최적 학습률이라는 보장은 없다. Test를 열지 않고 이후 손실 비교에 쓸 후보를 판단한다.
+
+## 2026-12-17 · Phase 8d · 관절 확산 모델에 Adam 0.001 조건부 채택
+
+[phase08-optimization-gpu-v2](results/phase08-optimization-gpu-v2/optimization_gpu.json) · [학습 곡선](figures/phase08/optimization_learning.png) · [비교 조건](reports/phase08_optimization.md)
+
+8c의 GELU와 5개 검증 시연, 학습 시드 43·44·45와 잡음 803·804·805를 유지했다. AdamW 학습률 0.0005→0.001에서 6시점 Validation RMSE가 0.203784→0.200410으로 세 시드 모두 개선됐다. 0.0001은 0.223628로 현재 예산에서 기각한다. 0.001의 Adam은 0.199891, RMSprop은 0.204252다. Adam은 같은 학습률의 AdamW보다 평균 0.26% 낮고 그리퍼 오차가 줄었으나 팔은 악화했고 한 시드에서는 순위가 바뀌었다. 평균 학습 9.53초, 추론 p95 17.57ms다. AdamW 기준을 유지하며 관절 확산의 전체 학습에만 Adam을 조건부 채택한다. 영상 모델은 8b의 설정을 유지한다. 8e·8f는 사용자 지시에 따라 전체 학습 이후에 검토한다.
+
+## 2026-12-17 · Phase 9a·9b · 30Hz 전체 학습, H8 기준선 채택
+
+[phase09-full-joint-v1](results/phase09-full-joint-v1/full_joint.json) · [phase09-full-video-v1](results/phase09-full-video-v1/full_video.json) · [phase09-full-check-v1](results/phase09-full-check-v1/full_check.json) · [실행 조건과 제약](reports/phase09_mujoco.md)
+
+**H8을 기준선으로 채택한다.** 관절 Train 1,974,306개 전체에 적합하고 Validation 250,168개에서 현재 상태만 쓰는 Ridge 0.157631 대비 H8 0.084735로 46.24% 개선했다. 178개 검증 작업 ID별로도 H8이 우세했다. H8 fit 2.20초, 전처리 후 단일 입력 p95 0.136ms였다. 영상 대응 관절 23,289개에서는 0.160044→0.069816으로 56.38% 줄었다. 현재 자세에서 어떤 방향으로 이동 중인지 이력이 보완한다는 가설과 부합한다. 지시 이해와 파지 성공 여부는 아직 검증하지 않았다.
+
+**신경망은 추가 검증 필요.** 복원한 6개 가중치의 첫 명령 RMSE 최대 편차는 1.653×10⁻⁶ 미만이었다. [phase09-full-gpu-v1](https://www.kaggle.com/code/geekdele/so101-phase09-full-gpu/versions/1)은 코드만 저장했다. 한 시드로 관절 전체와 영상 전체를 각각 사용한다. 첫 자세 반복과 미래 마스크로 양쪽 끝을 살리고 매 epoch 중복·누락을 검사한다. 초기 모델도 같은 30Hz Validation 시점에서 평가하고 작업별·그리퍼 오차와 지연을 함께 본다. 영상은 같은 34개 시연이고 검증 작업 82개 ID가 관절 Train에 없다. 추가 장면, 독립 Test와 MuJoCo 성공률을 확보하면 채택 근거를 재검토한다.
+
+## 2026-12-17 · Phase 9b · BC의 첫 명령 예측 성능과 후기 과적합
+
+[phase09-full-gpu-v3 지표](results/phase09-full-gpu-v3/rendered_metrics.json) · [6개 학습 곡선](figures/phase09/full_learning.png) · [비교 조건과 산출물 한계](reports/phase09_mujoco.md)
+
+**관절 BC 14 epoch와 영상 BC 8 epoch를 30Hz 첫 명령 오차 비교용으로 조건부 채택한다.** 관절에서는 BC 0.062411, ACT 0.083931, Diffusion 0.099329였고 영상에서는 각각 0.057646, 0.063243, 0.092996이었다. 영상 BC의 p95는 1.978ms, 영상 ACT 4.878ms, 영상 Diffusion 18.499ms였다. 영상 BC의 8→12 epoch에서 Train RMSE는 11.10% 감소하고 Validation은 4회 연속 증가해 3.70% 악화했다. 최저점 기준을 유지하고 12 epoch 최종 가중치 사용은 기각한다. 관절 BC는 마지막이 최저였다. 기존 모델과 같은 시점에서 두 BC가 각각 27.46%, 11.65% 개선했다.
+
+영상 Diffusion의 마지막 격차 −0.000099는 일반화 우위의 근거로 부족하다. 영상 BC의 최저 검증 오차가 38.01% 낮았고, 시드 한 개, 영상 검증 5개와 첫 명령 채점만 확인했다. 시퀀스 품질과 작업 성공률에서의 우열은 추가 검증이 필요하다. [phase09-artifacts-v1](results/phase09-artifacts-v1/artifacts.json)에서 세션 종료 뒤 해당 가중치가 마운트되지 않았다. 검증 결과와 배포 가능한 가중치 확보 상태를 구분한다. Test와 폐루프 평가 전 체크포인트 복원 및 점수 재현이 필요하다.
+
+## 2026-12-17 · Phase 9b · 영상 Diffusion만 학습 기간 비교
+
+**기간 연장 효과는 추가 검증 필요.** [phase09-diffusion-epochs-v1](https://www.kaggle.com/code/geekdele/so101-phase09-diffusion-epochs/versions/1)은 비공개 코드 저장본이다. 영상은 11→14 epoch에 검증 오차가 0.096466에서 0.092996까지 더 낮아졌고 관절은 7→11 epoch에 Train·Validation이 함께 악화했다. 이번 비교는 영상만 수행한다. 기존 14 epoch 합계 204.3초를 기준으로 약 438초의 학습 구간을 예상한다. 실제 시간과 성능은 미측정이다.
+
+[실험 코드](research/phase09_diffusion_epochs.py)는 기존 분할과 시드 43, 학습률과 모델을 유지해 같은 실행에서 14와 30의 고정 시점을 비교한다. 주 지표는 803 잡음의 30Hz 검증 RMSE다. 14와 30 이내 최저점의 차이는 보조 지표로 사용한다. 잡음 804·805와 시연별 결과, 그리퍼 오차와 비용까지 확인한 후 기간을 결정한다. 기존 여섯 모델의 전체 재학습과 별도 손실·구조 탐색은 하지 않는다.
+
+## 2026-12-17 · Phase 9b · 영상 Diffusion 연장과 복원
+
+**영상 Diffusion의 학습 상한 30 epoch와 29 epoch 체크포인트를 조건부 채택한다.** 앞의 기간 비교 보류 판단을 [phase09-diffusion-epochs-v2](results/phase09-diffusion-epochs-v2/epochs.json)와 [phase09-diffusion-replay-v1](results/phase09-diffusion-replay-v1/diffusion_replay.json)로 갱신했다. [학습 곡선](figures/phase09/epochs.png) · [시점별 오차](reports/phase09_mujoco.md#8-영상-diffusion의-학습-기간-비교)
+
+학습 시드 43의 같은 실행에서 잡음 803의 고정 14→30 epoch 검증 RMSE가 0.092990에서 0.079625로 14.37% 감소했다. 3개 잡음과 5개 시연의 모든 조합에서 개선됐으므로 학습 기간을 늘린 근거가 있다. 두 T4에서 총 학습 구간은 406.43초였다. 29 epoch는 0.078030으로 최저였고 CPU에서 다시 읽어 검증한 8개 예측 시점 모두 14·30보다 낮았다. 30에서 잡음 MSE가 더 줄어도 첫 명령 오차는 2.04% 악화했다. 이번 비교에서는 29를 고정하고 추가 연장을 보류한다.
+
+**첫 명령 예측의 우선 후보는 여전히 전체 영상 BC다.** 초기 9b의 8 epoch BC가 0.057646으로 29 epoch Diffusion보다 26.12% 낮았고 p95도 1.98ms 대 20.34ms였다. BC 후반의 과적합 징후는 최저점 저장과 조기 종료를 지지한다. 시드와 시연이 제한됐고, 실제 파지 성공률이나 폐루프 안정성에서 순위가 달라질 수 있다. 동일 장면의 MuJoCo 결과로 재검토한다.
+
+## 2026-12-17 · Phase 9b · BC와 Diffusion 혼합
+
+**초기 BC에서 혼합 효과 확인, 전체 영상 정책 채택은 추가 검증 필요.** [phase09-hybrid-pilot-v1](results/phase09-hybrid-pilot-v1/hybrid_pilot.json) · [곡선과 수식](reports/phase09_hybrid.md) · [phase09-bc-hybrid-v1](https://www.kaggle.com/code/geekdele/so101-phase09-bc-hybrid/versions/1)
+
+Kaggle CPU 76.46초의 예비 비교는 저장된 5Hz 학습 BC와 30Hz Diffusion을 같은 2,982개 검증 시점에서 평가했다. 두 잔차를 같은 단위로 복원해 혼합한 결과 70 대 30이 803에서 0.062437로 초기 BC보다 0.002812 낮았다. 세 잡음 평균도 3.79% 개선됐고 한 시연씩 제외해도 같은 비율이 선택됐다. 그리퍼는 5.77% 개선됐지만 손목 회전은 1.61% 악화했다. 시연 5개를 모델 선택에 반복 사용했고, 기존 전체 BC보다 오차가 8.31% 높았다.
+
+기존 전체 BC 가중치가 없어 영상 BC만 다시 학습한다. Diffusion은 재사용한다. 전체 BC의 단독 성능을 재현한 뒤 같은 비율 후보와 양쪽 단독 정책을 함께 비교한다. 비율을 미리 70 대 30으로 고정하지 않는다. 두 모델을 실행하는 비용, 잡음·시연별 개선, 관절별 손실과 30Hz 제어 여유를 확인하고, 폐루프 검증 전까지 최종 정책 선정을 보류한다.
+
+## 2026-12-17 · Phase 9b · 30Hz 영상 BC와 혼합의 역할 분리
+
+[phase09-bc-hybrid-v2](results/phase09-bc-hybrid-v2/hybrid.json) · [phase09-hybrid-replay-v1](results/phase09-hybrid-replay-v1/hybrid_replay.json) · [학습 곡선](figures/phase09/hybrid.png) · [변화량 그래프](figures/phase09/hybrid_replay.png) · [상세 보고서](reports/phase09_hybrid.md)
+
+**BC 8 epoch를 30Hz 제어 검증의 첫 후보로 조건부 채택한다.** 전체 영상 Train 34개 시연의 모든 시점을 두 T4에서 144.02초간 학습했다. 시드 43에서 검증 8→12 epoch에 Train RMSE가 11.07% 감소하는 동안 Validation RMSE가 4회 연속 증가해 총 3.64% 악화했다. 12 epoch 사용을 기각한다. 8 epoch와 이번 최저점으로 각각 저장한 두 모델은 복원 후 텐서가 일치했다.
+
+**첫 명령 오차 비교에는 BC 80%와 Diffusion 20%를 조건부 채택한다.** 앞선 5Hz BC 혼합 예비 실험에서 보류한 판단을 갱신했다. 전체 BC와 고정한 29 epoch Diffusion을 혼합하니 같은 검증 2,982시점에서 잡음 803 기준 0.057666→0.056731로 1.62% 개선됐다. 세 잡음 평균도 1.47% 개선됐으나 한 시연은 세 잡음에서 모두 악화했다. 기존 70 대 30은 이번 주 지표에서 0.057347이었다. [정책 구성](results/phase09-bc-hybrid-v2/policy.json)의 80 대 20을 유지한다.
+
+**실시간 제어에서 혼합 정책으로 BC를 교체하려면 추가 검증이 필요하다.** 같은 조건에서 추론 p95가 1.76→20.70ms로 늘었다. 2,977개 연속 쌍의 변화량 오차도 세 잡음 평균 1.02% 증가했다. 이는 실기 진동을 측정한 결과가 아니다. 한 학습 시드와 검증 다섯 시연만 사용했다. 동일 장면 MuJoCo의 파지·배치 성공률과 충돌률, 카메라부터 명령 전달까지의 30Hz 지연을 확인한 뒤 재검토한다.
+
+## 2026-12-17 · Phase 9c · 영상 정책의 폐루프 검증
+
+[상세 조건 및 판정](reports/phase09_simulation.md) · [phase09-roll-bc-v1](results/phase09-roll-bc-v1/bc.json) · [phase09-roll-diffusion-v1](results/phase09-roll-diffusion-v1/diffusion.json) · [phase09-onset-v1](results/phase09-onset-v1/onset.json)
+
+**현 상태의 실기 적용은 네 정책 모두 기각한다.** 9b의 BC와 80 대 20 혼합은 오프라인 비교 기준으로만 유지한다. 원통형 통과 같은 초기 배치 5개에서 48초씩 실행한 결과 BC·Diffusion·혼합·초기 ACT 각각 파지 0/20, 작업 0/5였다. Kaggle CPU에서 관측 포함 시드별 최악 p95는 36.40~45.89ms였다. 초기 ACT는 5Hz 학습본이다. 정답 위치를 쓰는 사각 통 IK의 3/5는 별개다.
+
+**관절 범위 확대만으로 해결한다는 가설은 기각한다.** BC 3초 진단에서 모의 명령 제한이 363/450에서 0으로 줄었으나 팔 변화 RMS는 6.921°에서 6.904°에 그쳤다. 과거 변위를 0으로 입력하면 0.517°로 감소했다. H8 이력과 구동 응답의 상호작용은 추가 검증이 필요하다. 실물과 모의 응답을 대조하고 미사용 배치에서 파지·안착·충돌·지연이 개선될 때 재검토한다.

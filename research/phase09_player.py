@@ -1,0 +1,317 @@
+"""Replay the 30 Hz closed-loop Kaggle trials. Use --ik for the original scripted demo."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+from time import perf_counter
+import tkinter as tk
+from tkinter import ttk
+
+os.environ.setdefault("MUJOCO_GL","egl")
+import mujoco as mj
+import numpy as np
+from PIL import Image, ImageTk
+import phase09_objects as obj
+
+ROOT = Path(__file__).resolve().parents[1]
+PLOTS = ROOT/"figures/phase09"
+POLICIES = {"bc":"BC  ·  8 epoch", "diffusion":"Diffusion  ·  29 epoch",
+            "hybrid":"BC 80% + Diffusion 20%", "act":"ACT  ·  초기 5Hz 학습"}
+DARK, CARD, WHITE, MUTED, GREEN = "#0d1520","#172435","#eaf3ff","#9eafc5","#65dfce"
+FONT = "Noto Sans CJK KR"
+PHASE = dict(ready="시작 자세",approach="접근",lower="내려가기",settle="정렬",grasp="집기",
+             lift="들어 올리기",transfer="통으로 이동",place="통 위 정렬",release="놓기",
+             withdraw="물러나기",settled="최종 상태")
+PHASE["return"]="복귀"
+
+
+def read_tracks(ik):
+    records = {}
+    for kind in (["ik"] if ik else POLICIES):
+        path = PLOTS/("pick_poses.json.gz" if ik else f"{kind}_plot.json.gz")
+        if not path.is_file():
+            raise FileNotFoundError(f"재생용 궤적이 없습니다. {path}")
+        with gzip.open(path,"rt") as f:
+            plot = json.load(f)
+        meta = plot["results"]
+        curves = [np.asarray(t) for t in plot["curves"]]
+        if ik:
+            assert hashlib.sha256(path.read_bytes()).hexdigest()=="0bd034ea89e8a9130f5eb4c50a57b4c2090319550705ab2578d16f3c6ccffb0a"
+        else:
+            assert meta["kind"]==kind and meta["bin_radius"]==obj.BIN_RADIUS
+            assert meta["geometry_sha256"]==hashlib.sha256(Path(obj.__file__).read_bytes()).hexdigest()
+            if records:
+                first = records["bc"][0]
+                assert [e["scene"] for e in meta["episodes"]]==[e["scene"] for e in first["episodes"]]
+        assert mj.__version__==meta["mujoco"] and tuple(meta["items"])==obj.ITEMS
+        assert [s["scene"]["seed"] for s in meta["episodes"]]==[11,23,37,53,71]
+        for row, curve in zip(meta["episodes"],curves,strict=True):
+            assert curve.shape==(row["scores"]["steps"]+1,34) and np.isfinite(curve).all()
+        records[kind] = meta,curves
+    return records
+
+
+class Player:
+    def __init__(self, window, ik=False):
+        self.window=window
+        self.playing=False
+        self.step=0
+        self.drag=None
+        self.photo=None
+        self.dirty=True
+        self.ik=ik
+        self.records=read_tracks(ik)
+        self.meta,self.curves=next(iter(self.records.values()))
+        self.runs=self.meta["episodes"]
+        root=Path.home()/".cache/huggingface/hub/models--lerobot--so101-tabletop-mujoco/snapshots"/self.meta["revision"]
+        if not (root/"robotstudio_so101/so101.xml").is_file():
+            raise FileNotFoundError(f"SO-101 XML·메시 캐시가 필요합니다. {root}")
+        self.model=obj.build(mj,root,circular=not ik)
+        self.data=mj.MjData(self.model)
+        self.model.vis.quality.offsamples=1
+        self.renderer=mj.Renderer(self.model,height=600,width=900)
+        self.cam=mj.MjvCamera()
+        mj.mjv_defaultFreeCamera(self.model,self.cam)
+        self.cam.lookat[:]=[.13,0,.085]
+        self.reset_camera()
+        self.options=mj.MjvOption()
+        self.options.sitegroup[:]=0
+        self.pads=[self.model.geom(n).id for n in ("left_pad","right_pad")]
+        self.object_ids=[self.model.body(n).id for n in obj.ITEMS]
+        window.title("SO-101   |   MuJoCo   ·   "+("역기구학(IK) 시연" if ik else "학습 정책 비교   ·   Pick & Place"))
+        window.configure(bg=DARK)
+        window.geometry("1210x795")
+        window.minsize(1000,750)
+        self.ui()
+        self.choose()
+        window.protocol("WM_DELETE_WINDOW",self.close)
+        window.bind("<space>",lambda _:self.toggle())
+        window.bind("<Left>",lambda _:self.seek(self.step-1))
+        window.bind("<Right>",lambda _:self.seek(self.step+1))
+        self.update()
+
+    def reset_camera(self):
+        self.cam.azimuth=115
+        self.cam.elevation=-40
+        self.cam.distance=.81
+        self.dirty=True
+
+    def ui(self):
+        w=self.window
+        def lab(parent,text,size=11,fg=WHITE,bg=DARK,bold=False):
+            return tk.Label(parent,text=text,font=(FONT,size,"bold" if bold else "normal"),fg=fg,bg=bg,anchor="w")
+        def btn(parent,name,handler,accent=False):
+            return tk.Button(parent,text=name,command=handler,bg=GREEN if accent else "#273950",
+                fg=DARK if accent else WHITE,borderwidth=0,font=(FONT,11,"bold"),padx=14,pady=6,cursor="hand2")
+        def drop(parent,values,width,handler):
+            combo=ttk.Combobox(parent,state="readonly",values=values,width=width,font=(FONT,11))
+            combo.current(0)
+            combo.bind("<<ComboboxSelected>>",handler)
+            return combo
+        style=ttk.Style()
+        style.theme_use("clam")
+        style.configure("TCombobox",padding=7,arrowsize=18)
+        w.option_add("*TCombobox*Listbox.font",(FONT,11))
+        head=tk.Frame(w,bg=DARK)
+        head.pack(fill="x",padx=22,pady=(14,10))
+        lab(head,"SO-101   /   "+("IK" if self.ik else "학습 정책 비교"),16,GREEN,bold=True).pack(side="left")
+        self.selector=drop(head,[f"Seed  {r['scene']['seed']}" for r in self.runs],11,self.choose)
+        self.selector.pack(side="right")
+        lab(head,"배치 시드",11,MUTED).pack(side="right",padx=10)
+        if not self.ik:
+            self.policy=drop(head,list(POLICIES.values()),23,self.change_policy)
+            self.policy.pack(side="right",padx=(6,16))
+            lab(head,"모델",11,MUTED).pack(side="right")
+        self.view=drop(head,["자유 시점","상단","정면","손목"],10,self.change_view)
+        self.view.pack(side="right",padx=(6,16))
+        lab(head,"카메라",11,MUTED).pack(side="right")
+        caption = ("역기구학(IK) 재생   ·   물체와 통의 초기 좌표 사용   ·   학습 정책 미사용" if self.ik else
+                   "Kaggle 폐루프 결과 재생   ·   30Hz 관절 이력 + 상단·손목 영상   ·   모델 변경 시 같은 시점 유지")
+        lab(w,caption+"   |   드래그로 회전 / 휠로 확대",10,MUTED).pack(side="bottom",anchor="w",padx=22,pady=(2,14))
+        controls=tk.Frame(w,bg=DARK)
+        controls.pack(side="bottom",fill="x",padx=22,pady=12)
+        self.start=btn(controls,"▶ 재생",self.toggle,True)
+        self.start.pack(side="left")
+        btn(controls,"처음",lambda:self.seek(0)).pack(side="left",padx=7)
+        self.speed=drop(controls,["1×","0.5×","0.25×","2×","4×"],6,self.speed_change)
+        self.speed.pack(side="right",padx=(14,0))
+        self.time=lab(controls,"",11)
+        self.time.pack(side="right")
+        self.progress=tk.DoubleVar()
+        self.slider=ttk.Scale(controls,from_=0,to=1,variable=self.progress,command=self.seek)
+        self.slider.pack(side="left",fill="x",expand=True,padx=12)
+        panel=tk.Frame(w,bg=CARD,width=270)
+        panel.pack(side="right",fill="y",padx=(0,20))
+        panel.pack_propagate(False)
+        def note(text,size=11,color=WHITE,bold=False,top=6):
+            item=lab(panel,text,size,color,CARD,bold)
+            item.pack(fill="x",padx=16,pady=(top,0))
+            return item
+        note("현재 동작" if self.ik else "그리퍼에서 가장 가까운 물체",10,MUTED,top=14)
+        self.stage=note("",14,GREEN,True)
+        self.slot=note("",11,WHITE,top=14)
+        note("시작 위치  ·  x, y (cm)",10,MUTED,top=12)
+        self.xy=[note("") for _ in obj.ITEMS]
+        self.precision=note("",10,GREEN,top=12)
+        note("역기구학(IK) 최종 결과" if self.ik else "48초 결과  ·  물체별 최소 거리",10,MUTED,top=12)
+        self.result=note("",14,WHITE,True)
+        self.items=[]
+        for k,name in enumerate(obj.TITLES):
+            row=tk.Frame(panel,bg=CARD)
+            row.pack(fill="x",padx=14,pady=4)
+            lab(row,name,11,WHITE,CARD).pack(side="left")
+            flag=lab(row,"",11,GREEN,CARD)
+            flag.pack(side="right")
+            self.items.append(flag)
+            row.bind("<Button-1>",lambda _,i=k:self.skip(i))
+            for child in row.winfo_children():
+                child.configure(cursor="hand2")
+                child.bind("<Button-1>",lambda _,i=k:self.skip(i))
+        note("물체 이름을 눌러 구간 이동" if self.ik else "물체를 누르면 최근접 순간으로 이동",9,MUTED,top=8)
+        if not self.ik:
+            self.hits=note("",10,MUTED,top=12)
+            self.clipped=note("",10,"#ffbd80")
+        self.canvas=tk.Canvas(w,bg="#121e2d",highlightthickness=0)
+        self.canvas.pack(fill="both",expand=True,padx=(20,12))
+        self.canvas.bind("<Configure>",lambda _:self.change_view())
+        self.canvas.bind("<Button-1>",lambda e:setattr(self,"drag",(e.x,e.y)))
+        self.canvas.bind("<B1-Motion>",self.orbit)
+        for button in (4,5):
+            self.canvas.bind(f"<Button-{button}>",self.zoom)
+        self.canvas.bind("<Double-Button-1>",lambda _:self.reset_camera())
+
+    def skip(self,i):
+        if self.ik:
+            self.seek(next(t for t,label in self.run["events"] if label==f"{i}_approach"))
+        else:
+            self.seek(self.run["scores"]["nearest_frame"][i])
+
+    def change_policy(self,*_):
+        self.meta,self.curves=self.records[list(POLICIES)[self.policy.current()]]
+        self.runs=self.meta["episodes"]
+        self.choose(keep_time=True)
+
+    def change_view(self,*_):
+        self.dirty=True
+
+    def orbit(self,e):
+        if self.drag and self.view.current()==0:
+            self.cam.azimuth-=.4*(e.x-self.drag[0])
+            self.cam.elevation=np.clip(self.cam.elevation-.35*(e.y-self.drag[1]),-89,0)
+            self.drag=e.x,e.y
+            self.dirty=True
+
+    def zoom(self,e):
+        self.cam.distance=np.clip(self.cam.distance*(.90 if e.num==4 else 1.1),.24,1.8)
+        self.dirty=True
+
+    def choose(self,*_,keep_time=False):
+        i=self.selector.current()
+        self.run=self.runs[i]
+        self.curve=self.curves[i]
+        self.last=len(self.curve)-1
+        self.slider.configure(to=self.last)
+        scene=self.run["scene"]
+        a=scene["bin_yaw"]
+        self.model.body("bin").pos[:2]=scene["bin_xy"]
+        self.model.body("bin").quat[:]=[np.cos(a/2),0,0,np.sin(a/2)]
+        def xy(point):
+            return f"{point[0]*100:5.1f},  {point[1]*100:5.1f}"
+        self.slot.configure(text="통 중심   "+xy(scene["bin_xy"])+" cm")
+        for j,label in enumerate(self.xy):
+            label.configure(text=f"{obj.TITLES[j]}    {xy(scene['objects_xy'][j])}")
+        scores=self.run["scores"]
+        if self.ik:
+            self.precision.configure(text="도달 검사   4개 물체 + 통 통과")
+        else:
+            n=sum(t>0 for t in scores["touch_frames"])
+            self.precision.configure(text=f"손과 접촉한 물체   {n}/4")
+            h=scores["hand_contacts"]
+            self.hits.configure(text=f"손 접촉 프레임   통 {h['bin']}  ·  탁자 {h['table']}")
+            limit=scores["clipped_frames"][1]/scores["steps"]
+            self.clipped.configure(text=f"관절 명령 제한   {limit:.1%} 프레임")
+        self.result.configure(text=f"파지 {sum(scores['grasp'])}/4     배치 {sum(scores['placed'])}/4")
+        for k,flag in enumerate(self.items):
+            held,placed=scores["grasp"][k],scores["placed"][k]
+            status="성공" if held and placed else "통 안 · 파지 미확인" if placed else "배치 실패" if held else "파지 실패"
+            if not self.ik and not held and not placed:
+                status="접촉" if scores["touch_frames"][k] else "미접촉"
+                status+=f"  {scores['min_mm'][k]/10:.1f} cm"
+            flag.configure(text=status,fg=GREEN if held and placed else "#ffbd80")
+        if not keep_time:
+            self.reset_camera()
+        self.seek(self.step if keep_time else 0)
+
+    def speed_change(self,*_):
+        self.origin=perf_counter()-self.step/self.rate()
+
+    def rate(self):
+        return self.meta["fps"]*float(self.speed.get()[:-1])
+
+    def toggle(self):
+        if self.step==self.last:
+            self.step=0
+        self.playing=not self.playing
+        self.speed_change()
+        self.start.configure(text="Ⅱ 정지" if self.playing else "▶ 재생")
+
+    def seek(self,value):
+        self.playing=False
+        self.start.configure(text="▶ 재생")
+        self.step=max(0,min(self.last,round(float(value))))
+        self.dirty=True
+
+    def draw(self):
+        d=self.data
+        d.qpos[:]=self.curve[self.step]
+        # Replay only. Position-dependent transforms for mesh and camera display, no integration.
+        mj.mj_fwdPosition(self.model,d)
+        self.renderer.update_scene(d,camera=[self.cam,"top","front","wrist_cam"][self.view.current()],
+                                   scene_option=self.options)
+        im=Image.fromarray(self.renderer.render())
+        w,h=self.canvas.winfo_width(),self.canvas.winfo_height()
+        scale=min(w/im.width,h/im.height)
+        if scale>.1:
+            size=(int(scale*im.width),int(scale*im.height))
+            self.photo=ImageTk.PhotoImage(im.resize(size,Image.Resampling.BILINEAR))
+            self.canvas.delete("all")
+            self.canvas.create_image(w//2,h//2,image=self.photo,anchor="center")
+        if self.ik:
+            name=next(label for t,label in reversed(self.run["events"]) if t<=self.step)
+            if "_" in name:
+                i,name=name.split("_",1)
+                title=obj.TITLES[int(i)]+" · "+PHASE[name]
+            else:
+                title=PHASE[name]
+        else:
+            dist=np.linalg.norm(d.xpos[self.object_ids]-d.geom_xpos[self.pads].mean(0),axis=1)
+            title=f"{obj.TITLES[dist.argmin()]}  ·  {dist.min()*100:.1f} cm"
+        self.stage.configure(text=title)
+        freq=self.meta["fps"]
+        self.time.configure(text=f"{self.step/freq:.1f} / {self.last/freq:.1f} s")
+        self.progress.set(self.step)
+        self.dirty=False
+
+    def update(self):
+        if self.playing:
+            new=min(self.last,int((perf_counter()-self.origin)*self.rate()))
+            self.dirty=self.dirty or new!=self.step
+            self.step=new
+            if new==self.last:
+                self.seek(new)
+        if self.dirty:
+            self.draw()
+        self.timer=self.window.after(10,self.update)
+
+    def close(self):
+        self.window.after_cancel(self.timer)
+        self.renderer.close()
+        self.window.destroy()
+
+
+if __name__=="__main__":
+    window=tk.Tk()
+    player=Player(window,ik="--ik" in sys.argv)
+    window.mainloop()

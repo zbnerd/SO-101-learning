@@ -1,0 +1,19 @@
+{
+  "alignment_sha256": "62563597f97683300ce2bbcc0d0c6c0eab09d1b675230aea9caa446d439eb93d",
+  "video_sha256": "b966a2d04c2b51f7f6090f9ed7ec08d6803d8bc1050597099b4f7db92ac3393f",
+  "task": "Place each object in the plastic bin",
+  "source_sha256": "bfa5cba528870cdd299df48a82b7504bb1f6649cf8bdc4dec6233b9399fbf343",
+  "frames": 395,
+  "times_s": [
+    0.0,
+    4.0,
+    5.2,
+    6.333333333333333,
+    7.733333333333333,
+    8.833333333333334,
+    10.0,
+    13.133333333333333
+  ],
+  "figure_sha256": "9f8e52bec866d5806134a4f24784f4a81ad86bd43ad932bf2d40328786d20add",
+  "seconds": 16.919491737999977
+}
