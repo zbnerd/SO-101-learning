@@ -202,3 +202,17 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 | localization v2 | [새 240장](results/phase09-perception-v1/permission_v2.csv). 30·27·30/30, 위험 0/150. 허용한 큐브·통 p95 5.48·5.63mm로 10·20mm 기준 통과 |
 | detect-reach v1 | [105시도](results/phase09-perception-v1/approach.csv). 단독 29/30, 음성 접근 0/45, 통 동반 30/30. 정지 전에 6015 보류 |
 | detection-audit v1 | [동작 재생 없이 궤적 검산](results/phase09-perception-v1/audit.json). 59회 5,310프레임 일치. 단독 1회 저신뢰와 독립 허가 시험의 가시성 보류 3회 확인 |
+## 2026-12-18 · phase09-multi-v1
+
+[상세 보고서](reports/phase09_multi.md) · [11개 비공개 Kaggle CPU 저장 버전·출력](reports/phase09_multi_files.md) · [결과](results/phase09-multi-v1/) · [판정](DECISIONS.md). 모두 v1이다. GPU 실행과 기존 정책 재학습은 없었다.
+
+| 실행 | 측정과 실패 |
+|---|---|
+| inventory | 4,367개 관절 시연 중 상단 43, 손목 45, 정합 43. 59,096장 디코딩과 표본 262장 육안 판독을 분리했다. |
+| four-props → catalog → domain | 기존 4종·통 2종에서 RGB·HSV·깊이가 0.85 기준을 넘었다. 24개 모델 렌더 확인. 기본 학습·검증·평가 510/102/204장, 별도 164장이다. |
+| region-test | 기본 Test에서 RGB·HSV·깊이 macro F1 .888/.903/1.000. 깊이 XY RMSE 1.184mm, 미지 오인 6/48. |
+| multi-grid | 경량/전이 F1 .094/.123, CPU 순전파와 복원 p95 6.94/15.70ms. 과거 큐브 0/180 회귀로 양쪽 모두 제어에서 제외했다. |
+| target-selection · color-selection | 각각 같은 요청 260개. 깊이 점수 단독 오허가 16/134, 추가 마스크·형상 검사 후 0/134. 정상 선택 100/102. RGB·HSV 정상 83·88, 격자와 전이 1·7건 성공. |
+| multi-reach | 단독 112/190, 보류 55. 복수 큐브 9/10과 케이스 7/10. 출발 155회, 13,950개 제어 시점. |
+| multi-audit | 미학습 형상만 평가하면 깊이 36/48, 가림 9/34. HOME 대조 155회 중 31회가 2mm 초과 이동. 복수 실패 4건은 대조군에서도 같은 주변 물체 이동이 관측됐다. |
+| id-reach | 같은 색 두 큐브와 통에서 10회 900시점, 좌우 각각 5/5 성공. 최초 두 접근 시험과 합쳐 출발 165회에서 오접근과 로봇 접촉은 0건이다. |

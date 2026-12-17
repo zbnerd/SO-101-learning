@@ -20,6 +20,7 @@
 | 9b 저장본 복원 | [Kaggle CPU 검증](results/phase09-hybrid-replay-v1/hybrid_replay.json) · [변화량 비교](figures/phase09/hybrid_replay.png) | BC와 혼합의 명령 차분 RMSE는 0.038545와 0.038939였다. 변화량 오차와 지연을 고려해 BC를 제어 검증의 첫 후보로 유지한다. |
 | 9c MuJoCo 환경 | [무부하 재생과 IK 대조](reports/phase09_simulation.md) | 기록 재생에서 추가 시차 4프레임으로 검증 RMSE가 3.045°에서 1.549°로 감소했다. 좌표를 아는 IK의 사각 통 성공 3/5는 학습 모델 평가에서 제외한다. |
 | 9c 학습 정책 | [원통형 통 폐루프 평가](reports/phase09_simulation.md) | BC·Diffusion·80 대 20 혼합·초기 ACT 각각 0/5. BC 첫 3초의 과거 변위를 0으로 입력하자 팔 각도 변화 RMS가 6.921°에서 0.517°로 감소했다. 작업 성공 개선은 미확인이다. |
+| 9d~9g 검출·지정·접근 | [정적 합성 장면 부분 검증](reports/phase09_multi.md) | 단독 17종 중 2종 통과, 복수 중 큐브 9/10, 같은 색 큐브의 좌우 ID 10/10. 실제 생활용품 일반화는 미검증. |
 
 [시드별 Validation 민감도](figures/phase05/validation_sensitivity.png) · [고정 후보 Test 비교](figures/phase05/gripper_test.png)
 
@@ -50,3 +51,10 @@
 [Phase 9c 손목 진단](reports/phase09_wrist.md) · 팔꿈치 관측이 손목 하강을 지속시키는 데 영향을 줬다. 입력을 고정하면 다른 축이 한계에 접근했다. [주황 큐브 접근 기준선](reports/phase09_hover.md) · 별도 색상 검출과 k-NN 회귀를 사용해 새로운 단독 배치 30/30회에서 집게를 열고 큐브 중심 5cm 위에 0.5초 정지했다. 부재·가림 45회 접근 0회. 기존 정책의 파지와 실제 로봇 성능은 미검증이다.
 
 [Phase 9d~9g · 검출과 접근](reports/phase09_perception.md) · [23단계](PIPELINE.md) · [누락과 검증 범위](GAP_ANALYSIS.md). 고정 상단 RGB의 두 클래스 검출 mAP50:95는 RGB 0.273, 경량 YOLO 0.716이었다. 단독 접근은 기존 30/30을 유지한다. 새 방식은 같은 배치 29/30, 통이 있는 별도 배치 30/30에서 큐브 위에 멈췄다. 위험 장면 150장의 오허가 0건은 정적 검사 결과다. 가림 판별, 미지 높이, 이동 중 보정, 파지·운반과 복구가 남아 있다. Phase 10은 보류했다.
+## 2026-12-18 · 다중 객체를 구분하고 접근할 수 있는 범위
+
+[물체 후보](results/phase09-multi-v1/observations.csv) · [상세 보고서](reports/phase09_multi.md) · [기능별 현황](GAP_ANALYSIS.md) · [모든 경로](reports/phase09_multi_files.md)
+
+- 관절 4,367개 시연 중 상단 43, 손목 45, 양쪽 정합 43개다. 59,096장 전체 수치 검사와 262장 육안 판독으로 실제 등장 후보를 기록했다. 전수 물체 라벨은 없다.
+- [17종과 통 2종](figures/phase09/multi_catalog.png)을 확장했다. [기본 검출](figures/phase09/multi_detection.png)은 깊이 기반 671/671이지만 뚜껑 펜은 4/16이다. 미지 클래스 6/48을 오인했다. 두 다중 클래스 YOLO는 이전 큐브 Test에서 0/180이어서 기존 전용 모델을 대체하지 않는다.
+- [정지 과제](figures/phase09/multi_reach.png)는 단독 112/190, 통과한 2종의 복수 환경 16/20이다. 같은 색 큐브 두 개 중 좌우로 지정한 개체에 10/10회 정지했다. 고정 합성 환경의 제한된 결과다. 펜과 튜브의 자체 이동과 높은 물체의 경로 검사 실패가 남아 있다. 9d~9g를 유지하며 하강·파지·강화학습으로 전환하지 않았다.

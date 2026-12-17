@@ -281,3 +281,9 @@ MUJOCO_LOG.TXT
 /results/phase09-perception-v1/*
 !/results/phase09-perception-v1/*.json
 !/results/phase09-perception-v1/*.csv
+
+# Phase 9d multi-object summaries. Private footage and model artifacts stay on Kaggle.
+!/results/phase09-multi-v1/
+/results/phase09-multi-v1/*
+!/results/phase09-multi-v1/*.csv
+!/results/phase09-multi-v1/*.json

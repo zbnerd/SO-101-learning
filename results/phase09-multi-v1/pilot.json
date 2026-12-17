@@ -1,0 +1,17 @@
+{
+  "source": "fda1899d0c61648d80416b9c9073fcae11e66178871358ab23a4a2604fcb49e6",
+  "features": "e69477a122fef143109de6d23bc6f1228b9aa8f1d79e0fd6b0a82a7226954648",
+  "counts": [
+    80,
+    24,
+    48
+  ],
+  "mujoco": "3.3.7",
+  "sklearn": "1.6.1",
+  "passed": [
+    "rgb",
+    "hsv",
+    "depth"
+  ],
+  "seconds": 27.652015010000014
+}

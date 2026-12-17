@@ -1,0 +1,28 @@
+{
+  "source": "540e937b52eda25a86b955d4244182962dbf26019dff2d7ea344956c450e8d2f",
+  "interface": "89d67fc2f36b41f4c4d30d0514cbae0d654b5b18ea2a8f38572892b9db2bbe9a",
+  "eligible": [
+    "glasses",
+    "block",
+    "can",
+    "brick",
+    "ball",
+    "pipe",
+    "bottle",
+    "cup",
+    "sponge",
+    "pen",
+    "pliers",
+    "clip",
+    "tin",
+    "pink_bar",
+    "dark_case",
+    "soft_bundle",
+    "yellow_tube"
+  ],
+  "wrong": 0,
+  "latency": [
+    163.2907079999768,
+    245.71828030000233
+  ]
+}

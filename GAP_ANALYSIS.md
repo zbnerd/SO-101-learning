@@ -2,7 +2,7 @@
 
 2026-12-18 · [실행 계약](PIPELINE.md) · [알고리즘 비교](DESIGN.md) · [검출·정지 실험](reports/phase09_perception.md) · [판단 기록](DECISIONS.md)
 
-기준은 상단 카메라로 주황 큐브와 원형 플라스틱 통을 관측하는 MuJoCo 작업이다. 실기 보정이나 임의 물체로의 일반화는 포함하지 않는다. 한 단계의 검증 완료가 그 뒤 단계의 완료를 뜻하지 않는다.
+기존 23단계 표의 기준은 상단 카메라로 주황 큐브와 원형 플라스틱 통을 관측하는 MuJoCo 작업이다. 실기 보정이나 임의 물체로의 일반화는 포함하지 않는다. 한 단계의 검증 완료가 그 뒤 단계의 완료를 뜻하지 않는다.
 
 | 상태 | 판정 근거 |
 |---|---|
@@ -11,6 +11,23 @@
 | 부분 검증 | 일부 조건만 확인했거나 실패했다. Oracle 동작과 평가 전용 신호도 사용 범위를 구별한다. |
 | 독립 검증 완료 | 명시한 범위에서 독립 시험을 통과했다. 다음 모듈과의 연결 증거가 남아 있다. |
 | 통합 검증 완료 | 명시한 조건에서 앞뒤 모듈을 실제로 연결해 성공 조건을 검증했다. |
+
+## 다중 객체 확장 · 9d~9g
+
+[보고서](reports/phase09_multi.md) · [산출물과 버전](reports/phase09_multi_files.md). 아래 상태는 기존 RGB 전용 경로와 별도로 관리한다.
+
+| 단계와 기능 | 상태 | 근거와 남은 한계 |
+|---|---|---|
+| 2 실물 영상 조사 | 부분 검증 | [전체 구간](results/phase09-multi-v1/streams.csv) 45개 시연, 상단·손목 정합 43개. [후보](results/phase09-multi-v1/observations.csv)는 표본 판독이며 물성·수량 정답이 없다. |
+| 3~4 합성 물체와 통 | 독립 검증 완료 | [24개 형상](results/phase09-multi-v1/catalog.csv) 렌더 확인. [깊이 분할](results/phase09-multi-v1/regions_per_class.csv) 기본 배치에서 19종 통과. 빈 배경과 보정 필요. |
+| 3~4 RGB 다중 클래스 | 부분 검증 | [전이 및 경량 YOLO](results/phase09-multi-v1/grid_per_class.csv)는 과거 큐브를 0/180 검출해 제어에서 제외했다. |
+| 3~4 새 형상과 미지 거부 | 부분 검증 | [집중 채점](results/phase09-multi-v1/focus.csv)에서 깊이 방식이 새 형상 36/48, 가려진 대상 9/34를 맞혔다. 미지 6/48 오인. 개방 어휘 검출은 미구현이다. |
+| 4~7 위치와 방향 | 부분 검증 | [위치](results/phase09-multi-v1/locations.csv) 기본 671개 수평 RMSE 1.18mm. 방향·통 내부 여유·실물 깊이 오차와 시간 동기화는 미검증이다. |
+| 4·7 개체 ID와 선택 | 부분 검증 | [선택](results/phase09-multi-v1/selection.csv)에서는 복수 후보 24/24 보류 후 ID로 지정했다. 정지한 큐브 외 신원 정답 대조, 가림 후 재식별과 이동 추적이 남았다. |
+| 9~10 경로 사전 검사 | 부분 검증 | [로봇 단독 사전 실행](research/phase09_multi_reach.py)에서 경로 37개 보류. 사각지대와 움직이는 장애물은 다루지 못한다. |
+| 11 단독·복수 정지 | 부분 검증 | [단독 112/190, 복수 16/20](results/phase09-multi-v1/reach_by_class.csv). 복수 기준은 큐브만 통과했다. [정지 대조](results/phase09-multi-v1/idle.csv)에서 다른 물체의 이동을 확인했다. |
+| 11 같은 색 두 큐브 중 지정 | 통합 검증 완료 | [좌우 각 5회](results/phase09-multi-v1/by_id.csv) 모두 정지. 이산적 두 위치 영역, 고정 자세·카메라·정지 물체로 한정한다. |
+| 12 이후 다중 객체 작업 | 미구현 | 재인식·정밀 하강·물리적 파지·안착은 이번 검증 밖이다. |
 
 ## 23단계별 점검
 
@@ -48,6 +65,6 @@
 - [Phase 5](reports/phase05_computer_vision.md)의 YOLO11n-seg 후보에는 독립 실물 정답이 없었다. [BC](reports/phase06_behavior_cloning.md), [ACT](reports/phase07_act.md), [Diffusion](reports/phase08_diffusion_policy.md), [전체 학습](reports/phase09_mujoco.md), [혼합](reports/phase09_hybrid.md)은 새 인식기의 상자를 입력받지 않는다.
 - 9c의 네 정책은 시드당 물체 4개, 5시드에서 각각 전체 성공 0/5였다. [고정 명령 대조](research/phase09_fixed.py)와 실제 좌표를 아는 Oracle의 직사각형 통 결과를 이번 원형 통 접근과 합산하지 않는다. [기존 정책 상단 통과 진단](results/phase09-hover-v1/original.csv)도 별도다.
 
-## 현재 중단 지점
+## c8075fa 당시 중단 지점
 
 [통합 재검산](results/phase09-perception-v1/audit.json)에서 기존 30개 단독 배치의 29개와 별도 통 동반 30개가 상단 정지에 성공했다. 6015는 검출 점수가 부족해 출발하지 않았다. 45개 대조에 접근하지 않았다. 최초 관측만 이용한 정적 동작에 한해 11단계까지 연결한 증거다. 8·10단계의 범용 파지 자세와 경로 안전성은 미완성이다. 다음 확인 대상은 3·4단계의 부분 가림과 6015 같은 저신뢰 장면이다. 12단계부터의 시각 재보정과 하강은 시작하지 않았다. Phase 10 진입은 보류한다.

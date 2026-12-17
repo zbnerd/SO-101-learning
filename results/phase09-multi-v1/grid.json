@@ -1,0 +1,43 @@
+{
+  "classes": [
+    "glasses",
+    "block",
+    "can",
+    "brick",
+    "ball",
+    "pipe",
+    "bottle",
+    "cup",
+    "sponge",
+    "pen",
+    "pliers",
+    "clip",
+    "tin",
+    "pink_bar",
+    "dark_case",
+    "soft_bundle",
+    "yellow_tube",
+    "round_bin",
+    "square_bin"
+  ],
+  "source": "e8cd5ba03949f6a42274ec34ca6c99fb4de4be16fdd45204c4f094973209a9c1",
+  "seed": 91517,
+  "torch": "2.11.0+cpu",
+  "grid": {
+    "epoch": 16,
+    "threshold": 0.2,
+    "fit_s": 68.52396925400001,
+    "parameters": 37424,
+    "trainable": 37424,
+    "sha": "8c2648071be4f4e9648171dd970374ecf862826536fc64faa45614baf5f21b0c"
+  },
+  "transfer": {
+    "epoch": 15,
+    "threshold": 0.2,
+    "fit_s": 72.3034160740001,
+    "parameters": 141552,
+    "trainable": 66704,
+    "sha": "a09a2ce5a81b38827c46ef49015e0ae1803e26eb39c583a3a2fc1fb26ea5d762"
+  },
+  "peak_mib": 2159.390625
+}

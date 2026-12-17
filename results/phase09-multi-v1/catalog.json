@@ -1,0 +1,27 @@
+{
+  "registry": "0c9289a9590faed7771dd9516430c9eab859dbd9dde7b00b9da30dbf7e69602a",
+  "table": "7f0aaa498d04371365f1017130fa7efac87821b65c5bb9d2b125979b084680f1",
+  "classes": [
+    "glasses",
+    "block",
+    "can",
+    "brick",
+    "ball",
+    "pipe",
+    "bottle",
+    "cup",
+    "sponge",
+    "pen",
+    "pliers",
+    "clip",
+    "tin",
+    "pink_bar",
+    "dark_case",
+    "soft_bundle",
+    "yellow_tube",
+    "round_bin",
+    "square_bin"
+  ],
+  "count": 24,
+  "passed": true
+}

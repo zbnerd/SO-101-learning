@@ -1,0 +1,48 @@
+{
+  "train": {
+    "frames": 510,
+    "objects": 1651,
+    "sha": "8c83207f053be81178d2db8534a93eacfe143e0e7c56e2d9e57b6622801b6cdd",
+    "last_seed": 800509
+  },
+  "validation": {
+    "frames": 102,
+    "objects": 328,
+    "sha": "78f67dd57f29a2ab8b848843607b7e5c3a902a6593bde4551116d17369bfc604",
+    "last_seed": 810101
+  },
+  "test": {
+    "frames": 204,
+    "objects": 671,
+    "sha": "fe3a159b617a38f244fe20a5a9dd9bdf85fc3e7498bf82b32ef44067e17b2c14",
+    "last_seed": 820203
+  },
+  "variant": {
+    "frames": 48,
+    "objects": 164,
+    "sha": "eb41dfa7979433326742a569a1270b6cbd6e6349970786e59c7fb1e0f6798aa0",
+    "last_seed": 830047
+  },
+  "unknown": {
+    "frames": 48,
+    "objects": 150,
+    "sha": "9e769aafa09855d4dcaff4f285b6a136adcdda43089cae06225a8572292d66c1",
+    "last_seed": 840047
+  },
+  "partial": {
+    "frames": 34,
+    "objects": 97,
+    "sha": "22744ebab7bbbe960c24b139160dc0240f458b9aa8f0bb66c0cbd1f41a924e2a",
+    "last_seed": 850033
+  },
+  "hidden": {
+    "frames": 34,
+    "objects": 82,
+    "sha": "ea2c4008b3d56f7e83b9775426ee497d3738052448f92ec21cb97ac7bb3e7579",
+    "last_seed": 860033
+  },
+  "source": "d6f03b365452e483e054a9261a7642a7f217f84ddb65cd0a9da4153155d0b0cb",
+  "features": "e69477a122fef143109de6d23bc6f1228b9aa8f1d79e0fd6b0a82a7226954648",
+  "catalog": "6d2b135f378a9978fa92815cd96b5d5bd40f4b1fc79540dc52fd3e8860c12739",
+  "seconds": 157.69243851800002
+}

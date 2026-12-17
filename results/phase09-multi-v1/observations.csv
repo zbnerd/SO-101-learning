@@ -1,0 +1,11 @@
+proxy,episode_examples,episode_count,description,color,size_cue,surface_cue,occlusion_cue,identity
+glasses,0-34,35,두 렌즈와 접힌 다리,검정,가로로 김,광택과 투과,팔과 겹침 3 및 물체 중첩 31,observed
+pen,16 22 30 34-44,14,펜 또는 스타일러스형 봉,흰색,가늘고 김,반사,손목 시야 잘림 43-44,probable
+pliers,11 20 24 26 29 32,6,두 갈래 손잡이 공구,청색과 검정,안경 길이와 유사,손잡이와 끝부 재질 달라 보임,집게 접촉부 부분 가림 20,probable
+clip,13 17 25 26 28 31 34,7,집게 모양,연두색,안경보다 작음,정확한 재질 미상,통 내부 겹침 26,probable
+tin,14 21 25 32,4,인쇄된 소형 포장 용기,청록색과 흰색,작은 직사각형,광택,손목 근접 잘림 21,probable
+pink_bar,12 19 28 30 33,5,지우개 모양 직육면체,분홍,짧고 납작,불확실,통 내부 겹침 19,shape_only
+dark_case,15 24 27 29 33,5,긴 직사각 물체,검정,손잡이보다 좁음,약한 광택,저대비와 시야 잘림 15,shape_only
+soft_bundle,10 18 31,3,인형 같은 덩어리,갈색,부피가 큼,섬유처럼 보임,안경과 중첩 31,shape_only
+yellow_tube,23 27 28,3,소형 원통형 용기,노랑과 흰색,짧고 좁음,인쇄 외관,손목 근접 잘림 27,shape_only
+square_bin,0-42,43,투명 직사각 수납통,무색,작업 물체보다 큼,투명 플라스틱 추정,상단 경계에서 일부 잘림,observed

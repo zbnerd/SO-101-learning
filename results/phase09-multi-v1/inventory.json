@@ -1,0 +1,30 @@
+{
+  "source": "bf217cdd6ec161b1aaf819e7c1e1fef04606726261f96283f64764bd13d6c3da",
+  "split": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "pairs": 28974,
+  "paired_episodes": 43,
+  "joint_episodes": 4367,
+  "camera": {
+    "overhead": {
+      "files": 2,
+      "frames": 28974,
+      "linked": 28974,
+      "unassigned": 0,
+      "complete": 43,
+      "partial": 0
+    },
+    "wrist": {
+      "files": 1,
+      "frames": 30122,
+      "linked": 30122,
+      "unassigned": 0,
+      "complete": 45,
+      "partial": 0
+    }
+  },
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "episodes_any": 45,
+  "seconds": 175.60077341599998,
+  "sheets": 5
+}
