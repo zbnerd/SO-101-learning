@@ -56,7 +56,7 @@ def sensors(mj,m,d,ids,fingers,pads,table,bin_id):
                 distance=np.linalg.norm(d.xpos[ids]-tcp,axis=1),height=d.xpos[ids,2].copy())
 
 
-def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label):
+def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label,steps=STEPS):
     scene = episode["scene"]
     seed = scene["seed"]
     qa,ua,lo,hi = sim.indices(mj,m)
@@ -83,7 +83,7 @@ def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label):
         with np.load(bag,allow_pickle=False) as f:
             logged = {k:f[k] for k in ("q","target","ctrl")}
         assert hashlib.sha256(logged["ctrl"].tobytes()).hexdigest()==episode["scores"]["commands_sha256"]
-    for t in range(STEPS):
+    for t in range(steps):
         tic = perf_counter()
         q = d.qpos[qa]
         history[1:] = history[:-1].copy()
@@ -98,7 +98,12 @@ def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label):
             elapsed = 0.
         else:
             images = live.observe(mj,renderer,opts,d)
-            desired = live.predict("bc",weights,history,images,None,0.)
+            policy_history = history
+            if config.get("mask_arm_history"):
+                # Suppress only the 8 x 5 arm displacements. Keep actual measurements for z.
+                policy_history = history.copy()
+                policy_history[1:,:5] = history[0,:5]
+            desired = live.predict("bc",weights,policy_history,images,None,0.)
             elapsed = 1000*(perf_counter()-tic)
         before = replay.to_angles(cal,[desired])[0]
         goal = np.clip(before,lo,hi)
@@ -128,7 +133,7 @@ def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label):
                           settled=settled,**read))
         if t in (0,299,899):
             print(label,seed,t+1,z,flush=True)
-    assert abs(d.time-STEPS/FPS)<1e-6
+    assert abs(d.time-steps/FPS)<1e-6
     r = {k:np.stack([x[k] for x in trace]) for k in trace[0]}
     row = measure(r,limits,bounds)
     if label=="A":
@@ -139,8 +144,8 @@ def trial(mj,cal,m,renderer,opts,episode,weights,config,limits,label):
         assert np.all(abs(v)<=limits[0]+1e-7)
         assert np.all(abs(np.diff(v,axis=0,prepend=np.zeros((1,6))))*FPS<=limits[1]+1e-7)
     out = OUT/f"{label}_seed_{seed}.csv.gz"
-    r = {"t_s":np.arange(STEPS)/FPS,"next_s":np.arange(1,STEPS+1)/FPS,**r}
-    fields = {k:v.reshape(STEPS,-1) for k,v in r.items()}
+    r = {"t_s":np.arange(steps)/FPS,"next_s":np.arange(1,steps+1)/FPS,**r}
+    fields = {k:v.reshape(steps,-1) for k,v in r.items()}
     columns = [k if v.shape[1]==1 else f"{k}_{i}" for k,v in fields.items() for i in range(v.shape[1])]
     np.savetxt(out,np.column_stack(list(fields.values())),fmt="%.10g",delimiter=",",
                comments="",header=",".join(columns))
@@ -200,7 +205,7 @@ def chart(label,r):
 
 
 @torch.inference_mode()
-def main(labels,combine):
+def main(labels,combine,mask_arm=False):
     torch.set_num_threads(1)
     card, = INPUT.rglob("policy.json")
     base, = INPUT.rglob("bc.json")
@@ -230,12 +235,16 @@ def main(labels,combine):
     opts = mj.MjvOption()
     opts.sitegroup[:] = 0
     opts.geomgroup[2:5] = (0,1,1)
+    steps = 10*FPS if mask_arm else STEPS
     for label in labels:
         start = perf_counter()
         model = obj.build(mj,root,circular=True)
         model.vis.quality.offsamples = 1
         model.geom_rgba[np.isin(model.geom_group,[3,4])] = [.14,.61,.65,1.]
         config = variants[label]
+        if mask_arm:
+            config = {**config,"mask_arm_history":True}
+            label = "mask_"+label
         if any(k in config for k in (*resp.GAINS,"benchmark")):
             resp.configure(mj,model,cal,config)
         if "jaw_force" in config:
@@ -245,18 +254,22 @@ def main(labels,combine):
         data = dict(source=digest(Path(__file__)),baseline=BASE,response=RESPONSE,label=label,
                     settings=config,lower_rad=lo.tolist(),upper_rad=hi.tolist(),weights=archive["weights"],
                     mujoco=mj.__version__,torch=str(torch.__version__),numpy=np.__version__,
-                    axes=sim.NAMES,items=obj.ITEMS,steps=STEPS,fps=FPS,substeps=obj.SUBSTEPS,episodes=[])
+                    axes=sim.NAMES,items=obj.ITEMS,steps=steps,fps=FPS,substeps=obj.SUBSTEPS,episodes=[])
         with mj.Renderer(model,height=96,width=128) as renderer:
             for episode in archive["episodes"]:
-                row,r = trial(mj,cal,model,renderer,opts,episode,weights,config,limits,label)
+                row,r = trial(mj,cal,model,renderer,opts,episode,weights,config,limits,label,steps)
+                if mask_arm:
+                    for key in ("grasp","placed","success"):
+                        del row[key]
+                    row["q_arm_rad"] = np.vstack([r["q"][0,:5],r["q_next"][:,:5]]).tolist()
                 data["episodes"].append(row)
-                if row["seed"]==11:
+                if row["seed"]==11 and not mask_arm:
                     chart(label,r)
                 print(label,row["seed"],row["clipped_frames"],row["h99"],row["arm_deg_step"],
-                      row["hit"],row["grasp"],row["placed"],flush=True)
+                      row["hit"],row.get("grasp"),row.get("placed"),flush=True)
         data["seconds"] = perf_counter()-start
         (OUT/f"{label}.json").write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":
-    main(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else "")
+    main(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else "",mask_arm="--mask-arm" in sys.argv[3:])

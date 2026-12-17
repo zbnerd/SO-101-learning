@@ -175,3 +175,8 @@
 | phase09-pulse-v1의 F·J | 로컬 CPU. 각 5개 배치 × 48초, 153.25초와 149.31초. J에서 닫힘이 모두 앞당겨지고 손 충돌 43 → 212프레임, 양쪽 모두 파지 0/20 |
 
 poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료됐다. feedback 두 번과 ablation-j 한 번은 Kaggle 제출 단계에서 429로 거절됐다. 사용자 요청으로 후속 실험만 로컬 CPU에서 진행했다. 로컬 EGL 초기화 실패 뒤 OSMesa로 복구했다. [기존 센서 집계](results/phase09-response-v1/approach.csv) · [보정별 센서 집계](results/phase09-response-v1/approach_servo.csv)
+
+## 2026-12-17 · Phase 9c · 팔 명령 지연과 BC 진동
+
+- [phase09-spectrum-v1](results/phase09-spectrum-v1/per_run.csv)에서 기존 48초 BC 녹화 40개와 Validation 시연 5개의 응답을 30Hz로 재분석했다. 지연만 추가한 G는 6.02~6.08Hz, 감쇠도 키운 F는 6.02~6.04Hz였다. F의 가속도 RMS는 38.81rad/s², 손과 통·탁자 접촉 전후를 제외하면 38.86rad/s²였다. [12초 구간](results/phase09-spectrum-v1/windows.csv) · [그림](figures/phase09/spectrum.png)
+- [phase09-delay-mask-v1](https://www.kaggle.com/code/geekdele/so101-phase09-delay-mask/versions/1)은 Kaggle CPU에서 BC 팔 과거 변위 40개만 0으로 둔 A·C·G·F × 5배치 × 300명령으로 총 188.40초가 걸렸다. G는 5/5회 6Hz, F는 5/5회 7.5Hz였다. F의 5Hz 이상 속도 RMS는 같은 길이의 대조군보다 89.3% 낮았다. 10초 진단의 파지 판정은 생략했다. [저장값](results/phase09-delay-mask-v1/) · [분석과 재현](reports/phase09_spectrum.md)

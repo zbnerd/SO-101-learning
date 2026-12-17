@@ -197,3 +197,7 @@ python research/phase09_pulse.py feedback
 python research/phase09_pulse.py jaw
 python research/phase09_approach.py "$SENSOR_DIR"
 ```
+
+## 후속 검증 · 2026-12-17
+
+[3프레임 지연과 6Hz 진동](phase09_spectrum.md)에서 G와 F 모두 다섯 배치에 진동이 지속됐다. 현재 BC 폐루프에서 두 조건을 기각했다. 시연 위치 오차가 낮았던 결과는 보존한다. 팔 이력만 제거한 추가 실험에서 F의 6Hz 부근 속도 RMS가 99.6% 줄었고 G에서는 6Hz가 유지됐다.

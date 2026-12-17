@@ -242,3 +242,12 @@ MUJOCO_LOG.TXT
 
 /figures/phase09/control_replay/
 /results/phase09_playback/
+
+# Phase 9c paired BC spectra and short arm-history controls
+!/results/phase09-spectrum-v1/
+/results/phase09-spectrum-v1/*
+!/results/phase09-spectrum-v1/*.csv
+!/results/phase09-spectrum-v1/spectrum.json
+!/results/phase09-delay-mask-v1/
+/results/phase09-delay-mask-v1/*
+!/results/phase09-delay-mask-v1/mask_*.json
