@@ -1,0 +1,131 @@
+{
+  "eligible": "EG",
+  "winner": "R",
+  "validation": {
+    "E": [
+      4,
+      4,
+      4,
+      -2.2435055157962847
+    ],
+    "G": [
+      4,
+      4,
+      4,
+      -2.2431211478193824
+    ],
+    "R": [
+      4,
+      4,
+      4,
+      -1.3795066985545617
+    ],
+    "W": [
+      4,
+      4,
+      4,
+      -1.426026581421351
+    ]
+  },
+  "unsafe_faults": 1,
+  "tests": [
+    [
+      "narrow",
+      3503000,
+      "none"
+    ],
+    [
+      "narrow",
+      3503001,
+      "none"
+    ],
+    [
+      "narrow",
+      3503002,
+      "none"
+    ],
+    [
+      "narrow",
+      3503003,
+      "none"
+    ],
+    [
+      "narrow",
+      3503004,
+      "none"
+    ],
+    [
+      "narrow",
+      3503005,
+      "none"
+    ],
+    [
+      "cube",
+      3503006,
+      "none"
+    ],
+    [
+      "cube",
+      3503007,
+      "none"
+    ],
+    [
+      "bin",
+      3503008,
+      "none"
+    ],
+    [
+      "bin",
+      3503009,
+      "none"
+    ],
+    [
+      "both",
+      3503010,
+      "none"
+    ],
+    [
+      "both",
+      3503011,
+      "none"
+    ]
+  ],
+  "sha256": {
+    "phase10_residual.py": "23232c67f9aecdc416e89ddac94fc996cdbb0d5ebae31523bdada5d39cdfd5e6",
+    "phase10_residual_run.py": "2ac022362828c0520122fcd48fc17ac1c9a228760189e60e8ca5eda0b25ef48b",
+    "phase10_residual_spec.py": "76a5151d81629f378c7b098869df03853175c62f74fb73f360e0ffead8339c36",
+    "R.pt": "0b5e7332568d11231d1b2543d602c55c734e84798583a8bf44d6490a515c674d",
+    "R_0.pt": "e28993ead9c5e43fd087d48bcbff1db6aacc879da4999ea64ae60f45c58530b3",
+    "R_1.pt": "1f7515b671bc505b756cc8557264d9fa042cd8596474fe073f8c59107f600c2e",
+    "R_2.pt": "7e16e38d4d0bbd7e26163a4c5c7a90fbc7661fbe3206ba03140b66276db1b148",
+    "W.pt": "f364b2c61b5da29cf4cda3cf0a7ade407016855202ea47c7a85a6803d9f54bb7",
+    "W_0.pt": "1fb2fc3b8097e8a566b71c00471f3655579ac2bdc66ad882ac3d9ef88cf378c1",
+    "W_1.pt": "750db6a6e5f7e476403a54a6e056dd5507f66b75cfdf9689b7e4c48ca2e3c5e0",
+    "W_2.pt": "33ad8221f249b686de2aa6d3283ebd7ea092e31d37b3d1957f8509b665037a3a",
+    "checkpoint_R_0_0.pt": "6056ce2ba262171b26232a591e29aa1fa48fcfe18619990264dabfb252c6691b",
+    "checkpoint_R_0_1.pt": "bf89e6b10e2875be74af2219299ec560a727f682794b599e01fdf1b96ac1a99e",
+    "checkpoint_R_0_2.pt": "4743ce56b4dc9081b48774bbc98f9336b979fb8cc539def4126a72c9b8c312c5",
+    "checkpoint_R_0_3.pt": "6aa58da54a26016639e563378c74dbaa391b20d0c135c8a88407fe8b04d87853",
+    "checkpoint_R_1_0.pt": "39188379f79c61fd52306bca65ef7a06f80506ec7cb553fc5316f3ea13cf3e04",
+    "checkpoint_R_1_1.pt": "36b2ac932ba5bc8a37acb4ee5c2d2f3d7709001fb951e9a62b6a5e00e6471941",
+    "checkpoint_R_1_2.pt": "8500146764a1fe0e02f4dd57a92b2d984112f099678815b21d41b655f06faa11",
+    "checkpoint_R_1_3.pt": "063904a575a6cf5447cab830e0909b720c0b5956cef84591a96149fa1af519bd",
+    "checkpoint_R_2_0.pt": "d90a61ff059d9b5a5978286908556f9a0932c1a2bbb99f09ec5ab1f0aef6083d",
+    "checkpoint_R_2_1.pt": "67ca10c1d0306cecbb252fea9cc366979c9b6e636050fbddbca95b49bd88febb",
+    "checkpoint_R_2_2.pt": "9c1c378f78838331192304f47808e40abd0a9e5e84af29e5ba769ab6c09b5b00",
+    "checkpoint_R_2_3.pt": "d8d1d33e6d938055b8c0c173c84000ef78237fafc9d52a35da7fc50b860df294",
+    "checkpoint_W_0_0.pt": "b0fe674d56bb91553902155a6c7b63fa5f8f85c0e441addf88e3a7dde94de229",
+    "checkpoint_W_0_1.pt": "73c5e1423bb6c0062975a15a5a11f9a9937fe1265ada2f28545cda0075c36f3a",
+    "checkpoint_W_0_2.pt": "43ed8c94472e28813f9f5190450a52e8524a7c3db60e97ca1562a8fa7155957f",
+    "checkpoint_W_0_3.pt": "2ebcfdc769ab4de044e735f4b45b5a236fa7aefb5eae53329853e7a88408c254",
+    "checkpoint_W_1_0.pt": "da7b54ef36371faa14b35307f8d013135a0763745181a22def5cb84c2cc1c9c2",
+    "checkpoint_W_1_1.pt": "88ceb5acd0db96ee6aa5e262105dbec0eb850fe68b32bd70b351df64f5bc3125",
+    "checkpoint_W_1_2.pt": "2ea7c1ff70171ed62a7a885c23c5c64f85aa5df1cbc31731e766c864c8965181",
+    "checkpoint_W_1_3.pt": "03dc85a961fa68e9a242dc832dbaf37351b325d6a169be3fd59be641a46db071",
+    "checkpoint_W_2_0.pt": "0d829b75f143d275bf05115515392ea89747f2d3d373a4b15b9d6cb99706fb58",
+    "checkpoint_W_2_1.pt": "47474ea811110d4096a2a40a7d01e23d649014bfd194d57f2e193913623dc4b9",
+    "checkpoint_W_2_2.pt": "bd1bc79c6ebc740407fae540a91bb7b241ea323a5b82805d3081324ed6ef9240",
+    "checkpoint_W_2_3.pt": "33e5be252f38e0bfc4125c1855982177cd9757bafec3a33edc86b61d5488efc1",
+    "residual.pt": "0b5e7332568d11231d1b2543d602c55c734e84798583a8bf44d6490a515c674d"
+  }
+}

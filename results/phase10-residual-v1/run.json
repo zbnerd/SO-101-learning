@@ -1,0 +1,83 @@
+{
+  "id": "geekdele/so101-phase10-residual",
+  "private": true,
+  "device": "cpu",
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-payload-ridge"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "stripped_cells_sha256": "fc77f54bf3568bf54539c30bcc5ef94f57a6ecc46ec3ccffcc081e5bef7563c9",
+  "outputs": {
+    "events.csv": "1b94a4e0832dcac7c0a7779eaa2b3657d2ede346d67b1336ddfb8d24fb0d1a2e",
+    "replay.zip": "1ae0379c8fddc4c18de846bbeb621598094e782a5b72ab827e7d425c2f5dff5e",
+    "runtime.json": "5caa1bf27507706fa6579ced9b7fc497748a8736884d21c725403ef78b3a8e95",
+    "trials.csv": "cf57a1ff478715b58ebc46083768c0888d056ad936675d70c7ff98260c7de043",
+    "freeze.json": "890487e13bfac026f552562a0c1d89afd2bb3caecd30db288b3bbb64e97a7768",
+    "elapsed.json": "d03c5288a56a4ddd42b2cbe3488504f06d51480c0715b3eff506c85b721b93dc",
+    "train.csv": "64458beb8aad9c8fa4154dc0475452697c17c6eb9c9f3e4424eda467469dfe40",
+    "updates.csv": "301934da655dedfd1d4f4701d1c976ee9d56be60e784168fd322f4d8b1accd62",
+    "validation.csv": "3ec318208d87840f14090986a50873cfd7c8cd1b7f8c4384bc03a21afbee4a29",
+    "fault.csv": "1ba8f6ce0472bdb186a2435d4513fe38ec66f07217743cd9e01f77da92026815",
+    "fault_events.csv": "a2516343649f457167ca8397cb2658bd076489ae84219ebad7607bd9ebb52dc7",
+    "validation_events.csv": "fb34aae62325fb6c6411942b9e943fc254e02c852cabba9dec90cdaed17756dc"
+  },
+  "runtime": {
+    "mujoco": "3.3.7",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu",
+    "dt": 0.00166667,
+    "python": "3.13.18",
+    "workers": 3,
+    "setup": {
+      "SEEDS": [
+        161,
+        263,
+        397
+      ],
+      "BIAS": 0.00045,
+      "JAW": 0.014,
+      "BATCH": 6,
+      "EPOCHS": 5,
+      "SIGMA": 0.65,
+      "EPS": 0.2,
+      "LR": 0.007,
+      "WEIGHTS": [
+        0.0,
+        0.5
+      ],
+      "LIMIT": 30.0,
+      "EVENTS": [
+        "plan",
+        "unilateral",
+        "loss",
+        "friction",
+        "obstacle",
+        "drift",
+        "noise",
+        "timeout",
+        "empty",
+        "moved",
+        "approach",
+        "bin_missing"
+      ],
+      "START": {
+        "train": 3500000,
+        "validation": 3501000,
+        "fault": 3502000,
+        "test": 3503000
+      }
+    },
+    "checkpoint": {
+      "bc": "41f1e19c6e3f4d924a2bd7d96f7574eb04e510c1f86992298df59b30adfb55e1"
+    }
+  },
+  "version": 1,
+  "portable": {
+    "replay.zip": "ffaaf095a657ef46fa4f903a9bba603a7486a7ed8669eb44a047409916efd4b8"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mujoco": "3.3.7",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cpu",
+  "dt": 0.00166667,
+  "python": "3.13.18",
+  "workers": 3,
+  "setup": {
+    "SEEDS": [
+      161,
+      263,
+      397
+    ],
+    "BIAS": 0.00045,
+    "JAW": 0.014,
+    "BATCH": 6,
+    "EPOCHS": 5,
+    "SIGMA": 0.65,
+    "EPS": 0.2,
+    "LR": 0.007,
+    "WEIGHTS": [
+      0.0,
+      0.5
+    ],
+    "LIMIT": 30.0,
+    "EVENTS": [
+      "plan",
+      "unilateral",
+      "loss",
+      "friction",
+      "obstacle",
+      "drift",
+      "noise",
+      "timeout",
+      "empty",
+      "moved",
+      "approach",
+      "bin_missing"
+    ],
+    "START": {
+      "train": 3500000,
+      "validation": 3501000,
+      "fault": 3502000,
+      "test": 3503000
+    }
+  },
+  "checkpoint": {
+    "bc": "41f1e19c6e3f4d924a2bd7d96f7574eb04e510c1f86992298df59b30adfb55e1"
+  }
+}
