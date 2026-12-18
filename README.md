@@ -1,5 +1,15 @@
 # SO-101 Robot Learning
 
+**[9q-g 단일 큐브 위치 일반화](reports/phase09_payload.md) · [파지 물체 진단](reports/phase09_payload_pixels.md) · [잔차 BC](reports/phase09_payload_goal.md) · [산출물 색인](reports/phase09_payload_files.md)**
+
+같은 인양 상태에서 집게에 든 큐브가 장애물 두 개로 잡혔습니다. 중복을 분리하자 3172023은 28.83초에 안착과 HOME을 마쳤습니다. 독립 120개 배치의 완료는 기존 단일 시점 FSM 41건, 이전 9q-e 제어기 26건, 세 시점 분리 40건이었습니다.
+
+```bash
+.venv/bin/python research/phase09_payload_viewer.py
+```
+
+Kaggle 물리 기록을 일시정지 상태로 엽니다. 스페이스로 재생하고 같은 배치에서 이전 방식은 `2`, 같은 카메라의 필터 적용은 `3`, 다중 시점은 `4`, 하강 예측은 `5`로 비교합니다. `Z`로 인양 직후에 멈추고 `D`로 점군과 장애물 상자를 전환합니다.
+
 **[9q 실제 능동 관측과 조작](reports/phase09_sight.md) · [운반 실패 원인](reports/phase09_sight_motion.md) · [9r-b 실물 정책 입력 대조](reports/phase09_domain_probe.md) · [자료와 실행 방법](reports/phase09_sight_files.md)**
 
 로봇이 팔을 움직여 가려진 통을 확인하고 27.83초에 큐브 안착과 HOME 복귀까지 마친 배치가 있습니다. 넓은 90개에서 통 확인은 기존 58건에서 71건으로 늘었지만 완료는 13건에서 12건으로 줄어 기본 제어기를 유지했습니다. 아래 명령은 Ubuntu에서 저장한 Kaggle 물리 기록을 일시정지 상태로 엽니다. 같은 배치의 기준 FSM은 `1`, 개선 방식은 `5`, 재생은 스페이스입니다.

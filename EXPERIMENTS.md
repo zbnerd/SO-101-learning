@@ -403,3 +403,14 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 | domain v2 | 실물·합성 동결 정책 각 3개, 정합 Validation 5개 및 합성 13개 | 실물 ACT의 비폐쇄 구간 오판 10227/10468. 물체 제거 시 405/484에서 현재보다 닫힘 방향 예측 |
 
 [실행별 CSV·재생·검증](reports/phase09_sight_files.md) · [통합 보고서](reports/phase09_sight.md) · [행동 진단](reports/phase09_domain_probe.md). 신규 커널 저장 중 HTTP 429를 확인하고 중복 실행 없이 9q 실험별 버전으로 관리했다. 9r-b가 기존 9d의 이름을 재사용하여 v2로 저장됐다. 이전 v1과 소스는 보존했고 재현용 신규 이름을 분리했다.
+
+## 2026-12-19 · 9q-e 후속·9q-f·9q-g
+
+[버전·경로·실패 이력](reports/phase09_payload_files.md) · [측정 폴더](results/phase09-payload-v1/) · [총괄](reports/phase09_payload.md)
+
+- `payload-id` v1은 프로젝트의 MuJoCo 준비 전 모듈을 가져오다가 실패했다. 분할 함수를 호출하는 시점으로 import를 옮겨 `payload-pixels` v1에서 12개 인양 상태와 시점 36개를 검사했다. −170 mm에서 상자 13개, 594픽셀 모두 파지 큐브였다.
+- `payload-link` v1은 과거 거부 4장면의 36개 대안을, `payload-guard`와 `payload-safety` v1은 6·9개 원상태에서 정상 및 12개 변형을 검사했다. 독립 대조에서 세 시점 잔여 점유 방식은 정상 9/9, 위험 통과 0/108, 보이는 외부 점 삭제 0/7,877이었다. 위험 대조는 실행 명령을 보내지 않았다.
+- `payload-expert` v1에서 144회 중 28·5·9개 시연을 채택했다. `payload-ridge` v1의 80개 설정에서 기존 17개와 신규 28개를 합친 잔차 선형 모델을 Validation으로 선택했다. 별도 예측 18구간 평균 명령 RMSE 0.00990°다.
+- `payload-preview`는 신규 노트북 HTTP 429 제한으로 버전이 생기지 않았다. 추가 생성 요청을 멈추고 사용자 승인에 따라 이 연구의 `payload-pixels` v1만 보존한 채 v2에 통합 실행을 저장했다. 비공개 CPU 전용이며 GPU 잔여 시간은 CLI로 확인되지 않았다. GPU 요청과 새로운 GPU 학습은 없었다.
+- `payload-pixels` v2는 개발 18×8과 링크 4×3, 독립 120×7, 회귀 10×7을 실행했다. [소스와 자격 동결](results/phase09-payload-v1/runs.json) · [시드별 득실](results/phase09-payload-v1/pairs.csv). A~G의 독립 완료는 순서대로 41, 26, 22, 40, 38, 32, 37건이다. 원래 분포명 대신 합산용 그룹으로 짝을 조회하던 보고서 집계 오류를 시드·정책 키로 고쳤다. 실험을 다시 실행하지 않았다.
+- Ubuntu MuJoCo 3.3.7에서 저장 궤적 910개의 끝 자세를 확인했다. 전체 자동 테스트 259개가 통과했다. 3172023에서 B와 C의 운반 결정 전 저장 궤적 일치도 검사했다.

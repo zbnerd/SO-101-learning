@@ -1,0 +1,72 @@
+{
+  "lost": {
+    "plan_budget": 11,
+    "lower_link": 4,
+    "target_scene": 1
+  },
+  "views": {
+    "minus": {
+      "k": 18,
+      "n": 22,
+      "rate": 0.8181818181818182,
+      "lo95": 0.6148339256287346,
+      "hi95": 0.9269311541657795
+    },
+    "plus": {
+      "k": 5,
+      "n": 7,
+      "rate": 0.7142857142857143,
+      "lo95": 0.3589344518326193,
+      "hi95": 0.9177810759959432
+    },
+    "top": {
+      "k": 7,
+      "n": 32,
+      "rate": 0.21875,
+      "lo95": 0.11023836252604186,
+      "hi95": 0.3875499364924353
+    }
+  },
+  "pixels": 594,
+  "components": 13,
+  "safety": [
+    {
+      "sample": "safety",
+      "gate": "E",
+      "case": "clean",
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "lo95": 0.7008549515804559,
+      "hi95": 1.0,
+      "robot": 74876,
+      "robot_matched": 42894,
+      "payload": 524,
+      "filtered": 457,
+      "external": 0,
+      "deleted": 0,
+      "raw": 11,
+      "residual": 0,
+      "median_ms": 78.39438400003473
+    },
+    {
+      "sample": "safety",
+      "gate": "E",
+      "case": "negative",
+      "k": 0,
+      "n": 108,
+      "rate": 0.0,
+      "lo95": 0.0,
+      "hi95": 0.03434735974655703,
+      "robot": 898512,
+      "robot_matched": 500840,
+      "payload": 6288,
+      "filtered": 4995,
+      "external": 7877,
+      "deleted": 0,
+      "raw": 282,
+      "residual": 165,
+      "median_ms": 75.26020950001566
+    }
+  ]
+}
