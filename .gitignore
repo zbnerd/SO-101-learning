@@ -378,3 +378,11 @@ MUJOCO_LOG.TXT
 /results/phase09-goal-contact-v1/*
 !/results/phase09-goal-contact-v1/*.csv
 !/results/phase09-goal-contact-v1/*.json
+
+# 9p viewer audit and compact playback tracks only
+!/results/phase09-goal-viewer-v1/
+/results/phase09-goal-viewer-v1/*
+!/results/phase09-goal-viewer-v1/view_check.csv
+!/results/phase09-goal-viewer-v1/*.json
+!/figures/phase09/goal/replay/
+!/figures/phase09/goal/replay/*.npz

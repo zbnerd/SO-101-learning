@@ -369,3 +369,7 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 ## 2026-12-18 · Phase 9p 후속 · phase09-goal-contact-v1
 
 [보고서](reports/phase09_goal_contact.md) · [비공개 Kaggle 실행 및 파일](reports/phase09_goal_contact_files.md). goal-height v1은 기존 12쌍의 시작 지문과 종료 판정을 재현했다. goal-split v1의 하강 또는 폐쇄 한 구간만 위임한 시험은 각각 완료 12/12다. goal-inputs v1의 잘못된 실행 분기를 명령 검사로 차단하고 v2에서 수정했다. goal-history v1은 관절 변위만 Train 평균으로 고정해 12/12 엄격 통과했다. goal-size v1은 5개 크기 × 6개 기존 배치 × 2개 방식의 물리 시험과 영상만 바꾼 60건을 구분했다. 학습과 신규 독립 평가 없이 진행한 사후 대조다.
+
+## 2026-12-18 · 9p 제어 분담 재생
+
+[비공개 Kaggle CPU](https://www.kaggle.com/code/geekdele/so101-phase09-goal-viewer/versions/1)에서 7개 제어 방식에 두 배치씩 저장했다. 2963000의 FSM과 BC·ACT 집게 제어는 840구간 후 각각 안착·HOME을 완료했다. 2964001의 Goal BC는 576구간 후 지지 실패, 과거 변위 평균을 쓰면 865구간 후 완료했다. [재생 전용 결과표](results/phase09-goal-viewer-v1/view_check.csv)의 14건은 기존 배치다.

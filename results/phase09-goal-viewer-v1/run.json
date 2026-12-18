@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-phase09-goal-viewer",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "kernel_sources": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-goal-residual"
+  ],
+  "base": "051fc6dfffe803b3ad83b73cc6da5e5ac8a2bf7d",
+  "version": 1,
+  "status": "COMPLETE",
+  "root": "/kaggle/working/",
+  "entry": "subprocess.run([sys.executable,'-u','phase09_goal_replay.py'],cwd=work,check=True)",
+  "code_sha256": "1de430e5b8ef3a0f8cf6177880a603a0c43863a237963fefc8ce4495f95d3aac",
+  "csv_sha256": "e3e0da4d0940325393eb9c778193dc5bcadf2407a61b46494d51a9326187fbb3",
+  "script_sha256": "dbda991fa9c9a956d6d0924fc72117f957a643422ff6f0b2e39c9884c36bab09",
+  "cells": 99,
+  "modules": 92
+}

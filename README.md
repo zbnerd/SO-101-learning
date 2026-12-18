@@ -1,5 +1,7 @@
 # SO-101 Robot Learning
 
+**[9p 전용 MuJoCo Viewer](reports/phase09_goal_viewer.md)** · Ubuntu에서 `./.venv/bin/python research/phase09_goal_viewer.py`를 실행하면 FSM + ACT 100의 2963000 성공 기록으로 시작합니다. 1~7은 방식, S는 시드, G는 파지, P는 배치, X는 마지막으로 이동합니다. 5·6으로 2964001의 바닥 지지 실패와 이력 보정 후 완료를 비교하세요. Kaggle 실행 기록을 재생하며 실시간 추론은 하지 않습니다.
+
 [Phase 9p · 목표 조건부 하이브리드 제어](reports/phase09_goal.md) · [9n 실패 원인과 축별 인계](reports/phase09_act_probe.md) · [그림·CSV·Kaggle 영상](reports/phase09_act_probe_files.md)
 
 새 단일 큐브 12배치에서 ACT 100이 집게 폐쇄축만 맡으면 12건, BC 100은 7건을 안착하고 HOME으로 복귀했습니다. 다른 12배치에서 새 목표 조건부 BC가 하강과 폐쇄를 맡으면 고전 인양·운반까지 12건, 안착·HOME까지 7건입니다. 고전 FSM은 두 시험에서 각각 12건을 마쳤습니다. 이 결과는 제어를 분담한 범위에 한정합니다.
@@ -10,7 +12,7 @@
 
 9n 후속의 새 30개 배치에서 고전 제어는 29건을 안착하고 HOME으로 복귀했습니다. 시연 50개와 100개로 학습한 BC·ACT·Diffusion은 각 조건에서 양쪽 패드 접촉이 0/30이었습니다. 9o에서는 위치, 주변 물체, 형상, 연속 작업을 단계별로 검증합니다. 미사용 100개 배치의 최종 시험과 Phase 10은 보류 중입니다.
 
-Ubuntu에서 `./.venv/bin/python research/phase09_scale_viewer.py --speed 4`로 [저장된 단일 큐브 기록](reports/phase09_scale.md#ubuntu-viewer)을 봅니다. 1~4로 FSM·BC·ACT·Diffusion을 전환하고 T·W·F로 시점을 바꿉니다. 기존 9c의 시드 선택 재생기는 `./.venv/bin/python research/phase09_player.py`입니다.
+**9n 회귀 비교용**으로 Ubuntu에서 `./.venv/bin/python research/phase09_scale_viewer.py --speed 4`로 [저장된 단일 큐브 기록](reports/phase09_scale.md#ubuntu-viewer)을 봅니다. 1~4로 FSM·BC·ACT·Diffusion을 전환하고 T·W·F로 시점을 바꿉니다. 기존 9c의 시드 선택 재생기는 `./.venv/bin/python research/phase09_player.py`입니다.
 
 [Phase 9n 첫 비교](reports/phase09_compare.md) · [작업 결과와 중단 원인](figures/phase09/compare/comparison.png) · [후퇴 명령과 지연](figures/phase09/compare/withdraw.png) · [실험별 파일과 Kaggle 버전](reports/phase09_compare_files.md)
 
