@@ -1,0 +1,39 @@
+{
+  "id": "geekdele/so101-phase10-observation",
+  "version": 3,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-payload-ridge",
+    "geekdele/so101-phase09-adapt-pilot"
+  ],
+  "private": true,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "cells": 131,
+  "device": "CPU",
+  "source": "94bcb039c13970ff408f4024ebaaed49dd2f1851a3a75d4b3b680840e552c386",
+  "outputs": {
+    "dev_events.csv": "5c061127e42f82986b92f13376047d9840fdad1a01164d8bb791b9bf2212f273",
+    "dev_plans.csv": "2fdebf055fd3165d48a442637aef8b35f4b5132dc5595a1d7fdb24b37d77a366",
+    "dev_readings.csv": "9f2f447d03c257affa164e9114ac5ce35c0cbf8a24dee26b6846aa6530c9cf1f",
+    "dev_trials.csv": "fadaf552bfd550ec3bb3ebbdb80f28fbdc35edf294e739ee4b7f5ef761a86af3",
+    "events.csv": "95337510ad6b268f182227cb7b3f06cc8d989d187256b1e87fe8f2fd7ba05a0e",
+    "plans.csv": "e996af1c1d1ad69fb280003c1d283d5c1556bf17d6324cf233a4d65eab4855c2",
+    "readings.csv": "b318241dfc1f44ea23c27e4b1de738e783fe26f195fe668608a28234096b8fd3",
+    "routing_probes.csv": "c93f1daa28feb79ea9628d1763fe69a1b9a99c0c4c224a0fbd55d0096686b5e6",
+    "routing_trials.csv": "a4e6d18101a0bc1e8097040e114673fad3c0d260bb6da320a3650038c7588ddb",
+    "trials.csv": "f2dbf4aad5573bf1b932a7aae3d30dfa33930af1137c4260ec8b3c744e368bab",
+    "freeze.json": "231171165c7d76c3b58693bd2c3fe6df87f2ac605934cdbce5f8b9f675bed948",
+    "replay.zip": "eab697473c8e8c70e4610b030518190ad4df955bc24f269426f3e7957435c841"
+  },
+  "archives": {
+    "decisions0.zip": "ad869fe3ceb056e761f84598b6a1fe74410eb6ae018f3a21db49eba215bc3740",
+    "decisions1.zip": "525ceee437d3d61fd942b204fb09a61750b47f33bff65efa7200b2adc004faf1",
+    "decisions2.zip": "cad570c663e14eb32c6c58da964a7d99fc50cffded26085ebf44cb8f871357a9",
+    "decisions3.zip": "4b839236eefda9f05afc175c42fb6f2d70ab49590b324f9452eb873ca1c3d136",
+    "decisions4.zip": "c2362192ae0fe0f125e977f49f4c954b1c0222c664be8cb2c1c058a541b71540"
+  }
+}

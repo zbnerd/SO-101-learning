@@ -87,7 +87,7 @@ def incidents(rows):
 
 
 def validate(rows,freeze):
-    expected = {(g,int(s),k) for g,s in freeze["assignments"] for k in freeze["eligible"] if k!="T" or int(s)>=3411000}
+    expected = {(g,int(s),k) for g,s in freeze["assignments"] for k in freeze["eligible"] if k not in "TJLR" or int(s)>=3411000}
     assert {key(r) for r in rows}==expected and len(rows)==len(expected)
     assert freeze["seconds"]==30
     for r in rows:
@@ -95,6 +95,9 @@ def validate(rows,freeze):
         assert abs(float(r["reward"])-trace(r)[-1]["total"])<1e-6
         assert 0<=int(r["steps"])<=18000 and not 3101000<=int(r["seed"])<=3101099
     for k in freeze["eligible"]:
+        if freeze["job"]=="attribution":
+            assert {int(r["seed"]) for r in rows if r["policy"]==k}==set(read_audit()["failed"])
+            continue
         sample = [r for r in rows if r["policy"]==k and int(r["seed"])>=3411000]
         assert Counter((r["group"],r["shape"]) for r in sample)=={
             (g,h):15 for g in ("narrow","cube","bin","both") for h in ("round_bin","square_bin")}
@@ -124,7 +127,7 @@ def integrate(root,name,version=1):
         assert src.testzip() is None
         blocks = [[]]
         size = 0
-        for r in rows:
+        for r in rows+dev:
             entry = r["track"]+".npz"
             data = src.read(entry)
             with np.load(BytesIO(data),allow_pickle=False) as z:
@@ -145,22 +148,31 @@ def integrate(root,name,version=1):
             meta["archives"][archive.name] = digest(archive.read_bytes())
     if rows:
         save(OUT/(name+"_trials.csv"),rows)
+    save(OUT/(name+"_development.csv"),dev)
     (OUT/(name+"_run.json")).write_text(json.dumps(meta,indent=2)+"\n")
 
 
-def load():
+def load(include_development=False):
     tracks = {}
     for path in sorted(OUT.glob("*_run.json")):
         meta = json.loads(path.read_text())
         job = path.name.split("_")[0]
         freeze = json.loads((OUT/(job+"_freeze.json")).read_text())
-        if not freeze["eligible"]:
-            continue
-        rows = read(OUT/(job+"_trials.csv"))
+        rows = read(OUT/(job+"_trials.csv")) if freeze["eligible"] else []
         validate(rows,freeze)
         obs = defaultdict(list)
-        for r in read(OUT/(job+"_readings.csv")):
-            obs[r["track"]].append(r)
+        sources = ["readings"] if rows else []
+        if include_development:
+            dev = read(OUT/(job+"_development.csv"))
+            assert len(dev)==len(freeze["checks"])*8
+            for r in dev:
+                r["withheld"] = int(r["policy"] not in freeze["eligible"])
+            rows.extend(dev)
+            sources.append("dev_readings")
+        for source in sources:
+            for r in read(OUT/(job+"_"+source+".csv")):
+                obs[r["track"]].append(r)
+        count = len(tracks)
         for f,sha in meta["archives"].items():
             assert digest((FIG/f).read_bytes())==sha
             with ZipFile(FIG/f) as archive:
@@ -174,6 +186,7 @@ def load():
                     verify(r,d)
                     assert key(r) not in tracks
                     tracks[key(r)] = dict(**d,meta=r,readings=obs[r["track"]])
+        assert len(tracks)-count==len(rows)
     return tracks
 
 
