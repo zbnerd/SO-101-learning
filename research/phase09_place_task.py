@@ -15,9 +15,10 @@ def detached(f,jaw,loads):
     return max(f)<arm.TOUCH and jaw>=motion.OPEN-.01 and supported(loads)
 
 
-def execute(t,r,p,res,rec,judge):
+def execute(t,r,p,res,rec,judge,study=None):
     seed=rec["seed"]
-    pl,u,status=transfer_plan(t,p,res,seed,rec["method"],rec)
+    planner=getattr(study,"planner",None)
+    pl,u,status=transfer_plan(t,p,res,seed,rec["method"],rec,**({"planner":planner} if planner else {}))
     if u is None:
         return "plan_"+status
     sensors=Sensors(t)
@@ -113,6 +114,10 @@ def execute(t,r,p,res,rec,judge):
     if stop or not detached(f,t.d.qpos[t.qa[5]],loads):
         return stop or "uncertain_release"
     rec["opened"]=1
+    if study is not None:
+        back,why=study.exit(t,r,pl,b,back,rec)
+        if back is None:
+            return "withdraw_"+why
     why,_=motion.check(pl,b,fb.Robot.read(t),back,"withdraw")
     if why!="clear":
         return "exit_recheck_"+why
@@ -137,13 +142,13 @@ def execute(t,r,p,res,rec,judge):
     return "confirmed" if rec["vision"] else "uncertain_view"
 
 
-def trial(t,r,p,model,seed,method="B",release="B",floor_mode="depth"):
+def trial(t,r,p,model,seed,method="B",release="B",floor_mode="depth",recorder=Tape,study=None):
     tic=perf_counter()
     shape=("round_bin","square_bin")[seed%2]
     api=t.mj
-    tape=t.mj=Tape(t)
+    tape=t.mj=recorder(t)
     try:
-        row,result=bins.session(t,r,p,model,seed,shape,"E")
+        row,result=bins.session(t,r,p,model,seed,shape,"E",getattr(study,"review",None))
         tape.prefix(row)
         rec=dict(**row,method=method,release=release,floor_mode=floor_mode,
                  prefix_s=perf_counter()-tic,plan_planned=0,transfer=0,fresh=0,lower=0,opened=0,
@@ -152,7 +157,7 @@ def trial(t,r,p,model,seed,method="B",release="B",floor_mode="depth"):
         rec["end"]=row.get("abort") or row.get("post_reason") or row["status"]
         if result:
             judge=Judge(t,shape)
-            rec["end"]=execute(t,r,p,result,rec,judge)
+            rec["end"]=execute(t,r,p,result,rec,judge,study)
             judge.score(t,rec)
         rec.update(pad_recontact=int(rec["end"]=="sticky"),
                    transport_drop=int(rec.get("drop",0) and result is not None))

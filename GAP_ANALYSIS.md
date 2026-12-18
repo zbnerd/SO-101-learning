@@ -161,3 +161,16 @@
 [물리 기록](results/phase09-place-v1/test.csv)과 [구현](research/phase09_place_task.py)에서 1~17의 기존 적용 한계를 유지한다. 18은 최초 목적지 30/30, 인양 후 26/26, 상단 도착 후 24/24로 한정해 통합 검증했다. 19는 목표 IK 2건이 보류됐다. 승인한 24건은 전부 실제 운반했고 20의 지지 확인까지 통합 검증했다. 21의 개방 직후에는 분리됐지만 [5건에서 후퇴 재접촉](results/phase09-place-v1/stop_contacts.csv)이 생겼다. 22는 후퇴한 19건 모두 2초 안정, [공중 영상의 오판](results/phase09-place-v1/decisions.csv)이 남아 부분 검증이다. 23은 이 경로에서 미구현이다.
 
 다음 독립 검증은 개구 직후의 패드 간극과 피치 변화, 큐브 모서리까지의 전 구간 거리를 측정해야 한다. 재접촉과 영상 오탐을 해결하기 전 반복 작업을 연결하지 않는다. [보고서](reports/phase09_place.md)
+
+## 9l 후속 · 69f7ad9 이후의 판정
+
+[검증 기록](reports/phase09_place_stability.md)과 [물체별 표](CAPABILITY_MATRIX.md)가 위 9l 첫 실험 이후의 추가 근거다.
+
+|단계|상태|실측 근거와 한계|
+|---|---|---|
+|3·4|부분 검증|[재관측](research/phase09_withdraw_policy.py)으로 신규 초기 보류 6건 복구. 실제 가림 일반화와 추가 카메라 교정은 남음|
+|9·10|부분 검증|목표를 고정하고 초기값을 바꿔 신규 IK 7건 복구. [검사](results/phase09-place-stability-v1/gates.csv)가 위험 5건을 차단했지만 무경보 경로 19/43 거부|
+|14·15·17|부분 검증|엄격 실패는 폐쇄 밀림 3건. [저마찰 경보](results/phase09-place-stability-v1/slip.csv) 지연 중앙값 136.7ms. 전단 비율만으로 미끄러짐 확정 불가|
+|18~21|통합 검증 완료|고정 단일 규격·무장애 빈 통에서 [통합 D](results/phase09-place-stability-v1/test.csv) 운반·지지·개방·후퇴 30/30, 후퇴 경보 0건|
+|22|부분 검증|[판정](research/phase09_withdraw_fusion.py) 음성 오판 0/80. 잡음·가림 등의 양성 보류 32/48. 실시간 센서 불일치 검증 필요|
+|23|미구현|9m 연구에 조건부 진입 가능. 자동 반복 운용은 미승인|

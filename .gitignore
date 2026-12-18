@@ -330,3 +330,10 @@ MUJOCO_LOG.TXT
 !/results/phase09-place-v1/*.csv
 !/results/phase09-place-v1/*.json
 /results/phase09-place-v1/*_trace.csv
+
+# 9l stabilization. Only reduced measures and reproducibility metadata.
+!/results/phase09-place-stability-v1/
+/results/phase09-place-stability-v1/*
+!/results/phase09-place-stability-v1/*.csv
+!/results/phase09-place-stability-v1/*.json
+/results/phase09-place-stability-v1/*_trace.csv

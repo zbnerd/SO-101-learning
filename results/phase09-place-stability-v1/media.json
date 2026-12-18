@@ -1,0 +1,29 @@
+{
+  "demo": {
+    "seed": 2611001,
+    "frames": 765,
+    "seconds": 25.50005099999482,
+    "sha256": "c047c2585e162bc4cf9492ad87727b997cf7fd768cb150b5cb9642a8e5e00725",
+    "shape": "square_bin",
+    "actual_dt": 0.0333334
+  },
+  "continuous": {
+    "frames": 398,
+    "fps": 15.0,
+    "source_frames": [
+      398
+    ],
+    "max_mae_40x24": 2.1239583333333334,
+    "sha256": "10e0b9db5d8aa004b506fcbb0565684794e1f21ee8f474c9939a0bf8a0280f4a"
+  },
+  "comparison": {
+    "frames": 132,
+    "fps": 15.0,
+    "source_frames": [
+      106,
+      132
+    ],
+    "max_mae_40x24": 2.3225694444444445,
+    "sha256": "5e64bf7b35bd578361219a77ec529e5bece8bec531c5f038854e0e1c58bd471b"
+  }
+}

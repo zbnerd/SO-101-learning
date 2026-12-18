@@ -103,3 +103,14 @@
 |다른 물체, 점유·동적 목적지|기존 범위|미구현|미구현|미구현|미구현|미구현|
 
 [연속 실행](research/phase09_place_task.py) · [결과](results/phase09-place-v1/test.csv) · [접촉](results/phase09-place-v1/stop_contacts.csv) · [후속 센서 대조](results/phase09-place-v1/surface.csv). 두 통 모두 9m 진입은 보류한다.
+
+## 9l 후속 · 독립 30배치
+
+[동일 배치 비교](results/phase09-place-stability-v1/paired.csv) · [기능별 분모](results/phase09-place-stability-v1/conditional.csv) · [상세 근거](reports/phase09_place_stability.md)
+
+|대상|18 목적지|19 운반|20 지지|21 개방·후퇴|22 안착 / 엄격|23 반복|
+|---|---:|---:|---:|---:|---:|---|
+|정적 큐브·빈 원형 통|15/15|15/15|15/15|15/15|15/15 · 13/15|미구현|
+|정적 큐브·빈 사각 통|15/15|15/15|15/15|15/15|15/15 · 14/15|미구현|
+
+18~21은 위 고정 규격과 모의 센서, 정지 계산 조건에서 통합 검증 완료다. 22는 [별도 대조](results/phase09-place-stability-v1/heldout_confusion.csv)의 거짓 성공 0/80, 정상 확인 16/48로 부분 검증이다. 14에서 밀림 초과 3건, 15의 미끄러짐 감지는 별도 보완이 필요하다. 다른 물체·가림·장애물 범위의 상태는 유지한다. 9m 연구 진입은 이 두 조건에 한해 조건부 가능하고 자동 반복은 보류한다.

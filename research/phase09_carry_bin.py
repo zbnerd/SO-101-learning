@@ -146,10 +146,12 @@ def score(layout,b,reason):
     return row
 
 
-def initial(t,r,model,p,seed,first):
+def initial(t,r,model,p,seed,first,review=None):
     if first is None or first.status!="clear":
         return None,"destination"
     obs,items,status = cam.servo.initial(t,r,model,seed,"block")
+    if review is not None and obs is None and status=="scene":
+        obs,items,status=review(t,r,model,seed,first,items)
     if obs is None:
         return None,status
     if len(items)!=2 or not any(o.class_name==first.name for o in items):
@@ -172,13 +174,13 @@ def initial(t,r,model,p,seed,first):
     return (obs,src,c,len(u)),"ready"
 
 
-def session(t,r,p,model,seed,shape,mode):
+def session(t,r,p,model,seed,shape,mode,review=None):
     setup=layout(seed,shape)
     t.configure(seed,False)
     t.place(setup)
     packet,(first,status)=observe(t,r,seed,0)
     row=dict(seed=seed,shape=shape,**score(setup,first,status))
-    pre,why=initial(t,r,model,p,seed,first)
+    pre,why=initial(t,r,model,p,seed,first,review)
     before,target=close(t,r,p,seed,pre,why)
     row.update(before,permit=0,lift=0,hold=0,post=0)
     if target is None:

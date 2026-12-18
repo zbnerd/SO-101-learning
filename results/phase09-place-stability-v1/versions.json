@@ -1,0 +1,273 @@
+{
+  "base": "69f7ad9b33d8bd720a53389017451fdbf37916a2",
+  "parent_notebook": "geekdele/so101-phase09-cube-path/8",
+  "analysis": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source_sha256": "64ce5f73f8c9ded03b697660503f8a7252890116346e378fa4ee51a4b65dfbad",
+      "cell_count": 58,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['regression']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_bin.py",
+        "phase09_place.py",
+        "phase09_place_task.py",
+        "phase09_withdraw.py",
+        "phase09_withdraw_audit.py"
+      ],
+      "outputs": {
+        "baseline_trace.csv": "0c64a16ca2f060d553351ab839d1b5fea8ddfd51ee7afc15f954341c89238c10",
+        "regression.csv": "9d884cb25a726c964d40a87df2c34775ae2ec7f0df70246397b2c071d83d5931",
+        "scene.csv": "870000607f0e92c494e71837bc16817bad5571785ddc78806997f1a0bd6a3b75"
+      }
+    },
+    {
+      "version": 2,
+      "source_sha256": "cdda2e4b4932d3499d41ed331c23a3fe9e0db921c2604a413f973da49ce9dcf6",
+      "cell_count": 60,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['exits']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_bin.py",
+        "phase09_place.py",
+        "phase09_place_task.py",
+        "phase09_withdraw.py",
+        "phase09_withdraw_audit.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {
+        "exit_trace.csv": "c07bc52881475b9f71813e917890a2467aba085581514d11da7e5942caa78ddb",
+        "methods.csv": "1704ce384cf4ed255685b3eb3b45ea92b8fe8b1da4cf0c223f9cc2baf9beac73",
+        "prefix.csv": "d6ed2cd52818241abcbbe7bc8d75988e431bcd624da5847c8afbaf7fc0bd46ee"
+      }
+    },
+    {
+      "version": 3,
+      "source_sha256": "e5e54147d60796763c6a7a92fd79cfc42adf6625e8ed3266f3995b7a09e1401a",
+      "cell_count": 62,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['sensors', 'diagnose']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/3",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_bin.py",
+        "phase09_place.py",
+        "phase09_place_task.py",
+        "phase09_withdraw.py",
+        "phase09_withdraw_audit.py",
+        "phase09_withdraw_fusion.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {
+        "poses.csv": "803b63d86e6d36eacd0f3eba33dcee368c574acc051b1fe1b3f49a952009334e",
+        "sensors.csv": "4c8b7dc87777c1123aa50a6b2375ee15472f3307b9f9c84b95e3559a911283ec",
+        "shear.csv": "375213fdb8ee8e1557d45790917a11a8c51b7e36d88523900bc8881a430301ee",
+        "slip.csv": "ac3553bb0d378bb1f645f35b32dcc1005d74202fa8c3571483042bac4ae56768",
+        "views.csv": "698853d12076af47385f6773d74c0203a2e360fc1ecc23dc0032981d214dbf08"
+      }
+    },
+    {
+      "version": 4,
+      "source_sha256": "475dee095c2e74dc9cfef2badca41cba23e4394b67a9afcb3a8a737bdfd902fe",
+      "cell_count": 64,
+      "source_verified": true,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['validate']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/4",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_bin.py",
+        "phase09_place.py",
+        "phase09_place_task.py",
+        "phase09_withdraw.py",
+        "phase09_withdraw_audit.py",
+        "phase09_withdraw_fusion.py",
+        "phase09_withdraw_media.py",
+        "phase09_withdraw_policy.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 5,
+      "source_sha256": "2b9ffb2390cb0d2cb867fffdd948ea5fed1f416518ed7cb18b4d06ada8aeb489",
+      "cell_count": 64,
+      "source_verified": true,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['validate']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/5",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_bin.py",
+        "phase09_withdraw.py",
+        "phase09_withdraw_fusion.py",
+        "phase09_withdraw_media.py",
+        "phase09_withdraw_policy.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 6,
+      "source_sha256": "b535d92b1aa536b8ac2246ec870df7f49d639c9a7e86a4ca677e2681442681b5",
+      "cell_count": 65,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['validate']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/6",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_withdraw.py",
+        "phase09_withdraw_fusion.py",
+        "phase09_withdraw_policy.py"
+      ],
+      "outputs": {
+        "guard_trace.csv": "142c92442beca039dfaff0a4714fe5e9074d8f0ec472320f5e223a8cfdd7180f",
+        "validation.csv": "a459af3040ad561b0e213befc9eca0b9d57d98c3c9522a5ea04f3c45689441ea"
+      }
+    },
+    {
+      "version": 7,
+      "source_sha256": "721cf84033b57ae874d0b5ae15777dab3faa64e8be9ca5df78f43b8ede6e7522",
+      "cell_count": 65,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['test']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-withdraw/versions/7",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-withdraw",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_withdraw.py"
+      ],
+      "outputs": {
+        "paired_trace.csv": "3b9d993a30a941af70e5ec090a197b590f4af5d09684adad3a21669fe22ab013",
+        "test.csv": "4a98b358e0461dfdd36ff55752f2cbae60ec6e5ef5bb93f82faeb93c4d18f53f"
+      }
+    },
+    {
+      "version": 1,
+      "source_sha256": "7073bf47c87af10dbd2d35c7f0911dba14b631367f2b3d7efd8bead5325396a1",
+      "cell_count": 65,
+      "source_verified": true,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_withdraw.py',*['audit']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-withdraw-audit/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-withdraw-audit",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [],
+      "outputs": {
+        "challenge.csv": "c31f64a14afaf0c3f3a1148a031a986389b144ec6a063aa4293aa3735ae5f034",
+        "demo_labels.csv": "a43744cd2fd8255d0c78cda76ebbf622d3f22f5cb9f7705c2c10c0ae8522568f",
+        "media.json": "dfbd5a7b0a61b457b0779729c5bb9848205e294098a95b5614386b8b098e0432",
+        "replay.csv": "edf898248293fd0a5d505a3b6348056ed756003e784b8832957a1a8643ea4081",
+        "replay_trace.csv": "b799bc7e40604ed73319efb6e3d6057a8536388001e144ebd3e5526a49009d73",
+        "retention.csv": "3a4465d6c747f4490b4b14c6822470218b24f0c4445718287b58903d1897ebdb"
+      }
+    }
+  ]
+}

@@ -12,13 +12,13 @@ import phase09_carry_bin as bins
 import phase09_place_scan as scan
 
 
-def transfer_plan(t,p,result,seed,method,rec):
+def transfer_plan(t,p,result,seed,method,rec,planner=Planner):
     first,b,packet,target,closed=result
     state=fb.Robot.read(t)
     rec.update(speed0=max(abs(state.velocity)),hidden=hidden_rays(packet,b))
     if rec["hidden"]!=0 or rec["speed0"]>.02:
         return None,None,"obscured_or_moving"
-    pl=Planner(p,state,closed,target,b,boxes(packet,b))
+    pl=planner(p,state,closed,target,b,boxes(packet,b))
     path,u,points=pl.generate(method,seed)
     rec.update({"plan_"+key:value for key,value in path.items()})
     if not path["planned"]:

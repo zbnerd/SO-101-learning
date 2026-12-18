@@ -1,0 +1,13 @@
+policy,scope,rule,tp,fp,tn,fn,precision,recall,f1
+A,overall,vision,13,0,17,0,1,1,1
+A,overall,stable,13,0,17,0,1,1,1
+A,overall,vetted,13,0,17,0,1,1,1
+A,after_exit,vision,13,0,0,0,1,1,1
+A,after_exit,stable,13,0,0,0,1,1,1
+A,after_exit,vetted,13,0,0,0,1,1,1
+D,overall,vision,30,0,0,0,1,1,1
+D,overall,stable,30,0,0,0,1,1,1
+D,overall,vetted,30,0,0,0,1,1,1
+D,after_exit,vision,30,0,0,0,1,1,1
+D,after_exit,stable,30,0,0,0,1,1,1
+D,after_exit,vetted,30,0,0,0,1,1,1
