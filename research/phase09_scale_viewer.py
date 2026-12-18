@@ -78,6 +78,17 @@ def scene(mj, assets):
         return mj.MjModel.from_xml_path(str(xml))
 
 
+def replay_bindings(mj, view):
+    """MuJoCo also applies its native shortcuts when it calls key_callback."""
+    bindings = {str(i): (view.opt.geomgroup, i) for i in range(1, 5)}
+    for flags, names in ((view.opt.flags, mj.mjVISSTRING),
+                         (view.user_scn.flags, mj.mjRNDSTRING)):
+        for i, (_, _, key) in enumerate(names):
+            if key and key in "TWFRMX":
+                bindings[key] = (flags, i)
+    return {key: (flags, i, flags[i]) for key, (flags, i) in bindings.items()}
+
+
 def main():
     import mujoco as mj
     import mujoco.viewer
@@ -107,13 +118,15 @@ def main():
     elapsed = 0.
     visited, saved, ends, gaps = {}, set(), {}, {}
     # The check uses the same key handler, without sending keystrokes to the desktop.
-    script = iter("1 T WFRMX2TMX3WMX4FMX") if args.check else None
+    script = iter("1 T WFRMX X2R2TMX3WMX4FMX") if args.check else None
     # MuJoCo 3.3.7 on Ubuntu launches a daemon render loop. Handle.close()
     # requests exit but the loop must finish before Python destroys GLFW.
     existing = set(threading.enumerate())
     with mj.viewer.launch_passive(m, d, key_callback=keys.put,
                                   show_left_ui=False, show_right_ui=False) as view:
         rendering = [t for t in threading.enumerate() if t not in existing and t.daemon]
+        with view.lock():
+            bindings = replay_bindings(mj, view)
         previous = time.monotonic()
         while view.is_running():
             now = time.monotonic()
@@ -126,6 +139,13 @@ def main():
                 elapsed += (now-previous)*args.speed
             previous = now
             with view.lock():
+                if script and event in "1234":
+                    # Queue injection alone bypasses MuJoCo's numeric hotkeys.
+                    view.opt.geomgroup[int(event)] ^= 1
+                # The render thread can apply the toggle before or after the
+                # callback. Keep only the options bound to replay keys fixed.
+                for flags, index, initial in bindings.values():
+                    flags[index] = initial
                 while not keys.empty():
                     key = keys.get()
                     if 49 <= key <= 52 or key == ord("R"):
@@ -133,7 +153,10 @@ def main():
                             selected = key-49
                         elapsed, paused = 0., False
                     elif key == 32:
-                        paused = not paused
+                        if paused and elapsed >= times(records[selected])[-1]:
+                            elapsed, paused = 0., False
+                        else:
+                            paused = not paused
                     elif key in (ord("T"), ord("W")):
                         name = "top" if key == ord("T") else "wrist_cam"
                         view.cam.fixedcamid = m.camera(name).id
@@ -182,8 +205,12 @@ def main():
                 f"9n  |  {r['seed']}   {r['label']}   {args.speed:g}x   {d.time:.2f} s"
                 f"\n{r['phase'][i]}   {'PAUSE' if paused else 'REPLAY'}{info}"
                 "\n1 FSM   2 BC   3 ACT   4 Diffusion"
-                "\nT top   W wrist   F free   Space pause   R restart   M middle   X end", ""))
+                "\nT top   W wrist   F free   Space play/pause   R restart   M middle   X end", ""))
             view.sync()
+            if script:
+                with view.lock():
+                    assert view.opt.geomgroup[2], "Robot visual meshes are hidden"
+                    assert all(flags[index] == initial for flags, index, initial in bindings.values())
             time.sleep(.08 if script else .008)
     for thread in rendering:
         thread.join(timeout=5)
@@ -195,6 +222,8 @@ def main():
             assert section[0][0]==0 and section[-1][0]==len(r["pose"])-1
             assert section[-1][2:] == [True,r["stop"]]
         assert visited["classic"][1][2] and not visited["classic"][3][2]
+        assert visited["classic"][-2][:3] == [0, "free", False]
+        assert [row[0] for row in visited["bc_100"][:3]] == [0, 0, 0]
         assert {row[1] for row in visited["classic"]}=={"free","top","wrist_cam"}
         assert "robot+table" in ends["act_100"] and "robot+robot" in ends["bc_100"]
         assert "bin+block" in ends["classic"]
