@@ -1,0 +1,356 @@
+{
+  "base": "980ea6a82a42fb19f4100c6fc56a14a62d067a60",
+  "root": "/kaggle/working/",
+  "versions": [
+    {
+      "id": "geekdele/so101-phase09-expert-probe",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "c7b055a37cf0a0470681abf3a430651c47a1968a8552d78e2f4b3f2902f4d9c3",
+      "final_scripts": 70,
+      "historical_sources": [
+        "phase09_experts.py"
+      ],
+      "metrics": {
+        "expert_probe.csv": "c86616dea41ca2ebaa8048b2ca43d743b0645456e79f508828727254a641ff5b"
+      },
+      "recordings": 5,
+      "reported_bytes": 86984676
+    },
+    {
+      "id": "geekdele/so101-phase09-classic-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "3d88ad7eb35ccf6bb4f1b36d6344bc98620faa56ce862e5f8dd5191e2c97c635",
+      "final_scripts": 70,
+      "historical_sources": [
+        "phase09_compare.py"
+      ],
+      "metrics": {
+        "classic_check.csv": "524312e0ca9460a75ec367fe7469f2f7c20feef4b1edb4356593789bf082b36b"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-frozen-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase07-act-gpu",
+        "geekdele/so101-phase09-bc-hybrid",
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "ERROR",
+      "cells_sha256": "17af780f48d7d718f9efa8a33c236f7f5e7f04f87caf33c9615947eda5c1cf29",
+      "final_scripts": 82,
+      "historical_sources": [
+        "phase09_compare.py",
+        "phase09_transfer.py"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "geekdele/so101-phase09-frozen-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase07-act-gpu",
+        "geekdele/so101-phase09-diffusion-epochs",
+        "geekdele/so101-phase09-bc-hybrid",
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 2,
+      "status": "COMPLETE",
+      "cells_sha256": "17af780f48d7d718f9efa8a33c236f7f5e7f04f87caf33c9615947eda5c1cf29",
+      "final_scripts": 82,
+      "historical_sources": [
+        "phase09_compare.py",
+        "phase09_transfer.py"
+      ],
+      "metrics": {
+        "frozen_check.csv": "e9a823675bfc589c9224fcc31805b22ade6d685e0a12f67e15bd2eb1f860914f",
+        "frozen_check.json": "516c01088e0d6f86f0104daf9ef4002699932bdcca90c68fd8cb3702d74c3cd7",
+        "onset_check.csv": "69911287a03581994cc58733fdcbbf11edb5e7ced6a1290af0e91a3b51858f00"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-classic-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 2,
+      "status": "COMPLETE",
+      "cells_sha256": "548cbce7b3a19e349ca55478da52b6f62424167ccdbd60b650e0b846015405d0",
+      "final_scripts": 70,
+      "historical_sources": [],
+      "metrics": {
+        "classic_check.csv": "110cc23c4cf496d126f6b9c22f001094f9935c8cdeaa281177a64db459932579"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-frozen-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase07-act-gpu",
+        "geekdele/so101-phase09-diffusion-epochs",
+        "geekdele/so101-phase09-bc-hybrid",
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 3,
+      "status": "COMPLETE",
+      "cells_sha256": "b9e30964652487d09165f2f889b80031582e2a96e7c416eb30015e4408742440",
+      "final_scripts": 82,
+      "historical_sources": [],
+      "metrics": {
+        "frozen_check.csv": "b73057fe0696b82e6b1b12ec7033a0a4bd2637a0da8356cdaa55fc150b8b2a9b",
+        "frozen_check.json": "516c01088e0d6f86f0104daf9ef4002699932bdcca90c68fd8cb3702d74c3cd7",
+        "onset_check.csv": "69911287a03581994cc58733fdcbbf11edb5e7ced6a1290af0e91a3b51858f00"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-check",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-expert-probe"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "a8b85371f3a0822265d4a6af0d8867a5e53ed8388fe9ed0877351b6782a4c61d",
+      "final_scripts": 11,
+      "historical_sources": [],
+      "metrics": {
+        "scale_check.json": "18924972a04cee2eb3c39fdeb9b8aa1fb5d39ec6fc27c982a0d7a3b6a876a3ae"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-expert-validation",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "b24a26c26d39a7d81132b4aa1ef22622af396acdb2325742ab03a50d714ae660",
+      "final_scripts": 70,
+      "historical_sources": [],
+      "metrics": {
+        "expert_validation.csv": "a5d83b06072ef26a9fbe51cb7d25242522a1da8d354e9b39c339011402feb91a"
+      },
+      "recordings": 13,
+      "reported_bytes": 226144173
+    },
+    {
+      "id": "geekdele/so101-phase09-expert-train-a",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "ab3c256ae23745cbd3bad324e9491ae2fa6b00d0c89cf8238c3c800eab9785e2",
+      "final_scripts": 70,
+      "historical_sources": [],
+      "metrics": {
+        "expert_train_a.csv": "b2dfec14d45e426e7b04db6cf08d6e1df3d1d8f44ab7441a737eb416790a3d90"
+      },
+      "recordings": 54,
+      "reported_bytes": 942537010
+    },
+    {
+      "id": "geekdele/so101-phase09-expert-train-b",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "dae148a2f2463d0430f78fb4b71fcd963b1ab53f1ba0a0fa1269c4f26d721f56",
+      "final_scripts": 70,
+      "historical_sources": [],
+      "metrics": {
+        "expert_train_b.csv": "b9dfbe04e2e561d69ad0772bb9a6dcbf40df9f511251d30413b9b2d3f96667f5"
+      },
+      "recordings": 54,
+      "reported_bytes": 940912514
+    },
+    {
+      "id": "geekdele/so101-phase09-classic-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 3,
+      "status": "COMPLETE",
+      "cells_sha256": "5b716256e63b9cde47ce64ef4b2957872d7b866b3384784fa49808393cd210fb",
+      "final_scripts": 70,
+      "historical_sources": [],
+      "metrics": {
+        "classic_test.csv": "81d43d575948ba5f0a51de2cd61dfc723ec0332e645109e3e13115d825a8e94b"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-frozen-compare",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase07-act-gpu",
+        "geekdele/so101-phase09-diffusion-epochs",
+        "geekdele/so101-phase09-bc-hybrid",
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 4,
+      "status": "COMPLETE",
+      "cells_sha256": "2d8d0a553414732f14147f9668cfaf75d6df29c17bf398e778f5a9ea1b88199f",
+      "final_scripts": 82,
+      "historical_sources": [],
+      "metrics": {
+        "frozen_test.csv": "cae17d877a5d7d0d843545d29fe09a66bdcdba01999e7f09cd5b675a29092ca3",
+        "frozen_test.json": "516c01088e0d6f86f0104daf9ef4002699932bdcca90c68fd8cb3702d74c3cd7",
+        "onset_test.csv": "3ea87bfd595fb42a3cae3ac5e8945f9503fb34580ecccfe40648a7aac1e47ce6"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-withdraw-shadow",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase07-act-gpu",
+        "geekdele/so101-phase09-diffusion-epochs",
+        "geekdele/so101-phase09-bc-hybrid",
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "0d9bb606bd78b9975a1c793684cfd82dccbbd4d3e9ecf6b3472866b446468ff0",
+      "final_scripts": 82,
+      "historical_sources": [],
+      "metrics": {
+        "shadow.csv": "bf22c51ea5141f0adea7b280e83e19e1cfc35cff0e2ed0bc0a71ccdacdb82ec7",
+        "shadow_frames.csv": "0bd0065f44ce1736a6c501164dc2c912d97f7f84d027b5fa432734a2f8fea088"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-verify",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-expert-train-a",
+        "geekdele/so101-phase09-expert-train-b",
+        "geekdele/so101-phase09-expert-validation"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells_sha256": "94947ca9650ac49cd06812bddd9976f5aeb3e6956f536606e8d660fce4a36cc8",
+      "final_scripts": 12,
+      "historical_sources": [],
+      "metrics": {
+        "scale_reference.json": "b3886d1fb0998741e1d9ec5554c19dbcb67422d9598b4eb282cc533b17fe0b09",
+        "scale_verified.json": "477cafbe790a4fa9c3cb6e88220da627a546aff56865c03dba664f6d8b6d58c8"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-gpu",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-expert-train-a",
+        "geekdele/so101-phase09-expert-train-b",
+        "geekdele/so101-phase09-expert-validation",
+        "geekdele/so101-phase09-scale-verify"
+      ],
+      "version": 1,
+      "status": "NO_RUN",
+      "cells_sha256": "89b33974ce5f65f87a874e7df7bf17e6acf4bb56eddf9487df64d6400bc8beff",
+      "final_scripts": 12,
+      "historical_sources": [],
+      "metrics": {}
+    }
+  ]
+}

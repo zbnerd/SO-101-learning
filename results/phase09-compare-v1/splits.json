@@ -1,0 +1,22 @@
+{
+  "50": {
+    "split_sha256": "64c1d00cec31f753fdd353aee8480a4f29aa27417e9fd47b2cb00ea3d18ddc6d",
+    "train_frames": 42653,
+    "validation_frames": 11053,
+    "units": "rad",
+    "channels": [
+      "top",
+      "wrist"
+    ]
+  },
+  "100": {
+    "split_sha256": "22196374265f7a67d1ba7b1c2e01a1384df3c409cffacc22e1f445cc369d3924",
+    "train_frames": 85285,
+    "validation_frames": 11053,
+    "units": "rad",
+    "channels": [
+      "top",
+      "wrist"
+    ]
+  }
+}

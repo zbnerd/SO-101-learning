@@ -1,6 +1,6 @@
-# 카메라 기반 작업 능력 · 9m 단일 작업 복귀까지
+# 카메라 기반 작업 능력 · 9n 단일 작업 비교
 
-[최신 9m 판정](#9m-단일-작업과-반복-작업) · [실패 원인과 시험 조건](reports/phase09_fsm.md)
+[9n 정책 비교](#9n-정적-큐브와-빈-통) · [9m 판정](#9m-단일-작업과-반복-작업) · [실패 원인과 시험 조건](reports/phase09_fsm.md)
 
 2026-12-18 · [9j 인양과 유지](reports/phase09_lift.md) · [9i 판정](reports/phase09_contact.md) · [9h 실험 색인](reports/phase09_pregrasp_files.md) · [23단계](PIPELINE.md) · [남은 과제](GAP_ANALYSIS.md)
 
@@ -129,3 +129,15 @@
 | 이미 한 개가 놓인 통 | △ 점유 6/6 | 미실행 | △ 신호 대조만 | 미실행 | 미측정 | — |
 
 ●는 이 센서·배치의 단일 작업 경로에 한정한다. 출발 전 보류 1건과 엄격 기준 탈락 1건은 모두 원형 통이다. [실행 관리](research/phase09_fsm_task.py)와 [오류 결과](results/phase09-fsm-v1/fault.csv)에서 재관측·계획 재요청은 부분 검증, 공중 비상 복귀와 작업대 재파지는 미구현이다. [증분 판단](results/phase09-fsm-v1/increments.csv)은 확인된 이력을 가정했다. [추적과 접근](results/phase09-fsm-v1/tracks.csv)의 정적 예비 시험 후에는 구동하지 않았다. 타 물체의 이전 판정은 유지한다. **단일 큐브의 고전 방식 비교에 한해 9n 조건부 가능**이다.
+
+## 9n 정적 큐브와 빈 통
+
+| 제어기 | 양쪽 접촉 | 인양·유지 | 안착 | HOME 포함 | 단계별 해석 |
+|---|---:|---:|---:|---:|---|
+| [고전 FSM](results/phase09-compare-v1/classic_test.csv) | 30 | 30 | 30 | 30 | ● 단일 작업, 엄격 30/30. 자동 반복 제외 |
+| [기존 BC](results/phase09-compare-v1/frozen_test.csv) | 0 | 0 | 0 | 0 | △ 통 접촉 또는 명령 한계 |
+| 기존 ACT | 0 | 0 | 0 | 0 | △ 탁자 접촉 또는 명령·관절 한계 |
+| 기존 Diffusion | 0 | 0 | 0 | 0 | △ 자기 접촉 |
+| 신규 합성 시연 | 미평가 | 미평가 | 미평가 | 미평가 | 학습 입력 검사와 작업 능력을 구분 |
+
+분모는 각 30개 배치다. 세 동결 모델은 기본과 추가 감시 각각 같은 0/30을 기록했다. 하위 단계 0건은 독립적으로 시도한 횟수가 아니라 전체 중 실제 도달한 횟수다. [귀속 범위와 센서 차이](reports/phase09_compare.md) · [중단 사유](results/phase09-compare-v1/stops.csv)

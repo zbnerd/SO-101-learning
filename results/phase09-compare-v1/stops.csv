@@ -1,0 +1,8 @@
+policy,mode,stop,terminal_pairs,attempts
+act,guard,command_range,,26
+act,guard,joint_limit,,4
+act,raw,collision_alarm,robot_table,30
+bc,guard,command_range,,30
+bc,raw,collision_alarm,robot_bin,30
+diffusion,guard,collision_alarm,self,30
+diffusion,raw,collision_alarm,self,30

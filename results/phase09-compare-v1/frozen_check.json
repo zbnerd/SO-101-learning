@@ -1,0 +1,32 @@
+{
+  "weights": {
+    "bc": {
+      "file": "video_bc_best.pt",
+      "sha256": "ec072e3eca9be1c631881cfc350560426bca21c6662a579b860779e52cbdf0d1",
+      "epoch": 8
+    },
+    "act": {
+      "file": "no_cvae_43.pt",
+      "sha256": "6f21a11adceaba6847dfbf934af610617e245b178e99879c398a5d23cfb82786",
+      "epoch": 14
+    },
+    "diffusion": {
+      "file": "epoch_29.pt",
+      "sha256": "c2c0a12bd069ff9114a131389122ffe0b74319b0c64345a43e41c3d24650a211",
+      "epoch": 29
+    }
+  },
+  "noise": 803,
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "source": {
+    "phase08_activation": "aa463db2cab8d26283a21d094b454d9f427455f5f6da6ec14277a6e197a06f3e",
+    "phase08_diffusion": "dbbf89e185c01552d4f16221406679bd03d41c84f8c1310cdccee5de8a9d159c",
+    "phase07_act": "80150111e6b75ad7af97a98bfc766400b0aedc96ff2632cea0090d6331ffb701",
+    "phase06_bc_models": "88ad7f665df03ecd89f3871c61319570deb0b1c96ec9fc853875c486385bce95",
+    "phase05_visual_features": "6389f8d09d8fc4983c687f2cd97a1699a4959d3194425c9e6c1dc96cabb1c9be"
+  },
+  "frames": 900,
+  "timestep": 0.00166667
+}

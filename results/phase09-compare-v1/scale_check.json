@@ -1,0 +1,51 @@
+{
+  "split": {
+    "train": [
+      2900000,
+      2900003,
+      2900004
+    ],
+    "validation": [
+      2900005,
+      2900001
+    ],
+    "files": {
+      "episode_2900000.npz": "f989cbe3930e57bcf335c02d4b113e2082faf2cff28852c3031cee94d7678033",
+      "episode_2900003.npz": "4e557fa55e12b15b3743ec56842012df74860034fa09427423187d5d8c72c967",
+      "episode_2900004.npz": "e06376de6ae7cd67f065bb4c68fc8f52784ce7276dbc1fc63bddc117715990e6",
+      "episode_2900005.npz": "3f7b7aec3df67192f1eb472b973176f6fc7f93cb22e71d9e94090c03e5cac90c",
+      "episode_2900001.npz": "87511afde4a9abdbe34090d1b3031773a69971919f34789ede10a296b44a316d"
+    },
+    "split_sha256": "6901a0eb4bb33b2cbce37b60538bbf493bab7e654c6df78389d5b988cc801899",
+    "train_frames": 2552,
+    "validation_frames": 1704,
+    "units": "rad",
+    "channels": [
+      "top",
+      "wrist"
+    ]
+  },
+  "checks": {
+    "bc": {
+      "shape": [
+        9,
+        6
+      ],
+      "finite": true
+    },
+    "act": {
+      "shape": [
+        9,
+        6
+      ],
+      "finite": true
+    },
+    "diffusion": {
+      "shape": [
+        9,
+        6
+      ],
+      "finite": true
+    }
+  }
+}

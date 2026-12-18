@@ -1,5 +1,9 @@
 # SO-101 Robot Learning
 
+[Phase 9n 첫 비교](reports/phase09_compare.md) · [작업 결과와 중단 원인](figures/phase09/compare/comparison.png) · [후퇴 명령과 지연](figures/phase09/compare/withdraw.png) · [실험별 파일과 Kaggle 버전](reports/phase09_compare_files.md)
+
+같은 새 배치 30개에서 고전 FSM은 첫 시도 25건과 재관측 5건을 합쳐 30건 모두 안착과 HOME 복귀를 마쳤다. 실물 시연으로 학습한 기존 BC·ACT·Diffusion은 각각 0/30이었다. 공통 명령 감시를 추가하자 접촉 경보로 끝난 실행이 세 모델 합계 90건에서 30건으로 감소했다. 새 합성 시연을 이용한 50·100개 학습 비교는 별도 진행 중이다.
+
 [Phase 9m 상태 관리와 HOME 복귀](reports/phase09_fsm.md) · [27개 상태와 전이 조건](PIPELINE.md) · [물체별 검증 범위](CAPABILITY_MATRIX.md) · [그래프·CSV·비공개 시연 색인](reports/phase09_fsm_files.md)
 
 비공개 Kaggle CPU MuJoCo에서 정적 큐브 한 개를 빈 원형·사각 통에 놓고 복귀했다. 신규 30건 중 24건이 첫 시도에, 5건이 추가 관측 후 완료됐다. 안착을 확인한 29건 모두 HOME으로 돌아왔고 선행 품질까지 통과한 작업은 28건이다. 한 건은 출발 전 보류했다. 같은 통에 여러 개를 넣는 자동 반복과 실기 운용은 미검증이다.

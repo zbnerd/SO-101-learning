@@ -329,3 +329,13 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 |9m-d 시연|2801000 [프레임·명령 검산](results/phase09-fsm-v1/media.json)|정상 851, 복구 811, 보류 188, 운반 중단 309프레임. MP4 3개 전 프레임 디코딩|
 
 Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 시각 단위 오류를 기록했다. Control v2는 원본 모듈 복원 후 v3로 대체했다. 실패 버전과 중간 결과는 보존하고 작업 성공률 분모에서 인프라 실패를 제외했다.
+
+## 2026-12-18 · phase09-compare-v1
+
+[전체 보고서](reports/phase09_compare.md) · [비공개 실행별 입력·출력](reports/phase09_compare_files.md) · [기록 지문](results/phase09-compare-v1/runs.json)
+
+1. 개발 2930000~03에서 초기 지문을 처음 명령 기록 전으로 옮기고 누락된 Diffusion 입력을 연결했다. [교정](results/phase09-compare-v1/initial_audit.csv) 이후 초기 상태 일치 4/4, 중단 전 감시·기본 영상/출력 일치 115쌍. 2930002의 고전 제어 출발 보류를 포함했다.
+2. 독립 2941000~29의 [고전 제어](results/phase09-compare-v1/classic_test.csv) 첫 완료 25/30, 재시도 포함 30/30, 엄격 30/30. [동결 정책](results/phase09-compare-v1/frozen_test.csv) 3종과 감시 여부 2조건에서 각각 0/30이었다. 종료까지 859쌍의 입력·출력이 일치했다. 감시 후 BC는 명령 한계 30건, ACT는 명령 한계 26건과 실제 관절 한계 4건, Diffusion은 자기 접촉 30건으로 끝났다.
+3. [오프라인 후퇴](results/phase09-compare-v1/shadow_metrics.csv)에서 3개 전문가 이력 324시점의 6축 RMSE는 BC 1.850°, ACT 1.409°, Diffusion 1.464°, 현재각 0.171°다. 실제 후퇴 완료와 안전성은 측정하지 않았다.
+4. 별도 합성 시연을 수집했다. [A](results/phase09-compare-v1/expert_train_a.csv)와 [B](results/phase09-compare-v1/expert_train_b.csv) 117회 중 108개만 엄격 통과했다. 50개 42,653프레임과 100개 85,285프레임, 공통 Validation 13개 11,053프레임에서 [분할](results/phase09-compare-v1/splits.json)과 모델 입출력 검사를 통과했다. 현재각 유지 기준선은 전체 검증 0.009573rad, 팔 목표가 크게 바뀐 3,364시점에서 0.016007rad다. 새 학습 결과는 없다.
+5. [비공개 GPU 코드 v1](https://www.kaggle.com/code/geekdele/so101-phase09-scale-gpu/versions/1)은 T4 두 장을 사용하는 사용자 Draft용으로 `--no-run` 저장했다. 입력 네 개는 Train A·B, Validation, CPU 분할 확인 출력이다. 제출 전과 저장 후 CLI의 GPU 잔여 표시는 39.37/45시간이었다. 실제 두 장 할당·사용과 저장된 학습 결과는 미확인이다.

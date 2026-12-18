@@ -343,3 +343,9 @@ MUJOCO_LOG.TXT
 /results/phase09-fsm-v1/*
 !/results/phase09-fsm-v1/*.csv
 !/results/phase09-fsm-v1/*.json
+
+# 9n evaluation summaries and synthetic episode manifests. Keep recordings on Kaggle.
+!/results/phase09-compare-v1/
+/results/phase09-compare-v1/*
+!/results/phase09-compare-v1/*.csv
+!/results/phase09-compare-v1/*.json
