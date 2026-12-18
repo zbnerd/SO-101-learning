@@ -1,0 +1,40 @@
+{
+  "eligible": "R",
+  "protocol": {
+    "first": 3504000,
+    "per_case": 4,
+    "min_exposed": 2
+  },
+  "exact_train": true,
+  "unsafe": 0,
+  "matched": 144,
+  "weights_sha256": "0b5e7332568d11231d1b2543d602c55c734e84798583a8bf44d6490a515c674d",
+  "exact_model": true,
+  "reached": {
+    "E_plan": 4,
+    "E_unilateral": 4,
+    "E_loss": 4,
+    "E_friction": 4,
+    "E_obstacle": 3,
+    "E_drift": 3,
+    "E_noise": 3,
+    "E_timeout": 4,
+    "E_empty": 4,
+    "E_moved": 4,
+    "E_approach": 4,
+    "E_bin_missing": 4,
+    "R_plan": 4,
+    "R_unilateral": 4,
+    "R_loss": 4,
+    "R_friction": 4,
+    "R_obstacle": 3,
+    "R_drift": 3,
+    "R_noise": 3,
+    "R_timeout": 4,
+    "R_empty": 4,
+    "R_moved": 4,
+    "R_approach": 4,
+    "R_bin_missing": 4
+  },
+  "elapsed": 1073.37485656
+}
