@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "slug": "geekdele/so101-phase09-fleet",
+  "cells": "92f24a22809dd9692eec937c1a6f38c1f02e64c21b1f9f9c8447312b2ee774d4",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "private": true,
+  "gpu": false,
+  "internet": false,
+  "paired": 11,
+  "excluded_from_verdict": [
+    "box",
+    "cylinder",
+    "true_pose"
+  ],
+  "opened": 7,
+  "sources": {
+    "phase09_fleet_policy.py": "1c238823240b3c167fac6d65ea21de4b4ab011c20c537a02bc3211c2562588e3",
+    "phase09_fleet_protocol.py": "96c58b700a803ed8b545a54cba03d0dc191626ca768b408b36e6e49a72d11bc6",
+    "phase09_fleet_clearance.py": "4be80b30df4e2306edce005a966de721b583238a2cbdbc0e1351d94f08036837",
+    "phase09_fleet.py": "ea3c7455992a92566331b292bc9ce83fb18dc2aba9b84425eb0885c0dd081bbe",
+    "phase09_fleet_sequence.py": "51d9deb934eb1ce47c16dd4b283a7ae5ad3a1254f52dba512dd4426d95bf112a",
+    "phase09_fleet_place.py": "44eef40d47f094f18a24b0b1746c7459a88dbe61c55a44a0d6cf97b8cf4faf7c"
+  },
+  "files": {
+    "clearance.json": "429a7fca972bd4f76e1437b7b932f025e6199e7300052d3e1f28495596f79c58",
+    "clearance.csv": "57d19bc756f33e21198e22b887098437f84d435924c20228bf8c9ddc27bbd1f1",
+    "counterpart.csv": "ae0d54b2a7b653a8bc2b1ec58c2369eac75cd7c4c69df1901d9a8b07f4724ff9",
+    "offending_contact.csv": "f15d46184bbad47d7a89fbf7fba7cb31f8c3618a84951994404425e9e3bdc8ae"
+  },
+  "over_margin": {
+    "measured": 3,
+    "size_only": 4,
+    "center_only": 4,
+    "corrected": 7,
+    "box": 0,
+    "cylinder": 7,
+    "true_pose": 7
+  },
+  "median": {
+    "measured": 0.5146356630557226,
+    "size_only": 0.9262573372554335,
+    "center_only": 0.918675834873343,
+    "corrected": 1.2907551152981038,
+    "box": 0.0,
+    "cylinder": 2.4121726694911922,
+    "true_pose": 2.4120820994368577
+  }
+}

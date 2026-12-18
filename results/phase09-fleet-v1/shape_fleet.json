@@ -1,0 +1,18 @@
+{
+  "split": "shape",
+  "allowed": [
+    "block",
+    "can",
+    "brick"
+  ],
+  "mujoco": "3.3.7",
+  "numpy": "2.1.3",
+  "timestep": 0.00166667,
+  "hz": 30,
+  "count": 30,
+  "sources": {
+    "phase09_fleet_policy.py": "4f94cba14611013d2c5571b28fa8cc1f19d2efd6abd0f9e30268cc70a249f1b7",
+    "phase09_fleet.py": "ffd682badc67be68abcec8d9bb858c63c30af01534aaa8ad01b323f19f97feeb",
+    "phase09_fleet_place.py": "7bada33f6ec5a1cfc8840a296799a5bbdc75de5e4247056469d905dd46944b8d"
+  }
+}

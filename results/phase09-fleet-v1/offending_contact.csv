@@ -1,0 +1,2 @@
+seed,reason,scene,t,a,a_geom,a_id,b,b_geom,b_id,force_n,gap_mm,side_mm,pad
+3203105,lower_collision,61eb273bdc45d6fba48802c81aa9dcb0f874439cfca4460d2edbe4c380c6e134,3.9766746200001566,moving_jaw_so101_v1,right_pad,54,block,block_shape,77,5.437645477050709,-0.12969202047201303,7.999921728063986e-10,1

@@ -1,0 +1,25 @@
+{
+  "split": "test",
+  "allowed": [
+    "block",
+    "can",
+    "brick",
+    "glasses",
+    "dark_case",
+    "pen",
+    "yellow_tube",
+    "pink_bar"
+  ],
+  "mujoco": "3.3.7",
+  "numpy": "2.1.3",
+  "timestep": 0.00166667,
+  "hz": 30,
+  "count": 745,
+  "sources": {
+    "phase09_fleet_policy.py": "1c238823240b3c167fac6d65ea21de4b4ab011c20c537a02bc3211c2562588e3",
+    "phase09_fleet_protocol.py": "96c58b700a803ed8b545a54cba03d0dc191626ca768b408b36e6e49a72d11bc6",
+    "phase09_fleet.py": "ea3c7455992a92566331b292bc9ce83fb18dc2aba9b84425eb0885c0dd081bbe",
+    "phase09_fleet_sequence.py": "51d9deb934eb1ce47c16dd4b283a7ae5ad3a1254f52dba512dd4426d95bf112a",
+    "phase09_fleet_place.py": "44eef40d47f094f18a24b0b1746c7459a88dbe61c55a44a0d6cf97b8cf4faf7c"
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "runs": [
+    {
+      "split": "dev",
+      "allowed": [
+        "block",
+        "can",
+        "brick",
+        "glasses",
+        "dark_case",
+        "pen",
+        "yellow_tube",
+        "pink_bar",
+        "tin"
+      ],
+      "mujoco": "3.3.7",
+      "numpy": "2.1.3",
+      "timestep": 0.00166667,
+      "hz": 30,
+      "count": 240,
+      "sources": {
+        "phase09_fleet_policy.py": "3190b108a59a3ec4789267c8a3fa5c7b31a51f3407924a1861522300676c012e",
+        "phase09_fleet.py": "262e840e432eb5c320a05299ad243bbc8dec0af06cf5b5fabe3ead3b3528cd76"
+      },
+      "version": 1,
+      "slug": "geekdele/so101-phase09-fleet",
+      "base": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "private": true,
+      "gpu": false,
+      "internet": false,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fleet/versions/1",
+      "output": "/kaggle/working/",
+      "files": {
+        "trials.csv": "8bc3b9d1c1971e3d37caa7ff3144a7585152e2105085443714f48f22198315b7",
+        "proposals.csv": "84080445cb707e75366175ad26585354b8a8efa9c30ca8a1a2e5951db00a278d",
+        "tracks.csv": "67d0ea38e86f64af58eaf01fcc5a91c0c811c440ebd3e8655f363a413cb4093e",
+        "fleet.json": "be19ed0acd81c855cfbdc9fb4367a6698587de35fbb3607901d099f64fdd23c4"
+      },
+      "cells": "7d690c81de089cce3f4be7fd16ee6110a8683af415eff17eca2074887ce555f4",
+      "model": "89d67fc2f36b41f4c4d30d0514cbae0d654b5b18ea2a8f38572892b9db2bbe9a",
+      "pick": "2899600d5f0686e339b92fcc5d6af5a08bfa35fb200a98e96ea85272e208250c",
+      "wall_worker_s": 316.20254303000013,
+      "physical_s": 303.3689400699988
+    },
+    {
+      "split": "shape",
+      "allowed": [
+        "block",
+        "can",
+        "brick"
+      ],
+      "mujoco": "3.3.7",
+      "numpy": "2.1.3",
+      "timestep": 0.00166667,
+      "hz": 30,
+      "count": 30,
+      "sources": {
+        "phase09_fleet_policy.py": "4f94cba14611013d2c5571b28fa8cc1f19d2efd6abd0f9e30268cc70a249f1b7",
+        "phase09_fleet.py": "ffd682badc67be68abcec8d9bb858c63c30af01534aaa8ad01b323f19f97feeb",
+        "phase09_fleet_place.py": "7bada33f6ec5a1cfc8840a296799a5bbdc75de5e4247056469d905dd46944b8d"
+      },
+      "version": 2,
+      "slug": "geekdele/so101-phase09-fleet",
+      "base": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "private": true,
+      "gpu": false,
+      "internet": false,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fleet/versions/2",
+      "output": "/kaggle/working/",
+      "files": {
+        "trials.csv": "3f3e8c65eacb34091f7cc188650062a66422c3b2510f87b059369bb4869ee213",
+        "proposals.csv": "4c8f70e6fb38f3eb8ae20edb93c7b0db62629217d0f5f0aacc92df9cdb2b9d2b",
+        "tracks.csv": "415d62ab4d120a42131940e69fa07a0023bef546d545320ac4f979eaebe68d4b",
+        "fleet.json": "15ceef8fee4a85ea5684e62af985812d0322af8b4e23c1c88daed9500650bb24"
+      },
+      "cells": "d15fb0aa0deff649beaacf0fc34f6516587c0e7d61791a7c9eafbd5a4435dd59",
+      "model": "89d67fc2f36b41f4c4d30d0514cbae0d654b5b18ea2a8f38572892b9db2bbe9a",
+      "pick": "2899600d5f0686e339b92fcc5d6af5a08bfa35fb200a98e96ea85272e208250c",
+      "wall_worker_s": 629.700413138,
+      "physical_s": 643.6346205998523
+    },
+    {
+      "split": "test",
+      "allowed": [
+        "block",
+        "can",
+        "brick",
+        "glasses",
+        "dark_case",
+        "pen",
+        "yellow_tube",
+        "pink_bar"
+      ],
+      "mujoco": "3.3.7",
+      "numpy": "2.1.3",
+      "timestep": 0.00166667,
+      "hz": 30,
+      "count": 745,
+      "sources": {
+        "phase09_fleet_policy.py": "1c238823240b3c167fac6d65ea21de4b4ab011c20c537a02bc3211c2562588e3",
+        "phase09_fleet_protocol.py": "96c58b700a803ed8b545a54cba03d0dc191626ca768b408b36e6e49a72d11bc6",
+        "phase09_fleet.py": "ea3c7455992a92566331b292bc9ce83fb18dc2aba9b84425eb0885c0dd081bbe",
+        "phase09_fleet_sequence.py": "51d9deb934eb1ce47c16dd4b283a7ae5ad3a1254f52dba512dd4426d95bf112a",
+        "phase09_fleet_place.py": "44eef40d47f094f18a24b0b1746c7459a88dbe61c55a44a0d6cf97b8cf4faf7c"
+      },
+      "version": 3,
+      "slug": "geekdele/so101-phase09-fleet",
+      "base": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "private": true,
+      "gpu": false,
+      "internet": false,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fleet/versions/3",
+      "output": "/kaggle/working/",
+      "files": {
+        "trials.csv": "ab6f769e3803938ac2fff2a6a9210822a689edfe816e1d771a8f78e14ddb3393",
+        "proposals.csv": "05e5b7dd26fd6a0a311af3a08801ed388586ee0efbbb012124bd40116d06046b",
+        "tracks.csv": "f2f5b6116ecfe9e5d7e9a4e7ae608dcc95021a11dc8c2ebe91dd34ef5f4d0b5e",
+        "fleet.json": "9a9d1eda60ef2c9cd010c3a4665bfd80437a8e10c0f9a2bafbd7bd05c10fbfa0"
+      },
+      "cells": "f0c0b80963acdcf0c14d645a7a5ee1b82565a40609f8290c1de40ca26d63a2c1",
+      "model": "89d67fc2f36b41f4c4d30d0514cbae0d654b5b18ea2a8f38572892b9db2bbe9a",
+      "pick": "2899600d5f0686e339b92fcc5d6af5a08bfa35fb200a98e96ea85272e208250c",
+      "wall_worker_s": 2833.732129609998,
+      "physical_s": 2679.248691819453
+    }
+  ],
+  "groups": {
+    "solo": {
+      "n": 510,
+      "endpoints": {
+        "ended": 51,
+        "bridge_safety_gate": 26,
+        "no_candidate": 265,
+        "unsupported_profile": 124,
+        "view_shape": 13,
+        "withdraw_margin": 16,
+        "view_mismatch": 3,
+        "occluded": 4,
+        "uncertain": 4,
+        "unconfirmed": 1,
+        "horizon": 3
+      },
+      "totals": {
+        "selected": 501,
+        "plan": 236,
+        "approach": 236,
+        "down": 70,
+        "admitted": 70,
+        "bilateral": 70,
+        "lift": 70,
+        "hold": 70,
+        "transfer": 70,
+        "lower": 70,
+        "opened": 70,
+        "withdraw": 54,
+        "seated": 54,
+        "verified": 54,
+        "physical": 54,
+        "home": 51,
+        "complete": 51,
+        "strict_complete": 46,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 2138.391322457999
+    },
+    "multiple": {
+      "n": 120,
+      "endpoints": {
+        "preview_only": 78,
+        "approach_ik": 22,
+        "unconfirmed_scene": 13,
+        "occluded": 7
+      },
+      "totals": {
+        "selected": 100,
+        "plan": 78,
+        "approach": 0,
+        "down": 0,
+        "admitted": 0,
+        "bilateral": 0,
+        "lift": 0,
+        "hold": 0,
+        "transfer": 0,
+        "lower": 0,
+        "opened": 0,
+        "withdraw": 0,
+        "seated": 0,
+        "verified": 0,
+        "physical": 0,
+        "home": 0,
+        "complete": 0,
+        "strict_complete": 0,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 75.47418385799858
+    },
+    "duplicate": {
+      "n": 30,
+      "endpoints": {
+        "need_id": 30
+      },
+      "totals": {
+        "selected": 0,
+        "plan": 0,
+        "approach": 0,
+        "down": 0,
+        "admitted": 0,
+        "bilateral": 0,
+        "lift": 0,
+        "hold": 0,
+        "transfer": 0,
+        "lower": 0,
+        "opened": 0,
+        "withdraw": 0,
+        "seated": 0,
+        "verified": 0,
+        "physical": 0,
+        "home": 0,
+        "complete": 0,
+        "strict_complete": 0,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 10.860593448999907
+    },
+    "absent": {
+      "n": 30,
+      "endpoints": {
+        "not_observed": 30
+      },
+      "totals": {
+        "selected": 0,
+        "plan": 0,
+        "approach": 0,
+        "down": 0,
+        "admitted": 0,
+        "bilateral": 0,
+        "lift": 0,
+        "hold": 0,
+        "transfer": 0,
+        "lower": 0,
+        "opened": 0,
+        "withdraw": 0,
+        "seated": 0,
+        "verified": 0,
+        "physical": 0,
+        "home": 0,
+        "complete": 0,
+        "strict_complete": 0,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 11.286425737000513
+    },
+    "by_id": {
+      "n": 30,
+      "endpoints": {
+        "preview_only": 30
+      },
+      "totals": {
+        "selected": 30,
+        "plan": 30,
+        "approach": 0,
+        "down": 0,
+        "admitted": 0,
+        "bilateral": 0,
+        "lift": 0,
+        "hold": 0,
+        "transfer": 0,
+        "lower": 0,
+        "opened": 0,
+        "withdraw": 0,
+        "seated": 0,
+        "verified": 0,
+        "physical": 0,
+        "home": 0,
+        "complete": 0,
+        "strict_complete": 0,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 18.756948423999916
+    },
+    "mixed": {
+      "n": 10,
+      "endpoints": {
+        "ended": 8,
+        "horizon": 2
+      },
+      "totals": {
+        "selected": 10,
+        "plan": 10,
+        "approach": 10,
+        "down": 10,
+        "admitted": 10,
+        "bilateral": 10,
+        "lift": 10,
+        "hold": 10,
+        "transfer": 10,
+        "lower": 10,
+        "opened": 10,
+        "withdraw": 10,
+        "seated": 10,
+        "verified": 10,
+        "physical": 10,
+        "home": 8,
+        "complete": 8,
+        "strict_complete": 8,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 8,
+        "second_dispatch": 0
+      },
+      "wall_s": 340.15586867299976
+    },
+    "twin": {
+      "n": 10,
+      "endpoints": {
+        "ended": 6,
+        "lower_collision": 1,
+        "unsupported_profile": 1,
+        "horizon": 2
+      },
+      "totals": {
+        "selected": 10,
+        "plan": 10,
+        "approach": 10,
+        "down": 8,
+        "admitted": 8,
+        "bilateral": 8,
+        "lift": 8,
+        "hold": 8,
+        "transfer": 8,
+        "lower": 8,
+        "opened": 8,
+        "withdraw": 8,
+        "seated": 8,
+        "verified": 8,
+        "physical": 8,
+        "home": 6,
+        "complete": 6,
+        "strict_complete": 5,
+        "collision": 1,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 6,
+        "second_dispatch": 0
+      },
+      "wall_s": 236.82140870399985
+    },
+    "legacy": {
+      "n": 5,
+      "endpoints": {
+        "unconfirmed_scene": 3,
+        "occluded": 2
+      },
+      "totals": {
+        "selected": 0,
+        "plan": 0,
+        "approach": 0,
+        "down": 0,
+        "admitted": 0,
+        "bilateral": 0,
+        "lift": 0,
+        "hold": 0,
+        "transfer": 0,
+        "lower": 0,
+        "opened": 0,
+        "withdraw": 0,
+        "seated": 0,
+        "verified": 0,
+        "physical": 0,
+        "home": 0,
+        "complete": 0,
+        "strict_complete": 0,
+        "collision": 0,
+        "unexpected": 0,
+        "wrong": 0,
+        "drop": 0,
+        "first_ok": 0,
+        "second_dispatch": 0
+      },
+      "wall_s": 1.9853783070002464
+    }
+  },
+  "replay_sha256": "dd3b0603c5e06deadeebaa0fbc32da5715ec26e8e873b358241e0b2a682e4045",
+  "clips": 59
+}
