@@ -431,3 +431,25 @@ MUJOCO_LOG.TXT
 !/figures/phase09/payload/
 !/figures/phase09/payload/*.png
 !/figures/phase09/payload/*.zip
+
+# Phase 9o, 9r, 10. Only metrics are tracked under results.
+!/results/phase09-fleet-v1/
+/results/phase09-fleet-v1/*
+!/results/phase09-fleet-v1/*.csv
+!/results/phase09-fleet-v1/*.json
+!/results/phase09-adapt-v1/
+/results/phase09-adapt-v1/*
+!/results/phase09-adapt-v1/*.csv
+!/results/phase09-adapt-v1/*.json
+!/results/phase10-residual-v1/
+/results/phase10-residual-v1/*
+!/results/phase10-residual-v1/*.csv
+!/results/phase10-residual-v1/*.json
+!/results/phase10-observation-v1/
+/results/phase10-observation-v1/*
+!/results/phase10-observation-v1/*.csv
+!/results/phase10-observation-v1/*.json
+!/results/phase10-control-v1/
+/results/phase10-control-v1/*
+!/results/phase10-control-v1/*.csv
+!/results/phase10-control-v1/*.json

@@ -1,0 +1,47 @@
+{
+  "bench": {
+    "id": "geekdele/so101-phase10-observation",
+    "version": 1,
+    "inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-goal-bc",
+      "geekdele/so101-phase09-payload-ridge"
+    ],
+    "private": true,
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "cells": 122,
+    "device": "CPU",
+    "source": "0ac00fea4ccd0a8678d4b307dd9372ad9cb3d806b43f5a0e328cffa19e037379",
+    "outputs": {
+      "api.json": "ebd977bf139e29af764530354f80989c0ea78059ca03f6bc8116e1d063d66903",
+      "benchmarks.csv": "33dda40b3f4b4f89ddc93da8720f1ba906c2629d41e6310baa0bc99be6967ac5",
+      "timings.csv": "63ad9d16d43cd3b2ea8593dcf5083ab5d5175bb2cdbdd7275484b8d7d21fd6f1"
+    }
+  },
+  "train": {
+    "id": "geekdele/so101-phase10-observation",
+    "version": 2,
+    "inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-goal-bc",
+      "geekdele/so101-phase09-payload-ridge"
+    ],
+    "private": true,
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "cells": 125,
+    "device": "CPU",
+    "source": "6861f7d54137fdbb555c1fa5158e6e2abc4971f0971d260b6542be64cc45f7ef",
+    "outputs": {
+      "options.csv": "58dec02fcae7a288fc7c11ad6c3e6d4d16a8dc4ca79794c7342803213c12e60d",
+      "learning.csv": "23a3cba6d0a554e5266b07516f1a8b856c2d9ba228f12ca90ee65653a1f8d495",
+      "decisions.csv": "2beafe1c570614852c60b7f182dfcd5cb8ad8302fd750ec22d7c662316df5402",
+      "selection.json": "6f939ac7782d47c04ae701d8e46b8a3ed618e5d171353ca242b25fef6dc54d78"
+    }
+  }
+}

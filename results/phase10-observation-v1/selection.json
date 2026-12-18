@@ -1,0 +1,35 @@
+{
+  "arm": "sparse",
+  "seed": 43,
+  "validation": 15,
+  "sha256": "92276b09a938e21c7fed299bd11b806be4d8902aa8c6e844f27e0d0d32040588",
+  "splits": {
+    "train": [
+      3401000,
+      80
+    ],
+    "valid": [
+      3402000,
+      24
+    ],
+    "test": [
+      3403000,
+      40
+    ]
+  },
+  "seeds": [
+    43,
+    101,
+    269
+  ],
+  "arms": [
+    "sparse",
+    "dense",
+    "potential",
+    "curriculum",
+    "imitate",
+    "time0",
+    "time4"
+  ],
+  "steps_per_run": 1152
+}
