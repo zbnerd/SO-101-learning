@@ -1,0 +1,49 @@
+{
+  "demo": {
+    "seed": 2601000,
+    "frames": 729,
+    "seconds": 24.300048599995712,
+    "sha256": "68404283b88a87c0069a9c93e88663efe1c0727cd022cefd11454d449b000ef2",
+    "shape": "round_bin",
+    "actual_dt": 0.0333334
+  },
+  "no_support": {
+    "frames": 283,
+    "fps": 15.0,
+    "source_frames": [
+      283
+    ],
+    "max_mae_40x24": 2.1239583333333334,
+    "sha256": "77ff37e7e94e51f287e03741909456acf8c08df14a83cb6bd31fb3591fe31102"
+  },
+  "recontact": {
+    "frames": 327,
+    "fps": 15.0,
+    "source_frames": [
+      327
+    ],
+    "max_mae_40x24": 2.1239583333333334,
+    "sha256": "84970c8d8e5f4dc18d0ef1bae71334721ef8a8c6d9f512de92e194ac61ff0d52"
+  },
+  "continuous": {
+    "frames": 388,
+    "fps": 15.0,
+    "source_frames": [
+      380,
+      388
+    ],
+    "max_mae_40x24": 2.1486111111111112,
+    "sha256": "288f3666766bc59db04daeaf849c2e3dacc9f40fb37d316b28355ef1a110fbd6"
+  },
+  "release": {
+    "frames": 113,
+    "fps": 15.0,
+    "source_frames": [
+      102,
+      113,
+      113
+    ],
+    "max_mae_40x24": 2.3100694444444443,
+    "sha256": "425f0dbeccfddb2a60803026fc867579f7ec2a059cddb2d8bb2e9caf6964cd75"
+  }
+}

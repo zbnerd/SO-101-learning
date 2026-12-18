@@ -323,3 +323,10 @@ MUJOCO_LOG.TXT
 !/results/phase09-path-v1/*.csv
 !/results/phase09-path-v1/*.json
 /results/phase09-path-v1/*_trace.csv
+
+# 9l archive metrics only. Videos, synchronized expert samples and full traces stay private.
+!/results/phase09-place-v1/
+/results/phase09-place-v1/*
+!/results/phase09-place-v1/*.csv
+!/results/phase09-place-v1/*.json
+/results/phase09-place-v1/*_trace.csv

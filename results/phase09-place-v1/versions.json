@@ -1,0 +1,212 @@
+{
+  "base": "4a9eee98a461141686b70395b62583540c2ddb18",
+  "parent_notebook": "geekdele/so101-phase09-cube-path/8",
+  "analysis": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source_sha256": "47a3cbd4ab6e27a3715c799e9f21509e80c08421ee790c21c52c3765315886c8",
+      "cell_count": 50,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "pilot.csv": "88285aa9c3524dcccd5c4d3cdaa770d4ab705e3fa03fcc385d7ccc30cb1ae7cf"
+      }
+    },
+    {
+      "version": 2,
+      "source_sha256": "19c1567d4804863fb7c26519127ca8713b0fcc380c53fb09619e594c3a27ebac",
+      "cell_count": 53,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "2601000.csv": "323aae9d4941bc326c9f23e36a39bc1097bc226d08a21e338f0d71c1e49de250",
+        "2601003.csv": "b81f6048ac7f66581a79fb33e2bfa5a53c577ba3e990564945f38db05e4b040f",
+        "probe.csv": "dcfbc7f38ff045e502475f8f2c399f0e32a6ac213f6455a2c19b84e15c556292"
+      }
+    },
+    {
+      "version": 3,
+      "source_sha256": "69ff36fbc246caf830fba8cdd691cc2508766d4bd3e570cf34a7f2b072e54b32",
+      "cell_count": 53,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/3",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "2601000.csv": "b251182bca4db6473759e01668a901b95253f55692ab6114596262ff1f18888e",
+        "2601003.csv": "066163243adc85a5b08c1525df080d96aea2947cdd518c5815416151118af088",
+        "probe.csv": "0690941b24de1aa8d0d439a946805d65896e1c0e001407a68afbf5e04c35fbec"
+      }
+    },
+    {
+      "version": 4,
+      "source_sha256": "f4d577181dc2ed3409b4b0303ede70ac5656df3f992e921cb03df3307a737c2d",
+      "cell_count": 53,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/4",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "validate.csv": "0c48fa6d03712d13e413d04e886944ee8a019dcab8508e2c76f7fdd6e2030e52",
+        "validate.json": "6d155136f322afde060cb71ebdf837b1ea92ff1f76cfe768b9e66569d19fd38a",
+        "validate_trace.csv": "896fc7e00201a12a4958a5c15aba43861d5d0ec4f3e7933fb09bb50374447ee3"
+      }
+    },
+    {
+      "version": 5,
+      "source_sha256": "8c1fb3288511ca3e489c5c8f6e83f8563e84b86875ac9ca6c3d6c78db630fa43",
+      "cell_count": 55,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/5",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "test.csv": "3d85f95c82352031d172ecce8af73dbed40e43d0df25749bdf6c7354bd408030",
+        "test.json": "78f3a8c9b51062d84da785469873b2df9a7c630cfb0cab3b3d73f0473e6aa766",
+        "test_trace.csv": "11f926d85d27fccc1d1abf62f177ab27c57e8dd4c3a65d554f29c54c9a2d5891"
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "8ec4b6dfe577f5984d9ced2bcb09b2c58fe85b67d83576e4c04170cb5c250ed4",
+      "cell_count": 55,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/6",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "angles.csv": "aa634e7cc81b0e66a8d5edddbc1179d5ee5ddd3eae8e6fc88248168d33a78262",
+        "fixtures.csv": "37d860f3764e0d1fd72912ef7e025f5f4a816f268386d47d96bbb50e9da43d05",
+        "patch.csv": "848d482bbd79fb5a7981a0c777f1e27e6b08f610f4fed6ea0d8043b4982c58d7",
+        "regression.csv": "730e1c8a7fa0195b952fdbb3c419ab75121a698c439484e763ab30665f95b816",
+        "switches.csv": "ae52d8fbba64a5c4e698e5e49f8008cb0a5a7598b1d7e4993f5b5ce242bdb6ec"
+      }
+    },
+    {
+      "version": 7,
+      "source_sha256": "b98279a3c82c2f618cc2fb08638d551b7adad909b6d363c3f92c7177a980a1ae",
+      "cell_count": 55,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/7",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "demo_labels.csv": "d1e0f17998cd488e01ae49a16d60fc084cce3195f099deb2e0f73ac81ad7e9e6",
+        "media.json": "421fbb0a574afd57bec7e733fcc503d77be309b8e27507b7f05aa79d18ba352a",
+        "replay.csv": "ec9edc58eb8fbb4a77eb1c1845c92144ce65c6ea5dee51a72c125d83db87eda9",
+        "replay_trace.csv": "b4a9988045eb90761d39d97c292880276452c286b79ea4c344560ec17e0f57ca",
+        "stop_contacts.csv": "97d8e574b7d8971348b7fc5593ff114c32ad840f4757a9d3c007ca4f1e65818e"
+      }
+    },
+    {
+      "version": 8,
+      "source_sha256": "829dbb331ae234ca41b1f128ecea5a544ca03a87e992fc96c81a2d7abf7aa1af",
+      "cell_count": 56,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-place/versions/8",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-place",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "surface.csv": "a939848348440d8da10ff74cd73eeed9ad87eff33d38911b9e1c69c168a7d9f5"
+      }
+    }
+  ]
+}

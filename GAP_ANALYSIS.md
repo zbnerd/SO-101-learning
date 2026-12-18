@@ -77,12 +77,12 @@
 | 14 | 그리퍼 닫기 | 부분 검증 | [적응형 개구](reports/phase09_contact.md) · [폐쇄](results/phase09-path-v1/sessions.csv) | 큐브 외 미검증, 2551018 밀림 초과 |
 | 15 | 파지 판단 | 부분 검증 | [기존 판정](reports/phase09_lift.md)과 [저마찰 기록](results/phase09-path-v1/slip_warning.csv) | 접촉 하중만으로 초기 미끄러짐을 확정할 수 없다. |
 | 16 | 들어 올리기 | 부분 검증 | [Oracle v3](results/phase09-pick-v3/pick.json) 파지 20/20, [학습 정책](reports/phase09_simulation.md) 각 0/20 | [9j 단독 정적 큐브](reports/phase09_lift.md)는 연결, 다른 형상 미검증 |
-| 17 | 파지 유지 확인 | 부분 검증 | [9j 기존](reports/phase09_lift.md) · [보간 대조](results/phase09-path-v1/static_test.csv) | 보간 후 21/21. 저마찰 실시간 경보와 주 장면 운반 중 유지는 미검증 |
+| 17 | 파지 유지 확인 | 부분 검증 | [9j 기존](reports/phase09_lift.md) · [보간 대조](results/phase09-path-v1/static_test.csv) | 보간 후 21/21. 9l 운반 중 24/24 유지. 저마찰 조기 경보 미해결 |
 | 18 | 목적지 재인식 | 부분 검증 | [통 재관측](results/phase09-path-v1/sessions.csv) · [대조군](results/phase09-path-v1/controls.csv) | 공중 유지 후 25/25. 외곽 부분 가림 및 전체 내부 체적은 미해결 |
-| 19 | 운반 | 부분 검증 | [9k 계획 및 독립 사전 검증](reports/phase09_path.md)과 기존 Oracle 통 경유 | 주 장면은 재인식에서 종료. 실제 운반·안착 미연결 |
-| 20 | 내려놓기 | 부분 검증 | Oracle의 고정 배치점 | 원형 통 내부와 이미 놓인 물체의 높이 미반영 |
-| 21 | 개방과 해제 | 부분 검증 | Oracle drive의 개방·대기와 [실험 대조](reports/phase09_simulation.md) | 실제 분리 확인에 따른 재시도 없음 |
-| 22 | 안착·작업 판정 | 부분 검증 | Oracle v3 안착 17/20, 전체 3/5. [정책](results/phase09-roll-bc-v1/bc.json) 전체 0/5 | 평가용 정답에 의존. 카메라로 안착·남은 물체 확인 필요 |
+| 19 | 운반 | 부분 검증 | [9k 계획 및 독립 사전 검증](reports/phase09_path.md)과 기존 Oracle 통 경유 | 9l 주 장면 24/24 상단 도착. 장애물 일반화 미검증 |
+| 20 | 내려놓기 | 부분 검증 | Oracle의 고정 배치점 | 9l 빈 통 24/24 지지 확인. 점유 시 내려놓기 보류 |
+| 21 | 개방과 해제 | 부분 검증 | Oracle drive의 개방·대기와 [실험 대조](reports/phase09_simulation.md) | 9l 24/24 개방 직후 분리, 5건 후퇴 중 접촉 재발 |
+| 22 | 안착·작업 판정 | 부분 검증 | Oracle v3 안착 17/20, 전체 3/5. [정책](results/phase09-roll-bc-v1/bc.json) 전체 0/5 | 9l 깊이와 독립 채점 19/30. 미세 공중 간격과 잔여 물체 판단 미해결 |
 | 23 | 복귀·반복 | 부분 검증 | Oracle drive의 계획된 다물체 순서 | 새 관측으로 다음 대상을 결정하고 실패 복구하는 FSM 없음 |
 
 ## 별도로 보존하는 근거
@@ -155,3 +155,9 @@
 |20·21·22·23|내려놓기·개방·안착·복귀|미구현 · 이 경로에서는 모두 미실행|
 
 **9l 진입은 무장애·비가림 조건의 별도 연구만 조건부 가능**하다. 기본 B 경유 24/30과 위험 경로 승인 후 충돌 0건을 근거로 둔다. 가림에서의 잘못된 진행 허가와 독립 시험의 초기 간섭, 남은 미끄러짐 감지 문제를 해소하기 전에는 일반 운반을 보류한다.
+
+## 9l · 빈 통과 큐브 한 개의 추가 근거
+
+[물리 기록](results/phase09-place-v1/test.csv)과 [구현](research/phase09_place_task.py)에서 1~17의 기존 적용 한계를 유지한다. 18은 최초 목적지 30/30, 인양 후 26/26, 상단 도착 후 24/24로 한정해 통합 검증했다. 19는 목표 IK 2건이 보류됐다. 승인한 24건은 전부 실제 운반했고 20의 지지 확인까지 통합 검증했다. 21의 개방 직후에는 분리됐지만 [5건에서 후퇴 재접촉](results/phase09-place-v1/stop_contacts.csv)이 생겼다. 22는 후퇴한 19건 모두 2초 안정, [공중 영상의 오판](results/phase09-place-v1/decisions.csv)이 남아 부분 검증이다. 23은 이 경로에서 미구현이다.
+
+다음 독립 검증은 개구 직후의 패드 간극과 피치 변화, 큐브 모서리까지의 전 구간 거리를 측정해야 한다. 재접촉과 영상 오탐을 해결하기 전 반복 작업을 연결하지 않는다. [보고서](reports/phase09_place.md)

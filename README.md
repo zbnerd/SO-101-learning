@@ -1,5 +1,9 @@
 # SO-101 Robot Learning
 
+[Phase 9l 단독 큐브 Pick & Place](reports/phase09_place.md) · [실험별 표·그래프·영상 경로](reports/phase09_place_files.md) · [카메라와 물리 판정](results/phase09-place-v1/test.csv)
+
+MuJoCo의 빈 통 한 개와 정적 큐브 한 개에서 처음 관측한 장면을 유지했다. 새 30건 중 19건이 배치·후퇴·2초 정지까지 성공했다. 기존 폐쇄 품질까지 포함하면 17건이다. 후퇴 때 5건에서 왼쪽 패드가 큐브에 다시 닿아 자동 반복은 보류한다. 추가 모의 깊이 카메라와 바닥 하중계를 썼다.
+
 [Phase 9k 목적지 재관측과 파지 후 경로 사전 검증](reports/phase09_path.md) · [코드·표·그래프·영상 색인](reports/phase09_path_files.md)
 
 [Phase 9j 정적 큐브 인양과 유지](reports/phase09_lift.md) · [지표·코드·그래프·비공개 영상](reports/phase09_lift_files.md)
