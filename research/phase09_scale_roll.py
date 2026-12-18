@@ -67,11 +67,12 @@ def servo(start,target,j,linear):
     return start+(target-start)*((j+1)/20) if linear else target
 
 
-def rollout(t,renderer,seed,key,kind,weights,linear,limit,guard_only=False):
+def rollout(t,renderer,seed,key,kind,weights,linear,limit,guard_only=False,*,probe=None):
     """Raw plant + simultaneous veto. Freeze guarded score at first veto, never resume it."""
     shape = ("round_bin","square_bin")[seed%2]
     t.configure(seed,False)
-    t.place(bins.layout(seed,shape))
+    layout = bins.layout(seed,shape)
+    t.place(layout if probe is None else probe.layout(layout))
     m,d = t.m,t.d
     audit = Audit(t,shape)
     c = Context(f"{key}/{seed}",state="APPROACH",target="one",destination="one")
@@ -102,7 +103,11 @@ def rollout(t,renderer,seed,key,kind,weights,linear,limit,guard_only=False):
             history[:] = q
         rgb = policy.observe(t.mj,renderer,t.opts,d)
         before = perf_counter()
-        u = policy.predict(kind,weights,history,rgb,noise[k:k+1],0.).astype(float)
+        interpolate = linear
+        if probe is None:
+            u = policy.predict(kind,weights,history,rgb,noise[k:k+1],0.).astype(float)
+        else:
+            u,interpolate = probe.command(k,weights,history,rgb,noise[k:k+1])
         end = perf_counter()
         if not k:
             info.update(first_rgb=identity(rgb), first_target=identity(u))
@@ -117,14 +122,14 @@ def rollout(t,renderer,seed,key,kind,weights,linear,limit,guard_only=False):
                 c.stamp,c.observation = d.time,{"frame":k}
                 try:
                     ss.check(c,start,perf_counter())
-                    ss.approve(c,[u],linear,d.time,c.robot)
+                    ss.approve(c,[u],interpolate,d.time,c.robot)
                 except Stop as exc:
                     finish("guard",str(exc))
                     active = False
             if guard_only and not active:
                 break
             for j in range(20):
-                cmd = servo(prev,target,j,linear)
+                cmd = servo(prev,target,j,interpolate)
                 if active:
                     ss.check(c,start,perf_counter())
                     ss.before(c,d.qpos[t.qa],d.qvel[t.va],cmd,d.time)
@@ -148,12 +153,18 @@ def rollout(t,renderer,seed,key,kind,weights,linear,limit,guard_only=False):
             audit.sample()
             t.mj.mj_forward(m,d)
             hits += int(max(f)>0)
-            if k<10 or k%15==14 or audit.rows[-1]["both"]:
+            if probe is not None or k<10 or k%15==14 or audit.rows[-1]["both"]:
                 last = audit.rows[-1]
                 trace.append(dict(seed=seed,key=key,control=info["control"],frame=k,
                                   delta_deg=np.degrees(np.sqrt(np.mean((u[:5]-q[:5])**2))),
                                   gap_rad=q[5],left_n=f[0],right_n=f[1],
                                   distance_mm=last["distance_mm"],rise_mm=last["rise_mm"]))
+                if probe is not None:
+                    # Synchronized post-step measurements for analysis only.
+                    xyz = t.tcp()
+                    trace[-1].update(after_s=d.time,after_gap_rad=d.qpos[t.qa[5]],
+                                     after_distance_mm=1000*np.linalg.norm(xyz-d.body("block").xpos),
+                                     tcp_x_mm=1000*xyz[0],tcp_y_mm=1000*xyz[1],tcp_z_mm=1000*xyz[2])
         except Stop as exc:
             if active:
                 finish("guard",str(exc))

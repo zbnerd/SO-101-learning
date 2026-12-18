@@ -1,0 +1,33 @@
+{
+  "key": "act_100",
+  "sha256": "036bb3de28149f2e5d86c4f31cf7d4f47bdd76911905e2178ff0f4816c8a28a1",
+  "python": "3.13.18",
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "dt": 0.00166667,
+  "limit": 180,
+  "handoff": 45,
+  "cases": [
+    "base",
+    "absent",
+    "cube_minus",
+    "cube_plus",
+    "bin_minus",
+    "bin_plus",
+    "freeze",
+    "zero_history",
+    "fsm_prefix",
+    "wrist"
+  ],
+  "first": 2951000,
+  "home_n": 30,
+  "paired_n": 6,
+  "device": "cpu",
+  "files": {
+    "probe_frames.csv": "b3a9141234b11780cabdd6a62d37c0e6bd6c38d39615174480f153d81c6e2df8",
+    "probe_pairs.csv": "b504a5d2b8ecdf2ec3ee210bb7f8c26888dfa5c7c9ad27d773f83f6ed7ea126e",
+    "probe_runtime.json": "da9a5e6963edabb4b898ba6c1a1d045bf6b1af3ca490bfc7824dcfd63502d320",
+    "probe_trials.csv": "cc461d7d734396e00bb0dd0eb79bc19d6ed9897b48015a9f864ffab69da9a1e7"
+  }
+}

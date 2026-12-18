@@ -209,3 +209,9 @@
 - **독립 검증 완료**는 [50·100개 분할·학습과 명령 복원](reports/phase09_scale.md)이다. [단계별 결과](results/phase09-scale-v1/summary.csv)에서 기본·추가 감시 모두 정책별 양쪽 접촉 0/30이다. 학습 정책의 자율 접근·파지·운반은 **부분 검증**으로 두며 독립 후퇴 제어는 **미구현**이다.
 - **통합 검증 완료**는 좁은 위치 범위의 [고전 단일 큐브](results/phase09-scale-v1/scale_classic.csv) 29/30에 한한다. 사각 통 한 건은 인식 보류다. [로컬 재생](results/phase09-scale-v1/viewer.json)은 **부분 검증**이다. ACT의 접촉 불일치는 [적분 전후 대조](results/phase09-scale-v1/alarm.json)와 XML 재로딩으로 해결했다. 다른 시드 재현과 수동 조작은 남아 있다.
 - [9o 장면 복원](research/phase09_randomized.py)은 기존 다섯 배치에 대해 **독립 검증 완료**다. [배치별 변위](results/phase09-randomized-plan/historical.csv)는 수행 결과가 아니다. 네 물체의 인식 기반 연속 배치와 독립 100건 평가는 **미구현**이다. 단계별 근거는 [능력표](CAPABILITY_MATRIX.md#9o-무작위-배치와-다중-물체의-검증-범위)에 둔다.
+
+## 9p · 단계별 제어 권한
+
+- **13~15 부분 검증**. [목표 BC](research/phase09_goal_bc.py)는 새 12개에서 양쪽 접촉 12건, 엄격한 폐쇄 품질 10건이다. [ACT 폐쇄축](research/phase09_goal_jaw.py)의 단일 큐브 분담은 해당 배치에서만 통합 검증 완료다.
+- **16~19 부분 검증**. 위 하강·폐쇄 후보 이후 고전 인양·운반 12/12와 [동결 모델이 직접 생성한 5축 운반](results/phase09-goal-v1/transfer.csv)의 각 0/6을 분리한다. 목적지 조건을 추가한 운반 및 전체 이탈 복구는 미검증이다.
+- **20~23 부분 검증**. [목표 BC 통합](results/phase09-goal-v1/goal_test.csv)은 지지 미확인 4건과 후퇴 간격 거부 1건이 남는다. 실제 물체의 상대 자세가 후속 동작에 미치는 영향은 추가 측정이 필요하다. 기존 모의 센서와 [9o](reports/phase09_randomized.md) 진행 조건을 유지한다.

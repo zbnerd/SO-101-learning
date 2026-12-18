@@ -202,9 +202,22 @@ class Task(Machine):
             raise Stop("unsettled")
         return obs,src,c,len(u)
 
+    def grasp_segment(self, stage, goal, z, count, log):
+        p = self.p
+        angle=arm.angle_for(p,min(.0394,goal.width+.009))
+        state=fb.Robot.read(self.t)
+        closing=stage=="close"
+        u=(arm.closure(p,state.ctrl,goal,"adaptive") if closing else
+           arm.path(p,state.ctrl,goal,z,angle,count))
+        check=arm.preview(p,state,u,goal,closing)
+        if check!="clear":
+            raise Stop(stage+"_"+check)
+        self.authorize(u,False)
+        return lift.old.execute(self.t,u,stage,log)
+
     def adaptive(self,pre,log):
         """9i adaptive branch with separate dispatch points. Keep the locked 9i file intact."""
-        t,p,rec=self.t,self.p,self.rec
+        t,rec=self.t,self.rec
         obs,src,c,n=pre
         goal=lift.old.view_target(obs,c.yaw)
         if goal is None:
@@ -224,17 +237,8 @@ class Task(Machine):
             self.observed(goal=goal,encoder=t.d.qpos[t.qa])
             if stage!="approach":
                 self.go("DESCEND" if stage=="lower" else "GRASP")
-            angle=arm.angle_for(p,min(.0394,goal.width+.009))
-            state=fb.Robot.read(t)
             rec.update(width_mm=goal.width*1000,x_est=goal.xy[0],y_est=goal.xy[1],axis_est=goal.yaw)
-            closing=stage=="close"
-            u=(arm.closure(p,state.ctrl,goal,"adaptive") if closing else
-               arm.path(p,state.ctrl,goal,z,angle,count))
-            check=arm.preview(p,state,u,goal,closing)
-            if check!="clear":
-                raise Stop(stage+"_"+check)
-            self.authorize(u,False)
-            result=lift.old.execute(t,u,stage,log)
+            result=self.grasp_segment(stage,goal,z,count,log)
             if result!="ok":
                 raise Stop(stage+"_"+result)
             if stage=="lower":

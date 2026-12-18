@@ -1,0 +1,94 @@
+{
+  "base": "6a5d294469527f716fe1945fae983a523abc4d93",
+  "root": "/kaggle/working/",
+  "versions": [
+    {
+      "id": "geekdele/so101-phase09-act-probe",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 93,
+      "code_sha256": "8e85f5c1dcb11427d397232f967782145c1c8466874109a3c000da9a13d209fe",
+      "outputs": {
+        "probe_frames.csv": "b3a9141234b11780cabdd6a62d37c0e6bd6c38d39615174480f153d81c6e2df8",
+        "probe_pairs.csv": "b504a5d2b8ecdf2ec3ee210bb7f8c26888dfa5c7c9ad27d773f83f6ed7ea126e",
+        "probe_runtime.json": "da9a5e6963edabb4b898ba6c1a1d045bf6b1af3ca490bfc7824dcfd63502d320",
+        "probe_trials.csv": "cc461d7d734396e00bb0dd0eb79bc19d6ed9897b48015a9f864ffab69da9a1e7"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_act_probe.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "c9a25faddd183f265262b7fccd6db311deb582f78c0d624ea28b141affdef417",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_act_probe.py": "42a625536ca7a5854edc403e25e972f8b4f1c8446791687703f270873e791bb1"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-grasp-handoff",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 93,
+      "code_sha256": "50f2904cb7424f8445277ba49afcc03c8e32fe2a22fd16c6e1b59931228ca587",
+      "outputs": {
+        "handoff.csv": "f3a8c5ca2b2c0176d16e550bfc6dc35771ad439fc003d6f0a459e81c2db3f611",
+        "handoff_shadow.csv": "a93a56a6f77cc4ba34342130023e67c85100efc1a39e844afe13f0bcc20d6aa8",
+        "handoff_steps.csv": "75fd70f30f37eba0575fd301033a719e496928e0ca11ca8514934a789458d1aa"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_grasp_handoff.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "c9464a69d8812b15a217de6e3bcc24752166aa2a2863c4fab6a68c171e51df3a",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_grasp_handoff.py": "0dcb8f9e9e625f3ba92e115eb333c585df97ff404696a035469f2df8a7565f1e"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-jaw-handoff",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 93,
+      "code_sha256": "156b1c1e5914fe6bde2a607811a3c2d81e1691294d0ce0d0c156e7cd381fd04f",
+      "outputs": {
+        "jaw.csv": "2e85b6485b1555509f74a9948c03917733d1f94be1b876b6167a2fa3b99ef999",
+        "jaw_steps.csv": "f6e202b3f8ec9064ff31d7723d5d9c6f6a97b0cb0e6522dce156ac86b42da35b"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_grasp_handoff.py','jaw'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "c9464a69d8812b15a217de6e3bcc24752166aa2a2863c4fab6a68c171e51df3a",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_grasp_handoff.py": "71520a29259d6882bc92ce192f40dfc36dd3a5f4900ed2416a3acd8c69127021"
+      }
+    }
+  ],
+  "stream_sha256": "59a947557071f3c7150f23024ad47f3d8cba3a4c9172c0ffe2995fa7968bf99c"
+}

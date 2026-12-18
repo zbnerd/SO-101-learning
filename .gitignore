@@ -360,3 +360,15 @@ MUJOCO_LOG.TXT
 !/results/phase09-randomized-plan/
 /results/phase09-randomized-plan/*
 !/results/phase09-randomized-plan/historical.csv
+
+# Frozen policy diagnostics only. Full frame logs stay on Kaggle.
+!/results/phase09-act-probe-v1/
+/results/phase09-act-probe-v1/*
+!/results/phase09-act-probe-v1/*.csv
+!/results/phase09-act-probe-v1/*.json
+
+# 9p. Preserve only summaries and diagnostic tables, never episode tensors.
+!/results/phase09-goal-v1/
+/results/phase09-goal-v1/*
+!/results/phase09-goal-v1/*.csv
+!/results/phase09-goal-v1/*.json

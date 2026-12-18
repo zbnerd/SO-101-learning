@@ -1,0 +1,186 @@
+{
+  "base": "6a5d294469527f716fe1945fae983a523abc4d93",
+  "root": "/kaggle/working/",
+  "versions": [
+    {
+      "id": "geekdele/so101-phase09-goal-chunks",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 93,
+      "code_sha256": "6f00664272fc0f6dc993e4e4cac7f60a46521ea21ed557f7089feb5b67c5daa8",
+      "outputs": {
+        "chunk_trace.csv": "01df1b149c94b558cf598165be7dc0d2bc65958b2cf689404ef85ae28fa92c7c",
+        "chunk_trials.csv": "a6868154ca0a782dff6e4c1dfffdf0a5e98b3ed430c70c85e1b794283bcb96e1"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_chunks.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_chunks.py": "526cab47fa8cdfa523149fa1263e23cd1a10e5c77c1b0dba140d9d53c36047ef"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-transfer",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 95,
+      "code_sha256": "f9c7dd8747dbc8238d459c84886efe01fc49f4535af81177460c5eca492bb3bd",
+      "outputs": {
+        "transfer.csv": "3c69d6fdcd17f26058935aa553c32d905aaf582de80bb955a11f23fc739afa6c",
+        "transfer_steps.csv": "9bf628b527effd50d81893a4a152275cf07efe235b91e4c3990c3518bc7de6f4",
+        "video.json": "7d708b77895c86dc6919fa38e3298ae4d3e6ae3c8dc00efc1b2042af67b9a753"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_transfer.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_transfer.py": "e3559f80cc1fc8652c01d482bd2ee9f6aef9428acc3b1f564d4699e507270024",
+        "phase09_stream_pinch.py": "d36ede687cf2c3d765e02b49b9f72137a92fa4a070f048a032dc74ac899bc3f2",
+        "phase09_grasp_handoff.py": "c6b2e1c51cfd24f89cd28fc8d575f63bcbb6480416f25a9d29c2eeb130245107"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-bc",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 93,
+      "code_sha256": "98e1bd661e4e28b2e0b0585901f6c11500ecdff78e551f85d6b4250c0e3bbdc3",
+      "outputs": {
+        "goal_bc.csv": "3cd28c2f8a48cc8188baf87ddc710da936f13224fcc6c38e9c8e342769f4dfa4",
+        "penalty.csv": "070e756fb5a06845be19ac2532ce49bee2b13f1f67dc8d7050531299b1d79b62",
+        "prediction.csv": "4cba800613fdeb0acd4c8ac61789e14d7ac5ba4d7f4030138f770042a2454c48",
+        "segments.csv": "90da7c619adbe4ff97eaa97fcfe16749c2576434667c108da3a59de82affa1e1"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_bc.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-jaw",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 95,
+      "code_sha256": "38280a4facf53f7dea008d914e9f164bf7088bae2131817d7a0b4e7f2274151f",
+      "outputs": {
+        "jaw_test.csv": "81e4f6109b3d78b149049c13d0a1df0981f3137fd4e7b78afc2f4423064329f9",
+        "jaw_video.json": "f21b385a7276876426e71015272c7820bdc125fb1f9e1dcb4e17bc516caff203"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_jaw.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_jaw.py": "809bf52373dbc3eb69da41890dc065fc6946b00f548ada3c9d389098feb84133",
+        "phase09_stream_pinch.py": "d36ede687cf2c3d765e02b49b9f72137a92fa4a070f048a032dc74ac899bc3f2",
+        "phase09_grasp_handoff.py": "c6b2e1c51cfd24f89cd28fc8d575f63bcbb6480416f25a9d29c2eeb130245107"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-residual",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 94,
+      "code_sha256": "bedd34ec81ab049f530016ad6041a240648f81d12137da173bc46311a8226926",
+      "outputs": {
+        "goal_test.csv": "b754e0484d9979559d86bb323a99585de28f52219cc602853e19caf73edcfdcc",
+        "residual.csv": "697b463d6501dcdd94adeca3439305c701073cc5af4dd9a453b90593725227b6",
+        "residual_fit.csv": "1a4f970ad77fa9269e0ac784f0f8fd758676c1c62cb41fac6ab18985c24cc6b9"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_residual.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-shape",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "docker_image": "",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "cells": 95,
+      "code_sha256": "1e3f60cbece1cfd8972e9f75ec352471a8cad30d0bfc561ec3623997baa423db",
+      "outputs": {
+        "shape.csv": "5583cf54b2208c38449254b409cf509f0d3f2364f65d1e208016e04e0e5f010d"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_shape.py'],cwd=work,check=True)",
+      "scripts": {
+        "phase09_pinch.py": "fad064cbab5c6d6343d28692d30bab0ea4a88f66ef776b39a6c2c254066033dd",
+        "phase09_fsm_task.py": "d01c4b5a6996e8465fd6753002f87c8e9abc71f94227b6034788cb68d616ff24",
+        "phase09_scale_roll.py": "ce114ad95b4f7a1be2dd40d6b6ec17574b3fb2fcc5ed5f548d1fa007577ac22b",
+        "phase09_goal_shape.py": "bf2a668fcd3f593b9a3de93e85877b5882ec170a03db1f9190412d62870a74b8",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310"
+      }
+    }
+  ]
+}
