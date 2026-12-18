@@ -1,5 +1,7 @@
 # SO-101 Robot Learning
 
+[Phase 9k 목적지 재관측과 파지 후 경로 사전 검증](reports/phase09_path.md) · [코드·표·그래프·영상 색인](reports/phase09_path_files.md)
+
 [Phase 9j 정적 큐브 인양과 유지](reports/phase09_lift.md) · [지표·코드·그래프·비공개 영상](reports/phase09_lift_files.md)
 
 [물체별 기능·9j 판정](CAPABILITY_MATRIX.md) · [9h 후속 실험과 파일 색인](reports/phase09_pregrasp_files.md) · [안경 가림 분석](reports/phase09_prepose.md) · [Transformer 비교](reports/phase09_transformer.md) · [통합 시험](reports/phase09_integration.md)

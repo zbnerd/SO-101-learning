@@ -1,0 +1,25 @@
+{
+  "split": "validation",
+  "count": 3,
+  "first": 2541000,
+  "stress": 1,
+  "eligible": 2,
+  "movie": true,
+  "mujoco": "3.3.7",
+  "dt": 0.00166667,
+  "methods": "ABCD",
+  "scenario": [
+    "clear",
+    "low",
+    "high",
+    "blocked",
+    "left",
+    "right",
+    "over",
+    "barrier",
+    "far",
+    "changed"
+  ],
+  "budget": 64,
+  "live_transport": false
+}

@@ -1,0 +1,4 @@
+split,n,tp,fp,fn,precision,recall,f1,localized,xyz_rmse_mm
+initial,30,30,0,0,1,1,1,30,0.825488259
+after_hold,25,25,0,0,1,1,1,25,0.777759995
+controls,70,35,5,25,0.875,0.583333333,0.7,40,5.20741379

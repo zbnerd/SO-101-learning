@@ -1,0 +1,23 @@
+{
+  "rate": 30,
+  "steps": 20,
+  "methods": [
+    "quintic",
+    "slow_start",
+    "two_stage",
+    "jerk_limited",
+    "substep_ramp"
+  ],
+  "regression_only": [
+    2411001,
+    2411007
+  ],
+  "validation": [
+    2401000,
+    2501000,
+    2501001,
+    2501002,
+    2501003,
+    2501004
+  ]
+}

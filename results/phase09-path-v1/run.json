@@ -1,0 +1,33 @@
+{
+  "split": "test",
+  "count": 30,
+  "first": 2551000,
+  "workers": 3,
+  "matched_stress_per_worker": 1,
+  "sizes": {
+    "sessions": 30,
+    "paths": 308,
+    "views": 52,
+    "path_trace": 17656,
+    "geometry": 79,
+    "controls": 80,
+    "grid": 188
+  },
+  "mujoco": "3.3.7",
+  "dt": 0.00166667,
+  "methods": "ABCD",
+  "scenario": [
+    "clear",
+    "low",
+    "high",
+    "blocked",
+    "left",
+    "right",
+    "over",
+    "barrier",
+    "far",
+    "changed"
+  ],
+  "budget": 64,
+  "live_transport": false
+}

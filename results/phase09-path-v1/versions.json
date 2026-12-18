@@ -1,0 +1,220 @@
+{
+  "base": "9c5d6e4aaf1fedb17231803a182076b9b14a8264",
+  "parent_notebook": "geekdele/so101-phase09-cube-lift/2",
+  "analysis": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source_sha256": "6671597b22cb34315a5d0a7d149afcc0539fadd4583da9f1151e8e991fc4ed86",
+      "cell_count": 42,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "ramp.json": "1a993f82e7ec5b751006dfac28890c2d36d62d68cdfec3f3f46ac750b8ffdac3",
+        "ramp_validation.csv": "066429bd38191606ea4be2a93e5ef33ab33235373b532cfe2d18570eb1717ab8",
+        "ramp_validation_steps.csv": "bac43c98ab46754619e35ede8bc837e7e36440d4f9880d575105156c1099f9c9",
+        "regression.csv": "1152d135a3866d89c2df3932e3321669ac4ef5086234367d238f0d8bb252b57a",
+        "regression_steps.csv": "b9f94d2f7cc9cb6b9a1ec1a30e97270b5c9defe9c3a62e4a14126e0fe7f2ffe4"
+      }
+    },
+    {
+      "version": 2,
+      "source_sha256": "f272ba39124b84afb4df43ec080bed31a6e8efc9152cd501279889aea381548b",
+      "cell_count": 45,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "bin_controls.csv": "e70734d8b369ad85108bd8422f543f6dbc04aab3b0229420a5b91ea6f4af2692",
+        "bin_goals.csv": "04057b1929e3f2d8e79daa3f5c394c0b0037594c74fd07ca15912a4577a93e69",
+        "bin_validation.csv": "19623ceba712a51d54f7e69a2149fc8baf21f7912592f557b0c26e1d3ba24c27"
+      }
+    },
+    {
+      "version": 3,
+      "source_sha256": "372fb308cd74c882def2541544082e9058787cd93e690e604a25620fa3d37be7",
+      "cell_count": 45,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/3",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "response.csv": "d0747ee12a488f2b61eb2ff90f7472b3833e22ef6e0b1c33214a122cc5e5ebf7",
+        "static_test.csv": "cae0692b39beab9235ed2a817d8aada6307a3b8222d47fa9092bb266a0c46c43",
+        "static_test_steps.csv": "2516b97cc85ce15e730bcf33d110a340a69a9c8f6d16f9aa5feaa30074565ffc"
+      }
+    },
+    {
+      "version": 4,
+      "source_sha256": "ec04d1a3245c87c1c98ed27ae19ccffb35132059940e1880fc89556d5aa3b461",
+      "cell_count": 47,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/4",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "pilot.csv": "605a6093de8dab64c346df082221f9a1a98dfe6b90f157e1f207f2d6ee7e6349"
+      }
+    },
+    {
+      "version": 5,
+      "source_sha256": "57472c7e02c0416133947b2cf7b49eab698104aa046d4860ee4810f489ccf6ab",
+      "cell_count": 47,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/5",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "controls.csv": "3cf500209d82a199df56c1111401cee0edfc14c5ce1403f2e1f00bea8c28a75d",
+        "geometry.csv": "f240b3caac976e683e1ae4baaee5898c0b1f39eb4a93061a0c903491242cc496",
+        "grid.csv": "304f4e122e3bbf6cd1b024c2532037fbf03584e74fc9efc423ad0e06b1198954",
+        "movie.json": "ce88162a6c4b00c6218253778f4f78ef0aa836647cf3e60d5c524ba0100edaa1",
+        "path_trace.csv": "3ed8f6f06660cbcfbf39dda913b40aa94bcdda8136b0d778338da4ab5822fb98",
+        "paths.csv": "efc704d4a1ba417f52f27f37fbfc7fa874cd6c073890691360b6903b01cd5a60",
+        "run.json": "259e913825f8e46c889b76e4b262ac860424ee84b605c4761e989601202f11cd",
+        "sessions.csv": "4c4a1a6ca54f0bbb7e033713a6b4224c8323d50d342936e684839c8402b0a7aa",
+        "views.csv": "16cae576761cd27d10b05bbd90d7f692efb34262dcc30a274ebaad555fb3b054",
+        "workspace.csv": "67221f23ca575a206ce689b544a06ce5d556ec64ffc67a7ca563fc1d2d034d98"
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "0a10a5948c04f1f9e94e557d32e6c9a047511464dd9261a3ce6bcb6ef34ebf84",
+      "cell_count": 47,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/6",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "controls.csv": "0eb7328397af2cb725cb6fb094a5229d02ac54d3eb9a135facbdbad93faf0ea1",
+        "geometry.csv": "dcfb8f580acc0e5314549daefbaa4b7cde7be8421d0a2dd0f479d59623dcd8a1",
+        "grid.csv": "e517782e4920bbb0c83a40afcfa5018ceb1c324ec2fe7d40ec5c9699e0558dcd",
+        "path_trace.csv": "5fea3b42ecb7e3173af72f5d42d95ce8d09616a360d3ddeb6f010e4a932f4845",
+        "paths.csv": "cac26639dcff8c666588c93d74c8659081490d5196fe7c09826bffe2d811dcdf",
+        "run.json": "fad250e828faa9b7962f86a94f8e1c64edd1464648b228166e06b0b8a4d9c509",
+        "sessions.csv": "91c645af487e4591d015b70f5302d3fbdd25303c925d7595a245b294a4142caf",
+        "views.csv": "09dc7a6f7d339fe72954d8d79366e6bd4fd0edb476ddff986d7aff12da079cf1"
+      }
+    },
+    {
+      "version": 7,
+      "source_sha256": "569b82064bce60e58c641e680a2755d1715ed34947eafc0d4e8bb3e8a168c17f",
+      "cell_count": 48,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/7",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "visibility.csv": "1467b08c429eb7154819f4fad325893609c05ed60154454c4c770bc24fdc1d34"
+      }
+    },
+    {
+      "version": 8,
+      "source_sha256": "5c6634f5b2009dfcd7fec4bebe7a7e31a18d9f044f4e0c73b1d3fd8262cc4b69",
+      "cell_count": 48,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-path/versions/8",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-path",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "boundary.csv": "5cc20224bdab4c82f80aef873334db9009a4fbe8ecc34b455dcdb226fd367fd3"
+      }
+    }
+  ]
+}

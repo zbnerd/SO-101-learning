@@ -316,3 +316,10 @@ MUJOCO_LOG.TXT
 !/results/phase09-lift-v1/*.csv
 !/results/phase09-lift-v1/*.json
 /results/phase09-lift-v1/*_trace.csv
+
+# 9k reduced simulation metrics. Full traces, source images and video remain on Kaggle.
+!/results/phase09-path-v1/
+/results/phase09-path-v1/*
+!/results/phase09-path-v1/*.csv
+!/results/phase09-path-v1/*.json
+/results/phase09-path-v1/*_trace.csv

@@ -1,0 +1,28 @@
+{
+  "frames": 112,
+  "decoded": 112,
+  "fps": 30,
+  "sha256": "44efd5de921c1dee0807b00d669bd2a04d2be3b7a025cf810d3fce259a772c1d",
+  "streams": [
+    {
+      "seed": 2541000,
+      "case": "blocked",
+      "method": "A",
+      "planned": 0,
+      "physical_ok": 0,
+      "contact": "robot_obstacle",
+      "stop": "collision",
+      "substeps": 863
+    },
+    {
+      "seed": 2541000,
+      "case": "blocked",
+      "method": "D",
+      "planned": 1,
+      "physical_ok": 1,
+      "contact": "",
+      "stop": "",
+      "substeps": 2240
+    }
+  ]
+}
