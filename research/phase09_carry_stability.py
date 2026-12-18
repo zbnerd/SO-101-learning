@@ -51,7 +51,7 @@ def plan(p, state, target, mode):
     return u, arm.preview(p,state,u,target,True)
 
 
-def ramp_lift(t, u, mode):
+def ramp_lift(t, u, mode, manager=None):
     """Measure at solver instants. E ramps the arm actuators inside each 30 Hz interval."""
     d, m = t.d,t.m
     origin = (d.body("block").xpos[2],t.tcp(),audit.relative(d),d.qpos[t.qa[5]])
@@ -60,6 +60,8 @@ def ramp_lift(t, u, mode):
     steps = h.obj.SUBSTEPS
     stop = ""
     for i, cmd in enumerate(u):
+        if manager and i==60:
+            manager.hold(u[i:])
         prev = d.ctrl[t.ua].copy()
         for j in range(steps):
             d.ctrl[t.ua] = prev+(cmd-prev)*((j+1)/steps) if mode=="E" else cmd

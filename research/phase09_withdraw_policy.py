@@ -13,7 +13,9 @@ class Guard:
     def exit(self,t,r,pl,b,original,record):
         tic=perf_counter()
         state=fb.Robot.read(t)
-        scene=estimate(t,r,pl,b,record["seed"])
+        profile={"benchmark":1} if getattr(self,"benchmark",False) else {}
+        scene=estimate(t,r,pl,b,record["seed"],profile)
+        profile["cloud_ms"]=1000*(perf_counter()-tic)-profile["camera_ms"]
         record.update(exit_pixels=scene["pixels"],offset_x=scene["offset"][0],
                       offset_y=scene["offset"][1],confidence=int(scene["valid"]))
         if not scene["valid"]:
@@ -21,13 +23,18 @@ class Guard:
         if self.compare:
             for key,value in sweep(pl,b,state,original,scene).items():
                 record["old_"+key]=value
-        u,reason=path(pl.p,state,"D",scene,original)
+        start=perf_counter()
+        u,reason=path(pl.p,state,"D",scene,original,profile)
+        profile["curve_ms"]=1000*(perf_counter()-start)-profile.get("ik_ms",0)
         if u is None:
             return None,reason
+        start=perf_counter()
         status,_=motion.check(pl,b,state,u,"withdraw")
         if status!="clear":
             return None,status
-        gaps=sweep(pl,b,state,u,scene)
+        profile["screen_ms"]=1000*(perf_counter()-start)
+        gaps=sweep(pl,b,state,u,scene,profile)
+        record.update(profile)
         record.update(gaps,guard_ms=1000*(perf_counter()-tic))
         if not safe(gaps):
             return None,"margin"

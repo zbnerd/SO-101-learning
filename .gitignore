@@ -337,3 +337,9 @@ MUJOCO_LOG.TXT
 !/results/phase09-place-stability-v1/*.csv
 !/results/phase09-place-stability-v1/*.json
 /results/phase09-place-stability-v1/*_trace.csv
+
+# 9m state and test metrics only. Demonstrations and full recordings stay private.
+!/results/phase09-fsm-v1/
+/results/phase09-fsm-v1/*
+!/results/phase09-fsm-v1/*.csv
+!/results/phase09-fsm-v1/*.json

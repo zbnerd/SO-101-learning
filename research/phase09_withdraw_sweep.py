@@ -17,7 +17,7 @@ def sat(c,R,h,xyz,U,r):
     return g.max(axis=1)
 
 
-def sweep(pl,b,state,u,scene):
+def sweep(pl,b,state,u,scene,profile=None):
     """20 samples per interval including servo dynamics. No changes to the world or its cube."""
     tic=perf_counter()
     p=pl.p
@@ -58,6 +58,7 @@ def sweep(pl,b,state,u,scene):
             gaps.append([*ds[:2],min(ds[2:],default=.15)])
             body.append(np.column_stack((d.geom_xpos[ids[2:]],d.geom_xmat[ids[2:]])))
             vertices.append(np.column_stack((d.geom_xpos[p.pads],d.geom_xmat[p.pads])))
+    sampled=perf_counter()
     gaps=np.asarray(gaps)*1000
     v=np.array(vertices)
     r=np.full(3,width/2)
@@ -72,6 +73,7 @@ def sweep(pl,b,state,u,scene):
     motion=np.linalg.norm(np.diff(v[:,:,:3],axis=0),axis=2)
     radius=max(np.linalg.norm(m.geom_size[k]) for k in p.pads)
     bound=motion+radius*np.linalg.norm(np.diff(v[:,:,3:],axis=0),axis=2)
+    boxed=perf_counter()
     # Independent hand geometry and table checks with the same predicted encoder trajectory.
     from phase09_place_motion import points_for
     from phase09_place_scan import edge
@@ -96,13 +98,22 @@ def sweep(pl,b,state,u,scene):
                 distance=np.maximum(local.min(1),-local.max(1)).max(1)-width/2
                 dest=shell[a:a+len(part)]
                 np.minimum(dest,distance*1000,out=dest)
-    return dict(aabb_mm=1000*np.min(aabb),obb_mm=np.min(obb),convex_mm=gaps.min(),
+    if profile is not None:
+        profile.update(servo_convex_ms=1000*(sampled-tic),bounds_ms=1000*(boxed-sampled),
+                       shell_ms=1000*(perf_counter()-boxed))
+    result=dict(aabb_mm=1000*np.min(aabb),obb_mm=np.min(obb),convex_mm=gaps.min(),
                 convex_endpoints=gaps[::20].min(),pred_left=obb[0].min(),pred_right=obb[1].min(),
                 pred_body=shell.min(),start_gap=obb[0][0],loss=obb[0][0]-obb[0].min(),
                 late_gap=obb[0][420:].min(),step_bound=1000*bound.max(),
                 wall_mm=1000*(wall-.008-b.uncertainty),floor_mm=1000*floor,
                 subdivisions=refine(obb[0],1000*bound[:,0],.75),
                 servo_error=peak,proxy_alarm=int(warn),sweep_ms=1000*(perf_counter()-tic))
+
+    if profile is not None and profile.get("benchmark"):
+        # Off the command path. Compare the same 2160 positions, with no removed veto.
+        from phase09_fsm_cost import compare
+        profile.update(compare(v,m.geom_size[p.pads[0]],xyz,U,r,obb[0],1000*bound[:,0]))
+    return result
 
 
 def refine(gaps,motion,margin):

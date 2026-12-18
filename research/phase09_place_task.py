@@ -15,10 +15,12 @@ def detached(f,jaw,loads):
     return max(f)<arm.TOUCH and jaw>=motion.OPEN-.01 and supported(loads)
 
 
-def execute(t,r,p,res,rec,judge,study=None):
+def execute(t,r,p,res,rec,judge,study=None,manager=None):
     seed=rec["seed"]
     planner=getattr(study,"planner",None)
-    pl,u,status=transfer_plan(t,p,res,seed,rec["method"],rec,**({"planner":planner} if planner else {}))
+    def plan(method):
+        return transfer_plan(t,p,res,seed,method,rec,**({"planner":planner} if planner else {}))
+    pl,u,status=manager.transport(plan) if manager else plan(rec["method"])
     if u is None:
         return "plan_"+status
     sensors=Sensors(t)
@@ -29,6 +31,8 @@ def execute(t,r,p,res,rec,judge,study=None):
     def follow(stage,path):
         nonlocal f
         tic=perf_counter()
+        if manager:
+            manager.follow(stage,path)
         t.mj.stage=stage
         contact=None
         for i,cmd in enumerate(path):
@@ -36,6 +40,8 @@ def execute(t,r,p,res,rec,judge,study=None):
                 if i>contact+8:
                     break
                 cmd=t.d.ctrl[t.ua].copy()
+                if manager:
+                    manager.support_hold(cmd)
             prev=t.d.ctrl[t.ua].copy()
             for j in range(20):
                 t.d.ctrl[t.ua]=prev+(cmd-prev)*(j+1)/20
@@ -69,8 +75,9 @@ def execute(t,r,p,res,rec,judge,study=None):
         return "arrival"
     rec["transfer"]=1
     tic=perf_counter()
-    clouds=scan.depths(t,r,seed,2)
-    info,b=scan.measure(clouds,pl.bin)
+    def inspect(index):
+        return scan.measure(scan.depths(t,r,seed,index),pl.bin)
+    info,b=manager.inspect(inspect) if manager else inspect(2)
     rec.update({"arr_"+k:x for k,x in info.items()})
     rec["scan_s"]=perf_counter()-tic
     if b is None:
@@ -98,6 +105,8 @@ def execute(t,r,p,res,rec,judge,study=None):
         rec["trim"]+=1
         stop=follow("lower",step)
     rec.update(load=loads[-1],low_z=t.tcp()[2])
+    if manager and not stop:
+        manager.support(loads)
     if stop or not supported(loads):
         return stop or "no_support"
     rec["lower"]=1
@@ -125,6 +134,8 @@ def execute(t,r,p,res,rec,judge,study=None):
     if stop or not detached(f,t.d.qpos[t.qa[5]],loads) or t.tcp()[2]<b.height+.035:
         return stop or "exit_unconfirmed"
     rec["withdraw"]=1
+    if manager:
+        manager.placement(b)
     shots=[]
     for i in range(3):
         if i:

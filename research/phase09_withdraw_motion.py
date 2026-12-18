@@ -7,9 +7,12 @@ from phase09_place_task import arm,fb,motion,scan
 from phase09_withdraw_audit import Trace
 
 
-def estimate(t,r,pl,b,seed):
+def estimate(t,r,pl,b,seed,profile=None):
     """Combine calibrated oblique views with a post-release fixed-face prior."""
+    tic=perf_counter()
     clouds=scan.depths(t,r,seed,8)
+    if profile is not None:
+        profile["camera_ms"]=1000*(perf_counter()-tic)
     points=np.vstack(clouds)
     width=2*pl.half[0]
     state=fb.Robot.read(t)
@@ -39,7 +42,7 @@ def estimate(t,r,pl,b,seed):
                 valid=bool(valid),pixels=len(top),offset=offset,prior=initial)
 
 
-def path(p,state,method,scene,original):
+def path(p,state,method,scene,original,profile=None):
     """P reproduces A from encoders, B locks pitch, C postpones tilt, D and E first separate."""
     if method=="A":
         return original,"planned"
@@ -67,7 +70,10 @@ def path(p,state,method,scene,original):
     for dest,pitch,count in steps:
         for s in arm.ramp(count):
             z=pos+s*(dest-pos)
+            tic=perf_counter()
             q=arm.solve(p,q,z,yaw,state.q[5],phi+s*(pitch-phi))
+            if profile is not None:
+                profile["ik_ms"]=profile.get("ik_ms",0)+1000*(perf_counter()-tic)
             if q is None:
                 return None,"ik_at_"+str(round((z[2]-start[2])*1000))
             control.append(q+offset)

@@ -1,5 +1,11 @@
 # SO-101 Robot Learning
 
+[Phase 9m 상태 관리와 HOME 복귀](reports/phase09_fsm.md) · [27개 상태와 전이 조건](PIPELINE.md) · [물체별 검증 범위](CAPABILITY_MATRIX.md) · [그래프·CSV·비공개 시연 색인](reports/phase09_fsm_files.md)
+
+비공개 Kaggle CPU MuJoCo에서 정적 큐브 한 개를 빈 원형·사각 통에 놓고 복귀했다. 신규 30건 중 24건이 첫 시도에, 5건이 추가 관측 후 완료됐다. 안착을 확인한 29건 모두 HOME으로 돌아왔고 선행 품질까지 통과한 작업은 28건이다. 한 건은 출발 전 보류했다. 같은 통에 여러 개를 넣는 자동 반복과 실기 운용은 미검증이다.
+
+[Phase 9l 후속 후퇴 안정화](reports/phase09_place_stability.md)에서 얻은 30/30과 엄격 27/30은 기존 배치의 안착 성적이다. 아래 기록은 그 이전 실험부터 보존한다.
+
 [Phase 9l 단독 큐브 Pick & Place](reports/phase09_place.md) · [실험별 표·그래프·영상 경로](reports/phase09_place_files.md) · [카메라와 물리 판정](results/phase09-place-v1/test.csv)
 
 MuJoCo의 빈 통 한 개와 정적 큐브 한 개에서 처음 관측한 장면을 유지했다. 새 30건 중 19건이 배치·후퇴·2초 정지까지 성공했다. 기존 폐쇄 품질까지 포함하면 17건이다. 후퇴 때 5건에서 왼쪽 패드가 큐브에 다시 닿아 자동 반복은 보류한다. 추가 모의 깊이 카메라와 바닥 하중계를 썼다.

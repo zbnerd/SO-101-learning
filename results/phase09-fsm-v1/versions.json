@@ -1,0 +1,448 @@
+{
+  "base": "64e4dcda0fa1a61a8b77627e891c6f674a6fbb35",
+  "parent_notebook": "geekdele/so101-phase09-cube-path/8",
+  "analysis": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source_sha256": "8139f92a852633f0b5fc30e7ce375a8b065f9e8fa48eb68d4db26664481f9334",
+      "cell_count": 71,
+      "effective_files": 64,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['regression']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_contact.py",
+        "phase09_fsm.py",
+        "phase09_fsm_core.py",
+        "phase09_fsm_task.py",
+        "phase09_withdraw_motion.py",
+        "phase09_withdraw_policy.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 2,
+      "source_sha256": "57350fda84e379642082a9756decca8a723650516ac5d94577b520f44ccabd75",
+      "cell_count": 72,
+      "effective_files": 65,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['regression']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_contact.py",
+        "phase09_fsm.py",
+        "phase09_fsm_core.py",
+        "phase09_fsm_task.py",
+        "phase09_withdraw_motion.py",
+        "phase09_withdraw_policy.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {},
+      "superseded_outputs": {
+        "regression.csv": "c927d66ee6870f25e5473c50ee82b33d25fd7db5ff2e8c07aea4c7950384ea19",
+        "regression_events.csv": "cf59cc8b5e4907f4992758d2b70aec22b7703cbe731ee762e8caf393d4a5b8f6"
+      }
+    },
+    {
+      "version": 3,
+      "source_sha256": "64fe0a324de696af4a179241a85b12476622df5ed34bee37dae306a55214e32f",
+      "cell_count": 74,
+      "effective_files": 67,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['regression']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/3",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_repeat.py",
+        "phase09_fsm_task.py",
+        "phase09_withdraw_policy.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {
+        "regression.csv": "2275e3bcb9ae83666a2725231f3dd696371b40e96ebad3f09191b3e0382713f0",
+        "regression_events.csv": "431117d825afb1d911ef141d49a8e8100d23b61c25344184e3767f765a5e5663"
+      }
+    },
+    {
+      "version": 4,
+      "source_sha256": "225dc5a54015bbf089e8d5a317e97e4b8d48d8bb70fde784453c61fb99c94626",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['validation']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/4",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 5,
+      "source_sha256": "6067fcf06a289c918a6d60f879b943110d219cc2c335d70d2b74ae7c629d4ddc",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['validation']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/5",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {
+        "validation.csv": "a5d692a052acf4a0c53f2995c2bdc8a19d8906931f44992f0e2dc812ca830fa6",
+        "validation_events.csv": "fbdf4b9ca8dfa2e10b279d8ee0b1b12d954d1d4ce89b7548ac4d368ba7d86746",
+        "validation_home.csv": "17fd41f85a35f13d70ba8e40c83b7a3eeca859fa81e74e4b180b0aa06721225e",
+        "validation_plans.csv": "05d027a181890ac26e2091fa026c4a5ab333853c35de88f76ed3381ed09cf177",
+        "validation_runtime.json": "12ceac6e398df1a00412ef390d31fe680337bc3e8d66c771c084064b79c38b80"
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "44867e8288d7c44c1e3e9040af5f364e20e1036e26ba6a60394ceda73d477944",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['test']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/6",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {
+        "test.csv": "cb862844559799443e2f2e3a94e73ed0df136541da643f84848a4d55e9a15d7d",
+        "test_events.csv": "b683efc960d8be8929d174b87cfb07df60ee947eb616f05fe0c37dc14bcc4cfc",
+        "test_home.csv": "0ce53f1ee0b08a887a7d97e2a2ac344a30f59fe1b64d549389ec02dabf305f7e",
+        "test_plans.csv": "7ec514820c3e7a1aecf4d9ed0c73a22f750d917eb31abbd6da312277e2e300e9",
+        "test_runtime.json": "8335fa41db309c2f821fbe0cc705cd6f2ae7cb94926ef9c7fac2b64b22492876"
+      }
+    },
+    {
+      "version": 7,
+      "source_sha256": "f29f2f9c53c73915b582c7b181e27fe45183c04f51d27c981e67565808fe93f4",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['tracks']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm-control/versions/7",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm-control",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [],
+      "outputs": {
+        "tracks.csv": "3b122ff51105b5b48935b85a3744a64425de36b10e828668fb4e39a3be020270"
+      }
+    },
+    {
+      "version": 1,
+      "source_sha256": "15bd72cd4610e59eff11b158d3dd77389b3b0384efbafaafb6d85f750917365d",
+      "cell_count": 69,
+      "effective_files": 62,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['reference']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_carry_stability.py",
+        "phase09_fsm.py",
+        "phase09_place_task.py",
+        "phase09_withdraw_motion.py",
+        "phase09_withdraw_policy.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {
+        "reference.csv": "b96a29854e82ccc84f3bef1dd93a3f16144ab3454209a970499534cb909e1425"
+      }
+    },
+    {
+      "version": 2,
+      "source_sha256": "d8466a8ead3f301c81b387cdc5e8ce8f6986ce8cbfd3c367623ca6ae339f63c3",
+      "cell_count": 74,
+      "effective_files": 67,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['pilot']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_repeat.py",
+        "phase09_fsm_task.py",
+        "phase09_withdraw_policy.py",
+        "phase09_withdraw_sweep.py"
+      ],
+      "outputs": {
+        "pilot.csv": "a0a4a78a851f4a412fe80c7083f619daf9d669884c422030dbdcc524cd4cef07",
+        "pilot_events.csv": "c36ed0df6db183f38e0c93c87f970e8516e5f632b1cf521624efaacdb2fc9084"
+      }
+    },
+    {
+      "version": 3,
+      "source_sha256": "d71f0a38100d6490c2a61d044ae518fc0146cf7f4eaf99803b360ee154b25330",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['fault']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/3",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {
+        "fault.csv": "fad2892dcb283900aa62f1855d08f5b31c354b84a340fb7f25f99083ace46d8c",
+        "fault_events.csv": "6addaceeeba8b4db5571bbd024b0ab10378daf78c1da280ad4b3b773200b6195"
+      }
+    },
+    {
+      "version": 4,
+      "source_sha256": "b7485897b3b8c3d8c182cf2c9b862e7468d0121de13bfad26b7f2ea21cbcf3f0",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['repeat']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/4",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 5,
+      "source_sha256": "630a33a7e4d896257c8d6da2259e0e04ce0f7f1a3b049776f8c1d425dd0b4c41",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['repeat']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/5",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {
+        "increments.csv": "180531249fa26e08d25224569caad21d82055637998bb3fd9f20194ebd94f101",
+        "repeat.csv": "2b2bf3bfd80897ac34150d9c67ac8a3c5238c3a07355d49297ceaa19b6154fc6"
+      }
+    },
+    {
+      "version": 6,
+      "source_sha256": "4cb8ff490e268bd67c7b7774362038d49af1bf1c1486c5e518769e555c2fc33e",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "ERROR",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['media', '2801000']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/6",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [
+        "phase09_fsm.py",
+        "phase09_fsm_media.py",
+        "phase09_fsm_repeat.py"
+      ],
+      "outputs": {}
+    },
+    {
+      "version": 7,
+      "source_sha256": "27579a7e9a823d8077d21adb0d09bf5a5fbfdb66f202b04091aac27b185b1da4",
+      "cell_count": 76,
+      "effective_files": 69,
+      "status": "COMPLETE",
+      "command": "subprocess.run([sys.executable,'-u','phase09_fsm.py',*['media', '2801000']],cwd=work,check=True)",
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-fsm/versions/7",
+      "metadata": {
+        "id": "geekdele/so101-phase09-fsm",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "historical_source_differences": [],
+      "outputs": {
+        "media.json": "48ce48fceab880b131266a83e977878c441f666b47b21a8d21af08e2e6bfa2b0"
+      }
+    }
+  ],
+  "source_rule": "SHA256 of stripped cell sources joined by LF. Compare effective last %%writefile per path with repository, ignoring outer whitespace.",
+  "output_root": "/kaggle/working/",
+  "work": "/kaggle/temp/so101_full"
+}
