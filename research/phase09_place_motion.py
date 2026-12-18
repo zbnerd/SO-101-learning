@@ -87,7 +87,10 @@ def check(pl,b,state,u,stage):
                 if pts[:,2].min()<b.height+margin:
                     bounds=np.maximum(pts[:,:2].min(0)-b.center,b.center-pts[:,:2].max(0))
                     if np.linalg.norm(np.maximum(bounds,0))<np.linalg.norm(b.outer)/2+margin:
-                        return "link",minimum
+                        # Optional 9q-e narrow phase. Legacy planners keep the sphere veto.
+                        separate = getattr(pl,"link_clear",None)
+                        if separate is None or not separate(pts,b,margin):
+                            return "link",minimum
                 continue
             floor=pts[:,2].min()-b.floor
             minimum=min(minimum,floor)

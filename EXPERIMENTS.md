@@ -390,3 +390,16 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 [실물](https://www.kaggle.com/code/geekdele/so101-phase09-withdraw-shadow/versions/1)과 [합성](https://www.kaggle.com/code/geekdele/so101-phase09-scale-shadow/versions/1) 후퇴 대조의 기존 CPU 출력에서 시드별 현재 자세 유지 RMSE, 후퇴 진입과 길이를 맞췄다. 2930002는 대상 미확정으로 진입하지 않았다. 나머지 세 건·324시점의 [합산 RMSE](results/phase09-source-audit-v1/withdrawal_summary.csv)에서 합성 50→100개 증가는 BC +12.4%, ACT −49.6%, Diffusion −42.4%였다. [출처·평가 한계](reports/phase09_source_audit.md).
 
 신규 [source-audit v1](https://www.kaggle.com/code/geekdele/so101-phase09-source-audit/versions/1)은 SaveKernel HTTP 429 응답으로 초기 제출이 보류됐다. 저장본과 중복 작업이 없음을 확인하고 간격을 둔 뒤 기존 CLI 인증을 갱신해 비공개 CPU에 제출했다. 최초 저장 버전 v1에서 100개 셀이 일치하고 [시연별 오차](results/phase09-source-audit-v1/episode_errors.csv)와 [검증 정보](results/phase09-source-audit-v1/source_audit.json)를 확인했다. Validation 13개·11,053시점에서 자세 유지 RMSE 0.5485°, 실물 BC/ACT/Diffusion 2.0079°/1.7666°/1.3604°, 합성 100개 0.0221°/0.0564°/0.0684°였다. 명령 실행과 신규 학습은 없었다.
+
+## 2026-12-19 · 9q-c~e / 9r-b · 비공개 CPU
+
+| 저장 버전 | 대상과 방법 | 결과 |
+|---|---|---|
+| sight-dev v1 | 개발 관측 비용 6×10, 통합 예비 9×5, 관측 행렬 43×5 | 양방향 3/6 복구, 음성 각 0/30 초기 승인. 일부 경로 비교 표지 오류로 v1 경로 통계 제외 |
+| v2 | 개발 38건, 그중 8개 인양 상태에서 5개 계획 | RRT 64와 192 모두 5/8, 회전 후 운반한 3131016·3131018은 `lower_link` |
+| v3 | 개발 15건, 외곽 분리 재검사 추가 | 해당 2개 모두 Strict 완료 |
+| v4 | 신규 120×5, 기존 5×5, 53 연장 5 | 넓은 A/B/C/D/E 완료 13/13/9/9/12건(각 90), 좁은 28/28/13/13/13건(각 30). 30초 결과 고정 |
+| v5 | 사후 개발 12건 인양, 36개 경로만 검사 | 장애물 입력이 상단이면 12/12, −170 mm이면 0/12. 통합 시험 수치에 미포함 |
+| domain v2 | 실물·합성 동결 정책 각 3개, 정합 Validation 5개 및 합성 13개 | 실물 ACT의 비폐쇄 구간 오판 10227/10468. 물체 제거 시 405/484에서 현재보다 닫힘 방향 예측 |
+
+[실행별 CSV·재생·검증](reports/phase09_sight_files.md) · [통합 보고서](reports/phase09_sight.md) · [행동 진단](reports/phase09_domain_probe.md). 신규 커널 저장 중 HTTP 429를 확인하고 중복 실행 없이 9q 실험별 버전으로 관리했다. 9r-b가 기존 9d의 이름을 재사용하여 v2로 저장됐다. 이전 v1과 소스는 보존했고 재현용 신규 이름을 분리했다.

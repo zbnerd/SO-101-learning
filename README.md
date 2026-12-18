@@ -1,8 +1,16 @@
 # SO-101 Robot Learning
 
+**[9q 실제 능동 관측과 조작](reports/phase09_sight.md) · [운반 실패 원인](reports/phase09_sight_motion.md) · [9r-b 실물 정책 입력 대조](reports/phase09_domain_probe.md) · [자료와 실행 방법](reports/phase09_sight_files.md)**
+
+로봇이 팔을 움직여 가려진 통을 확인하고 27.83초에 큐브 안착과 HOME 복귀까지 마친 배치가 있습니다. 넓은 90개에서 통 확인은 기존 58건에서 71건으로 늘었지만 완료는 13건에서 12건으로 줄어 기본 제어기를 유지했습니다. 아래 명령은 Ubuntu에서 저장한 Kaggle 물리 기록을 일시정지 상태로 엽니다. 같은 배치의 기준 FSM은 `1`, 개선 방식은 `5`, 재생은 스페이스입니다.
+
+```bash
+.venv/bin/python research/phase09_sight_viewer.py --seed 3144026 --policy E
+```
+
 **[9q 자기 가림과 관측 자세](reports/phase09_active.md) · [9r 실물·합성 정책 출처](reports/phase09_source_audit.md) · [재현과 산출물](reports/phase09_active_files.md)**
 
-새 90개 장면에서 HOME 자세로 빈 통을 확인한 경우는 48개였습니다. 같은 장면의 깊이 영상에서 로봇만 숨기자 90개 모두 확인됐습니다. 이 대조군으로 자기 가림을 확인했고, 관측 자세까지의 안전한 이동은 아직 검증하지 않았습니다. 9r에서는 기존 실물 정책과 합성 시연으로 학습한 정책을 분리해 비교합니다.
+새 90개 장면에서 HOME 자세로 빈 통을 확인한 경우는 48개였습니다. 같은 장면의 깊이 영상에서 로봇만 숨기자 90개 모두 확인됐습니다. 이 대조군으로 자기 가림을 확인했고, 관측 자세까지의 안전 이동은 후속 9q-c에서 확인했습니다. 9r에서는 기존 실물 정책과 합성 시연으로 학습한 정책을 분리해 비교합니다.
 
 **[9o 위치 일반화](reports/phase09_range.md) · [다섯 시드 재검증](reports/phase09_range_legacy.md) · [9p 독립 비교](reports/phase09_range_hybrid.md) · [통합 Viewer와 결과 파일](reports/phase09_range_files.md)**
 

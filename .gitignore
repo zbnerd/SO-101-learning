@@ -409,3 +409,18 @@ MUJOCO_LOG.TXT
 !/figures/phase09/active/*.png
 !/figures/phase09/source_audit/
 !/figures/phase09/source_audit/*.png
+
+# 9q-c/e closed loops and 9r-b frozen inference. No raw camera frames or model files.
+!/results/phase09-sight-v1/
+/results/phase09-sight-v1/*
+!/results/phase09-sight-v1/*.csv
+!/results/phase09-sight-v1/*.json
+!/results/phase09-domain-probe-v1/
+/results/phase09-domain-probe-v1/*
+!/results/phase09-domain-probe-v1/*.csv
+!/results/phase09-domain-probe-v1/*.json
+!/figures/phase09/sight/
+!/figures/phase09/sight/*.png
+!/figures/phase09/sight/*.zip
+!/figures/phase09/domain_probe/
+!/figures/phase09/domain_probe/*.png

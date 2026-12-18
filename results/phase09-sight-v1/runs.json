@@ -1,0 +1,340 @@
+{
+  "base": "65c189b",
+  "runs": {
+    "dev1": {
+      "id": "geekdele/so101-phase09-sight-dev",
+      "private": true,
+      "device": "cpu",
+      "inputs": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "stripped_cells_sha256": "69d5354584de29238a6247ec26bc0ca091ebf2ee916508679416ed4a158b2a50",
+      "outputs": {
+        "events.csv": "ffae7f31ef6c35f254837c014a19445cb84378aa23858b1e284eaab3568761e4",
+        "looks.csv": "bf8ceca00da6a8dddc79bfb6b22a1483499ab96aa5d3528f1cd4d0495e094274",
+        "matrix.csv": "56bf220805d196dedcd1f86e9059b09041e1d54ec3e9c5b7ac9fbd0b7935431c",
+        "plans.csv": "9fee4c98780230e172847a518c44446a735fd399de77f164dea00d2c534df9c7",
+        "readings.csv": "44ef9a7f730a8413b3bc789dc2a8d30d5de5cb64ec660e7d7b8b7f67ebd7714d",
+        "runtime.json": "c3e601af8e8d2e88701ed09ed776bb5c6339e0b3eb559f3826a31c90afd103f0",
+        "trials.csv": "82b01365b9e163d5a4de7a3b573ed225529bda429508935b715ab5f0478e0504"
+      },
+      "runtime": {
+        "job": "sight-dev",
+        "mujoco": "3.3.7",
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "dt": 0.00166667,
+        "cameras": [
+          {
+            "name": "top",
+            "fovy": 48.0,
+            "pos": [
+              0.13,
+              0.0,
+              0.87
+            ],
+            "quat": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              -0.7071067811865475
+            ]
+          },
+          {
+            "name": "front",
+            "fovy": 52.0,
+            "pos": [
+              0.79,
+              0.0,
+              0.43
+            ],
+            "quat": [
+              0.608299328690373,
+              0.36051619480245484,
+              0.36051619480245484,
+              0.608299328690373
+            ]
+          },
+          {
+            "name": "wrist_cam",
+            "fovy": 61.0,
+            "pos": [
+              -0.00296,
+              0.05436,
+              -0.0531
+            ],
+            "quat": [
+              0.9582796540567949,
+              -0.28579189682785777,
+              -0.001555999438277302,
+              0.004546998358513426
+            ]
+          }
+        ]
+      },
+      "version": 1
+    },
+    "dev2": {
+      "id": "geekdele/so101-phase09-sight-dev",
+      "private": true,
+      "device": "cpu",
+      "inputs": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "stripped_cells_sha256": "8d87f5b9c636a652d9378b2fcde2882af67f5f762b4f06caa8d26b2fa9fecc35",
+      "outputs": {
+        "events.csv": "f0274bb7a4e8479979c1c9c0dd1dab635bbb2b06a77b6f87181c0838920cf275",
+        "looks.csv": "cacc1b64c38d39a65a5dd8dfeb980f241f471da13f608ab53f0e543f4af2e085",
+        "plans.csv": "0cd6b9fb6bb89f40034f98358968e0addd3ab804c1a7de160df0198efc7ba9c2",
+        "readings.csv": "12acd30de0971b0e4c44c3d748419252b24a60e783ca7aac63fb270135d8932a",
+        "replay.zip": "f3d127daeb57ba5d209d6d0db729ab57346952949d8768b2e08ad0a19a63e595",
+        "runtime.json": "513dcbc491f6658ca5360fb9f0878cc72eb428f95c1511dd68e8692804031063",
+        "trials.csv": "5985862f17bd1faaa7225f37b93f8738c2c0ec6895a1172dee642e671f8b5376"
+      },
+      "runtime": {
+        "job": "sight-pilot",
+        "mujoco": "3.3.7",
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "dt": 0.00166667,
+        "cameras": [
+          {
+            "name": "top",
+            "fovy": 48.0,
+            "pos": [
+              0.13,
+              0.0,
+              0.87
+            ],
+            "quat": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              -0.7071067811865475
+            ]
+          },
+          {
+            "name": "front",
+            "fovy": 52.0,
+            "pos": [
+              0.79,
+              0.0,
+              0.43
+            ],
+            "quat": [
+              0.608299328690373,
+              0.36051619480245484,
+              0.36051619480245484,
+              0.608299328690373
+            ]
+          },
+          {
+            "name": "wrist_cam",
+            "fovy": 61.0,
+            "pos": [
+              -0.00296,
+              0.05436,
+              -0.0531
+            ],
+            "quat": [
+              0.9582796540567949,
+              -0.28579189682785777,
+              -0.001555999438277302,
+              0.004546998358513426
+            ]
+          }
+        ]
+      },
+      "version": 2
+    },
+    "dev3": {
+      "id": "geekdele/so101-phase09-sight-dev",
+      "private": true,
+      "device": "cpu",
+      "inputs": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "stripped_cells_sha256": "d7daba03acc5a27e90b2c37b668b54d3c7e08aa5d8b994f4838bbb4676ce4ccb",
+      "outputs": {
+        "events.csv": "61ec2f5ac5d49fe7497844e69d03f4acc28af2b2d7877e0383500623c1c7a22e",
+        "looks.csv": "725262c14a3a27376a664c490af910ca17a704298fa1f95ae0ed3b81e06c57c6",
+        "plans.csv": "313ded00a3cce606e1428c8dcd732e34dc25622fe1454cb77daef16ad0932f1a",
+        "readings.csv": "286a6430fc55ea5ff02e04cbce32ff83095ffc076582238e6bcaca9c6a831c89",
+        "replay.zip": "e0871efd056f6cd455f94f7c56debd5f6891adad253c038ff3d3bcd2e3987d12",
+        "runtime.json": "2e08315a81194106561f130fe179ae8ae5babe1396a6dcabb7ab9b901bc8fb0a",
+        "trials.csv": "3594ed41f226f44793c4a23f02b0e35edd9d20e37cca55be819a27cdaabd3d9b"
+      },
+      "runtime": {
+        "job": "sight-link",
+        "mujoco": "3.3.7",
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "dt": 0.00166667,
+        "cameras": [
+          {
+            "name": "top",
+            "fovy": 48.0,
+            "pos": [
+              0.13,
+              0.0,
+              0.87
+            ],
+            "quat": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              -0.7071067811865475
+            ]
+          },
+          {
+            "name": "front",
+            "fovy": 52.0,
+            "pos": [
+              0.79,
+              0.0,
+              0.43
+            ],
+            "quat": [
+              0.608299328690373,
+              0.36051619480245484,
+              0.36051619480245484,
+              0.608299328690373
+            ]
+          },
+          {
+            "name": "wrist_cam",
+            "fovy": 61.0,
+            "pos": [
+              -0.00296,
+              0.05436,
+              -0.0531
+            ],
+            "quat": [
+              0.9582796540567949,
+              -0.28579189682785777,
+              -0.001555999438277302,
+              0.004546998358513426
+            ]
+          }
+        ]
+      },
+      "version": 3
+    },
+    "dev5": {
+      "id": "geekdele/so101-phase09-sight-dev",
+      "private": true,
+      "device": "cpu",
+      "inputs": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "stripped_cells_sha256": "eed2c09759e028d77880de3ebdfbec9fbe73e6db8e56784f6fb353478bfa3505",
+      "outputs": {
+        "plans.csv": "6670b133ff3185f55db57aff1532f8f8e61e985202b3e3c27e672d8b1e8f2231",
+        "runtime.json": "2af5e0a6bf8d6f0769a6c8c91ade897282cce78bbb52b913c4b97a0f59ea50bd",
+        "trials.csv": "9928991589deea5fbb81f641cbd82f83e2dcdf4c813a963299ba505e7bdddcb7"
+      },
+      "runtime": {
+        "job": "sight-probe",
+        "mujoco": "3.3.7",
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "dt": 0.00166667
+      },
+      "version": 5
+    },
+    "test": {
+      "id": "geekdele/so101-phase09-sight-dev",
+      "private": true,
+      "device": "cpu",
+      "inputs": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "stripped_cells_sha256": "7c1d00dc5dcad9f430ae09a38ed636d1c8a394c83a43f1038d7f681c4583dd02",
+      "outputs": {
+        "events.csv": "471036fc8bc0b814ba50a73c2c9e9ac0a232d9910999a8b17d485d184454c579",
+        "looks.csv": "6c39cee59319c34ab6ac26242dcafeabf505afa805ceddfb18962b65891b6136",
+        "plans.csv": "096a68d64f3670bc62dd25f06c54deae4df3edff557a5266c8dd71878f676c13",
+        "readings.csv": "48e1736b4e02a78b4582c6cd87f7c53103b1ac42756e8e322191210055b10395",
+        "replay.zip": "2c0e836189ca94ce552d41fbb85af358305ccd35b45a1e2060beae570f931ae0",
+        "runtime.json": "c0d7e454e7fc1db8e6cabcfeecc3a730919b6f310136254496ae3eea94e0e681",
+        "trials.csv": "17d2d28a0332989719c82e52ae6a6e2de1e2e3f361a1e787565e1b192db8c604"
+      },
+      "runtime": {
+        "job": "sight-test",
+        "mujoco": "3.3.7",
+        "python": "3.13.18",
+        "numpy": "2.1.3",
+        "dt": 0.00166667,
+        "cameras": [
+          {
+            "name": "top",
+            "fovy": 48.0,
+            "pos": [
+              0.13,
+              0.0,
+              0.87
+            ],
+            "quat": [
+              0.7071067811865475,
+              0.0,
+              0.0,
+              -0.7071067811865475
+            ]
+          },
+          {
+            "name": "front",
+            "fovy": 52.0,
+            "pos": [
+              0.79,
+              0.0,
+              0.43
+            ],
+            "quat": [
+              0.608299328690373,
+              0.36051619480245484,
+              0.36051619480245484,
+              0.608299328690373
+            ]
+          },
+          {
+            "name": "wrist_cam",
+            "fovy": 61.0,
+            "pos": [
+              -0.00296,
+              0.05436,
+              -0.0531
+            ],
+            "quat": [
+              0.9582796540567949,
+              -0.28579189682785777,
+              -0.001555999438277302,
+              0.004546998358513426
+            ]
+          }
+        ]
+      },
+      "version": 4
+    }
+  },
+  "archives": {
+    "link.zip": "f31babb90b3f45fdbea6863d7c21bf3d0c32e7941ab0c8a3ed18e5078b4fc39d",
+    "test1.zip": "cd20e1000b2719d4de8492ab61001b17da67416b3aa809c171bf809e148c3253",
+    "test2.zip": "8a4a580333c87cc7353c69c1abcb3e83724ab5bffc3a6cd9b981935f636a9dd2",
+    "test3.zip": "7fc1bfef729c3658f47db34d34f4b9ca2b8dc37c0ab111c264b1251434a49a69"
+  }
+}

@@ -127,18 +127,18 @@ class Browser(Player):
         return [(None,0,left,""),(None,1,right,""),(None,2,bottom,"")]
 
 
-def show(player,assets,check=False):
+def show(player,assets,check=False,display_type=RangeDisplay,title="9o + 9p"):
     """Render and handle GLFW input on the same thread, including text overlays."""
     import glfw
     import mujoco as mj
 
-    display = RangeDisplay(mj,assets)
+    display = display_type(mj,assets)
     if not glfw.init():
         raise RuntimeError("An Ubuntu desktop with OpenGL is required.")
     try:
         glfw.window_hint_string(glfw.X11_CLASS_NAME,"MuJoCo")
         glfw.window_hint_string(glfw.X11_INSTANCE_NAME,"MuJoCo")
-        window = glfw.create_window(1280,720,"MuJoCo | SO-101 | 9o + 9p | Kaggle replay",None,None)
+        window = glfw.create_window(1280,720,f"MuJoCo | SO-101 | {title} | Kaggle replay",None,None)
         if not window:
             raise RuntimeError("Could not create the MuJoCo playback window.")
         glfw.make_context_current(window)
@@ -158,6 +158,7 @@ def render(glfw,mj,window,ctx,display,player,check):
     scene = mj.MjvScene(m,maxgeom=2000)
     cam.lookat[:] = [.15,0,.115]
     cam.distance,cam.azimuth,cam.elevation = .82,145,-26
+    display.camera(cam,getattr(player,"start_camera","F"))
     actions = []
     last = glfw.get_cursor_pos(window)
 
@@ -226,7 +227,11 @@ def render(glfw,mj,window,ctx,display,player,check):
             continue
         rect = mj.MjrRect(0,0,w,h)
         mj.mjv_updateScene(m,d,opt,None,cam,mj.mjtCatBit.mjCAT_ALL,scene)
+        if hasattr(display,"annotate"):
+            display.annotate(scene,player)
         mj.mjr_render(rect,scene,ctx)
+        if hasattr(display,"inset"):
+            display.inset(rect,ctx,player)
         for _,corner,left,right in player.overlay():
             mj.mjr_overlay(mj.mjtFont.mjFONT_NORMAL,corner,rect,left,right,ctx)
         glfw.swap_buffers(window)
