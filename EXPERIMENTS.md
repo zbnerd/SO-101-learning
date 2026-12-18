@@ -373,3 +373,10 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 ## 2026-12-18 · 9p 제어 분담 재생
 
 [비공개 Kaggle CPU](https://www.kaggle.com/code/geekdele/so101-phase09-goal-viewer/versions/1)에서 7개 제어 방식에 두 배치씩 저장했다. 2963000의 FSM과 BC·ACT 집게 제어는 840구간 후 각각 안착·HOME을 완료했다. 2964001의 Goal BC는 576구간 후 지지 실패, 과거 변위 평균을 쓰면 865구간 후 완료했다. [재생 전용 결과표](results/phase09-goal-viewer-v1/view_check.csv)의 14건은 기존 배치다.
+
+## 2026-12-19 · phase09-range-v1
+
+- [Kaggle 버전과 재현 방법](reports/phase09_range_files.md). 비공개 CPU에서 positions v1 130건, paired1·paired2 v1 각 120건을 완료했다. [실험별 결과](results/phase09-range-v1/trials.csv) 370건과 [전이](results/phase09-range-v1/events.csv) 5,408건을 대조했다. 이 중 365건은 작업 평가, 5건은 네 물체 출발 전 진단이다. 명령을 낸 작업은 190건이다. 무명령 정지는 평가에 남겼다.
+- [9o](reports/phase09_range.md)의 A~D 최초 24/9/1/1건, 최종 29/10/1/1건, 엄격 29/8/1/1건이다. [과거 5쌍](reports/phase09_range_legacy.md)에서 단독 53은 물리 안착과 최종 자세만 통과했다. 네 물체 관측은 전부 보류했다.
+- [9p](reports/phase09_range_hybrid.md)의 기존 범위 FSM·ACT·Goal·평균 이력 완료는 29/28/24/29건, 넓은 범위는 모두 0건이다. [range-context v1](results/phase09-range-v1/context.json)은 두 Goal 정책의 120개 기존 시행에서 단계 입력 124건을 다시 대조했다. 물리 시행을 추가하지 않았다.
+- 저장본 4개와 제출본의 셀 소스를 대조했다. [실행 환경 및 해시](results/phase09-range-v1/runs.json), [노트북 정보](results/phase09-range-v1/notebooks.json), [측정 기준](reports/phase09_range.md)을 남긴다. 새 GPU 실행·재학습·평가 후 설정 변경은 없다.

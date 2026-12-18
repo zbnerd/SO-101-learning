@@ -144,3 +144,7 @@
 [바닥 간격과 크기 대조](reports/phase09_goal_contact.md) · [산출물](reports/phase09_goal_contact_files.md). 바닥 지지에 실패한 4건에서 큐브 최하단은 끝까지 0.090~0.396mm 떠 있었다. Goal BC에 하강과 폐쇄를 함께 맡기면 7/12, 각각 한 구간씩만 맡기면 두 조합 모두 12/12 완료했다. 기존 배치의 원인 분석이다. 30mm 큐브에서 폐쇄를 시작한 다섯 건 중 ACT는 세 건, FSM은 다섯 건이 접촉을 확인했다.
 
 [폐쇄 직전 이력 개입](results/phase09-goal-contact-v1/history_control.csv)으로 학습 시연 17건의 평균 관절 변위를 사용했을 때 같은 12건 모두 엄격 통과했다. 기존 결과 6/12는 보존하며, 새 배치에서의 효과는 미검증이다.
+
+## 2026-12-19 · 단일 큐브 위치 일반화와 제어 분담
+
+[9o](reports/phase09_range.md)는 기존 위치 29/30, 큐브 이동 10/30, 통 이동과 동시 이동 각각 1/30이다. [과거 배치](reports/phase09_range_legacy.md)에서 53은 안착하고 시간 제한에 걸렸다. [9p 새 비교](reports/phase09_range_hybrid.md)는 좁은 범위에서 ACT 폐쇄축 28/30, Goal BC 24/30, 이력 평균 교체와 고전 FSM 각각 29/30이다. 넓은 범위는 모두 0/30이며 두 Goal 조건은 집게를 닫기 전에 중단됐다. 기존 범위의 개선과 작업공간 확대를 구분한다. [통합 Viewer](reports/phase09_range_files.md)에서 확인할 수 있다. Phase 10 진입은 보류한다.

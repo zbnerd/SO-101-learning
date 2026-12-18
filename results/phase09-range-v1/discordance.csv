@@ -1,0 +1,17 @@
+group,reference,candidate,score,n,both,better,worse,neither,delta_pp,exact_p,wins,losses
+pA,fsm,act,complete,30,28,0,1,1,-3.3333333333333335,1.0,,3121017
+pA,fsm,act,strict,30,28,0,1,1,-3.3333333333333335,1.0,,3121017
+pA,fsm,goal,complete,30,24,0,5,1,-16.666666666666668,0.0625,,3121008 3121017 3121027 3121028 3121029
+pA,fsm,goal,strict,30,24,0,5,1,-16.666666666666668,0.0625,,3121008 3121017 3121027 3121028 3121029
+pA,fsm,goal_history,complete,30,29,0,0,1,0.0,1.0,,
+pA,fsm,goal_history,strict,30,29,0,0,1,0.0,1.0,,
+pA,goal,goal_history,complete,30,24,5,0,1,16.666666666666668,0.0625,3121008 3121017 3121027 3121028 3121029,
+pA,goal,goal_history,strict,30,24,5,0,1,16.666666666666668,0.0625,3121008 3121017 3121027 3121028 3121029,
+pB,fsm,act,complete,30,0,0,0,30,0.0,1.0,,
+pB,fsm,act,strict,30,0,0,0,30,0.0,1.0,,
+pB,fsm,goal,complete,30,0,0,0,30,0.0,1.0,,
+pB,fsm,goal,strict,30,0,0,0,30,0.0,1.0,,
+pB,fsm,goal_history,complete,30,0,0,0,30,0.0,1.0,,
+pB,fsm,goal_history,strict,30,0,0,0,30,0.0,1.0,,
+pB,goal,goal_history,complete,30,0,0,0,30,0.0,1.0,,
+pB,goal,goal_history,strict,30,0,0,0,30,0.0,1.0,,

@@ -232,3 +232,9 @@
 | 20~23 | 지지, 분리, 하중·영상 안착, 후퇴 안전 | 기존 FSM과 독립 채점을 유지한다. 명령 발행만으로 완료할 수 없다. |
 
 대체 제어는 자동으로 켜지지 않는다. 인증된 경로와 최근 관측이 없으면 안전 정지한다. 9o 연속 작업은 별도 조건을 충족해야 한다.
+
+## 9o·9p · 출발 보류와 위임 기회의 기록
+
+[장면](research/phase09_range_layout.py) → [기존 FSM과 동결 정책](research/phase09_range.py) → [채점과 해시 대조](research/phase09_range_archive.py) → [저장 궤적 재생](research/phase09_range_viewer.py)으로 분리한다. 초기 배치와 사후 접촉·좌표는 제어 정책으로 전달하지 않는다. 3b는 관측된 장애물과 통을 검토하는 사전 검사만 허용한다.
+
+`group, seed, policy`가 한 시행을 정한다. `initial`은 초기 상태 해시, `preclose`는 14단계 직전까지의 적분 명령 해시다. 하강을 거절하면 폐쇄 전 해시가 비어 있으며 비교 대상의 전체 실제 명령을 대조한다. `physical`은 22단계의 물리 안착, `home_pose`는 마지막 관절 표본의 자세 조건, `complete`는 정상 종료까지 포함한 9n 판정이다. [세부 판정과 조건부 분모](reports/phase09_range.md)를 따른다.

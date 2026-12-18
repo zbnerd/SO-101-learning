@@ -1,0 +1,106 @@
+{
+  "positions": {
+    "id": "geekdele/so101-phase09-positions",
+    "title": "SO101 Phase09 Positions",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-goal-bc"
+    ],
+    "dataset_sources": [],
+    "version": 1,
+    "status": "COMPLETE",
+    "cells": 103,
+    "source_sha256": "e1c107774193a82027cccc6e0516540d24001a763875c0eed58dc76f9a5f23f2",
+    "output": "/kaggle/working/",
+    "downloaded_sha256": {
+      "events.csv": "41b77c783b2753e8f1962d4e88632994d519e43e20b8fb46a357230f4d1b588b",
+      "runtime.json": "2905cad605489760d92c91f14e416e96283a6948b0dadabfadf73bebead0175f",
+      "traces.zip": "b37135a206db19b4b9d07806638d15f2495fd0f50fc65adced0a8cf59028131a",
+      "trials.csv": "2f9cb60bacb0c4ec55c684f788395172b5cd9d8f7aef0c6260a29cef2aa5ad51"
+    }
+  },
+  "paired1": {
+    "id": "geekdele/so101-phase09-paired1",
+    "title": "SO101 Phase09 Paired1",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-goal-bc"
+    ],
+    "dataset_sources": [],
+    "version": 1,
+    "status": "COMPLETE",
+    "cells": 103,
+    "source_sha256": "f9160f0f4ab4f303ca566bfa5ed3a2e420bc99e90eff75cbb62979339f472801",
+    "output": "/kaggle/working/",
+    "downloaded_sha256": {
+      "events.csv": "94b34a7f8e613fb70deb2ec2405f571a9f74b7a7b4544a18c087552a31ae03b5",
+      "runtime.json": "dd0345dad032d01a85975de40a5b2388a7739340994c68358359aafe8b7bf851",
+      "traces.zip": "4a49ba124c495d02d7708b47ebbfef55b9136710da485cdf0713ca8dbc795bad",
+      "trials.csv": "4323c47486791476740c693de9d29c67512776b45f33ffef2486fd315fe4a74e"
+    }
+  },
+  "paired2": {
+    "id": "geekdele/so101-phase09-paired2",
+    "title": "SO101 Phase09 Paired2",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "kernel_sources": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-goal-bc"
+    ],
+    "dataset_sources": [],
+    "version": 1,
+    "status": "COMPLETE",
+    "cells": 103,
+    "source_sha256": "84dac220283f7888311988ea7eeefe7f2ec86036265586eab6d1a473912ea6d4",
+    "output": "/kaggle/working/",
+    "downloaded_sha256": {
+      "events.csv": "1d48115ac6a0de6fe5f0b32257972c02f6f407b5c8fee06d0c5b92a9520259aa",
+      "runtime.json": "c38b88c04996108535b4c3f40743d144bcbf1938c3bdb7a6788c83e481ccda7f",
+      "traces.zip": "e064e226231ab8b17b59fafb2456bd9641853c6ce7123ab98701182432f2c793",
+      "trials.csv": "ca4d008575eae02cf547904717a3642fa51b11de7fa5b2807f83d34e78eb8635"
+    }
+  },
+  "range-context": {
+    "id": "geekdele/so101-phase09-range-context",
+    "title": "SO101 Phase09 Range-Context",
+    "is_private": true,
+    "enable_gpu": false,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "kernel_sources": [
+      "geekdele/so101-phase09-goal-bc",
+      "geekdele/so101-phase09-paired1",
+      "geekdele/so101-phase09-paired2"
+    ],
+    "dataset_sources": [],
+    "version": 1,
+    "status": "COMPLETE",
+    "cells": 2,
+    "source_sha256": "e28c2a2bc6ea135ace37defbdfe74775fa7513008067df834699205fad5a98b9",
+    "output": "/kaggle/working/",
+    "downloaded_sha256": {
+      "context.csv": "cbe7da8b92c9c8412794d0c1c90fdf68862c6c188339646c47434d7c031de8de",
+      "context.json": "53c8d9e37e07d36bede4b1e1126197629a265848894a0e044db7c67c252f80ca"
+    }
+  }
+}

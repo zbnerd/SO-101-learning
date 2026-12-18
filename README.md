@@ -1,5 +1,11 @@
 # SO-101 Robot Learning
 
+**[9o 위치 일반화](reports/phase09_range.md) · [다섯 시드 재검증](reports/phase09_range_legacy.md) · [9p 독립 비교](reports/phase09_range_hybrid.md) · [통합 Viewer와 결과 파일](reports/phase09_range_files.md)**
+
+고전 FSM은 기존 위치에서 29/30, 큐브만 옮기면 10/30, 통만 또는 양쪽을 옮기면 각각 1/30을 마쳤습니다. 별도 9p 평가에서 폐쇄 이력 보정은 기존 위치의 Goal BC를 24/30에서 29/30으로 개선했습니다. 넓은 위치에서는 네 방식 모두 0/30이었습니다.
+
+Ubuntu에서 `./.venv/bin/python research/phase09_range_viewer.py --seed 3121008 --policy goal_history`로 Kaggle 기록을 재생합니다. 같은 배치에서 3·4로 이력 보정 전후, P로 배치, X로 종료 판정을 확인합니다. B는 실험군, M은 9c의 과거 다섯 장면, A·S는 시드를 바꿉니다.
+
 **[9p 전용 MuJoCo Viewer](reports/phase09_goal_viewer.md)** · Ubuntu에서 `./.venv/bin/python research/phase09_goal_viewer.py`를 실행하면 FSM + ACT 100의 2963000 성공 기록으로 시작합니다. 1~7은 방식, S는 시드, G는 파지, P는 배치, X는 마지막으로 이동합니다. 5·6으로 2964001의 바닥 지지 실패와 이력 보정 후 완료를 비교하세요. Kaggle 실행 기록을 재생하며 실시간 추론은 하지 않습니다.
 
 [Phase 9p · 목표 조건부 하이브리드 제어](reports/phase09_goal.md) · [9n 실패 원인과 축별 인계](reports/phase09_act_probe.md) · [그림·CSV·Kaggle 영상](reports/phase09_act_probe_files.md)

@@ -1,0 +1,61 @@
+group,policy,category,state,reason,n,seeds
+3a,fsm,collision_check,PLAN_APPROACH,approach_initial_interference,1,23
+3a,fsm,ik,APPROACH,approach_ik,1,11
+3a,fsm,initial_scene,OBSERVE,bin_occluded,1,71
+3a,fsm,initial_scene,SELECT_TARGET,target_scene,1,37
+3a,fsm,safety_budget,RETURN_HOME,horizon,1,53
+oA,fsm,initial_scene,SELECT_TARGET,target_unconfirmed,1,3111006
+oB,fsm,ik,APPROACH,approach_ik,1,3112004
+oB,fsm,initial_scene,SELECT_TARGET,target_scene,17,3112006 3112008 3112010 3112012 3112013 3112014 3112016 3112018 3112019 3112020 3112021 3112024 3112025 3112026 3112027 3112028 3112029
+oB,fsm,path,PLAN_TRANSPORT,plan_budget,1,3112023
+oB,fsm,reobserve,REOBSERVE,view_obstacle,1,3112009
+oC,fsm,collision_check,PLAN_APPROACH,approach_initial_interference,4,3113010 3113011 3113017 3113022
+oC,fsm,collision_check,VERIFY_FREE_SPACE,lower_link,1,3113020
+oC,fsm,initial_scene,OBSERVE,bin_occluded,8,3113001 3113004 3113007 3113015 3113023 3113024 3113025 3113026
+oC,fsm,initial_scene,OBSERVE,bin_uncertain,6,3113006 3113008 3113012 3113013 3113018 3113019
+oC,fsm,initial_scene,SELECT_TARGET,target_scene,2,3113000 3113002
+oC,fsm,initial_scene,SELECT_TARGET,target_unconfirmed,2,3113003 3113014
+oC,fsm,path,PLAN_TRANSPORT,plan_budget,6,3113005 3113009 3113016 3113021 3113027 3113029
+oD,fsm,collision_check,PLAN_APPROACH,approach_initial_interference,1,3114016
+oD,fsm,collision_check,VERIFY_FREE_SPACE,lower_link,1,3114028
+oD,fsm,initial_scene,OBSERVE,bin_occluded,5,3114001 3114003 3114013 3114017 3114021
+oD,fsm,initial_scene,OBSERVE,bin_uncertain,8,3114005 3114006 3114007 3114008 3114015 3114022 3114024 3114029
+oD,fsm,initial_scene,SELECT_TARGET,target_not_observed,1,3114018
+oD,fsm,initial_scene,SELECT_TARGET,target_scene,9,3114000 3114004 3114009 3114010 3114019 3114020 3114023 3114025 3114027
+oD,fsm,path,PLAN_TRANSPORT,plan_budget,2,3114011 3114014
+oD,fsm,reobserve,REOBSERVE,view_obstacle,1,3114002
+oD,fsm,reobserve,VERIFY_FREE_SPACE,no_free_patch,1,3114012
+pA,act,grip,VERIFY_GRASP,no_contact,1,3121017
+pA,act,initial_scene,SELECT_TARGET,target_unconfirmed,1,3121003
+pA,fsm,initial_scene,SELECT_TARGET,target_unconfirmed,1,3121003
+pA,goal,initial_scene,SELECT_TARGET,target_unconfirmed,1,3121003
+pA,goal,retreat_home,RELEASE,withdraw_margin,1,3121028
+pA,goal,support_place,VERIFY_SUPPORT,no_support,4,3121008 3121017 3121027 3121029
+pA,goal_history,initial_scene,SELECT_TARGET,target_unconfirmed,1,3121003
+pB,act,collision_check,PLAN_APPROACH,approach_initial_interference,2,3122001 3122012
+pB,act,grip,VERIFY_GRASP,no_contact,1,3122022
+pB,act,initial_scene,OBSERVE,bin_occluded,7,3122003 3122005 3122006 3122015 3122026 3122028 3122029
+pB,act,initial_scene,OBSERVE,bin_uncertain,6,3122002 3122004 3122009 3122010 3122013 3122014
+pB,act,initial_scene,SELECT_TARGET,target_not_observed,1,3122008
+pB,act,initial_scene,SELECT_TARGET,target_scene,10,3122000 3122007 3122011 3122017 3122018 3122021 3122023 3122024 3122025 3122027
+pB,act,path,PLAN_TRANSPORT,plan_budget,2,3122016 3122019
+pB,act,reobserve,VERIFY_FREE_SPACE,no_free_patch,1,3122020
+pB,fsm,collision_check,PLAN_APPROACH,approach_initial_interference,2,3122001 3122012
+pB,fsm,initial_scene,OBSERVE,bin_occluded,7,3122003 3122005 3122006 3122015 3122026 3122028 3122029
+pB,fsm,initial_scene,OBSERVE,bin_uncertain,6,3122002 3122004 3122009 3122010 3122013 3122014
+pB,fsm,initial_scene,SELECT_TARGET,target_not_observed,1,3122008
+pB,fsm,initial_scene,SELECT_TARGET,target_scene,10,3122000 3122007 3122011 3122017 3122018 3122021 3122023 3122024 3122025 3122027
+pB,fsm,path,PLAN_TRANSPORT,plan_budget,2,3122016 3122019
+pB,fsm,reobserve,VERIFY_FREE_SPACE,no_free_patch,2,3122020 3122022
+pB,goal,approach,DESCEND,lower_range,4,3122016 3122019 3122020 3122022
+pB,goal,collision_check,PLAN_APPROACH,approach_initial_interference,2,3122001 3122012
+pB,goal,initial_scene,OBSERVE,bin_occluded,7,3122003 3122005 3122006 3122015 3122026 3122028 3122029
+pB,goal,initial_scene,OBSERVE,bin_uncertain,6,3122002 3122004 3122009 3122010 3122013 3122014
+pB,goal,initial_scene,SELECT_TARGET,target_not_observed,1,3122008
+pB,goal,initial_scene,SELECT_TARGET,target_scene,10,3122000 3122007 3122011 3122017 3122018 3122021 3122023 3122024 3122025 3122027
+pB,goal_history,approach,DESCEND,lower_range,4,3122016 3122019 3122020 3122022
+pB,goal_history,collision_check,PLAN_APPROACH,approach_initial_interference,2,3122001 3122012
+pB,goal_history,initial_scene,OBSERVE,bin_occluded,7,3122003 3122005 3122006 3122015 3122026 3122028 3122029
+pB,goal_history,initial_scene,OBSERVE,bin_uncertain,6,3122002 3122004 3122009 3122010 3122013 3122014
+pB,goal_history,initial_scene,SELECT_TARGET,target_not_observed,1,3122008
+pB,goal_history,initial_scene,SELECT_TARGET,target_scene,10,3122000 3122007 3122011 3122017 3122018 3122021 3122023 3122024 3122025 3122027

@@ -151,8 +151,8 @@
 | 범위 | 판정 | 근거와 미연결 조건 |
 |---|---|---|
 | 보관한 다섯 배치의 큐브 단독·전체 장면 좌표 추출 | 독립 검증 완료 | [좌표·순서·요각 회귀 시험](tests/test_phase09_scale.py). 제어 성능은 별도 |
-| 단일 큐브와 통의 전체 위치 범위 | 부분 검증 | 9n이 다룬 축별 ±5·8mm 외의 접근부터 복귀까지는 미검증 |
-| 안경·큐브·원통·블록 중 지정 대상 | 부분 검증 | 9g의 개별 접근과 9m의 [복수 대상 사전 검사](results/phase09-fsm-v1/tracks.csv). 9c 사각 통 Oracle 파지 성적은 별도 |
+| 단일 큐브와 통의 전체 위치 범위 | 부분 검증 | [9o 신규 120건](reports/phase09_range.md)에서 기존 29, 큐브만 변경 10, 통만 변경 1, 양쪽 변경 1건 완료(각 30건) |
+| 안경·큐브·원통·블록 중 지정 대상 | 부분 검증 | 9g의 개별 접근과 9m의 [복수 대상 사전 검사](results/phase09-fsm-v1/tracks.csv). [과거 3b](reports/phase09_range_legacy.md)는 5개 모두 인식 보류, 9c 사각 통 Oracle 파지 성적은 별도 |
 | 형상별 검증과 네 물체 순차 작업 | 미구현 | 카메라 기반 통합 경로의 형상별 파지·배치, 점유·증분 하중 검증 및 기존 물체 보존을 먼저 확인 |
 | 미사용 100개 평가 | 미구현 | 시드만 예약. 새 장면과 결과는 없음 |
 
@@ -180,3 +180,14 @@
 | 20·35mm ACT 폐쇄 1축 | 각각 진입 0/6 | 미검증 | 구현 완료, 미검증 |
 
 [구간 교환](results/phase09-goal-contact-v1/swap_trials.csv)과 [크기 시험](results/phase09-goal-contact-v1/size_trials.csv)은 기존 시드의 사후 진단이다. [코드와 해석](reports/phase09_goal_contact.md)을 참조한다. 기존 28mm ACT 폐쇄축 시험은 보존한다.
+
+## 2026-12-19 · 9o 위치와 9p 독립 평가
+
+| 물체와 분포 | 검증 상태 | 확인한 능력과 한계 |
+|---|---|---|
+| 정적 28mm 큐브, 9n 범위 | 통합 검증 완료 | [9o A](reports/phase09_range.md)와 [9p A](reports/phase09_range_hybrid.md)의 FSM이 각각 엄격 완료 29/30. 각 1건 인식 보류 |
+| 큐브 또는 통 위치 확대 | 부분 검증 | [형상별 표](results/phase09-range-v1/shapes.csv). 이동한 통에 안착·복귀 2/60, 사각 통은 0/30 |
+| 과거 다섯 회귀 배치 | 부분 검증 | [3a](reports/phase09_range_legacy.md) 53에서 물리 안착, 시간 내 완료 0/5. 3b 명령 없음 |
+| ACT 100 폐쇄축 | 부분 검증 | [쌍별 대조](results/phase09-range-v1/pairs.csv). A 전체 28/30, B 양쪽 접촉 3/4, B 전체 0/30 |
+| Goal BC 하강·폐쇄와 이력 교체 | 부분 검증 | [폐쇄 대조](results/phase09-range-v1/closure_effect.csv). A에서 24 → 29/30, B는 두 방식 모두 폐쇄 기회 0개 |
+| 기존 형상 4종 연속 작업 | 미구현 | 대상 추적·접근과 기존 물체 보존·점유 판정을 선행한다. [예약 배치](reports/phase09_randomized.md)는 미사용 |

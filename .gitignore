@@ -386,3 +386,12 @@ MUJOCO_LOG.TXT
 !/results/phase09-goal-viewer-v1/*.json
 !/figures/phase09/goal/replay/
 !/figures/phase09/goal/replay/*.npz
+
+# 9o/9p position study. No images, checkpoints, or full command sequences.
+!/results/phase09-range-v1/
+/results/phase09-range-v1/*
+!/results/phase09-range-v1/*.csv
+!/results/phase09-range-v1/*.json
+!/figures/phase09/range/
+!/figures/phase09/range/*.png
+!/figures/phase09/range/*.zip
