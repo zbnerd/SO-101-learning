@@ -1,0 +1,8 @@
+{
+  "gamma": 1.0,
+  "potential": [0, 2, 4, 6, 8, 11, 14, 17, 20],
+  "success": 100, "strict": 5, "failure": -10, "hazard": -100,
+  "part_success": 10, "part_failure": -2,
+  "costs": {"time": 2, "residual": 1, "distance": 0, "speed": 0, "acceleration": 0,
+            "jerk": 0, "force": 0, "energy": 0, "reobserve": 0, "replan": 0}
+}
