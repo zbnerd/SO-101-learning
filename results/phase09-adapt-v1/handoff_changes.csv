@@ -1,0 +1,17 @@
+reference,candidate,event,both,neither,gained,lost,delta_pp,exact_p
+bc_scratch,bc_head,bilateral,5,0,0,1,-16.666666666666668,1
+bc_scratch,bc_head,hold,0,0,0,6,-100.0,0.03125
+bc_scratch,bc_head,complete,0,1,0,5,-83.33333333333333,0.0625
+bc_scratch,bc_head,strict_complete,0,2,0,4,-66.66666666666667,0.125
+act_scratch,act_head,bilateral,5,0,1,0,16.666666666666668,1
+act_scratch,act_head,hold,0,1,0,5,-83.33333333333333,0.0625
+act_scratch,act_head,complete,0,2,0,4,-66.66666666666667,0.125
+act_scratch,act_head,strict_complete,0,3,0,3,-50.0,0.25
+diffusion_scratch,diffusion_mix,bilateral,0,0,6,0,100.0,0.03125
+diffusion_scratch,diffusion_mix,hold,0,0,6,0,100.0,0.03125
+diffusion_scratch,diffusion_mix,complete,0,1,5,0,83.33333333333333,0.0625
+diffusion_scratch,diffusion_mix,strict_complete,0,2,4,0,66.66666666666667,0.125
+classical,diffusion_mix,bilateral,6,0,0,0,0.0,1
+classical,diffusion_mix,hold,6,0,0,0,0.0,1
+classical,diffusion_mix,complete,5,1,0,0,0.0,1
+classical,diffusion_mix,strict_complete,4,2,0,0,0.0,1

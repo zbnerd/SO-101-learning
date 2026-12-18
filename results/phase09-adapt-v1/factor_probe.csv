@@ -1,0 +1,7 @@
+kind,mode,change,points,closed,positive,tp,fp,jaw_shift_deg
+diffusion,full,normal,230,91,13,6,85,0.0
+diffusion,full,black,230,87,13,0,87,0.2963508665561676
+diffusion,full,no_history,230,79,13,0,79,0.2811870574951172
+diffusion,random_mix,normal,230,111,13,3,108,0.0
+diffusion,random_mix,black,230,94,13,1,93,0.0987948626279831
+diffusion,random_mix,no_history,230,113,13,3,110,0.05028298869729042

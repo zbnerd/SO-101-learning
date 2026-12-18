@@ -1,0 +1,7 @@
+kind,mode,change,points,closed,positive,tp,fp,jaw_shift_deg
+bc,scratch,normal,230,93,13,6,87,0.0
+bc,scratch,black,230,2,13,1,1,0.4104672074317932
+bc,scratch,no_history,230,85,13,1,84,0.3280312418937683
+bc,vision,normal,230,115,13,5,110,0.0
+bc,vision,black,230,10,13,1,9,0.353508859872818
+bc,vision,no_history,230,107,13,0,107,0.3390309810638428

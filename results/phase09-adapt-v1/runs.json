@@ -1,0 +1,88 @@
+{
+  "pilot": {
+    "id": "geekdele/so101-phase09-adapt-pilot",
+    "private": true,
+    "version": 1,
+    "inputs": [
+      "geekdele/so101-phase07-act-gpu",
+      "geekdele/so101-phase09-full-video",
+      "geekdele/so101-phase09-diffusion-epochs",
+      "geekdele/so101-phase09-bc-hybrid",
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach",
+      "geekdele/so101-phase09-expert-train-a",
+      "geekdele/so101-phase09-expert-train-b",
+      "geekdele/so101-phase09-expert-validation",
+      "geekdele/so101-phase09-scale-gpu"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "source": "1122c20a3abe317ef340e0fe1704f0d7912fb52288bf5541674c952dd2d093da",
+    "outputs": {
+      "pilot.csv": "001a1749be6cc624fc5a1bf96f45341a365cc8a6aa61ae847f88d23ec3db905c",
+      "curve.csv": "558e059319ce5ad4c8241881b514eb868fb131686598720795235628e34ec04f",
+      "pilot.json": "42dd94ee8ceaaf3e5fd8ce2f05399aa90b97bdf5bc1dd3d7b239fb1b857f293a",
+      "trials.csv": "c2cb0c3dc3d7ce469b820559fc7f14beb0cfa889fe61bab3be3acc9c6355840a",
+      "events.csv": "d43ab4a0a1dd7f45a3cee8766de17749d26b4a2620f7d2a28fc0412d83100360",
+      "steps.csv": "8c2adb4ab5bb1f41e06966d0a5b44b8219251db9d5eb7f2782eced23471418a1",
+      "replay.zip": "2cc975e79682696504360e5e74d2f62a12f53bebd30c71a254911c505c91a9c2"
+    }
+  },
+  "efficiency": {
+    "id": "geekdele/so101-phase09-adapt-pilot",
+    "private": true,
+    "version": 2,
+    "inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-expert-validation",
+      "geekdele/so101-phase09-expert-train-a",
+      "geekdele/so101-phase09-expert-train-b",
+      "geekdele/so101-phase07-act-gpu",
+      "geekdele/so101-phase09-diffusion-epochs",
+      "geekdele/so101-phase09-bc-hybrid",
+      "geekdele/so101-phase09-full-video",
+      "geekdele/so101-phase09-region-test",
+      "geekdele/so101-phase09-stable-reach"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": false,
+    "source": "92f23db6d7b1db384c234380f866559afd8c7bdca82535d6ad9fd01dfa8d1e6b",
+    "outputs": {
+      "prefix.csv": "ad7365ce15d577cf46474d6164677017c3d8ce6312368d85373d695de474cec6",
+      "loss.csv": "aa5f404ee3c9b8b51677df7d385f397e3c83a9048be6f1f75189afef780b1d13",
+      "prefix.json": "b6871a9adcbd3f893a9b52e71ff15a7aee28e36dd87f1373e5699ec6e6754813",
+      "factor_trials.csv": "80c59f4fe11ed78a718e8b7792488c93502972ae132a4f4046f1642b3fc15534",
+      "factor_steps.csv": "2bca6845b42c8f3f1004e6113105f1f749299e4420d3eeb3dfa0ae8d8979163c",
+      "factor_events.csv": "b879f249ad632eac9bc9eb2fc79ef0c862b1e1508c0a6d6e53e990ebad09de0b",
+      "factor.json": "cce7bf164d1808c7699c2311f297f9814785a8781740e6276cacf1c1c2168a46",
+      "factor_curve.csv": "5303a1a181cdef720b796e45d5462c3444fe33474b46c5ae802d0f77cae98be9",
+      "factor_probe.csv": "c9a57b26f2fcb8bf19a79c4b3b37c16c6350e6ac93f1fbe2922f099f470b1468",
+      "prefix_probe.csv": "882d120a1a96996b184e2d13dbfa1ef781f4655794b7b2c89f0a4569ab053a46",
+      "factor_replay.zip": "90b7682b1704b7de7abbda5f6d4fd8bd4d5302f472f08d962ac913332e8f57b8"
+    }
+  },
+  "gpu": {
+    "id": "geekdele/so101-phase09-adapt-gpu",
+    "private": true,
+    "version": 1,
+    "inputs": [
+      "geekdele/so101-phase09-scene-check",
+      "geekdele/so101-phase09-scale-gpu",
+      "geekdele/so101-phase09-expert-validation",
+      "geekdele/so101-phase09-expert-train-a",
+      "geekdele/so101-phase09-expert-train-b",
+      "geekdele/so101-phase07-act-gpu",
+      "geekdele/so101-phase09-diffusion-epochs",
+      "geekdele/so101-phase09-bc-hybrid",
+      "geekdele/so101-phase09-full-video"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "gpu": true,
+    "source": "50a6500fddd4bb67b993b190f5b4941ab621a94f34db22fb6b883622c3d0d4d8",
+    "outputs": {},
+    "machine": "NvidiaTeslaT4",
+    "no_run": true
+  }
+}

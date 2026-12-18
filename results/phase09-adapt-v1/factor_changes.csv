@@ -1,0 +1,17 @@
+reference,candidate,event,both,neither,gained,lost,delta_pp,exact_p
+diffusion_scratch,diffusion_full,bilateral,0,0,6,0,100.0,0.03125
+diffusion_scratch,diffusion_full,hold,0,1,5,0,83.33333333333333,0.0625
+diffusion_scratch,diffusion_full,complete,0,2,4,0,66.66666666666667,0.125
+diffusion_scratch,diffusion_full,strict_complete,0,3,3,0,50.0,0.25
+diffusion_random_mix,diffusion_mix,bilateral,0,0,6,0,100.0,0.03125
+diffusion_random_mix,diffusion_mix,hold,0,0,6,0,100.0,0.03125
+diffusion_random_mix,diffusion_mix,complete,0,1,5,0,83.33333333333333,0.0625
+diffusion_random_mix,diffusion_mix,strict_complete,0,2,4,0,66.66666666666667,0.125
+diffusion_scratch,diffusion_random_mix,bilateral,0,6,0,0,0.0,1
+diffusion_scratch,diffusion_random_mix,hold,0,6,0,0,0.0,1
+diffusion_scratch,diffusion_random_mix,complete,0,6,0,0,0.0,1
+diffusion_scratch,diffusion_random_mix,strict_complete,0,6,0,0,0.0,1
+diffusion_full,diffusion_mix,bilateral,6,0,0,0,0.0,1
+diffusion_full,diffusion_mix,hold,5,0,1,0,16.666666666666668,1
+diffusion_full,diffusion_mix,complete,4,1,1,0,16.666666666666668,1
+diffusion_full,diffusion_mix,strict_complete,3,2,1,0,16.666666666666668,1

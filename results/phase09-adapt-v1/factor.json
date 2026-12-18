@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "diffusion",
+    "mode": "full",
+    "split": "a58968e7cd97f54b7c3442ec1e346db5e8817e10b4a22cc96c7e3ed48582237d",
+    "copied": 73,
+    "tensors": 73,
+    "trainable": 386070,
+    "points": 691,
+    "rmse_deg": 0.2299606204032898,
+    "mae_deg": 0.1419161856174469,
+    "jaw_deg": 0.20368891954421997,
+    "ms": 3.789880175108676,
+    "tp": 17,
+    "fp": 258,
+    "tn": 396,
+    "fn": 18,
+    "close_f1": 0.10967741935483871,
+    "false_close": 0.3944954128440367,
+    "sha256": "c7317374f85739a9506770624622aae5254026f72d837302ea05acad38aabc83"
+  },
+  {
+    "kind": "diffusion",
+    "mode": "random_mix",
+    "split": "a58968e7cd97f54b7c3442ec1e346db5e8817e10b4a22cc96c7e3ed48582237d",
+    "copied": 0,
+    "tensors": 73,
+    "trainable": 386070,
+    "points": 691,
+    "rmse_deg": 0.6150802969932556,
+    "mae_deg": 0.4435829222202301,
+    "jaw_deg": 0.5369903445243835,
+    "ms": 4.298851714905973,
+    "tp": 14,
+    "fp": 336,
+    "tn": 318,
+    "fn": 21,
+    "close_f1": 0.07272727272727272,
+    "false_close": 0.5137614678899083,
+    "sha256": "8c6bd2d20ac8c5f719e1b50ddbdd101c56c7d64defde97d5b7502c214d6a0be0"
+  }
+]
