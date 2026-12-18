@@ -169,3 +169,14 @@
 | 동결 정책의 5축 운반 | 고전 제어 인계 | 세 모델 운반 도착 각각 0/6 | 미검증 | 부분 검증, 실행 후보 기각 |
 
 동결 모델의 [실행 코드](research/phase09_grasp_handoff.py)와 [추가 시험](research/phase09_goal_jaw.py), [목표 BC](research/phase09_goal_bc.py)와 [인계 확인](research/phase09_goal_residual.py)을 구분한다. 여러 큐브, 넓은 위치 변화, 실기와 학습 단독 성공으로 확대하지 않는다.
+
+## 9p 후속 · 큐브 크기와 구간별 적용 범위
+
+| 적용 조건 | 양쪽 접촉 또는 지지 | 안착·HOME | 판정 |
+|---|---|---|---|
+| 28mm Goal BC 하강만 | 지지 12/12 | 12/12, 엄격 12/12 | 부분 검증 |
+| 28mm Goal BC 폐쇄 6축만 | 지지 12/12 | 12/12, 엄격 11/12 | 부분 검증 |
+| 25·30mm ACT 폐쇄 1축 | 접촉 4/4·3/5, 각각 6건 중 진입한 수 | 미검증 | 부분 검증 |
+| 20·35mm ACT 폐쇄 1축 | 각각 진입 0/6 | 미검증 | 구현 완료, 미검증 |
+
+[구간 교환](results/phase09-goal-contact-v1/swap_trials.csv)과 [크기 시험](results/phase09-goal-contact-v1/size_trials.csv)은 기존 시드의 사후 진단이다. [코드와 해석](reports/phase09_goal_contact.md)을 참조한다. 기존 28mm ACT 폐쇄축 시험은 보존한다.

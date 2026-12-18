@@ -365,3 +365,7 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 - 비공개 CPU, 새 GPU 학습 없음. 9o 미사용 평가와 구분한다. 센서 추가 및 정지한 시뮬레이션의 연산 지연을 포함하므로 실기 성능과 동일시하지 않는다.
 
 [사후 진단](results/phase09-goal-v1/shape.csv)은 2964000~2964011에서 통 모양 교차 12회, 원래 실패 재현 5회다. 모양 변경 전후 완료 여부와 중단 원인이 12쌍 모두 동일했다. 독립 시험 7/12를 유지한다.
+
+## 2026-12-18 · Phase 9p 후속 · phase09-goal-contact-v1
+
+[보고서](reports/phase09_goal_contact.md) · [비공개 Kaggle 실행 및 파일](reports/phase09_goal_contact_files.md). goal-height v1은 기존 12쌍의 시작 지문과 종료 판정을 재현했다. goal-split v1의 하강 또는 폐쇄 한 구간만 위임한 시험은 각각 완료 12/12다. goal-inputs v1의 잘못된 실행 분기를 명령 검사로 차단하고 v2에서 수정했다. goal-history v1은 관절 변위만 Train 평균으로 고정해 12/12 엄격 통과했다. goal-size v1은 5개 크기 × 6개 기존 배치 × 2개 방식의 물리 시험과 영상만 바꾼 60건을 구분했다. 학습과 신규 독립 평가 없이 진행한 사후 대조다.

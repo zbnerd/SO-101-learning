@@ -138,3 +138,9 @@
 ## Phase 9p · Goal-Conditioned Hybrid Robot Learning
 
 [상세](reports/phase09_goal.md) · [그림과 파일 위치](reports/phase09_act_probe_files.md). 기존 FSM을 유지하고 인계 범위를 좁혔다. 새 12배치에서 ACT가 폐쇄축만 담당하면 안착·HOME 12/12, 같은 조건 BC는 7/12다. 다른 12배치에서 정밀 하강·폐쇄 전체를 맡긴 새 목표 조건부 선형 BC는 FSM의 후속 인양·운반까지 12/12, 안착·HOME 7/12였다. 고전 제어 단독은 각 12/12다. 이력만 쓴 조건 대비 명령 오차 감소와 전체 작업 품질을 구분한다. [9o](reports/phase09_randomized.md) 및 로컬 Viewer 검증은 유지하고 Phase 10은 대기한다.
+
+## Phase 9p 후속 · 하강과 폐쇄를 잇는 시점
+
+[바닥 간격과 크기 대조](reports/phase09_goal_contact.md) · [산출물](reports/phase09_goal_contact_files.md). 바닥 지지에 실패한 4건에서 큐브 최하단은 끝까지 0.090~0.396mm 떠 있었다. Goal BC에 하강과 폐쇄를 함께 맡기면 7/12, 각각 한 구간씩만 맡기면 두 조합 모두 12/12 완료했다. 기존 배치의 원인 분석이다. 30mm 큐브에서 폐쇄를 시작한 다섯 건 중 ACT는 세 건, FSM은 다섯 건이 접촉을 확인했다.
+
+[폐쇄 직전 이력 개입](results/phase09-goal-contact-v1/history_control.csv)으로 학습 시연 17건의 평균 관절 변위를 사용했을 때 같은 12건 모두 엄격 통과했다. 기존 결과 6/12는 보존하며, 새 배치에서의 효과는 미검증이다.

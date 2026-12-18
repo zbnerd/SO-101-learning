@@ -4,6 +4,8 @@
 
 새 단일 큐브 12배치에서 ACT 100이 집게 폐쇄축만 맡으면 12건, BC 100은 7건을 안착하고 HOME으로 복귀했습니다. 다른 12배치에서 새 목표 조건부 BC가 하강과 폐쇄를 맡으면 고전 인양·운반까지 12건, 안착·HOME까지 7건입니다. 고전 FSM은 두 시험에서 각각 12건을 마쳤습니다. 이 결과는 제어를 분담한 범위에 한정합니다.
 
+[9p 후속 연구](reports/phase09_goal_contact.md)에서 같은 12개 배치의 하강·폐쇄 담당을 바꿔 바닥 지지 실패를 분석했습니다. [크기별 ACT 시험](figures/phase09/goal/size.png)은 집게 폐쇄까지 확인했습니다.
+
 [Phase 9o · 무작위 다중 물체 Pick & Place](reports/phase09_randomized.md) · [9c의 다섯 배치](figures/phase09/randomized/layouts.png) · [9n 합성 정책 결과](reports/phase09_scale.md) · [그림·CSV·코드·Kaggle 파일 위치](reports/phase09_scale_files.md)
 
 9n 후속의 새 30개 배치에서 고전 제어는 29건을 안착하고 HOME으로 복귀했습니다. 시연 50개와 100개로 학습한 BC·ACT·Diffusion은 각 조건에서 양쪽 패드 접촉이 0/30이었습니다. 9o에서는 위치, 주변 물체, 형상, 연속 작업을 단계별로 검증합니다. 미사용 100개 배치의 최종 시험과 Phase 10은 보류 중입니다.

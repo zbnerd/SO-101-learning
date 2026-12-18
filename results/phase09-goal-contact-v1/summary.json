@@ -1,0 +1,168 @@
+{
+  "scope": "post-test diagnostics only",
+  "paired": {
+    "close": {
+      "complete": 12,
+      "strict": 11,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "attempts": 12
+    },
+    "fsm": {
+      "complete": 12,
+      "strict": 12,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "attempts": 12
+    },
+    "goal": {
+      "complete": 7,
+      "strict": 6,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "attempts": 12
+    },
+    "lower": {
+      "complete": 12,
+      "strict": 12,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "attempts": 12
+    }
+  },
+  "history": {
+    "attempts": 12,
+    "retained": 7,
+    "complete": 12,
+    "strict": 12,
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0
+  },
+  "sizes": [
+    {
+      "mm": 20,
+      "policy": "act",
+      "attempts": 6,
+      "entered": 0,
+      "closed": 0,
+      "both": 0,
+      "permitted": 0,
+      "collision": 0,
+      "median_command_rad": null,
+      "median_gap_mm": null
+    },
+    {
+      "mm": 20,
+      "policy": "fsm",
+      "attempts": 6,
+      "entered": 0,
+      "closed": 0,
+      "both": 0,
+      "permitted": 0,
+      "collision": 0,
+      "median_command_rad": null,
+      "median_gap_mm": null
+    },
+    {
+      "mm": 25,
+      "policy": "act",
+      "attempts": 6,
+      "entered": 4,
+      "closed": 4,
+      "both": 4,
+      "permitted": 4,
+      "collision": 0,
+      "median_command_rad": 0.2355246022,
+      "median_gap_mm": 24.6850989172
+    },
+    {
+      "mm": 25,
+      "policy": "fsm",
+      "attempts": 6,
+      "entered": 4,
+      "closed": 4,
+      "both": 4,
+      "permitted": 4,
+      "collision": 0,
+      "median_command_rad": 0.2341113281,
+      "median_gap_mm": 24.6631850026
+    },
+    {
+      "mm": 28,
+      "policy": "act",
+      "attempts": 6,
+      "entered": 6,
+      "closed": 6,
+      "both": 6,
+      "permitted": 6,
+      "collision": 0,
+      "median_command_rad": 0.2814100385,
+      "median_gap_mm": 27.6300961794
+    },
+    {
+      "mm": 28,
+      "policy": "fsm",
+      "attempts": 6,
+      "entered": 6,
+      "closed": 6,
+      "both": 6,
+      "permitted": 6,
+      "collision": 0,
+      "median_command_rad": 0.281015625,
+      "median_gap_mm": 27.6416226536
+    },
+    {
+      "mm": 30,
+      "policy": "act",
+      "attempts": 6,
+      "entered": 5,
+      "closed": 5,
+      "both": 3,
+      "permitted": 3,
+      "collision": 0,
+      "median_command_rad": 0.3152680993,
+      "median_gap_mm": 29.6762541351
+    },
+    {
+      "mm": 30,
+      "policy": "fsm",
+      "attempts": 6,
+      "entered": 5,
+      "closed": 5,
+      "both": 5,
+      "permitted": 5,
+      "collision": 0,
+      "median_command_rad": 0.3122607422,
+      "median_gap_mm": 29.6283577494
+    },
+    {
+      "mm": 35,
+      "policy": "act",
+      "attempts": 6,
+      "entered": 0,
+      "closed": 0,
+      "both": 0,
+      "permitted": 0,
+      "collision": 0,
+      "median_command_rad": null,
+      "median_gap_mm": null
+    },
+    {
+      "mm": 35,
+      "policy": "fsm",
+      "attempts": 6,
+      "entered": 0,
+      "closed": 0,
+      "both": 0,
+      "permitted": 0,
+      "collision": 0,
+      "median_command_rad": null,
+      "median_gap_mm": null
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "base": "137f3ce69b23aa52a6d08bddf7546b4f046017a1",
+  "root": "/kaggle/working/",
+  "versions": [
+    {
+      "id": "geekdele/so101-phase09-goal-height",
+      "is_private": true,
+      "enable_gpu": false,
+      "enable_internet": false,
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_sha256": "4009b185a0521555e46013aa62c36da45806a8fb439ce0ea0801d4bf8f0ea0aa",
+      "scripts": {
+        "phase09_goal_height.py": "e2b523cd572c1c63aeda36b48cac0b805dc0affd8744af8003da7f3ae868a6b0",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_height.py'],cwd=work,check=True)",
+      "outputs": {
+        "height_trials.csv": "9aa47df5de8892e0c82da18f42b1ebbd8c49da0f0aabe0852571575e53bc3661",
+        "height_events.csv": "3fede2357e7265c7ea322cc54c2fdd4fa8d0e953363bf20f1418d2b97be591b0"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-size",
+      "is_private": true,
+      "enable_gpu": false,
+      "enable_internet": false,
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_sha256": "28eaa96b152db80d0d687e60cf813ffea5baf386284f52912d15d83e70dc180a",
+      "scripts": {
+        "phase09_goal_size.py": "27e550e4441e68f481f540de4110b1e04f59b859ead667d2a03849c8a6390573"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_size.py'],cwd=work,check=True)",
+      "outputs": {
+        "size_trials.csv": "f0f153936c7eae2be4a720b3aabd0977cfc4a21d46e2fb2c982d931923312e94",
+        "size_rgb.csv": "20cf9076fd32b8282869b53c67318be5cb5a759e4f893a0a79b2bf4f89d46e50"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-split",
+      "is_private": true,
+      "enable_gpu": false,
+      "enable_internet": false,
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_sha256": "901d2666958a14e9436e2f35170932f83abc2c9b5e4fff7a9c41cdcd678387b3",
+      "scripts": {
+        "phase09_goal_split.py": "ef8e8541e54bea3ab779f3a8fc3b7708d08122b7b71deedd82a0c945b5fd4d98",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310",
+        "phase09_goal_height.py": "e2b523cd572c1c63aeda36b48cac0b805dc0affd8744af8003da7f3ae868a6b0"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_split.py'],cwd=work,check=True)",
+      "outputs": {
+        "swap_trials.csv": "c762fff5d028d4bf45de30e38dc0a873535819ec05aa5ad1b8b99dec10900d42",
+        "swap_events.csv": "31bc2c192d975cf0242cf2a9cb9ba219112c810c5879664b9c3c79547e6cd736"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-inputs",
+      "is_private": true,
+      "enable_gpu": false,
+      "enable_internet": false,
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 2,
+      "status": "COMPLETE",
+      "code_sha256": "80e88012dd093132cc02dcc96680691d997834922496bc4582338e1f7c2f11b5",
+      "scripts": {
+        "phase09_goal_inputs.py": "0ccf1d9337cec0d537872602d8fb85b98e90512200a0b4e08a795554cb4b12b0",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310",
+        "phase09_goal_height.py": "e2b523cd572c1c63aeda36b48cac0b805dc0affd8744af8003da7f3ae868a6b0"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_inputs.py'],cwd=work,check=True)",
+      "outputs": {
+        "inputs.csv": "bdf7dcc2b929bbd8e3a0c261f6de7baafe9902f4580d3973748d8e01cdcfaec1"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-goal-history",
+      "is_private": true,
+      "enable_gpu": false,
+      "enable_internet": false,
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu",
+        "geekdele/so101-phase09-goal-bc"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_sha256": "ff9242ddce2e5da5b69554e1298d73e9ce5663fbb49cfe687df1cd2a1454755d",
+      "scripts": {
+        "phase09_goal_history.py": "fd2ac8546e57eeb5b90094d9ea3ae5228cfd356f68d2bb032d523b3c16d3647d",
+        "phase09_goal_bc.py": "8592dc51bf5c4cae39ffaa048161f65b89459ad20e4cd9ce54f57666562dad85",
+        "phase09_goal_residual.py": "1ad66aab596d41dba4da94b2c4d26dccaff958a47b8a1548e2a9a82ee2642310",
+        "phase09_goal_height.py": "e2b523cd572c1c63aeda36b48cac0b805dc0affd8744af8003da7f3ae868a6b0"
+      },
+      "entry": "subprocess.run([sys.executable,'-u','phase09_goal_history.py'],cwd=work,check=True)",
+      "outputs": {
+        "history_control.csv": "ce07fd45aca635a304ea7a3dce71db929cd2223e80f073fa36dc2e7d9487f1e3"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "geekdele/so101-phase09-goal-inputs",
+      "version": 1,
+      "status": "ERROR",
+      "reason": "Capture used FSM for both segments in mode goal, command replay assertion failed before aggregation",
+      "code_sha256": "545d84b4c2c05633a73ae6135f5b5b3b7326cdf07d27e948385bb5d8e61f82c7"
+    }
+  ]
+}

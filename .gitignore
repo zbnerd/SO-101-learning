@@ -372,3 +372,9 @@ MUJOCO_LOG.TXT
 /results/phase09-goal-v1/*
 !/results/phase09-goal-v1/*.csv
 !/results/phase09-goal-v1/*.json
+
+# 9p paired height audit and size controls, metrics only.
+!/results/phase09-goal-contact-v1/
+/results/phase09-goal-contact-v1/*
+!/results/phase09-goal-contact-v1/*.csv
+!/results/phase09-goal-contact-v1/*.json
