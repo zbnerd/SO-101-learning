@@ -1,0 +1,20 @@
+{
+  "id": "geekdele/so101-phase09-active-view",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "enable_tpu": false,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "kernel_sources": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "version": 1,
+  "cell_count": 103,
+  "stripped_cells_sha256": "4bbaca6aa6ea3830ba8efa8f9ca4f07ff09470d11331edae1e0b5acd9da253df",
+  "outputs": {
+    "views.csv": "af08fe8da486bcb2c4d1d26ab2a72a68c1ee78d8bbd1fd894cab8b09b3665e1a",
+    "protocol.json": "10d9d75b72f47a60bee662496f402e0d71f85ff43eed7e5a3bb0f5e45e291386"
+  }
+}

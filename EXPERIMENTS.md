@@ -380,3 +380,13 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 - [9o](reports/phase09_range.md)의 A~D 최초 24/9/1/1건, 최종 29/10/1/1건, 엄격 29/8/1/1건이다. [과거 5쌍](reports/phase09_range_legacy.md)에서 단독 53은 물리 안착과 최종 자세만 통과했다. 네 물체 관측은 전부 보류했다.
 - [9p](reports/phase09_range_hybrid.md)의 기존 범위 FSM·ACT·Goal·평균 이력 완료는 29/28/24/29건, 넓은 범위는 모두 0건이다. [range-context v1](results/phase09-range-v1/context.json)은 두 Goal 정책의 120개 기존 시행에서 단계 입력 124건을 다시 대조했다. 물리 시행을 추가하지 않았다.
 - 저장본 4개와 제출본의 셀 소스를 대조했다. [실행 환경 및 해시](results/phase09-range-v1/runs.json), [노트북 정보](results/phase09-range-v1/notebooks.json), [측정 기준](reports/phase09_range.md)을 남긴다. 새 GPU 실행·재학습·평가 후 설정 변경은 없다.
+
+## 2026-12-19 · 9q-a~c · 목적지 관측
+
+[비공개 CPU v1](https://www.kaggle.com/code/geekdele/so101-phase09-active-view/versions/1)에서 이전 FSM 90개, 신규 90개, 경계 48개, 부재·점유 각 12개를 여섯 관측 조건으로 비교했다. [1,512행](results/phase09-active-v1/views.csv)에서 같은 자세 1회 재관측은 코드를 바꾸지 못했다. 새 표본 HOME 48/90, 로봇 숨김 90/90, 베이스 −1.4rad 74/90, +1.4rad 49/90이다. 각 조건에서 거짓 허가 0/24다. [해석과 정적 자세 한계](reports/phase09_active.md).
+
+## 2026-12-19 · 9r-a · 동결 정책 출처
+
+[실물](https://www.kaggle.com/code/geekdele/so101-phase09-withdraw-shadow/versions/1)과 [합성](https://www.kaggle.com/code/geekdele/so101-phase09-scale-shadow/versions/1) 후퇴 대조의 기존 CPU 출력에서 시드별 현재 자세 유지 RMSE, 후퇴 진입과 길이를 맞췄다. 2930002는 대상 미확정으로 진입하지 않았다. 나머지 세 건·324시점의 [합산 RMSE](results/phase09-source-audit-v1/withdrawal_summary.csv)에서 합성 50→100개 증가는 BC +12.4%, ACT −49.6%, Diffusion −42.4%였다. [출처·평가 한계](reports/phase09_source_audit.md).
+
+신규 [source-audit v1](https://www.kaggle.com/code/geekdele/so101-phase09-source-audit/versions/1)은 SaveKernel HTTP 429 응답으로 초기 제출이 보류됐다. 저장본과 중복 작업이 없음을 확인하고 간격을 둔 뒤 기존 CLI 인증을 갱신해 비공개 CPU에 제출했다. 최초 저장 버전 v1에서 100개 셀이 일치하고 [시연별 오차](results/phase09-source-audit-v1/episode_errors.csv)와 [검증 정보](results/phase09-source-audit-v1/source_audit.json)를 확인했다. Validation 13개·11,053시점에서 자세 유지 RMSE 0.5485°, 실물 BC/ACT/Diffusion 2.0079°/1.7666°/1.3604°, 합성 100개 0.0221°/0.0564°/0.0684°였다. 명령 실행과 신규 학습은 없었다.

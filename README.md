@@ -1,5 +1,9 @@
 # SO-101 Robot Learning
 
+**[9q 자기 가림과 관측 자세](reports/phase09_active.md) · [9r 실물·합성 정책 출처](reports/phase09_source_audit.md) · [재현과 산출물](reports/phase09_active_files.md)**
+
+새 90개 장면에서 HOME 자세로 빈 통을 확인한 경우는 48개였습니다. 같은 장면의 깊이 영상에서 로봇만 숨기자 90개 모두 확인됐습니다. 이 대조군으로 자기 가림을 확인했고, 관측 자세까지의 안전한 이동은 아직 검증하지 않았습니다. 9r에서는 기존 실물 정책과 합성 시연으로 학습한 정책을 분리해 비교합니다.
+
 **[9o 위치 일반화](reports/phase09_range.md) · [다섯 시드 재검증](reports/phase09_range_legacy.md) · [9p 독립 비교](reports/phase09_range_hybrid.md) · [통합 Viewer와 결과 파일](reports/phase09_range_files.md)**
 
 고전 FSM은 기존 위치에서 29/30, 큐브만 옮기면 10/30, 통만 또는 양쪽을 옮기면 각각 1/30을 마쳤습니다. 별도 9p 평가에서 폐쇄 이력 보정은 기존 위치의 Goal BC를 24/30에서 29/30으로 개선했습니다. 넓은 위치에서는 네 방식 모두 0/30이었습니다.

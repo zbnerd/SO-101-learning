@@ -1,0 +1,44 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "threshold_mm": 125,
+  "views": {
+    "home": [
+      0.0,
+      0.0,
+      false
+    ],
+    "no_arm": [
+      0.0,
+      0.0,
+      true
+    ],
+    "cam_minus": [
+      -0.17,
+      0.0,
+      false
+    ],
+    "cam_plus": [
+      0.17,
+      0.0,
+      false
+    ],
+    "yaw_minus": [
+      0.0,
+      -1.4,
+      false
+    ],
+    "yaw_plus": [
+      0.0,
+      1.4,
+      false
+    ]
+  },
+  "resolution": [
+    192,
+    256
+  ],
+  "sigma_m": 0.00015,
+  "workers": 3
+}

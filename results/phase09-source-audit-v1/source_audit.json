@@ -1,0 +1,123 @@
+{
+  "python": "3.13.18",
+  "models": {
+    "bc": {
+      "real": "ec072e3eca9be1c631881cfc350560426bca21c6662a579b860779e52cbdf0d1",
+      "synth": "5c84a15601482f66bbbac472b045ba446e3bc5d7cc5db1ab364caa1f9b61cbfd",
+      "tensors": 35,
+      "parameters": 199126
+    },
+    "act": {
+      "real": "6f21a11adceaba6847dfbf934af610617e245b178e99879c398a5d23cfb82786",
+      "synth": "036bb3de28149f2e5d86c4f31cf7d4f47bdd76911905e2178ff0f4816c8a28a1",
+      "tensors": 97,
+      "parameters": 294550
+    },
+    "diffusion": {
+      "real": "c2c0a12bd069ff9114a131389122ffe0b74319b0c64345a43e41c3d24650a211",
+      "synth": "d4d4c34da9e50498864978cfe57963ed528c80ef29558a4d63fa9684fabfd2e2",
+      "tensors": 73,
+      "parameters": 386070
+    }
+  },
+  "cal": "97b870f2757d37b37b1084822cdf218dc51c9be2864e5295d92cd8a07ebe5752",
+  "cameras": [
+    "top",
+    "wrist_cam"
+  ],
+  "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "split": "22196374265f7a67d1ba7b1c2e01a1384df3c409cffacc22e1f445cc369d3924",
+  "frames": 11053,
+  "validation": [
+    {
+      "seed": 2920000,
+      "frames": 851,
+      "sha256": "3add0ec7b78eedcae6e79ffe012edaff8a9b4135938370f25a69a9a475385096",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920001,
+      "frames": 841,
+      "sha256": "efa5a6f1e6f493eefb7b8ad2c538376878d810596b948a1cf5e2ddf49cf0588b",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920002,
+      "frames": 851,
+      "sha256": "89071ee2d7852a33353861c7d2a7c2f7e5dde272c55b2ca961c9ad9b177fa1c6",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920003,
+      "frames": 850,
+      "sha256": "8652e85351095f22db9f3ecb38ce4680a018181e3d278d27d7824f74e833a97a",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920004,
+      "frames": 853,
+      "sha256": "05a2501f8a51b696b1c6c26872d65fe482ff7c78e1e5376946d714552f20dd2e",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920005,
+      "frames": 858,
+      "sha256": "5fa82f7a1dd2e92e2e0ce1c301167d333d87abb7213e6a06ba89e4f920733503",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920006,
+      "frames": 852,
+      "sha256": "987577a38116c0a883ca66262eace1bbf1f428b0408c929a42f8d133b201c26d",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920007,
+      "frames": 851,
+      "sha256": "41907cc4c2587df40c58cbf9421ed84f7e9b29deb23e62cad2a98d8b974c48a6",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920008,
+      "frames": 854,
+      "sha256": "14847bc19020020403cf60d5daec10b48907643c0984add70a47f3f181b1ae79",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920009,
+      "frames": 848,
+      "sha256": "6cb6c9e51d063a41541eea9077f37875f715833987a7ffe4c8580163ac93ff31",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920010,
+      "frames": 842,
+      "sha256": "a2d37e948d777225d04502080c8a9e79fb6ad8101a01dbfd40352313d73a4806",
+      "roundtrip_max_rad": 1.1102230246251565e-15
+    },
+    {
+      "seed": 2920012,
+      "frames": 852,
+      "sha256": "bf6713987450ea5a6c99fdb612958a9c807981b472b819838b03a34cb0b0c340",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    },
+    {
+      "seed": 2920013,
+      "frames": 850,
+      "sha256": "1011f68abce439d58cb12d1a3703c6e96e0fc47cdb15ccdf4567bef4d7609ab3",
+      "roundtrip_max_rad": 1.3322676295501878e-15
+    }
+  ],
+  "noise": 803,
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "threads": 3
+}

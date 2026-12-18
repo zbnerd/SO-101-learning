@@ -191,3 +191,15 @@
 | ACT 100 폐쇄축 | 부분 검증 | [쌍별 대조](results/phase09-range-v1/pairs.csv). A 전체 28/30, B 양쪽 접촉 3/4, B 전체 0/30 |
 | Goal BC 하강·폐쇄와 이력 교체 | 부분 검증 | [폐쇄 대조](results/phase09-range-v1/closure_effect.csv). A에서 24 → 29/30, B는 두 방식 모두 폐쇄 기회 0개 |
 | 기존 형상 4종 연속 작업 | 미구현 | 대상 추적·접근과 기존 물체 보존·점유 판정을 선행한다. [예약 배치](reports/phase09_randomized.md)는 미사용 |
+
+## 9q · 큐브 작업의 빈 목적지 관측
+
+| 대상과 조건 | 근거 | 상태와 미연결 기능 |
+|---|---|---|
+| 새 배치 HOME, 원형 통 | 19/45 | 부분 검증 |
+| 새 배치 HOME, 사각 통 | 29/45 | 부분 검증 |
+| 렌더링의 로봇 가림 제거 | 기존 90/90, 신규 90/90, 경계 48/48 | 독립 검증 완료, 원인 분석 전용 |
+| 실제 재관측 이동 | 베이스 두 자세와 HOME을 따로 보면 신규 90/90에서 한 번 이상 관측 | 경로와 동작 연결은 미구현 |
+| [9r 출처 비교](reports/phase09_source_audit.md) | [실물·합성 6개 지문](results/phase09-source-audit-v1/lineage.csv) | 동결 모델의 다음 명령은 13개 시연에서 독립 검증 완료, 전이 후 조작은 미검증 |
+
+[관측 구현](research/phase09_active.py) · [장면별 근거](results/phase09-active-v1/views.csv) · [조건과 한계](reports/phase09_active.md). 기존 물체별 파지·안착 판정은 유지한다.

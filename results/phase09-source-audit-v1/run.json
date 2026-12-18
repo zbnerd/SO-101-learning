@@ -1,0 +1,23 @@
+{
+  "id": "geekdele/so101-phase09-source-audit",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "enable_tpu": false,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "kernel_sources": [
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-scale-gpu"
+  ],
+  "version": 1,
+  "cell_count": 100,
+  "stripped_cells_sha256": "45a111358250ab1e981294c77bdf4f17619c4476075757209fef4e1aee66d557",
+  "outputs": {
+    "episode_errors.csv": "8377b8303b706d49ccd297d4e1ef7d34ac0c95a6acc0fc265ad35078e489839d",
+    "source_audit.json": "bed40bb1403f3b2f5fe482e64d05210ac4dac77c98e33d9d735468ee3e3c9803"
+  }
+}

@@ -395,3 +395,17 @@ MUJOCO_LOG.TXT
 !/figures/phase09/range/
 !/figures/phase09/range/*.png
 !/figures/phase09/range/*.zip
+
+# 9q/9r CPU observation and source audits
+!/results/phase09-active-v1/
+/results/phase09-active-v1/*
+!/results/phase09-active-v1/*.csv
+!/results/phase09-active-v1/*.json
+!/results/phase09-source-audit-v1/
+/results/phase09-source-audit-v1/*
+!/results/phase09-source-audit-v1/*.csv
+!/results/phase09-source-audit-v1/*.json
+!/figures/phase09/active/
+!/figures/phase09/active/*.png
+!/figures/phase09/source_audit/
+!/figures/phase09/source_audit/*.png

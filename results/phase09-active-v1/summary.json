@@ -1,0 +1,32 @@
+{
+  "old": {
+    "scenes": 90,
+    "failed": 40,
+    "lost_pixels_min_median_max": [
+      18,
+      47.0,
+      84
+    ],
+    "retry_gain": 0
+  },
+  "new": {
+    "scenes": 90,
+    "failed": 42,
+    "lost_pixels_min_median_max": [
+      19,
+      39.0,
+      69
+    ],
+    "retry_gain": 0
+  },
+  "edge": {
+    "scenes": 48,
+    "failed": 30,
+    "lost_pixels_min_median_max": [
+      10,
+      29.5,
+      48
+    ],
+    "retry_gain": 0
+  }
+}
