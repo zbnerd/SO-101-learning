@@ -1,0 +1,83 @@
+{
+  "split": "validation",
+  "seeds": [
+    2401000,
+    5
+  ],
+  "hz": 30,
+  "dt": 0.00166667,
+  "substeps": 20,
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "stress": {
+    "base": {},
+    "slow": {
+      "seconds": 3
+    },
+    "fast": {
+      "seconds": 1.5
+    },
+    "heavy": {
+      "mass_scale": 4
+    },
+    "low": {
+      "mu": 0.1
+    },
+    "slick": {
+      "mu": 0.025
+    },
+    "bias": {
+      "error_mm": 3
+    }
+  },
+  "thresholds": [
+    45.0,
+    2.0,
+    5.0,
+    0.15,
+    12.0
+  ],
+  "numpy": "2.1.3",
+  "mujoco": "3.3.7",
+  "scripts": {
+    "phase09_catalog.py": "0c9289a9590faed7771dd9516430c9eab859dbd9dde7b00b9da30dbf7e69602a",
+    "phase09_clearance.py": "dcb2624fabc2dcfa4f7f010d72aa955011f0b6d2b1037fa6c3f1bd7c3f758453",
+    "phase09_contact.py": "10042b56a070d8b4eb76da045526565c9c1d835deb06b2aed894b3144394edea",
+    "phase09_contact_view.py": "42e117b217475b00b94420d83b2c3b9a844e75d325dda418dbb779973302c236",
+    "phase09_detection.py": "fc457e5c45329fbc8476af86ac1c98c1d4538ff9b8b820c57d5a03278c98f6fc",
+    "phase09_detection_scenes.py": "9f8dbaefc948fcfa58dde743a98a730ed89cbc8012eff9135b7830c6d4e691a0",
+    "phase09_feedback.py": "d7b48d6391c34a5baa65e76fc9d001e5e9786e97bb451576d7808e980a3e95ca",
+    "phase09_four.py": "fda1899d0c61648d80416b9c9073fcae11e66178871358ab23a4a2604fcb49e6",
+    "phase09_glasscheck.py": "54214e6a60c4ef46c8b39db2cb27da6e4bfb5d9d2c52554885eebd115d32d5c3",
+    "phase09_hover.py": "6d222dd641434a474d57aea6887d542485ffd224365f71095e935987a4679f64",
+    "phase09_instances.py": "e69477a122fef143109de6d23bc6f1228b9aa8f1d79e0fd6b0a82a7226954648",
+    "phase09_integration.py": "ab71981eb2316f0428e6c12c4539107d162bb6b9b22a9b31659eeed8da1ac925",
+    "phase09_jaw.py": "dd248f1395855c508892d6529d0f868795de1015f76be91b0d38356f36e66710",
+    "phase09_lift.py": "83d3b1b3afae028a745a7582bc07732307591c0303add016d2f5d459a940b4ef",
+    "phase09_lift_audit.py": "5b41b6cd78acfc80875cf22b1b8bc98c03ece307e3361ccdc96348705549dc16",
+    "phase09_lift_control.py": "b03b8e11be322bba58ab28ddc99831dd23270756b0513c8725560ed8d4295a1f",
+    "phase09_mujoco.py": "0b32bd578686d7f8abd1643b8a60cc6cb2811b80170bd999051566cfcbfd9121",
+    "phase09_multi_reach.py": "c4eedd1fed66ec796698f102ed1e9132de379fbd784d8fa4998f12b63cb76829",
+    "phase09_objects.py": "b9c6900afe3f4a87a8b2d38897eded4f12a8fd4a6cda488869b4f3d79c45030d",
+    "phase09_observe_cost.py": "19f46bdd7c2a3659432100823eced7a067e466872be3b557722cd0c0e139104c",
+    "phase09_pick.py": "5d7915d250c1c313395ddcc06c9cfca4ed0c72b401f9c5e984133bffbf448d7a",
+    "phase09_pinch.py": "bf68d6bcbe19bec382c0fc459057e000383779c66f10d421694a070a2fb366d5",
+    "phase09_preflight.py": "6c33d1969e881271e2f437a77752a6e4d3714389fa9bff698f1b088bfd86001c",
+    "phase09_prepose.py": "b74e7ca71989293037afa82dcc312082a8e036333b18c6894928a43ecc7d1051",
+    "phase09_recovery.py": "6ee116ab7d1e35109570428020c4288d815706c55c2950472500265911f20859",
+    "phase09_reobserve.py": "637973381aeb758aefb02b1f8eb31d78a48c67137abda48006a29475c7a0aa74",
+    "phase09_routecheck.py": "23c54b86e4669c146b3e45038f4029983e77d1a2b346c09d520951ae4a46bbc3",
+    "phase09_routes.py": "f1ffd49c1fdbedf8236eb709ce67ca97fde248b1961b71de27b0ad54f465dddf",
+    "phase09_scene_view.py": "89d67fc2f36b41f4c4d30d0514cbae0d654b5b18ea2a8f38572892b9db2bbe9a",
+    "phase09_select.py": "540e937b52eda25a86b955d4244182962dbf26019dff2d7ea344956c450e8d2f",
+    "phase09_stability.py": "f8df5177f34583fe1e2fee4a6d6513c9d1eb3e064170ca09eb8ed7b600fc6ece",
+    "phase09_stable_reach.py": "9fdbe32660198ceb0714763ca1a0574dd40b0423b03654d9994b4154fa891ce8",
+    "phase09_support.py": "e1717a1768f01d6e21b03004181f09c29aa36c82d1cbc687a42032bafbce3241",
+    "phase09_table.py": "7f0aaa498d04371365f1017130fa7efac87821b65c5bb9d2b125979b084680f1",
+    "phase09_trajectory.py": "1772baad2cf51f39e333d2cd3135d9dd0855815008e2f0ab7e3dcdfce9728ee9",
+    "phase09_watch.py": "705582dea85e96473763c6f1e2c1b56ef648055714fc24a63b4adb5ee98223c0"
+  }
+}

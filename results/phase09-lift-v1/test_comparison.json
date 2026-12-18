@@ -1,0 +1,25 @@
+{
+  "checked": [
+    {
+      "seed": 2411000,
+      "method": "adaptive",
+      "condition": "base",
+      "result": "held",
+      "frames": 120,
+      "max_error_mm_or_n": 0.0
+    },
+    {
+      "seed": 2411000,
+      "method": "opening",
+      "condition": "base",
+      "result": "recontact",
+      "frames": 120,
+      "max_error_mm_or_n": 0.0
+    }
+  ],
+  "decoded": 150,
+  "fps": 30.0,
+  "freeze_frames": 30,
+  "max_pixel_mae": 3.0321064814814815,
+  "sha256": "5c9bba16259af60dd97a1e9082e2fe8b24b635af3be54700960f34e83fc1106f"
+}

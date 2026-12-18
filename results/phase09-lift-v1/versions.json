@@ -1,0 +1,78 @@
+{
+  "base": "4e3a5ca51eb1ad2a3ffa53e9268f5fe278c7b5bf",
+  "parent_notebook": "geekdele/so101-phase09-cube-contact/6",
+  "analysis": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.8"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "source_sha256": "1a516f92683485c1bde0485a0c1d0ce51a6824438d1994c2cc415d65fc31e0e7",
+      "cell_count": 39,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-lift/versions/1",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-lift",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "validation.json": "47f2a18038ec3f0ba855576e025f4496257f478230d07710b74fab85fa2e3cd0",
+        "validation_negatives.csv": "2b6c51525bf15dde91c9de63d15d76587fca80e2250c2f6098e64ff19bb125f7",
+        "validation_trace.csv": "7d38ebe9419f9e738740dfe0e95a228d38c8eaab2498996d2d33346b9c709259",
+        "validation_trials.csv": "0183aab96004403547ed27158007cd13f1affae9a15e7648c2ddac75e54b19fd"
+      }
+    },
+    {
+      "version": 2,
+      "source_sha256": "102ccf7054e98c107caa0d64ba2202065e8baff2ec298cfd2b305e66e7005802",
+      "cell_count": 41,
+      "source_verified": true,
+      "url": "https://www.kaggle.com/code/geekdele/so101-phase09-cube-lift/versions/2",
+      "metadata": {
+        "id": "geekdele/so101-phase09-cube-lift",
+        "is_private": true,
+        "kernel_sources": [
+          "geekdele/so101-phase09-scene-check",
+          "geekdele/so101-phase09-region-test",
+          "geekdele/so101-phase09-stable-reach"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+        "enable_internet": false,
+        "enable_gpu": false,
+        "enable_tpu": false
+      },
+      "outputs": {
+        "regression.json": "ee0c7efd142bed5a6a1e51377319313fe3d99e901c482502d4c96e36629ae564",
+        "regression_negatives.csv": "c5cad1cf83f92043bdecf5ca8e121bfe9e8a3b8f3a40463c29c7342a1d83ae42",
+        "regression_trace.csv": "b29ee4dcc215f61a8683ca6cab82a4a530fca083f7be24fdc25835777e7da3df",
+        "regression_trials.csv": "b4334a1752981a0fa97d33964c0e2a2ba5eb6e970e83642c1bfb50470a4af531",
+        "stress.json": "87dfe6a5105d6a30b1755afc7e83aecc1ebdc29ea70642a08e7356b88ae20f76",
+        "stress_comparison.json": "7baa31fcb6f72eab1cb85185289148eedd39a3755a82a3eb54c5abc8b44cd297",
+        "stress_negatives.csv": "76fd13e7d24f568e36bc4157be34537d983630d4d5f670ad0fa5a81a2a697aaf",
+        "stress_trace.csv": "e6e02aaf782326f8b6ab84cd680a2f8e535efdd441c2b078d3afdc1fa6e31fbf",
+        "stress_trials.csv": "597d63587fcd1625c03101d5b7cde57140bb2a861f8c18bc63d28529ea047bcd",
+        "test.json": "3b0bb99644f5896dc275c008987ea30a7686f15675fb52201173469bfa8cf81f",
+        "test_comparison.json": "e27b305a4d7437f0ac12571e7ede8db57e7e3bc117816d190d9a072013ac9b77",
+        "test_negatives.csv": "4da35313f25c062b5e5b7afb58c9800ce9017a1021a633fe78518ca5802dfac9",
+        "test_trace.csv": "c3be8fa7f4a92222640e0e5ad4d70a742fdf38b9658a7e28e5a4def3e5c7f2a6",
+        "test_trials.csv": "84dd366737dcbbdad43de479dfef952dde1d99bb78a2584c2b8758bf52b74f10",
+        "validation.json": "73e07a4a985726e4e4a6f7e48ed04d6d469e0589d3c7db9b7eb739d3b0110a44",
+        "validation_negatives.csv": "2b6c51525bf15dde91c9de63d15d76587fca80e2250c2f6098e64ff19bb125f7",
+        "validation_trace.csv": "7d38ebe9419f9e738740dfe0e95a228d38c8eaab2498996d2d33346b9c709259",
+        "validation_trials.csv": "a1a090dc89e6513a1a0cd2beac7695bb41a76c8c85c4500b25da5045bd856c92"
+      }
+    }
+  ]
+}

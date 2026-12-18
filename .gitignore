@@ -309,3 +309,10 @@ MUJOCO_LOG.TXT
 /results/phase09-contact-v1/*
 !/results/phase09-contact-v1/*.csv
 !/results/phase09-contact-v1/*.json
+
+# 9j summaries only. Full simulated telemetry and rendered videos stay on Kaggle.
+!/results/phase09-lift-v1/
+/results/phase09-lift-v1/*
+!/results/phase09-lift-v1/*.csv
+!/results/phase09-lift-v1/*.json
+/results/phase09-lift-v1/*_trace.csv

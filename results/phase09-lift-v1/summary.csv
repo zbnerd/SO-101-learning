@@ -1,0 +1,14 @@
+split,method,condition,attempts,started,down,classified,hit,qualified,permit,lift,hold,pipeline,legacy25,collision,wrong,overload,safety_stop,free5,free10,slip,rotated,drop,recontact,lost,judged,slipped_no_alarm,held_failed_9i,false_permit,empty_n,masked_n,negative_errors,one_sided_n,one_sided_errors
+validation,opening,base,5,5,5,5,5,5,5,5,5,5,5,0,0,0,0,5,5,0,0,0,0,0,5,0,0,0,5,10,0,53,0
+validation,adaptive,base,5,5,5,5,5,5,5,5,4,4,5,0,0,0,0,5,5,0,0,0,1,0,5,0,0,0,5,10,0,62,0
+regression,opening,base,16,15,14,14,14,14,14,14,13,13,14,0,0,0,0,14,14,0,0,0,1,0,14,0,0,0,14,28,0,100,0
+regression,adaptive,base,16,15,14,14,14,14,14,14,12,12,14,0,0,0,0,14,14,0,0,0,2,0,14,0,0,0,14,28,0,95,0
+stress,adaptive,base,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,4,4,0,0,0,0,0,4,0,0,0,4,8,0,63,0
+stress,adaptive,slow,4,4,4,4,4,4,4,4,2,2,4,0,0,0,0,4,4,0,0,0,2,0,4,0,0,0,4,8,0,63,0
+stress,adaptive,fast,4,4,4,4,4,4,4,4,2,2,4,0,0,0,0,4,4,0,0,0,2,0,4,0,0,0,4,8,0,63,0
+stress,adaptive,heavy,4,4,4,4,4,4,4,4,3,3,4,0,0,0,0,4,4,0,0,0,1,0,4,0,0,0,4,8,0,78,0
+stress,adaptive,low,4,4,4,4,4,4,4,4,3,3,4,0,0,0,0,4,4,0,0,0,1,0,4,0,0,0,4,8,0,40,0
+stress,adaptive,slick,4,4,4,4,4,4,4,0,0,0,0,0,0,0,4,0,0,4,0,0,4,4,4,0,0,0,4,8,0,15,0
+stress,adaptive,bias,4,4,4,4,4,3,4,4,4,3,4,0,0,0,0,4,4,0,0,0,0,0,4,0,1,0,4,8,0,5,0
+test,opening,base,30,26,26,26,26,24,26,26,24,22,26,0,0,0,0,26,26,0,0,0,2,0,26,0,2,0,26,52,0,160,0
+test,adaptive,base,30,26,26,26,26,24,26,26,24,23,26,0,0,0,0,26,26,0,0,0,2,0,26,0,1,0,26,52,0,182,0

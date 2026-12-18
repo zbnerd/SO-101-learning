@@ -1,0 +1,25 @@
+{
+  "checked": [
+    {
+      "seed": 2421000,
+      "method": "adaptive",
+      "condition": "base",
+      "result": "held",
+      "frames": 120,
+      "max_error_mm_or_n": 0.0
+    },
+    {
+      "seed": 2421000,
+      "method": "adaptive",
+      "condition": "slick",
+      "result": "unilateral",
+      "frames": 15,
+      "max_error_mm_or_n": 0.0
+    }
+  ],
+  "decoded": 150,
+  "fps": 30.0,
+  "freeze_frames": 30,
+  "max_pixel_mae": 3.0495225694444446,
+  "sha256": "e8e564d59aa6dcfa7386f8cf759c1e6f7e8467e0400887b0cab2a3e3b0955b90"
+}

@@ -270,3 +270,12 @@ poses는 첫 CPU 동시 실행 상한 거절 뒤 빈 슬롯에서 정상 완료�
 - [v3](results/phase09-contact-v1/v3_contact.csv) 4배치에서 고정 폐쇄 3건 경로 거부, 1건 출발 보류. [v4](results/phase09-contact-v1/v4_contact.csv)는 68mm 재인식, 접촉 반응을 고려한 대리 상자, 6배치 중 5개 폐쇄. 고정 팔 3방식은 각 0/6 통과, 중심 보정과 적응형은 각 5/6 통과.
 - [v5 Validation](results/phase09-contact-v1/v5_contact.csv) 시드 2301000~2301005. 같은 6배치, 7방식, 빈 대조 35개. 양쪽 접촉 35건, 빈 대조 35건을 구분했다. gentle과 centered의 밀림 중앙값 6.70mm와 0.96mm로 팔 보정의 효과를 분리했다. adaptive를 우선 후보로 고정했다.
 - [v6 독립 Test](results/phase09-contact-v1/contact.csv) 2311000~2311015, 7개 방법을 동일 16개 배치에 적용했다. 적응형은 14/16 통과, 1건 초기 장면 보류, 1건 정면 재추정 불일치. [빈 대조](results/phase09-contact-v1/empty.csv)와 실행한 폐쇄 각각 100건을 구분했다. 비교 영상은 2311000의 [재생 오차 0m](results/phase09-contact-v1/replay.json). 이후 인양·유지·운반은 실행하지 않았다.
+
+## 2026-12-18 · Phase 9j · phase09-lift-v1
+
+[상세](reports/phase09_lift.md) · [비공개 실행과 전체 파일](reports/phase09_lift_files.md) · [분할별 건수](results/phase09-lift-v1/summary.csv)
+
+- 시작 전 9i v6 COMPLETE 확인. CLI 할당량 GPU 39.37/45시간 잔여. 새 비공개 CPU 전용 노트북을 순차 실행했다. GPU·TPU·인터넷·새 학습 없음. 9i를 포함해 다른 작업을 재제출하지 않았다.
+- [v1](https://www.kaggle.com/code/geekdele/so101-phase09-cube-lift/versions/1) Validation 2401000~2401004. 상승 A·B 5/5, 유지 A 5/5, B 4/5. 2401000의 B가 초기 재접촉을 낙하와 같은 명칭으로 출력했다. [원본](results/phase09-lift-v1/v1_validation_trials.csv)을 보존했다.
+- [v2](https://www.kaggle.com/code/geekdele/so101-phase09-cube-lift/versions/2) 130회. 재접촉과 5mm 하락을 분리하고 기존 합격 조건을 재검증했다. 같은 10행의 판정 변화 0. 9i 회귀 2311000~2311015 각 14/16 접촉, 14/16 상승, A 13/16·B 12/16 유지. 강건성 2421000~2421003 각 7조건에서 저마찰 0.025는 일측 경보 4/4 중단.
+- 신규 시험 2411000~2411029 각 30배치. A·B 모두 허가 26, 상승 26, 유지 24. 폐쇄 품질 포함 A 22, B 23. 오접근·비의도적 충돌·과부하 0. 영상은 시드 2411000, 2421000에서 각각 150프레임 복호화, 저장한 높이·TCP·슬립·양패드 힘 재현 최대 차이 0. [제출·저장 소스와 출력 검증](results/phase09-lift-v1/versions.json).

@@ -1,6 +1,8 @@
 # SO-101 Robot Learning
 
-[물체별 기능·9i 진입 판단](CAPABILITY_MATRIX.md) · [9h 후속 실험과 파일 색인](reports/phase09_pregrasp_files.md) · [안경 가림 분석](reports/phase09_prepose.md) · [Transformer 비교](reports/phase09_transformer.md) · [통합 시험](reports/phase09_integration.md)
+[Phase 9j 정적 큐브 인양과 유지](reports/phase09_lift.md) · [지표·코드·그래프·비공개 영상](reports/phase09_lift_files.md)
+
+[물체별 기능·9j 판정](CAPABILITY_MATRIX.md) · [9h 후속 실험과 파일 색인](reports/phase09_pregrasp_files.md) · [안경 가림 분석](reports/phase09_prepose.md) · [Transformer 비교](reports/phase09_transformer.md) · [통합 시험](reports/phase09_integration.md)
 
 [Phase 9i 정적 큐브 정밀 하강과 접촉 판정](reports/phase09_contact.md) · [코드, 지표, 그림 및 비공개 영상 위치](reports/phase09_contact_files.md)
 
