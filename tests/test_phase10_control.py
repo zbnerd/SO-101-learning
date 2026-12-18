@@ -122,3 +122,15 @@ class Controls(unittest.TestCase):
                                    float(r["reward"]))
             if r["status"] not in {"strict","success"}:
                 self.assertFalse(any(float(r[k]) for k in ("force","energy","reobserve","replan")))
+
+    def test_route_change_on_legacy_53(self):
+        pair, = [r for r in read(OUT/"routes.csv") if r["seed"]=="53"]
+        self.assertEqual((pair["p_method"],pair["k_method"]),("B","D"))
+        self.assertEqual(float(pair["p_frames"])-float(pair["k_frames"]),25)
+        self.assertEqual(pair["p_physical"],pair["k_physical"])
+        self.assertEqual((pair["p_complete"],pair["k_complete"]),("0","1"))
+        prefix = int(pair["prefix_frames"])
+        for name in ("q","velocity","cube","command"):
+            end = prefix+(name!="command")
+            np.testing.assert_array_equal(self.data["old",53,"P"][name][:end],
+                                          self.data["old",53,"K"][name][:end])

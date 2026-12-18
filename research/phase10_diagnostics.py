@@ -103,3 +103,67 @@ def penalties():
     for (i,j),v in np.ndenumerate(x):
         ax.text(j,i,f"{v:.3f}",ha="center",va="center",color="white" if v>.7*x.max() else "#2b2c30")
     done(fig,FIG/"penalty.png","Change in mean return if cost weight = 1  /  debit magnitude, no retraining")
+
+
+def transport_pairs(tracks):
+    """Compare the strategy only if both episodes actually start the same transfer."""
+    plans = {r["track"]:r for r in read(OUT/"decisions_plans.csv")
+             if r["method"] in {"B","C","D","R192"} and r["planned"]=="1"}
+    events = {(r["track"],r["state"]):int(r["commands"])
+              for r in read(OUT/"decisions_events.csv")}
+    matched = []
+    for (g,s,k),p in tracks.items():
+        if k!="P" or (g,s,"K") not in tracks:
+            continue
+        ref = tracks[g,s,"K"]
+        a,b = p["meta"],ref["meta"]
+        start = events.get((a["track"],"TRANSPORT"))
+        if start is None or events.get((b["track"],"TRANSPORT"))!=start:
+            continue
+        frame,extra = divmod(start,20)
+        if extra or not all(np.array_equal(p[f][:frame+(f!="command")],
+                                          ref[f][:frame+(f!="command")])
+                            for f in ("q","velocity","cube","command")):
+            continue
+        row = dict(seed=s,group=g,split="new" if 3411000<=s<=3414029 else "regression",
+                   prefix_frames=frame)
+        for prefix,m in (("p",a),("k",b)):
+            pl = plans[m["track"]]
+            row[prefix+"_method"] = pl["method"]
+            for key in ("complete","steps","physical","strict_complete"):
+                row[prefix+"_"+key] = int(m[key])
+            for key in ("frames","clear_mm","path_m","plan_ms"):
+                row[prefix+"_"+key] = float(pl[key])
+        matched.append(row)
+    save(OUT/"routes.csv",matched)
+    pair, = [r for r in matched if r["seed"]==53]
+    fig,(ax,bx) = plt.subplots(1,2,figsize=(11,4.5),gridspec_kw={"width_ratios":[1,1.7]})
+    lines,labels = [],[]
+    for j,(name,k,col) in enumerate((("Height waypoint","P",BLUE),("RRT-Connect","K",GREEN))):
+        path = tracks["old",53,k]
+        m = path["meta"]
+        tag = m["track"]
+        pts = [events[tag,state]/600 for state in ("TRANSPORT","VERIFY_FREE_SPACE","RETURN_HOME")]
+        points = path["cube"][int(pts[0]*30):int(pts[1]*30)+1,:3]*1000
+        ax.plot(points[:,1],points[:,2],lw=2,c=col,label=name)
+        ax.scatter(points[[0,-1],1],points[[0,-1],2],color=col,s=28)
+        end = m["steps"]
+        pts.append(int(end)/600)
+        for i,(stage,color) in enumerate((("Transport",col),("Placement + verification","#b8c5d2"),
+                                          ("HOME","#8261a9"))):
+            bar = bx.barh(j,pts[i+1]-pts[i],left=pts[i],height=.48,color=color)
+            if i==0 or j==0:
+                labels.append(name if i==0 else stage)
+                lines.append(bar)
+            bx.text((pts[i]+pts[i+1])/2,j,f"{pts[i+1]-pts[i]:.2f}s",va="center",
+                    ha="center",color="white" if i!=1 else "#15202b",fontsize=9)
+        bx.text(pts[-1],j-.34,"Timeout" if k=="P" else f"Complete at {pts[-1]:.2f}s",
+                color=ORANGE if k=="P" else GREEN,ha="right",va="center")
+    ax.set(xlabel="Cube Y (mm)",ylabel="Cube center Z (mm)",title="Measured movement")
+    ax.legend(frameon=False,fontsize=9)
+    ax.invert_xaxis()
+    bx.axvline(30,ls="--",c=ORANGE,lw=1)
+    bx.set(yticks=[0,1],yticklabels=["P","K"],xlim=(10,30.6),ylim=(1.62,-.6),
+           xlabel="Time since first command (s)",title="Same trajectory to 10.30 s")
+    bx.legend(lines,labels,frameon=False,ncol=2,loc="lower center",bbox_to_anchor=(.5,-.43),fontsize=9)
+    done(fig,FIG/"seed53.png","Seed 53  /  25 fewer transport frames, less planned clearance")

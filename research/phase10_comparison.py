@@ -316,6 +316,7 @@ if __name__=="__main__":
     diagnostics.midpoint()
     diagnostics.attribute(test,old)
     diagnostics.penalties()
+    diagnostics.transport_pairs(data)
     info = dict(methods=methods,episodes=len(test),regressions=len(old),
                 previously_failed=regression(old),
                 any_complete=len({r["seed"] for r in test if int(r["complete"])}))

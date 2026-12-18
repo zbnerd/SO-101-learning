@@ -1,0 +1,37 @@
+{
+  "id": "geekdele/so101-phase10-reference",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-payload-ridge"
+  ],
+  "private": true,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "cells": 127,
+  "device": "CPU",
+  "source": "77ef3d90eef6b039399b90cd1749303b0f212a0fc7de9cd3fb0a929727f5f3bb",
+  "outputs": {
+    "dev_events.csv": "41a1c091e511e1cd26ee6b8efc084339ea267977fcbf43d42974ff81591e1e9e",
+    "dev_plans.csv": "33c9d2154ceb38098e16e78e1a1f4f49e45e97ddc85f93f93c3bb36598c83232",
+    "dev_readings.csv": "ab1ea84fd078ac47f4abeefbe9dc3d80511736dafd27bc1242f7633a20a5b900",
+    "dev_trials.csv": "d44eb20ff4ba19c3dc763015feedd48270c1fd30ac4c34cccb241b8e7a3f3376",
+    "events.csv": "54f81fe31562253bf39d1cd9a42ac19c582953a45794512b80fb0009bc618ae0",
+    "plans.csv": "a6c608763c86b4bc4b722a6b50035b1291cb11007754603483810965b322b977",
+    "readings.csv": "3d0b11a3936cc453cf6ca5114a89789bcffd1694a6e1d43b6597c4e2458a7c35",
+    "trials.csv": "c5c6c6654b2ac9ef486573997b3c3246ab1d62eaea8f0dc00a95e1fc3206406f",
+    "freeze.json": "250729201bb643c847d6cbaaa0721efecd248f5fd9156afdee5dd483d4775ee2",
+    "replay.zip": "f0750bb61c2ef0357586154417bcf47315d7c2109a43d2c3a0d0de3542f7f3e6"
+  },
+  "archives": {
+    "reference0.zip": "28e385ffab2571e5119f14c22ce1594113218fd535f0e9bed0af3622bf7e70fe",
+    "reference1.zip": "5d1d79fc7d69c6b2e8e2a48e8a78c0dfecbcbd11d0f7c8c4354d916599d327fa",
+    "reference2.zip": "918a6bc53b636e3ccc16cf2bbe78418882634707d4ae2cbc3c42a90ed66dc45f",
+    "reference3.zip": "5d05e3a4181942290a201933dd5a91131a7ddaa7f7fc185dc07a8594c9bba6c1",
+    "reference4.zip": "7b400af7d8753775eebaf10cb9df61cceeb6ce48d379a2aaac728c56678f2573",
+    "reference5.zip": "13086bcc368f557017ecf9eb8d2d838c8c557d601c762e2d1b47682ada5ca53c"
+  }
+}
