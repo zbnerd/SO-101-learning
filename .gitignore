@@ -349,3 +349,14 @@ MUJOCO_LOG.TXT
 /results/phase09-compare-v1/*
 !/results/phase09-compare-v1/*.csv
 !/results/phase09-compare-v1/*.json
+
+# 9n trained policy evaluation. Exclude weights and full demonstration recordings.
+!/results/phase09-scale-v1/
+/results/phase09-scale-v1/*
+!/results/phase09-scale-v1/*.csv
+!/results/phase09-scale-v1/*.json
+
+# Archived layout diagnostics only. No holdout scenes.
+!/results/phase09-randomized-plan/
+/results/phase09-randomized-plan/*
+!/results/phase09-randomized-plan/historical.csv

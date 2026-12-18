@@ -339,3 +339,19 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 3. [오프라인 후퇴](results/phase09-compare-v1/shadow_metrics.csv)에서 3개 전문가 이력 324시점의 6축 RMSE는 BC 1.850°, ACT 1.409°, Diffusion 1.464°, 현재각 0.171°다. 실제 후퇴 완료와 안전성은 측정하지 않았다.
 4. 별도 합성 시연을 수집했다. [A](results/phase09-compare-v1/expert_train_a.csv)와 [B](results/phase09-compare-v1/expert_train_b.csv) 117회 중 108개만 엄격 통과했다. 50개 42,653프레임과 100개 85,285프레임, 공통 Validation 13개 11,053프레임에서 [분할](results/phase09-compare-v1/splits.json)과 모델 입출력 검사를 통과했다. 현재각 유지 기준선은 전체 검증 0.009573rad, 팔 목표가 크게 바뀐 3,364시점에서 0.016007rad다. 새 학습 결과는 없다.
 5. [비공개 GPU 코드 v1](https://www.kaggle.com/code/geekdele/so101-phase09-scale-gpu/versions/1)은 T4 두 장을 사용하는 사용자 Draft용으로 `--no-run` 저장했다. 입력 네 개는 Train A·B, Validation, CPU 분할 확인 출력이다. 제출 전과 저장 후 CLI의 GPU 잔여 표시는 39.37/45시간이었다. 실제 두 장 할당·사용과 저장된 학습 결과는 미확인이다.
+
+## 2026-12-18 · Phase 9n 합성 학습과 후퇴 진단
+
+[상세 결과](reports/phase09_scale.md) · [입력과 저장본](results/phase09-scale-v1/runs.json) · [파일별 위치](reports/phase09_scale_files.md)
+
+| 실행 | 분할과 설정 | 측정 결과 |
+|---|---|---|
+| Scale GPU v2 | 비공개 사용자 저장본 T4 ×2, 엄격 성공 Train 50·100, 공통 Validation 13개, 초기화 시드 43, 모델별 14 epoch | [첫 목표 오차](results/phase09-scale-v1/offline.csv)가 BC 0.0253→0.0221°, ACT 0.0899→0.0563°, Diffusion 0.1004→0.0684°. 여섯 학습 루프 합 2,288초 |
+| Scale Roll Check v1 | 2920000, 24시점, 6개 가중치, 유지·보간 | [최대 입력 경로 차이](results/phase09-scale-v1/check_trials.csv) 2.54×10⁻⁷rad. 12조건의 첫 400개 적분 감시 결과 일치 |
+| Scale Classic v1 | 2951000~2951029, 원형과 사각 각 15건, 제한 900프레임 | [완료 및 엄격 기준](results/phase09-scale-v1/scale_classic.csv) 29/30. 2951006·2951026은 재시도, 2951029는 명령 없이 중단 |
+| Scale Shadow v1 | 별도 개발 4건 중 후퇴 3건 × 108시점, 2930002 보류 포함 | [운동 한도](results/phase09-scale-v1/scale_shadow.csv) 통과는 BC 두 조건과 ACT 100에서 각각 3/3, 나머지 각각 0/3. 전문가 입력을 사용한 후퇴 진단으로 물리 재실행은 제외 |
+| Scale Roll 여섯 v1 | 신규 30개 × 3정책 × 시연 수 2조건 × 유지·보간 2조건 | [실제 360회와 추가 감시 구간](results/phase09-scale-v1/summary.csv). 양쪽 접촉과 전체 완료 모두 조건별 0/30. 접촉 경보 225→35, 과부하 13→13 |
+| Scale Display v1 | 첫 배치 2951000, FSM과 시연 100개 보간 모델 세 종류 | [표시 좌표](figures/phase09/scale/replay.json.gz) 및 [다시 기록한 정책 점수](results/phase09-scale-v1/display_check.csv). 원래 Test와 초기화, 실제 적분 수와 종료 일치 |
+| 9o 1단계 | Ubuntu MuJoCo 창 자동 검사, 고전·세 정책 | [4개 기록 대조](results/phase09-scale-v1/viewer.json). 종료 시 오류 수정 후 정상. 초기 ACT 접촉 불일치 발견 |
+| Scale Alarm v1 | 2951000, ACT·BC 각 1회 재현, 적분 전후 및 6자리 반올림 대조 | [대조 결과](results/phase09-scale-v1/alarm.json)에서 ACT 작업대 접촉은 네 조건 모두 발생. 로컬 XML 재로딩 후 적분 직후의 표시 좌표 간격 −0.0140063mm 일치 |
+| 9o 배치 준비 | 저장된 9c 네 정책 × 5배치 | [검사](tests/test_phase09_scale.py)에서 원래 좌표·방향 일치. 신규 평가와 반복 작업 미실행 |

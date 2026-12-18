@@ -1,0 +1,275 @@
+{
+  "base": "1732bd2986b167305fd28f4f1f8b32c9dec26106",
+  "root": "/kaggle/working/",
+  "versions": [
+    {
+      "id": "geekdele/so101-phase09-scale-gpu",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-expert-train-a",
+        "geekdele/so101-phase09-expert-train-b",
+        "geekdele/so101-phase09-expert-validation",
+        "geekdele/so101-phase09-scale-verify"
+      ],
+      "version": 2,
+      "status": "COMPLETE",
+      "code_cells_sha256": "12a53d48b6e888f7cf7ff1e6912b9deb8e8fd4cd018900b8bc5015e85b19e69a",
+      "final_scripts": 12,
+      "outputs": {
+        "act_100.pt": "036bb3de28149f2e5d86c4f31cf7d4f47bdd76911905e2178ff0f4816c8a28a1",
+        "act_50.pt": "5aa7c39a390d50862adf77fdf22f8be60f06d73bb10f3ae3a8b177c7b9cf6eed",
+        "bc_100.pt": "5c84a15601482f66bbbac472b045ba446e3bc5d7cc5db1ab364caa1f9b61cbfd",
+        "bc_50.pt": "75acdd3e747dde30762e792972a140ed6f2025d0fd8e2f1ad4b5238e1932a369",
+        "diffusion_100.pt": "d4d4c34da9e50498864978cfe57963ed528c80ef29558a4d63fa9684fabfd2e2",
+        "diffusion_50.pt": "2b87bb5e86ad935d9ca4c32918075cfeab0db894afe32c22a30e35c0b61cc530",
+        "scale_curves.png": "58a0ca892ceb6ca77f99c9083a19ec7f35c8410b6956998781243a1898cf1eb3",
+        "scale_gpu.json": "956760d4621b59f7581701155e5bca91e0ef39c2db154b35f15b8d5a1d6d31f9"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-classic",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "4715866b8f456a04faabdc08bccf2b033ee1b0b713cca8e75de4928dacf1334c",
+      "final_scripts": 71,
+      "outputs": {
+        "scale_classic.csv": "2856a7ccb0b4f2eb549c108e6cd78a86bc26c740f01e446ac610d605463490c2"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-check",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-expert-validation",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "a4a0da81792a6b6d344e1feb58f2b1982df04cfe0d2daf82ac8bf58e9a6f2e12",
+      "final_scripts": 85,
+      "outputs": {
+        "check_trials.csv": "79a3ffde414ce2ad045f89b5623a1e9c72e160464c1a2c7ce88ece92596685d7"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-bc-100",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "d86b52cdaece4aa2b66f1150da9fee8cb288a5df5922ff3133afce3b1c9c5507",
+      "final_scripts": 85,
+      "outputs": {
+        "bc_100_frames.csv": "4d151bf6b773a0d5d4e7fa2f43b7f6f2378ff716520845f9555a81817148b3af",
+        "bc_100_trials.csv": "45252d6b3cd7eb11f4f7a1cfa9cb4d3c7929078115ece60dc14d7a339cb7b97e"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-bc-50",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "b1ab85768da1c1b7b86fa7439638f3150799d36f0972203b448659df483068c8",
+      "final_scripts": 85,
+      "outputs": {
+        "bc_50_frames.csv": "aeb8e42fa225ea4e869fdad49a7f5859d577f696907658e2e6fb9233ffc30d2d",
+        "bc_50_trials.csv": "ae388c2257f0bc9dee2a91bf6ac392c878cda7d11db8e263fdabcae33a25e6f8"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-act-100",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "d0716591a6e071baf6e73aed03c8ac3ad0bce931039b6966a0d9e44cf40c3d2a",
+      "final_scripts": 85,
+      "outputs": {
+        "act_100_frames.csv": "8339b4259142d03e3c3a41f2850a8ac53a436abed0604b9782752f296ae19dd0",
+        "act_100_trials.csv": "dcf2245268f8a03b993dc7ba5b06d777557f5f1c2365277fe1efb1a024b2f739"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-act-50",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "ecd643dbee320ee374318c9b174287037e39a0ae777e4191bfffba7e110e8e57",
+      "final_scripts": 85,
+      "outputs": {
+        "act_50_frames.csv": "584d384bf8ae9dcb19323ff81f97786d838b7a9f8a2ff83d65d66568a8202b16",
+        "act_50_trials.csv": "5ae09a2fc55a9cdeae30e47928e3020a0b782a1f8f24ecd8ce137008be34cee4"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-diffusion-100",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "5b0678c7c7034ab204f172fa3f07e9415650984ea720c2a62b021a9a1e518f3c",
+      "final_scripts": 85,
+      "outputs": {
+        "diffusion_100_frames.csv": "d21962ad2f87779ddc4f087fb742f103f0e15f4b90c4d12d566d6d1d170af3af",
+        "diffusion_100_trials.csv": "6e38d7b02e2c34fcecf79c92e3269bf6bdc9cf593a294a900260b0362f9a5d9c"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-roll-diffusion-50",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "336f98437f2d17bf9930f6c35e0d92bd5a441d5a94ab0cf74412092f31d91a31",
+      "final_scripts": 85,
+      "outputs": {
+        "diffusion_50_frames.csv": "e8b89dd821be707a84338103f3fbb5df8f87782b3fe8d59e2710cad6d33a0224",
+        "diffusion_50_trials.csv": "eee06f92cbe29a0a36d5bfd4c626fcc3b66d9437c85cc788f76f3d69583e1400"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-display",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "ae95e8fe075311bb22d77e227c3b278333d09bef15ccb3b23159361b4dcc17f4",
+      "final_scripts": 86,
+      "outputs": {
+        "display_check.csv": "85d17942dfc49585c5cf39e4a96c2f1c577af848ac1edaccdc028df65d4d9871",
+        "path_act_100.json": "be7ae113cd5013c87efa30a30df577cfa7040aed2bc30cb8708ff2e2cd2e78a9",
+        "path_bc_100.json": "b96b1ca4f48bdb9a6640e853d59ff6c0d97df137022ba896f42944dddd0c221f",
+        "path_classic.json": "5f34825c8a188ad3c16761cd6e9e844ccb2b064367570ebaf66cd71c10198259",
+        "path_diffusion_100.json": "d8f36c3e0da0d1020e693fcb68552b7e8dc5a4336cc584ab0e879c57d1ef085c"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-shadow",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "6669a30b93ae1f1142df7d1bcefdd9710208196d3fea5c15d655fcde56869422",
+      "final_scripts": 86,
+      "outputs": {
+        "scale_shadow.csv": "990571fa054634239276a9f17477f06202be49537f9a52f212ea2696afdea7a5"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase09-scale-alarm",
+      "is_private": true,
+      "enable_internet": false,
+      "enable_gpu": false,
+      "machine_shape": "None",
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "kernel_sources": [
+        "geekdele/so101-phase09-scene-check",
+        "geekdele/so101-phase09-region-test",
+        "geekdele/so101-phase09-stable-reach",
+        "geekdele/so101-phase09-scale-gpu"
+      ],
+      "version": 1,
+      "status": "COMPLETE",
+      "code_cells_sha256": "639fe3c5f721f758ab56b3769ec20fabeb51e4298093662ac2dd31a34c02c07c",
+      "final_scripts": 86,
+      "outputs": {
+        "alarm.json": "7dd6adcd40c8fb8a88117d6987d079e143ddd7db40fc7da62f49c61a70055d23"
+      }
+    }
+  ]
+}

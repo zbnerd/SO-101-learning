@@ -1,8 +1,14 @@
 # SO-101 Robot Learning
 
+[Phase 9o · 무작위 다중 물체 Pick & Place](reports/phase09_randomized.md) · [9c의 다섯 배치](figures/phase09/randomized/layouts.png) · [9n 합성 정책 결과](reports/phase09_scale.md) · [그림·CSV·코드·Kaggle 파일 위치](reports/phase09_scale_files.md)
+
+9n 후속의 새 30개 배치에서 고전 제어는 29건을 안착하고 HOME으로 복귀했습니다. 시연 50개와 100개로 학습한 BC·ACT·Diffusion은 각 조건에서 양쪽 패드 접촉이 0/30이었습니다. 9o에서는 위치, 주변 물체, 형상, 연속 작업을 단계별로 검증합니다. 미사용 100개 배치의 최종 시험과 Phase 10은 보류 중입니다.
+
+Ubuntu에서 `./.venv/bin/python research/phase09_scale_viewer.py --speed 4`로 [저장된 단일 큐브 기록](reports/phase09_scale.md#ubuntu-viewer)을 봅니다. 1~4로 FSM·BC·ACT·Diffusion을 전환하고 T·W·F로 시점을 바꿉니다. 기존 9c의 시드 선택 재생기는 `./.venv/bin/python research/phase09_player.py`입니다.
+
 [Phase 9n 첫 비교](reports/phase09_compare.md) · [작업 결과와 중단 원인](figures/phase09/compare/comparison.png) · [후퇴 명령과 지연](figures/phase09/compare/withdraw.png) · [실험별 파일과 Kaggle 버전](reports/phase09_compare_files.md)
 
-같은 새 배치 30개에서 고전 FSM은 첫 시도 25건과 재관측 5건을 합쳐 30건 모두 안착과 HOME 복귀를 마쳤다. 실물 시연으로 학습한 기존 BC·ACT·Diffusion은 각각 0/30이었다. 공통 명령 감시를 추가하자 접촉 경보로 끝난 실행이 세 모델 합계 90건에서 30건으로 감소했다. 새 합성 시연을 이용한 50·100개 학습 비교는 별도 진행 중이다.
+같은 새 배치 30개에서 고전 FSM은 첫 시도 25건과 재관측 5건을 합쳐 30건 모두 안착과 HOME 복귀를 마쳤다. 실물 시연으로 학습한 기존 BC·ACT·Diffusion은 각각 0/30이었다. 공통 명령 감시를 추가하자 접촉 경보로 끝난 실행이 세 모델 합계 90건에서 30건으로 감소했다. 후속 합성 학습 결과는 위에 별도로 기록했다.
 
 [Phase 9m 상태 관리와 HOME 복귀](reports/phase09_fsm.md) · [27개 상태와 전이 조건](PIPELINE.md) · [물체별 검증 범위](CAPABILITY_MATRIX.md) · [그래프·CSV·비공개 시연 색인](reports/phase09_fsm_files.md)
 

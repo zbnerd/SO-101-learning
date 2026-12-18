@@ -1,0 +1,82 @@
+{
+  "act_100": {
+    "seed": 2951000,
+    "steps": 8516,
+    "initial": "1e24164f26f2944d0ca098644def24dbf9a7cfb8dd33b376025e7b95a428b8bc",
+    "stop": "collision_alarm",
+    "cached": {
+      "pairs": "robot_table",
+      "table_gaps_mm": [
+        -0.003104264329846507
+      ]
+    },
+    "dt": 0.00166667,
+    "before": {
+      "pairs": "robot_table",
+      "table_gaps_mm": [
+        -0.003104264329846507
+      ]
+    },
+    "before_rounded": {
+      "pairs": "robot_table",
+      "table_gaps_mm": [
+        -0.0031303253109956496
+      ]
+    },
+    "after": {
+      "pairs": "robot_table",
+      "table_gaps_mm": [
+        -0.014021776234973346
+      ]
+    },
+    "after_rounded": {
+      "pairs": "robot_table",
+      "table_gaps_mm": [
+        -0.014006297251857246
+      ]
+    },
+    "plot_before_urad": [
+      1910519,
+      -219818,
+      780329,
+      963037,
+      -2728494,
+      -99520
+    ]
+  },
+  "bc_100": {
+    "seed": 2951000,
+    "steps": 8211,
+    "initial": "1e24164f26f2944d0ca098644def24dbf9a7cfb8dd33b376025e7b95a428b8bc",
+    "stop": "collision_alarm",
+    "cached": {
+      "pairs": "self",
+      "table_gaps_mm": []
+    },
+    "dt": 0.00166667,
+    "before": {
+      "pairs": "self",
+      "table_gaps_mm": []
+    },
+    "before_rounded": {
+      "pairs": "self",
+      "table_gaps_mm": []
+    },
+    "after": {
+      "pairs": "self",
+      "table_gaps_mm": []
+    },
+    "after_rounded": {
+      "pairs": "self",
+      "table_gaps_mm": []
+    },
+    "plot_before_urad": [
+      -33459,
+      -1742454,
+      1651968,
+      480712,
+      1169392,
+      474794
+    ]
+  }
+}

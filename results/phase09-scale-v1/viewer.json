@@ -1,0 +1,171 @@
+{
+    "seed": 2951000,
+    "mujoco": "3.3.7",
+    "revision": "4684f500b94d07194f2c860314c4e27cb9349e8c",
+    "mode": "viewer_scripted_replay",
+    "samples": {
+        "classic": [
+            [
+                0,
+                "free",
+                false,
+                "APPROACH"
+            ],
+            [
+                0,
+                "free",
+                true,
+                "APPROACH"
+            ],
+            [
+                0,
+                "top",
+                true,
+                "APPROACH"
+            ],
+            [
+                0,
+                "top",
+                false,
+                "APPROACH"
+            ],
+            [
+                0,
+                "wrist_cam",
+                false,
+                "APPROACH"
+            ],
+            [
+                0,
+                "free",
+                false,
+                "APPROACH"
+            ],
+            [
+                0,
+                "free",
+                false,
+                "APPROACH"
+            ],
+            [
+                420,
+                "free",
+                false,
+                "TRANSPORT"
+            ],
+            [
+                841,
+                "free",
+                true,
+                "COMPLETE"
+            ]
+        ],
+        "bc_100": [
+            [
+                0,
+                "free",
+                false,
+                "LINEAR"
+            ],
+            [
+                0,
+                "top",
+                false,
+                "LINEAR"
+            ],
+            [
+                205,
+                "top",
+                false,
+                "LINEAR"
+            ],
+            [
+                411,
+                "top",
+                true,
+                "collision_alarm"
+            ]
+        ],
+        "act_100": [
+            [
+                0,
+                "top",
+                false,
+                "LINEAR"
+            ],
+            [
+                0,
+                "wrist_cam",
+                false,
+                "LINEAR"
+            ],
+            [
+                212,
+                "wrist_cam",
+                false,
+                "LINEAR"
+            ],
+            [
+                426,
+                "wrist_cam",
+                true,
+                "collision_alarm"
+            ]
+        ],
+        "diffusion_100": [
+            [
+                0,
+                "wrist_cam",
+                false,
+                "LINEAR"
+            ],
+            [
+                0,
+                "free",
+                false,
+                "LINEAR"
+            ],
+            [
+                450,
+                "free",
+                false,
+                "LINEAR"
+            ],
+            [
+                900,
+                "free",
+                true,
+                "horizon"
+            ]
+        ]
+    },
+    "archived_pairs": {
+        "bc_100": "self",
+        "act_100": "robot_table",
+        "diffusion_100": ""
+    },
+    "terminal_geometry": {
+        "classic": [
+            "bin+block"
+        ],
+        "bc_100": [
+            "block+table",
+            "robot+robot"
+        ],
+        "act_100": [
+            "block+table",
+            "robot+table"
+        ],
+        "diffusion_100": [
+            "block+table"
+        ]
+    },
+    "table_gaps_mm": {
+        "classic": [],
+        "bc_100": [],
+        "act_100": [
+            -0.014006297251857246
+        ],
+        "diffusion_100": []
+    }
+}
