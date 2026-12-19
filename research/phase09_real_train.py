@@ -14,7 +14,7 @@ import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel
 
 from phase09_real_media import REVISION
-from phase09_real_stream import COUNT, N, Streams, read_rows, statistics, tensors
+from phase09_real_stream import COUNT, N, Streams, apply_issues, read_rows, statistics, tensors
 from phase09_real_models import RealPolicy
 
 BATCH = 256
@@ -64,11 +64,23 @@ def run(kind, epochs, hours):
     folder.mkdir(exist_ok=True, parents=True)
     latest = folder/f"real4367_{kind}_resume.pt"
     rows = read_rows()
+    if rank == 0:
+        print("관절 입력", len(rows["ep"]), "에피소드", len(rows["q"]), "시점 ·",
+              "메타데이터 검사에서 제외한 카메라 구간", len(rows["issues"]), flush=True)
     spec = dict(kind=kind, revision=REVISION, batch=BATCH, seed=SEED, fps=30, tasks=rows["vocab"],
                 axes=rows["names"], count=COUNT, frames=N, source={
                     p.name: digest(p) for p in Path(__file__).parent.glob("phase09_real_*.py")
                     if p.stem not in ("phase09_real_progress", "phase09_real_notebook")})
     ck = checkpoint(latest, spec)
+    decoded_issues = ck["decoded_issues"] if ck else []
+    apply_issues(rows, decoded_issues)
+
+    def save_alignment():
+        if rank == 0:
+            log = dict(metadata=rows["issues"], decoded=decoded_issues)
+            atomic(folder/"alignment.json", lambda p: p.write_text(json.dumps(log, indent=2)))
+
+    save_alignment()
     net = RealPolicy(kind, len(rows["vocab"])).to(device)
     ddp = DistributedDataParallel(net, device_ids=[rank])
     optimizer = torch.optim.AdamW(net.parameters(), lr=1e-3 if kind == "bc" else 5e-4, weight_decay=1e-4)
@@ -114,16 +126,20 @@ def run(kind, epochs, hours):
         if rank == 0:
             obj = dict(spec=spec, model=net.state_dict(), optimizer=optimizer.state_dict(),
                        scaler=scaler.state_dict(), rng=states, epoch=epoch, cursor=cursor,
-                       step=step, curve=curve, sum_loss=sum_loss, stats=stats)
+                       step=step, curve=curve, sum_loss=sum_loss, stats=stats,
+                       decoded_issues=decoded_issues)
             atomic(latest, lambda p: torch.save(obj, p))
             # Every saved cursor ends exactly on an episode boundary.
             last = spans[cursor-1][1] if cursor else 0
             visited = COUNT if epoch else last
+            single = rows["views"][:visited].sum(1) == 1
             meta = dict(revision=REVISION, model=kind, seed=SEED, step=step,
                         completed_epochs=epoch, current_epoch_episodes=last,
                         consumed_frames=int(epoch*N+rows["starts"][last]),
                         unique_episodes=visited, unique_frames=int(rows["starts"][visited]),
                         paired_episodes=int(pairs[:visited].sum()), paired_frames=int(npaired[visited]),
+                        single_view_episodes=int(single.sum()),
+                        single_view_frames=int(rows["sizes"][:visited][single].sum()),
                         joint_only_episodes=int((~rows["views"][:visited].any(1)).sum()),
                         joint_only_frames=int(rows["sizes"][:visited][~rows["views"][:visited].any(1)].sum()),
                         epoch_loss=curve, worker_peak_mib=peaks, torch=str(torch.__version__),
@@ -131,10 +147,11 @@ def run(kind, epochs, hours):
             atomic(folder/"progress.json", lambda p: p.write_text(json.dumps(meta, indent=2)))
             # Per-episode counts are derived only from blocks with exact DDP visit checks.
             completed = epoch+(np.arange(COUNT)<last)
-            coverage = np.column_stack([rows["ep"], completed, completed*rows["sizes"],
-                                        completed*rows["sizes"]*pairs])
+            frames = completed*rows["sizes"]
+            coverage = np.column_stack([rows["ep"], completed, frames, frames*pairs,
+                                        frames[:, None]*rows["views"]])
             atomic(folder/"coverage.csv", lambda p: np.savetxt(p, coverage, fmt="%d", delimiter=",",
-                    header="episode,passes,frames,both_views", comments=""))
+                    header="episode,passes,frames,both_views,overhead,wrist", comments=""))
         dist.barrier()
 
     saved_step = step
@@ -149,11 +166,22 @@ def run(kind, epochs, hours):
                 next_block = worker.submit(streams.block, cursor)
             while cursor < len(spans):
                 i, j = spans[cursor]
+                # The decoder runs on rank zero only. Both ranks must use its mask
+                # before building targets or counting paired frames.
+                report = [next_block.result() if rank == 0 else None]
+                dist.broadcast_object_list(report, src=0)
+                if epoch:
+                    previous = [e for e in decoded_issues if i <= e["index"] < j]
+                    if report[0] != previous:
+                        raise ValueError(f"Decoded camera alignment changed at block {cursor}")
+                elif report[0]:
+                    decoded_issues.extend(report[0])
+                    apply_issues(rows, report[0])
+                    pairs = rows["views"].all(1)
+                    npaired = np.r_[0, (pairs*rows["sizes"]).cumsum()]
+                    save_alignment()
                 data = tensors(rows, i, j)
                 n = len(data[0])
-                if rank == 0:
-                    next_block.result()
-                dist.barrier()
                 rgb = np.load(tmp/f"batch{cursor%2}.npy", mmap_mode="r")
                 assert len(rgb) == n
                 if rank == 0 and cursor+1 < len(spans):

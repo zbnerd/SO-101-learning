@@ -12,7 +12,7 @@ def build(kind, base, shards=(1,)):
     name = NAMES[kind]
     slug = SLUG+kind
     source = [f"geekdele/so101-phase09-real-media-{i:02d}" for i in shards]
-    target = base/(slug+"-v1")
+    target = base/(slug+"-v2")
     target.mkdir(parents=True, exist_ok=True)
     meta = dict(id="geekdele/"+slug, title="SO101 Phase09 Real4367 "+name, code_file=slug+".ipynb",
                 language="python", kernel_type="notebook", is_private=True, enable_gpu=True,
@@ -35,7 +35,9 @@ def build(kind, base, shards=(1,)):
 기존 분할을 모두 포함한 사전학습 전용 모델입니다. 기존 Validation과 Test는 독립 평가로 쓸 수 없습니다.
 30 Hz의 2,465,943프레임을 한 번씩 사용합니다. 두 카메라를 96×128로 디코딩합니다.
 공개 원본에서 필요한 영상만 읽습니다. 기존 Kaggle 입력과 연결된 real_media 출력을 우선 사용합니다.
-두 뷰의 시각 차이가 반 프레임 이상이거나 원본과 해시가 다르면 저장 구간에서 멈춥니다.
+관절 기록과 길이 또는 시간이 맞지 않는 카메라 구간은 마스킹하고 정상 관절·행동 기록을 유지합니다.
+두 카메라 시각이 반 프레임 이상 다르고 원인을 가릴 수 없으면 양쪽 영상을 제외합니다.
+제외 근거는 alignment.json, 사용량은 coverage.csv와 progress.json에 남깁니다. 파일 해시 오류는 실행을 중단합니다.
 이력은 과거 8프레임, 전역 배치는 최대 256, 작업 지시는 1,081개 ID의 임베딩으로 조건화합니다.
 기본 1 epoch은 처리량 60~180 학습 프레임/초 가정 시 약 3.8~11.4시간입니다. 실측 ETA에는 준비 시간도 반영됩니다.
 

@@ -22,6 +22,52 @@ BLOCK = 8192
 LIMIT = .5 / 30
 
 
+def video_index(episodes, info, starts, sizes, ids):
+    """Keep every joint row. A camera needs unique, time-aligned episode boundaries."""
+    sources = [[None, None] for _ in episodes]
+    intervals = defaultdict(list)
+    lengths, issues = {}, []
+    for k, (row, i, n, ep) in enumerate(zip(episodes, starts, sizes, ids, strict=True)):
+        if row["episode_index"] != ep or row["length"] != n:
+            raise ValueError(f"Joint metadata mismatch at {ep}")
+        for view, v in enumerate(VIEWS):
+            prefix = f"videos/observation.images.{v}/"
+            chunk, f, t0, end = (row[prefix+s] for s in
+                                  ("chunk_index", "file_index", "from_timestamp", "to_timestamp"))
+            event = dict(episode=int(ep), view=v, first_row=int(i), joint_frames=int(n))
+            if chunk is None or f is None:
+                issues.append(dict(event, reason="missing_camera"))
+                continue
+            path = info["video_path"].format(video_key="observation.images."+v,
+                                             chunk_index=int(chunk), file_index=int(f))
+            if path not in MEDIA:
+                raise ValueError(f"Unpinned file {path}")
+            event["path"] = path
+            if (t0 is None or end is None or not np.isfinite([t0, end]).all()
+                    or not 0 <= t0 < end):
+                issues.append(dict(event, reason="invalid_interval"))
+                continue
+            j, stop = round(30*t0), round(30*end)
+            lengths[path] = max(lengths.get(path, 0), stop)
+            event.update(first_frame=j, video_frames=stop-j, start_s=t0, end_s=end)
+            intervals[path].append((j, stop, k, view, event))
+    for path, spans in intervals.items():
+        # Check both owners of any overlap, including the predecessor of a bad interval.
+        spans.sort()
+        previous_end = 0
+        for pos, (j, stop, k, view, event) in enumerate(spans):
+            n = event["joint_frames"]
+            t0, end = event["start_s"], event["end_s"]
+            if j < previous_end or (pos+1 < len(spans) and spans[pos+1][0] < stop):
+                issues.append(dict(event, reason="overlap"))
+            elif stop-j != n or abs(end-t0-n/30) >= LIMIT or abs(j/30-t0) >= LIMIT:
+                issues.append(dict(event, reason="duration"))
+            else:
+                sources[k][view] = (path, j, t0)
+            previous_end = max(previous_end, stop)
+    return sources, lengths, issues
+
+
 def read_rows(root=ROOT):
     info = verify_inputs(root)
     state, action = "observation.state", "action"
@@ -56,25 +102,7 @@ def read_rows(root=ROOT):
                                          ("chunk_index", "file_index", "from_timestamp", "to_timestamp")]
     episodes = pq.read_table(root/"meta/episodes", columns=cols).sort_by("episode_index").to_pylist()
     assert len(episodes) == COUNT
-    sources = []
-    last = defaultdict(int)
-    for row, i, n in zip(episodes, starts, sizes, strict=True):
-        assert row["episode_index"] == ep[i] and row["length"] == n
-        pair = []
-        for v, p in zip(VIEWS, prefixes):
-            chunk, f = row[p+"chunk_index"], row[p+"file_index"]
-            if chunk is None and f is None:
-                pair.append(None)
-                continue
-            path = info["video_path"].format(video_key="observation.images."+v,
-                                             chunk_index=int(chunk), file_index=int(f))
-            t0, end = row[p+"from_timestamp"], row[p+"to_timestamp"]
-            j = round(30*t0)
-            if path not in MEDIA or j < last[path] or abs(end-t0-n/30) >= LIMIT:
-                raise ValueError((path, i, j, n, t0, end, last[path]))
-            last[path] = j+n
-            pair.append((path, j, t0))
-        sources.append(pair)
+    sources, lengths, issues = video_index(episodes, info, starts, sizes, ep[starts])
     views = np.array([[s is not None for s in pair] for pair in sources], bool)
     # Whole episodes per block. Shuffle frames within a block without rereading videos.
     spans, begin = [], 0
@@ -83,7 +111,8 @@ def read_rows(root=ROOT):
             spans.append((begin, k))
             begin = k
     spans.append((begin, COUNT))
-    return dict(q=q, a=a, tid=tid, stamp=stamp, vocab=vocab, ep=ep[starts], names=names, lengths=last,
+    return dict(q=q, a=a, tid=tid, stamp=stamp, vocab=vocab, ep=ep[starts], names=names,
+                lengths=lengths, issues=issues,
                 starts=np.r_[starts, N], sizes=sizes, sources=sources, views=views, spans=spans)
 
 
@@ -170,12 +199,37 @@ class Camera:
             lo, hi = starts[k:k+2]
             where = slice(lo-starts[i], hi-starts[i])
             src = slice(offset, offset+hi-lo)
+            if src.stop > len(self.pts):
+                errors[where] = np.inf
+                continue
             dt = self.pts[src] - start - rows["stamp"][lo:hi]
-            if len(dt) != hi-lo or np.max(np.abs(dt)) >= LIMIT:
-                raise ValueError(f"PTS mismatch in {rel} at episode {rows['ep'][k]}")
             errors[where] = dt
-            out[where, self.view] = self.pixels[src]
+            if np.all(np.abs(dt) < LIMIT):
+                out[where, self.view] = self.pixels[src]
         return errors
+
+
+def clock_issues(rows, i, j, errors):
+    """Quarantine an unreliable view or both views if their clocks disagree."""
+    bad = []
+    for k in range(i, j):
+        lo, hi = rows["starts"][k:k+2]-rows["starts"][i]
+        a, b = (x[lo:hi] for x in errors)
+        failed = [v for v, dt in enumerate((a, b)) if not np.all(np.abs(dt) < LIMIT)]
+        reason = "pts"
+        if not failed and np.max(np.abs(a-b)) >= LIMIT:
+            failed, reason = [0, 1], "cross_view"
+        for v in failed:
+            bad.append(dict(index=k, episode=int(rows["ep"][k]), view=VIEWS[v],
+                            path=rows["sources"][k][v][0], reason=reason))
+    return bad
+
+
+def apply_issues(rows, issues):
+    for event in issues:
+        k, v = event["index"], VIEWS.index(event["view"])
+        assert rows["ep"][k] == event["episode"]
+        rows["views"][k, v] = False
 
 
 class Streams:
@@ -194,12 +248,16 @@ class Streams:
 
     def block(self, number):
         i, j = self.rows["spans"][number]
-        n = self.rows["sizes"][i:j].sum()
+        # NumPy 2 writes the repr of np.int64 into an unreadable .npy shape.
+        n = int(self.rows["sizes"][i:j].sum())
         path = self.directory/f"batch{number%2}.npy"
         out = np.lib.format.open_memmap(path, mode="w+", dtype="uint8", shape=(n, 2, *SIZE))
         with ThreadPoolExecutor(max_workers=2) as pool:
             a, b = pool.map(lambda cam: cam.fill(self.rows, i, j, out), self.cameras)
-        if np.max(np.abs(a-b)) >= LIMIT:
-            raise ValueError("Camera clock disagreement")
+        issues = clock_issues(self.rows, i, j, (a, b))
+        for event in issues:
+            k = event["index"]
+            lo, hi = self.rows["starts"][k:k+2]-self.rows["starts"][i]
+            out[lo:hi, VIEWS.index(event["view"])] = 0
         out.flush()
-        return path
+        return issues

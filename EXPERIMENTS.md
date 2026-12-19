@@ -472,3 +472,11 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - [비공개 영상 1 v1](https://www.kaggle.com/code/geekdele/so101-phase09-real-media-01/versions/1)에서 기존 표의 4,367개 에피소드와 지시 1,081종을 확인했다. 양쪽 파일이 존재한 43개 28,974시점, 손목만 있던 2개 1,148시점, 둘 다 없던 4,322개 2,435,821시점이다. [원본](https://huggingface.co/datasets/5hadytru/so101_bench_real/tree/4ab389c6f485606b44f48c01a6ab7db1906d1feb)의 290개 MP4 중 기존 3개를 보존했다. 신규 69개 총 14,811,647,365바이트의 해시와 `/kaggle/working/real_media/media_01.json`을 확인했다. 잔여 218개는 연결된 입력을 우선 사용하고 필요할 때만 원본에서 읽는다.
 - 영상 2 묶음과 Diffusion 코드 저장 요청은 HTTP 429로 거절됐다. 기존 작업에 덮어쓰지 않았다. `python3 research/phase09_real_notebook.py diffusion`으로 `experiments/so101-phase09-real4367-diffusion-v1/`에 만든 비공개 T4 × 2용 노트북은 목차의 학습 진행률에서 처리량·ETA·GPU·저장 지점을 표시한다. `act`, `bc`도 같은 방식이다. 최신 세션 체크포인트를 Add Input으로 다시 연결한다.
 - 30 Hz 이력 8개와 현재 상태를 합친 54차원 입력, 두 RGB 영상과 지시별 임베딩을 사용한다. 학습 전용 전수 자료에서 정규화한다. BC는 현재 한 명령, ACT·Diffusion은 미래 8시점까지의 유효한 명령을 현재 관절 기준으로 학습한다. 에피소드 경계 밖의 타깃은 가린다. 전체 프레임 수에 대한 실제 학습 완료는 `/kaggle/working/real_diffusion/coverage.csv`, `progress.json`과 마지막 가중치 재로딩 확인 후 판단한다. 기존 독립 평가 표본도 사용하므로 이전 평가 절차에 연결하지 않는다. 실제 GPU 학습은 미확인이다.
+
+### 9r-g · 학습 전 영상 시간 구간 오류와 로컬 수정본 v2
+
+2026-12-19 사용자가 실행한 기존 Diffusion 초안에서 두 T4 작업자가 첫 업데이트 전에 같은 관절 시작 행 215562에서 멈췄다. 상단 `file-014.mp4`의 시작은 7302프레임으로 앞 구간의 끝과 일치했고, 메타데이터 구간은 243.400~284.167초로 30 Hz 기준 1223프레임이었다. 관절 기록 680프레임과 달랐다. 어느 쪽이 실제 영상의 시작·끝인지 확정할 수 없어 해당 구간의 RGB를 잘라 맞추지 않는다.
+
+[입력 처리](research/phase09_real_stream.py)에서 구간별 길이·겹침과 디코딩 시각을 검사한다. 일치하지 않는 카메라 구간은 제외하고 독립적으로 정합한 다른 카메라와 정상 관절·행동 기록을 유지한다. 두 시점이 개별 검사를 통과해도 상호 차이가 반 프레임 이상이면 둘 다 제외한다. 파일 해시와 관절 행 검사 실패는 여전히 중단한다. [두 GPU 작업자](research/phase09_real_train.py)가 같은 마스크를 사용하며 `alignment.json`, `coverage.csv`, `progress.json`과 체크포인트에 제외 근거와 실제 사용량을 나눠 보존한다.
+
+[입력 회귀 검사](tests/test_phase09_real_alignment.py)에서 문제 구간 재현, 겹침, 관절 유지, 프레임 부족과 시각 불일치, 노트북 내장 소스, 합성 AV1 디코딩 6건이 통과했다. 이 과정에서 NumPy 정수로 쓴 메모리맵 헤더가 다시 열리지 않는 오류를 발견해 기본 정수로 변환했다. [비공개 CPU 확인](research/phase09_real_input_check.py)은 저장 요청이 HTTP 429로 거절돼 실데이터 전체에서의 제외 건수와 실제 훈련은 미확인이다. `python3 research/phase09_real_notebook.py diffusion`은 이전 로컬 파일과 다른 `experiments/so101-phase09-real4367-diffusion-v2/`에 생성한다.
