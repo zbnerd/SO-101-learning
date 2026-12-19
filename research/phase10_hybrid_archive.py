@@ -34,18 +34,26 @@ def collect(base,tag,version=1):
     out,fig,prefix = destinations(tag)
     out.mkdir(exist_ok=True)
     fig.mkdir(parents=True,exist_ok=True)
-    rec = notebook(base/tag,version,[])
+    combined = (base/"pilotout/promotion.json").is_file() and tag in ("pilot","selector")
+    submitted = "pilot" if combined else tag
+    rec = notebook(base/submitted,version,[])
     assert rec["private"] and not rec["gpu"]
-    assert rec["id"]=="geekdele/so101-phase10-"+("choice-pilot" if tag=="choice" else "hybrid-"+tag)
+    assert rec["id"]=="geekdele/so101-phase10-"+("choice-pilot" if tag=="choice" else "hybrid-"+submitted)
     names = ["trials.csv","events.csv","dose_input.json","replay.zip"]
     if tag=="choice":
         names.extend(["curve.csv","validation.csv","choice_gate.json"])
     else:
         names.append("runtime.json")
-    folder = base/(tag+"out")
-    with ZipFile(folder/"replay.zip") as z:
+    folder = base/(submitted+"out")
+    source_prefix = ""
+    if combined:
+        gate = json.loads((folder/"promotion.json").read_text())
+        if tag=="pilot" and gate:
+            source_prefix = "pilot_"
+        rec.update(source_prefix=source_prefix,promotion=gate)
+    with ZipFile(folder/(source_prefix+"replay.zip")) as z:
         assert z.testzip() is None
-        rec["archive_original"] = digest((folder/"replay.zip").read_bytes())
+        rec["archive_original"] = digest((folder/(source_prefix+"replay.zip")).read_bytes())
         file = None
         chunks = []
         for entry in z.infolist():
@@ -64,13 +72,13 @@ def collect(base,tag,version=1):
             save(fig/name,data)
             rec["outputs"][name] = digest(data)
     for name in ("steps.csv","plans.csv"):
-        if (folder/name).exists():
+        if (folder/(source_prefix+name)).exists():
             names.append(name)
     for name in names:
         if name=="replay.zip":
             continue
-        assert name in (folder/"files.txt").read_text()
-        data = (folder/name).read_bytes()
+        assert (source_prefix+name) in (folder/"files.txt").read_text()
+        data = (folder/(source_prefix+name)).read_bytes()
         if name=="choice_gate.json":
             # Record the digest, never copy learned parameters into Git.
             card = json.loads(data)

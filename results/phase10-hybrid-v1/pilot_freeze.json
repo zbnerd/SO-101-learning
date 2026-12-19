@@ -1,0 +1,53 @@
+{
+  "prior": {
+    "phase09-payload-v1/runs.json": "5da1525a52e6c0d5adae21460e57d9571fa9fb2c2b488cfb6908b8d8ab933762",
+    "phase09-adapt-v1/grid_freeze.json": "b4df882b8254efaedd44872a2ef6a2c55e84e733708b55e0628b84e3522e92a9"
+  },
+  "jobs": [
+    {
+      "label": "pilot",
+      "mode": "dev",
+      "arms": [
+        "E",
+        "select",
+        "hybrid"
+      ],
+      "scenes": [
+        [
+          "narrow",
+          3640000
+        ],
+        [
+          "narrow",
+          3640001
+        ],
+        [
+          "narrow",
+          3640002
+        ],
+        [
+          "narrow",
+          3640003
+        ],
+        [
+          "narrow",
+          3640004
+        ],
+        [
+          "narrow",
+          3640005
+        ]
+      ],
+      "shard": 0,
+      "count": 1,
+      "jaw": "1f26fbf1d4420097d31ae04b07314fbfad130a1a2631f8fdb0cef08641b8c313",
+      "choice": "6178fffa230b604d78336c3e8ff63972995ae9d33de692782cd36f8b47d66d8d",
+      "gpu": null,
+      "correction": "jaw_ppo",
+      "seconds": 30,
+      "physics_hz": 600,
+      "commands_hz": 30,
+      "selector_seed": 43
+    }
+  ]
+}

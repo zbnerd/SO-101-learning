@@ -106,11 +106,14 @@ def capture_files(base,job,version,filenames):
         if not f.is_file() and name in {"extend_normal.csv","extend_recovery.csv","extend_plans.csv"}:
             continue
         data = f.read_bytes()
-        if (OUT/name).exists():
-            assert (OUT/name).read_bytes()==data
+        # Both the demonstration generator and the new GPU validation job
+        # export extend_events.csv. Keep the first experiment immutable.
+        target = "dev_"+name if job=="dev" and name=="extend_events.csv" else name
+        if (OUT/target).exists():
+            assert (OUT/target).read_bytes()==data
         else:
-            (OUT/name).write_bytes(data)
-        info["outputs"][name] = sha256(data).hexdigest()
+            (OUT/target).write_bytes(data)
+        info["outputs"][target] = sha256(data).hexdigest()
     save(job+"_receipt.json",info)
 
 
