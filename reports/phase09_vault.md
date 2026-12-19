@@ -51,7 +51,13 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 
 2026-12-19에 기존 첫 구간에서 `phase09_real_media`를 찾지 못해 전처리 함수 호출 전에 중단됐다. 당시 Kaggle 원본과 로컬 파일의 코드 셀은 일치했다. 실행 시 파일 상태나 셀 실행 순서는 확인할 수 없었다. 수정한 02와 03은 각각 실행 셀 하나에 필요한 소스와 영상 목록을 압축해 넣었다. 실행할 때 SHA-256과 파일 복원 결과를 확인하고 새 임시 폴더를 모듈 검색 경로 맨 앞에 추가한다. 모듈이 해당 폴더에서 로드되는지 확인한 뒤 기존 처리 코드를 호출한다. 01은 그대로 보존했다.
 
-두 입력을 연결한 비공개 [1구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-01/versions/1)과 [2구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-02/versions/1)을 실행 없이 저장했다. 3구간 저장 요청은 HTTP 429로 중단됐다. 3~6구간도 로컬에 생성된 동일 형식의 파일을 사용할 수 있다. 구간마다 한 번만 실행한다. `내장 파일 10개 검증 완료`는 소스 준비 단계다. 완료 여부는 구간 끝값과 저장된 결과로 판단한다.
+#### 2구간과 후속 CPU 노트북
+
+2026-12-19 [2구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-02/versions/2)의 코드 셀은 사용자에게 전달한 파일과 일치했다. `/kaggle/working/rgb4367/`의 `rgb-part-048.json`과 48~95번 RGB 파일 48개를 확인했다. 저장 파일의 길이는 48개 모두 목록과 일치했다. 총 8,910,182,321바이트이며 목록 자체는 제외했다. 블록별 처리 시간 합은 39분 47초로, 세션 준비·업로드는 제외했다. 실제 파일의 전체 SHA-256은 03에서 읽을 때 검증한다.
+
+[저장 확인 기록](../results/phase09-vault-v1/benchmark.json)의 2구간은 597개 시연 413,399프레임이다. 1구간 복구 v2와 합치면 블록 0~95와 시연 0~1,156이 연속이며 누적 826,786/2,465,943프레임(33.5%)이다. GPU 재개 지점은 97개 블록을 소비한 Step 3,316으로 유지한다. 전처리 진행률과 학습 진행률을 구분한다.
+
+3구간의 최초 저장 요청은 HTTP 429로 중단됐다. 이후 [3구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-03/versions/1) · [4구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-04/versions/1) · [5구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-05/versions/1) · [6구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-06/versions/1)을 각각 비공개 CPU로 실행 없이 저장했다. 원본 데이터 두 개, GPU와 인터넷 비활성화, 실행 셀이 배포본과 일치하는지 확인했다. 각 구간을 한 번씩만 실행한다. `내장 파일 10개 검증 완료`는 소스 준비 단계다. 완료 여부는 구간 끝값과 저장된 결과로 판단한다.
 
 목차 **02 · 전처리 진행률**에서 현재 구간의 블록 수, 검증을 마친 프레임 수, 처리 속도, 저장량과 남은 공간을 확인한다. [진행 표시](../research/phase09_vault_progress.py)는 노트북에서 2초마다 갱신하고 표시 기능이 없는 실행 환경에서는 30초 간격으로 로그를 남긴다. 상단·손목 카메라의 막대는 각 파일의 디코딩 상태다. 파일이 바뀌면 해당 막대만 다시 시작한다. 첫 블록 저장 후 구간 ETA를 남은 프레임 수 ÷ 시작 이후 평균 검증 속도로 계산한다. 다른 노트북의 진행량은 포함하지 않는다.
 

@@ -510,3 +510,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-19 · 9r-g CPU 1구간 복구 및 저장 확인
 
 [복구 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/2)는 원본에서 48블록을 재생성했다. [목록 대조와 원격 크기 검사](results/phase09-vault-v1/benchmark.json)로 413,387프레임과 시계열이 포함된 출력 50개를 확인했다. 최초 부분 저장본은 보존하고 후속 입력으로는 복구 v2를 사용한다. 나머지 다섯 구간까지 289블록을 검증한 후 Step 3,316에서 학습을 재개한다.
+
+### 2026-12-19 · 9r-g CPU 2구간 저장 확인
+
+[2구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-02/versions/2)에서 48개 RGB 블록과 목록 1개를 확인했다. [검증 기록](results/phase09-vault-v1/benchmark.json)에 원격 파일 길이 48/48 일치와 413,399프레임을 기록했다. 복구한 1구간과 합쳐 96블록, 1,157개 시연, 826,786프레임이다. [3~6구간](reports/phase09_vault.md)은 사용자 실행용으로 등록했다. GPU는 시작하지 않았다.
