@@ -1,0 +1,17 @@
+{
+  "target": 0.8,
+  "counts": [
+    5,
+    17
+  ],
+  "policy": "full",
+  "certified_reduction": null,
+  "scratch_5": "ineligible_development",
+  "reason": "No independent 5-demo scratch result.",
+  "observed": {
+    "classical": true,
+    "full_17": true,
+    "replica_full_5": false,
+    "replica_mix_5": false
+  }
+}

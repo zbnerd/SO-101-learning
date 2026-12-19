@@ -1,0 +1,31 @@
+{
+  "id": "geekdele/so101-phase09-adapt-pilot",
+  "private": true,
+  "version": 5,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-full-video",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "source": "7cc571c6a5a3a956fd96adf4ce6fab8c796b1666d1521e6ef9b6966ee28ceb7e",
+  "outputs": {
+    "matched_seeds_scores.csv": "e081a089abb26842665638024ce3321cca2bcf418f623540fa41b08b9b7cc979",
+    "matched_seeds_curves.csv": "80909fc147af782c6abb9dd7e9932a7bca610b3acd4eb1e4f6e2d3b692136d5a",
+    "matched_seeds_training.json": "04744d02b82b00f1dffe31131ca2efa2582286ac64a1056a4171df5951648078",
+    "matched_seeds_dev.csv": "61f47489d2d77cc0ab1f1099a7f93840d08a77aef8e408bb00426c255f776422",
+    "matched_seeds_dev_steps.csv": "de0c4566d7702d157639b410af71f129809e64e649de48df8b2b40220cd95ae1",
+    "matched_seeds_dev_events.csv": "7c137458e48d2af31737623cb0224c45c63fd379dfd40cc4cec16923b328e913",
+    "matched_seeds_runtime.json": "c95132cc5197b4d542a2f25f80579fa2b78dca64d646e1f27fee3e9709ca7176",
+    "matched_seeds_replay.zip": "0c4def836dfb2c99f1a9aac143aded8ff6c6cc276a77a1349d189aaa8d158b79"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "geekdele/so101-phase09-adapt-pilot",
+  "private": true,
+  "version": 4,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-full-video",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "source": "5a500d083a791284afd73a8ca9a30790ebb4cb49901be61f28982e141b3e4225",
+  "outputs": {
+    "matched_repeat_scores.csv": "ca24804eb5db12ffbf88359ba0f015d9a8696a33ac772314182799f317f8baf8",
+    "matched_repeat_curves.csv": "783287afb5853b14e85aaaba06859e1d5243642e7d24305aa95cdc838718e410",
+    "matched_repeat_training.json": "a839ffc7dfe15b6ed55bf9b392891968d478220fdb2a7a92d335b7043a3f000d",
+    "matched_repeat_dev.csv": "0407fd3f4e21f7294d933e3ee6b02f2081e92eb5fd5f71ae0128e05cbb846653",
+    "matched_repeat_dev_steps.csv": "bcc217bb73c6990492f0f12599a325926fb6e9b1ac4f553d8284f8551ada991e",
+    "matched_repeat_dev_events.csv": "786e1abafd10fe164b90f399806ae8cf426f30719fe0535b81db84cb4ae5378c",
+    "matched_repeat_freeze.json": "c8cffe8d824db6f2076c625d96c175fe420c55647fd4d4b4a2415b5010e7fd5d",
+    "matched_repeat_new.csv": "4dabe1587ccfa73aae0f91bf013f405ac306d21bdf17fc2455e5af903c4f72db",
+    "matched_repeat_new_steps.csv": "de457abdf6a7779340170b82bd1fb18a8b9176a6cd566522193f84a0f2f0d707",
+    "matched_repeat_new_events.csv": "6aa9c13efeb3b08714e3840aeab22cf5824127ae0c5146ad54900170a11692ea",
+    "matched_repeat_runtime.json": "ac9661d821ea3575eeed656061a4fbcaa396b2663da00d76ea6404864be738e1",
+    "matched_repeat_replay.zip": "6af5ac477c850bf45d77dbb34a59b03e03eda7cb239962170643e896beae666e"
+  }
+}

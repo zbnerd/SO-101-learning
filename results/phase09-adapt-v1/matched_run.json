@@ -1,0 +1,35 @@
+{
+  "id": "geekdele/so101-phase09-adapt-pilot",
+  "private": true,
+  "version": 3,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-full-video",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "source": "c908e7148237cf8b48c7d82fb1b1314ffbc4399a90bbd90d667864bca0abfa89",
+  "outputs": {
+    "matched_scores.csv": "25685c63ab835633d5ef0444a5b1fafddcd7b9a019c03c158cbf4ee6ab335d1a",
+    "matched_curves.csv": "5c10b9e2fec90eb4d6bf154cfaad27955af99208e3705cec9721e72fd886048e",
+    "matched_training.json": "2c089bd392f0990a51b923d1c4ea4dbf539fe9c196d23782720b1a944c821bdc",
+    "matched_dev.csv": "ea758d58c2802af126888daa6c90f961f66e80d44c781940040e233ad8def5f6",
+    "matched_dev_steps.csv": "1f0c94f9a450ec514f9fb17fabba9f712be7fa161670663bd2d5a264b8105505",
+    "matched_dev_events.csv": "69b8ee7e342cfedf2563f1b28c62fbf3ad131aa9d57453f546390e3236301889",
+    "matched_freeze.json": "15e03a79fbf90a289597cae00912f25581225095da4ecbbb5c46ffe84806c4e8",
+    "matched_new.csv": "269c04fcbd5d87ff7afc5eb45bf0434024fbf6ba767aadeac5cf7547b57b5bb4",
+    "matched_new_steps.csv": "7dc120cbea8085808035392a8bb35f9b331cb1364ebc13ff987d74784eff986b",
+    "matched_new_events.csv": "389a6a64636559f4c9edd315667751081b15b3d00fe0d129459c59defc9d0fca",
+    "matched_runtime.json": "ed8287e4dd91bd702a86c905c23fb9d53afaea2a87df6e2dbc97c7c743dbdaa3",
+    "matched_replay.zip": "5368190b528c1b35b22105eb3745541a2f7f30da496b878f704f6d43f7e2fe78"
+  }
+}

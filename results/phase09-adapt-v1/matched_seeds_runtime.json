@@ -1,0 +1,1 @@
+{"seconds": 659.657204813, "training_and_validation": 209.893355002, "development": [3301000, 3301001, 3301002, 3301003, 3301004, 3301005], "torch": "2.11.0+cpu", "numpy": "2.1.3", "updates": 48, "batch": 16, "seeds": [47, 53]}

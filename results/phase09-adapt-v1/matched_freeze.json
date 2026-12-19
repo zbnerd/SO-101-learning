@@ -1,0 +1,67 @@
+{
+  "eligible": [
+    "full_17"
+  ],
+  "results": {
+    "full_5": {
+      "complete": 4,
+      "risk": 0,
+      "prior_traces": false,
+      "accepted": false
+    },
+    "mix_5": {
+      "complete": 5,
+      "risk": 0,
+      "prior_traces": false,
+      "accepted": false
+    },
+    "scratch_17": {
+      "complete": 0,
+      "risk": 0,
+      "prior_traces": null,
+      "accepted": false
+    },
+    "full_17": {
+      "complete": 5,
+      "risk": 0,
+      "prior_traces": null,
+      "accepted": true
+    }
+  },
+  "test": [
+    3303000,
+    3303001,
+    3303002,
+    3303003,
+    3303004,
+    3303005,
+    3303006,
+    3303007,
+    3303008,
+    3303009,
+    3303010,
+    3303011,
+    3303012,
+    3303013,
+    3303014,
+    3303015,
+    3303016,
+    3303017,
+    3303018,
+    3303019,
+    3303020,
+    3303021,
+    3303022,
+    3303023
+  ],
+  "dev": [
+    3301000,
+    3301001,
+    3301002,
+    3301003,
+    3301004,
+    3301005
+  ],
+  "horizon_s": 30,
+  "scratch_5": "ineligible_0_of_6_v1"
+}
