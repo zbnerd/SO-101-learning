@@ -59,6 +59,12 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 
 3구간의 최초 저장 요청은 HTTP 429로 중단됐다. 이후 [3구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-03/versions/1) · [4구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-04/versions/1) · [5구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-05/versions/1) · [6구간 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-06/versions/1)을 각각 비공개 CPU로 실행 없이 저장했다. 원본 데이터 두 개, GPU와 인터넷 비활성화, 실행 셀이 배포본과 일치하는지 확인했다. 각 구간을 한 번씩만 실행한다. `내장 파일 10개 검증 완료`는 소스 준비 단계다. 완료 여부는 구간 끝값과 저장된 결과로 판단한다.
 
+#### 3구간과 학습 재개 지점
+
+2026-12-19 [3구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-03/versions/2)에서 배포한 코드 셀과 실행본이 일치했다. `/kaggle/working/rgb4367/rgb-part-096.json`과 96~144번 RGB 49개를 확인했다. 949개 시연 411,910프레임이며 블록 처리 시간 합은 35분 9초다. 원격 파일 49개 모두 목록에 기록된 길이와 일치했다. RGB 용량은 9,172,006,552바이트다. 전체 파일 해시와 복원 픽셀은 학습 시 읽으면서 검증한다.
+
+[누적 기록](../results/phase09-vault-v1/benchmark.json)의 0~144번 블록은 시연 0~2,105에 공백과 중복 없이 대응한다. 누적 1,238,696/2,465,943프레임(50.2%)이다. 96번 블록 끝에서 835,181프레임과 1,177개 시연을 확인했다. [Step 3,316 저장본](../results/phase09-vault-v1/anchor.json)의 다음 블록 97과 일치한다. 전체 289개 블록 확인 후 Step 3,317부터 재개한다. 실제 GPU 재개는 아직 검증하지 않았다.
+
 목차 **02 · 전처리 진행률**에서 현재 구간의 블록 수, 검증을 마친 프레임 수, 처리 속도, 저장량과 남은 공간을 확인한다. [진행 표시](../research/phase09_vault_progress.py)는 노트북에서 2초마다 갱신하고 표시 기능이 없는 실행 환경에서는 30초 간격으로 로그를 남긴다. 상단·손목 카메라의 막대는 각 파일의 디코딩 상태다. 파일이 바뀌면 해당 막대만 다시 시작한다. 첫 블록 저장 후 구간 ETA를 남은 프레임 수 ÷ 시작 이후 평균 검증 속도로 계산한다. 다른 노트북의 진행량은 포함하지 않는다.
 
 `geekdele/so101-bench-real-sample`과 `geekdele/so101-bench-real-av1-4367`을 연결한다. 6개 파일은 순서와 무관하며 각각의 저장 결과가 필요하다. [CPU 전처리](../research/phase09_vault_preprocess.py)의 시작 번호와 끝 번호는 아래와 같다. 끝 번호는 포함하지 않는다.

@@ -161,5 +161,32 @@
     "contiguous_blocks": 96,
     "cumulative_frames": 826786,
     "cumulative_episodes": 1157
+  },
+  "part03_v2": {
+    "kernel": "geekdele/so101-cache-cpu-4367-part-03",
+    "version": 2,
+    "status": "COMPLETE",
+    "checked_at": "2026-12-19T22:45:47+09:00",
+    "output_directory": "/kaggle/working/rgb4367/",
+    "manifest_sha256": "b6ed91ffd5686071bc7302c78d88e5523fa1352b3cc5f85e511d14f0015e61ac",
+    "start": 96,
+    "stop_exclusive": 145,
+    "listed_files_including_manifest": 50,
+    "size_matches_http_content_range": 49,
+    "bytes_excluding_manifest": 9172006552,
+    "frames": 411910,
+    "episodes": 949,
+    "block_seconds_sum": 2108.9292889960007,
+    "remote_full_binary_rehash": false,
+    "contiguous_blocks": 145,
+    "cumulative_frames": 1238696,
+    "cumulative_episodes": 2106,
+    "cumulative_bytes_excluding_manifests": 27418135373,
+    "block_issues": 0,
+    "resume_boundary": {
+      "after_block": 96,
+      "episodes": 1177,
+      "frames": 835181
+    }
   }
 }
