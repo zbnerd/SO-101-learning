@@ -1,0 +1,143 @@
+{
+  "version": "geekdele/so101-phase09-extend-ddpm/1",
+  "url": "https://www.kaggle.com/code/geekdele/so101-phase09-extend-ddpm/versions/1",
+  "cells": 129,
+  "source_sha256": "3d76e39462fa72c66c742adb2a786cc9d843df27b164dedcbaa78ff37de638ec",
+  "is_private": true,
+  "inputs": [
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-adapt-check",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-full-video",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-scene-check"
+  ],
+  "internet": false,
+  "machine": "NvidiaTeslaT4",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "plan": {
+    "source": "c2c0a12bd069ff9114a131389122ffe0b74319b0c64345a43e41c3d24650a211",
+    "splits": {
+      "17": "d872acd469647cebe2c04d029953aa76ae3cddf9265421463ba364c4182780cc",
+      "50": "629d864d52936fe2838890c5418f886a5e72f5e202c1a75d5041b35e9d971df8",
+      "100": "37c5857562dc481189ad528972537faec37583c6f7176d9d29f4ba334e3c9e1a"
+    },
+    "reuse": {
+      "adapt_gpu.json": {
+        "diffusion_scratch_17_43": "1eb7929bc496aba1d2ec3b0015540e10819317037f7f281f179f23db113fc470",
+        "diffusion_full_17_43": "060e31bbab77c08545216f55818ac6ec49e88e2fb8e22bb1798bba78cd88d86f"
+      },
+      "adapt_pair.json": {
+        "diffusion_scratch_17_47": "fe734c0de24fba911f1b830a281629bd3fc3b4cf9625cb4d5f2fda15e6e12b52",
+        "diffusion_full_17_47": "7aed724af99b9821d610ecb8bf7189054800a002c881e84421e6a51e39ee427b"
+      }
+    },
+    "new": [
+      {
+        "mode": "scratch",
+        "size": 17,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_scratch_17_53"
+      },
+      {
+        "mode": "full",
+        "size": 17,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_full_17_53"
+      },
+      {
+        "mode": "scratch",
+        "size": 50,
+        "seed": 43,
+        "order_seed": 43,
+        "name": "diffusion_scratch_50_43"
+      },
+      {
+        "mode": "full",
+        "size": 50,
+        "seed": 43,
+        "order_seed": 43,
+        "name": "diffusion_full_50_43"
+      },
+      {
+        "mode": "scratch",
+        "size": 50,
+        "seed": 47,
+        "order_seed": 47,
+        "name": "diffusion_scratch_50_47"
+      },
+      {
+        "mode": "full",
+        "size": 50,
+        "seed": 47,
+        "order_seed": 47,
+        "name": "diffusion_full_50_47"
+      },
+      {
+        "mode": "scratch",
+        "size": 50,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_scratch_50_53"
+      },
+      {
+        "mode": "full",
+        "size": 50,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_full_50_53"
+      },
+      {
+        "mode": "scratch",
+        "size": 100,
+        "seed": 43,
+        "order_seed": 43,
+        "name": "diffusion_scratch_100_43"
+      },
+      {
+        "mode": "full",
+        "size": 100,
+        "seed": 43,
+        "order_seed": 43,
+        "name": "diffusion_full_100_43"
+      },
+      {
+        "mode": "scratch",
+        "size": 100,
+        "seed": 47,
+        "order_seed": 47,
+        "name": "diffusion_scratch_100_47"
+      },
+      {
+        "mode": "full",
+        "size": 100,
+        "seed": 47,
+        "order_seed": 47,
+        "name": "diffusion_full_100_47"
+      },
+      {
+        "mode": "scratch",
+        "size": 100,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_scratch_100_53"
+      },
+      {
+        "mode": "full",
+        "size": 100,
+        "seed": 53,
+        "order_seed": 53,
+        "name": "diffusion_full_100_53"
+      }
+    ]
+  },
+  "submission": "--no-run",
+  "expected_card": "/kaggle/working/extend/extend_gpu.json"
+}
