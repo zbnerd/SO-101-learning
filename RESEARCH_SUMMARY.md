@@ -186,3 +186,7 @@
 [10l의 새 120개 배치](reports/phase10_hybrid.md)에서 고전 제어 3종, Diffusion 집게 2종, Masked PPO 선택기 1종을 720회 실행했다. 기존 FSM과 다중 시점은 각각 41개, 하강 예측을 더한 E는 40개, 일반 Diffusion은 22개, 전이는 29개, PPO 선택은 39개를 완료했다. 여섯 방법의 사후 성공 합집합도 43개에 머물렀다. 두 위치가 동시에 바뀐 30개를 완료한 방법은 없었다.
 
 [집게 잔차](reports/phase10_jaw.md)와 [정책 선택](reports/phase10_choice.md)의 개발 조건에서는 학습에 필요한 성공과 실패 차이가 적었다. [강화한 운반·하강 경로](reports/phase10_routes.md)는 기존 하강 거부를 해결하지 못했다. [신규 전문가](reports/phase09_extend.md)는 48회에서 Strict 14개를 기록했다. [학습 확대](reports/phase09_extend_gpu.md)는 사용자 실행과 저장본 검증 전이다. 다음 실험은 파지 전 보류와 통 주변의 운반·하강 가능성을 우선한다. Phase 11과 실기 제어는 보류한다.
+
+## 9r-g · 실물 전체 사전학습
+
+[Diffusion 1에폭](reports/phase09_vault.md)을 4,367개 시연으로 완료했다. 전체 2,465,943시점 중 두 영상이 유효한 시점은 2,460,174개다. ACT·BC 학습과 신규 독립 폐루프 평가는 남아 있다.

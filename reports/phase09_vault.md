@@ -1,14 +1,41 @@
-# 9r-g · 실물 4,367개 시연을 이어 학습하는 순서
+# 9r-g · 실물 4,367개 시연의 Diffusion 사전학습
 
-GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 6개 구간의 CPU 전처리와 원격 출력 목록 검증을 마쳤다. 전체 캐시의 GPU 공급 속도와 학습 시간 단축 효과는 미측정이다.
+2026-12-20 [비공개 GPU v2](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/2)에 **1에폭 전체 학습과 모델 저장을 완료했다.** 브라우저의 마지막 표시가 Step 9,767에서 멈췄지만 저장된 `progress.json`과 마지막 블록은 모두 Step 9,793이다. 학습을 다시 실행할 필요가 없다.
 
-## 현재 실행할 노트북
+## 저장 결과 검증
 
-2026-12-20 현재 [Diffusion 오프라인 GPU v1 편집 화면](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/edit)에서 **Run All**을 한 번 누른다. 기존 CPU 노트북을 다시 실행할 필요가 없다. T4 두 장과 인터넷 비활성화를 확인하고 목차에서 **03 · GPU 학습 진행률**을 선택한다. 최초 재개 시 `Resume Step 3316`, `Next Step 3317`, `Restored Frames 835181`, `DDP World Size 2`와 양쪽 GPU의 샘플 증가를 확인한다.
+[실측 요약](../results/phase09-vault-v1/offline.json)과 `coverage.csv`에서 4,367개 시연의 처리 횟수가 각각 1이고 관절 시점 합이 2,465,943임을 확인했다. 메타데이터 검사에서 제외한 카메라 구간 17개의 마스크를 유지했다. 디코딩 중 추가로 제외된 구간은 없었다.
 
-최종 `Verified`와 Step 9,793을 확인한 뒤 **Save Version → Quick Save → Advanced Settings → Save Output**으로 저장한다. `/kaggle/working/real_diffusion_offline/`의 재개용 파일과 최종 모델을 확인한 뒤 세션을 종료한다. 세션 시간 제한으로 중단되면 마지막 정상 재개 파일을 보존한다. **Save & Run All**로 GPU 학습을 다시 시작하지 않는다.
+| 유효 입력 | 시연 | 프레임 |
+|---|---:|---:|
+| 양쪽 영상과 관절 | 4,356 | 2,460,174 |
+| 한쪽 영상과 관절 | 5 | 2,757 |
+| 관절만 | 6 | 3,012 |
 
-## 수동 실행
+[훈련기](../research/phase09_resume_train.py)는 Step 3,316 저장본 이후 192개 블록, 1,630,762프레임을 1,576.61초에 처리했다. 두 T4의 신규 표본 수는 각각 816,992개와 813,770개다. 마지막 블록 저장 시점까지 초당 1,034.35프레임으로 [이전 세션](../results/phase09-vault-v1/baseline/summary.json)의 233.44보다 4.43배 높았다. 처리 구간과 분량이 다르고 이전 세션의 저장 후 다운로드 정체, CPU 캐시 생성 시간은 제외했다. 입력 대기는 GPU별로 약 1,163초로 세션의 73.7%였다. 이 비율을 GPU 유휴율로 해석하지 않는다.
+
+[모델](../research/phase09_real_models.py)은 8시점 × 6축 명령에 넣은 잡음을 예측한다. 유효 구간의 축별 제곱오차를 시점별로 평균한 뒤 전체 프레임에 걸쳐 평균했다. 이전 누적값과 이후 블록별 표본 수로 재계산한 0.131364가 최종 기록과 일치했다. 기존 평가 분할도 학습에 포함했으므로 일반화와 파지 성능은 새 독립 데이터로 확인해야 한다.
+
+![재개 이후 블록별 훈련 손실과 이전 세션을 포함한 누적 평균](../figures/phase09/vault/offline.png)
+
+### 저장 위치와 재사용
+
+v2의 `/kaggle/working/real_diffusion_offline/`에서 9개 출력을 확인했다. v1과 v2의 코드 셀, 입력 8개와 실행 파일 14개 및 입력 명세의 해시를 대조했다. [저장 코드](../research/phase09_resume_train.py)는 최종 체크포인트를 다시 읽고 마지막 Step과 프레임 수, 모델의 각 텐서 일치를 확인한 뒤 지정 작업용 파일을 생성한다. 원격 저장 후에는 두 파일의 HTTP 범위 응답에서 전체 길이를 확인했다. 가중치는 로컬에 내려받지 않았다.
+
+- `real4367_diffusion_resume.pt` 5,639,403바이트에 모델과 옵티마이저, 난수, 정규화 상태를 보존했다.
+- `real4367_diffusion_bin.pt` 1,570,301바이트에는 통에 물체를 넣는 지시의 임베딩을 반영했다. Kaggle에서 `torch.load(path, map_location="cpu", weights_only=True)`로 읽고 [Diffusion("rgb8")](../research/phase08_diffusion.py)에 `state_dict`를 엄격하게 로드한다. 전처리에는 함께 저장한 `stats`를 사용한다. 내보낸 파일로 추론하는 시험은 아직 진행하지 않았다.
+- ACT와 BC는 아래 CPU 출력 6개를 재사용할 수 있다. 두 모델의 학습은 이번 실행에서 제외했다.
+
+지표만 재집계하려면 다음 명령을 사용한다. [실험 이력](../EXPERIMENTS.md)과 [채택 근거](../DECISIONS.md)에 적용 범위를 기록했다.
+
+```bash
+kaggle kernels output geekdele/so101-diffusion-4367-offline/2 -p /tmp/so101-vault-v2 --file-pattern '^(.*/)?(progress[.]json|coverage[.]csv|alignment[.]json|blocks[.]jsonl|rank[01][.]jsonl|gpu[.]jsonl)$'
+python3 research/phase09_vault_report.py /tmp/so101-vault-v2/real_diffusion_offline
+```
+
+## 재현 절차와 이전 실행 이력
+
+### 수동 실행
 
 프로젝트 루트에서 다음 명령으로 [실행 파일과 한국어 안내](../research/phase09_vault_manual.py)를 생성한다.
 
@@ -111,11 +138,11 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 |---|---|---|---|---|---|
 | 0~48 | 48~96 | 96~145 | 145~193 | 193~241 | 241~289 |
 
-공간 부족으로 조기 종료되면 현재 출력을 저장하고 새 노트북에서 같은 파일의 START_BLOCK을 출력된 다음 번호로 설정한다. 최초 구간의 `timeline.npz`에는 관절·명령·시각·작업·시연과 카메라 유효 정보가 들어간다. 두 카메라의 RGB는 프레임마다 2 × 96 × 128 × 3바이트다. [무손실 코덱](../research/phase09_vault_codec.py)은 64프레임 단위로 첫 프레임과 후속 차분을 uint8 모듈러 연산으로 저장하고 복원 후 픽셀 해시를 확인한다. 저장 용량은 전체 처리 후 확정한다.
+공간 부족으로 조기 종료되면 현재 출력을 저장하고 새 노트북에서 같은 파일의 START_BLOCK을 출력된 다음 번호로 설정한다. 최초 구간의 `timeline.npz`에는 관절·명령·시각·작업·시연과 카메라 유효 정보가 들어간다. 두 카메라의 RGB는 프레임마다 2 × 96 × 128 × 3바이트다. [무손실 코덱](../research/phase09_vault_codec.py)은 64프레임 단위로 첫 프레임과 후속 차분을 uint8 모듈러 연산으로 저장하고 복원 후 픽셀 해시를 확인한다. 최종 목록을 포함한 용량은 55.25 GB다.
 
 ### 03 재개와 후속 연구
 
-[비공개 GPU v1](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/1)은 `--no-run`으로 저장했고 다시 내려받은 코드와 8개 입력 이름, 인터넷 끄기, `NvidiaTeslaT4` 설정을 대조했다. 원격 메타데이터에 입력의 버전 번호가 생략되므로 실행 직전에 [고정한 입력 해시](../results/phase09-vault-v1/contract.json)를 재검사한다. 목록 6개와 시계열의 해시, 전체 파일 목록의 해시, 재개 체크포인트 해시가 다르면 분산 학습을 시작하지 않는다. 최종 GPU 배정, 체크포인트 복원 및 처리량은 사용자가 실행한 뒤에 확인할 수 있다.
+[비공개 GPU v1](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/1)은 `--no-run`으로 저장했고 다시 내려받은 코드와 8개 입력 이름, 인터넷 끄기, `NvidiaTeslaT4` 설정을 대조했다. 원격 메타데이터에 입력의 버전 번호가 생략되므로 실행 직전에 [고정한 입력 해시](../results/phase09-vault-v1/contract.json)를 재검사한다. 목록 6개와 시계열의 해시, 전체 파일 목록의 해시, 재개 체크포인트 해시가 다르면 분산 학습을 시작하지 않는다. v2에서 두 GPU의 처리량을 확인했다.
 
 [생성기](../research/phase09_vault_manual.py)를 이용해 같은 입력을 지정한 노트북과 등록 메타데이터를 다시 만들 수 있다. 저장된 노트북을 실행하려면 이 단계는 생략한다.
 
@@ -123,7 +150,7 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 python3 research/phase09_vault_manual.py ./experiments/so101-diffusion-4367-offline-v1 --offline
 ```
 
-처음 97개 블록까지 835,181프레임과 3,316회 업데이트를 확인했다. 남은 192개 블록은 1,630,762프레임과 6,477회 업데이트다. 기존 세션 화면의 188.4프레임/초를 유지한다면 약 2시간 24분이다. [기존 마지막 정상 저장 시점](../results/phase09-vault-v1/baseline/summary.json)의 233.44프레임/초에는 후속 다운로드 정체 시간이 들어가지 않는다. 새 캐시의 속도 향상은 실측 전까지 판단하지 않는다.
+처음 97개 블록까지 835,181프레임과 3,316회 업데이트를 확인했다. 남은 192개 블록은 1,630,762프레임과 6,477회 업데이트다. 기존 세션 화면의 188.4프레임/초를 유지한다면 약 2시간 24분이다. [기존 마지막 정상 저장 시점](../results/phase09-vault-v1/baseline/summary.json)의 233.44프레임/초에는 후속 다운로드 정체 시간이 들어가지 않는다. 실제 재개 구간의 소요 시간은 약 26분 17초였다.
 
 목차 **03 · 캐시 검증 진행률**에서 입력 목록에 있는 블록 수와 시계열·저장본 확인 단계를 본다. 목록 289개를 모두 확인한 다음에도 저장본 검사가 남는다. **03 · GPU 학습 진행률**의 [학습 화면](../research/phase09_resume_progress.py)은 누적 Step과 프레임, 실제 저장된 Step을 구분한다. 처리 속도와 ETA는 재개 후 새로 처리한 프레임을 기준으로 계산하며, 두 GPU의 처리 샘플 수, 대기 시간, 사용률과 VRAM을 함께 표시한다.
 

@@ -510,3 +510,4 @@ MUJOCO_LOG.TXT
 !/results/phase09-vault-v1/inventory.json
 !/results/phase09-vault-v1/benchmark.json
 !/results/phase09-vault-v1/contract.json
+!/results/phase09-vault-v1/offline.json
