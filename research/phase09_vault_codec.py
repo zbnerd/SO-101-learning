@@ -116,7 +116,16 @@ def combined(root):
         part = json.loads(manifest.read_text())
         if part["revision"] != REVISION or part["format"] != FORMAT or not part["complete"]:
             raise ValueError(f"Uncommitted part {manifest}")
+        lo, hi = part["start"], part["stop"]
+        if (not 0 <= lo < hi <= 289 or manifest.name != f"rgb-part-{lo:03d}.json"
+                or [b["index"] for b in part["blocks"]] != list(range(lo,hi))):
+            raise ValueError(f"Overlapping, skipped or unordered blocks in {manifest}")
         files = dict(part["files"])
+        expected = {f"rgb-{k:03d}.bin" for k in range(lo,hi)}
+        if lo == 0:
+            expected.add("timeline.npz")
+        if set(files) != expected:
+            raise ValueError(f"Files outside assigned interval {manifest}")
         files[manifest.name] = [manifest.stat().st_size, sha(manifest)]
         for name, entry in files.items():
             if name in entries or Path(name).name != name:
@@ -132,12 +141,17 @@ def combined(root):
             spans[k] = item
     if set(spans) != set(range(289)) or "timeline.npz" not in entries:
         raise ValueError("Cache incomplete, training disabled")
+    if sha(paths["timeline.npz"]) != entries["timeline.npz"][1]:
+        raise ValueError("Timeline hash mismatch")
     rows = load_timeline(paths["timeline.npz"])
+    last = 0
     for k, (i,j) in enumerate(rows["spans"]):
         block = spans[k]
-        if (block["episodes"] != [i,j] or block["frames"] != rows["starts"][j]-rows["starts"][i]
+        if (i != last or not i < j <= COUNT or block["episodes"] != [i,j]
+                or block["frames"] != rows["starts"][j]-rows["starts"][i]
                 or f"rgb-{k:03d}.bin" not in paths):
             raise ValueError(f"Misaligned cache block {k}")
+        last = j
         if k < 97 and block["issues"]:
             raise ValueError("Step 3316 RGB alignment changed")
         apply_issues(rows, block["issues"])

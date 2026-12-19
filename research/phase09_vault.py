@@ -2,14 +2,16 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import inspect
 import json
+import os
 from pathlib import Path
 import shutil
 from time import monotonic
 
 from tqdm import tqdm
 
-from phase09_real_media import ROOT, MEDIA, REVISION, acquire, groups, verify_inputs
+from phase09_real_media import ROOT as SAMPLE, MEDIA, REVISION, acquire, groups, verify_inputs
 
+ROOT = Path(os.environ.get("REAL4367_ROOT", SAMPLE))
 INPUT = Path("/kaggle/input")
 RAW = Path("/kaggle/working/real_media")
 LIMIT = 16_000_000_000

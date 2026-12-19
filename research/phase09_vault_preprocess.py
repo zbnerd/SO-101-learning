@@ -1,6 +1,7 @@
 """Second stage. Offline CPU-only RGB preparation from the immutable AV1 dataset."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 from time import monotonic
@@ -17,7 +18,7 @@ from phase09_vault import write
 from phase09_vault_bench import compare
 from phase09_vault_codec import FORMAT, Reader, pack, load_timeline, save_timeline, raw_hash
 
-ROOT = Path("/kaggle/input/datasets/geekdele/so101-bench-real-av1-4367")
+ROOT = Path(os.environ.get("SO101_AV1_ROOT", "/kaggle/input/datasets/geekdele/so101-bench-real-av1-4367"))
 OUT = Path("/kaggle/working/rgb4367")
 
 
@@ -27,7 +28,14 @@ class MountedCamera(Camera):
         path = _check(root/rel, rel)
         raw = self.directory/f"{self.view}.rgb"
         self.pixels = None
-        self.pts = decode(path, raw, length, lambda *args: None)
+        with tqdm(total=length, unit="frame", desc=f"{self.view} · {path.name}",
+                  position=self.view+1, mininterval=3, leave=False) as bar:
+            def status(action, done, total, attempt):
+                bar.set_description(f"{self.view} · {path.name} · {action} {attempt}", refresh=False)
+                if done < bar.n:
+                    bar.reset()
+                bar.update(done-bar.n)
+            self.pts = decode(path, raw, length, status)
         self.pixels = np.memmap(raw, mode="r", dtype=np.uint8, shape=(len(self.pts), *SIZE))
         self.active = rel
 
@@ -65,7 +73,8 @@ def build(start, stop):
         streams.directory, streams.rows = tmp, rows
         streams.cameras = [MountedCamera(v, tmp, [ROOT]) for v in range(2)]
         for k in tqdm(range(start,stop), desc="Exact RGB blocks", mininterval=15):
-            if shutil.disk_usage(OUT).free < 1_200_000_000:
+            if (shutil.disk_usage(OUT).free < 1_200_000_000 or
+                    sum(p.stat().st_size for p in OUT.iterdir() if p.is_file()) >= 18_000_000_000):
                 print("Stopping at a verified block. Continue from", k, flush=True)
                 record["stop"] = k
                 break

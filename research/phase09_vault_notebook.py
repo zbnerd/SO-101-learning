@@ -77,10 +77,13 @@ def upload_rgb(intervals):
                 CODEC+["vault.py", "vault_send.py"], "from phase09_vault_send import send\nsend(True)",
                 datasets=[RGB+"-writes"], internet=True)
 
-def gpu(contract, version=1):
-    """Called only after a complete cache dataset has been registered."""
-    if (len(contract["index"]) < 2 or len(contract["entries"]) != 64 or
-            len(contract["checkpoint"]) != 64 or contract["frames"] != 2465943):
+def gpu(contract, version=1, *, manual=False):
+    """CLI publications pin hashes here. Hand-imported notebooks verify inputs at run time."""
+    if manual and contract is not None:
+        raise ValueError("Manual notebooks derive their contract from saved outputs")
+    if not manual and (not contract or len(contract["index"]) < 2 or
+            len(contract["entries"]) != 64 or len(contract["checkpoint"]) != 64
+            or contract["frames"] != 2465943):
         raise ValueError("Incomplete cache contract")
     intro = """실물 Diffusion · 오프라인 재개
 T4 × 2에서 Run All을 누르고 목차 **학습 진행률**로 이동하세요.
@@ -113,10 +116,26 @@ work = Path("/kaggle/temp/so101_offline")
 work.mkdir(parents=True, exist_ok=True)
 os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                   PYTHONUNBUFFERED="1", PYTHONFAULTHANDLER="1")
-if not Path("/kaggle/input/datasets/geekdele/so101-bench-real-rgb-4367/timeline.npz").is_file():
-    raise FileNotFoundError("오프라인 RGB 데이터셋이 필요합니다. 학습을 중단합니다.")"""))
-    cells.insert(2, dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
-                         source="%%writefile /kaggle/temp/so101_offline/vault-contract.json\n"+json.dumps(contract)))
+"""))
+    if manual:
+        cells[1]["source"] += """inputs = Path("/kaggle/input")
+os.environ["SO101_CACHE_ROOT"] = str(inputs)
+if len(list(inputs.rglob("timeline.npz"))) != 1:
+    raise FileNotFoundError("02 첫 구간의 timeline.npz가 하나만 필요합니다. Add Input을 확인하세요.")
+for folder in ("real_diffusion", "real_diffusion_continue"):
+    if len(list(inputs.rglob(folder+"/real4367_diffusion_resume.pt"))) != 1:
+        raise FileNotFoundError(folder+" 저장본이 없거나 중복입니다. 학습을 시작하지 않습니다.")"""
+        cells.insert(-1, dict(cell_type="markdown", metadata={}, source="## 전체 캐시와 저장본 검증"))
+        cells.insert(-1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
+                  source="""import subprocess
+subprocess.run([sys.executable, "-u", "-c",
+                "from phase09_vault_state import pin_inputs; pin_inputs()"],
+               cwd=work, check=True)"""))
+    else:
+        cells[1]["source"] += """if not Path("/kaggle/input/datasets/geekdele/so101-bench-real-rgb-4367/timeline.npz").is_file():
+    raise FileNotFoundError("오프라인 RGB 데이터셋이 필요합니다. 학습을 중단합니다.")"""
+        cells.insert(2, dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
+                             source="%%writefile /kaggle/temp/so101_offline/vault-contract.json\n"+json.dumps(contract)))
     cells.insert(-1, dict(cell_type="markdown", metadata={},
         source="""# 학습 진행률
 누적 평균은 이전 세션의 손실 합을 포함합니다. 각 GPU의 이번 세션 샘플 수 증가를 확인하세요.

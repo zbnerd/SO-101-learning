@@ -9,8 +9,8 @@ from urllib.parse import urlparse
 import requests
 from tqdm import tqdm
 
-from phase09_real_media import MEDIA, ROOT, acquire
-from phase09_vault import INPUT, cached, write
+from phase09_real_media import MEDIA, acquire
+from phase09_vault import INPUT, ROOT, cached, write
 
 
 def transfer(path, entry, address):
@@ -83,7 +83,9 @@ def send(cache=False):
     if not set(paths) <= set(entries) or set(slots) != set(entries):
         raise ValueError("Incomplete inputs or upload slots")
     report = dict(sent={}, failures={})
-    for old in INPUT.rglob("receipt.json"):
+    for old in [*INPUT.rglob("receipt.json"), Path("receipt.json")]:
+        if not old.exists():
+            continue
         for key, value in json.loads(old.read_text())["sent"].items():
             if key not in entries or list(entries[key]) != value:
                 raise ValueError("Bad earlier receipt")
@@ -92,7 +94,7 @@ def send(cache=False):
     print("Input files", len(paths), "expected", len(entries), "pending", len(pending), flush=True)
     started = monotonic()
     with ThreadPoolExecutor(3) as pool, tqdm(total=sum(x[0] for x in entries.values()),
-            unit="B", unit_scale=True, mininterval=20) as bar:
+            unit="B", unit_scale=True, mininterval=3, desc="Kaggle 비공개 저장 준비") as bar:
         bar.update(sum(v[0] for v in report["sent"].values()))
         tasks = {pool.submit(source_and_send, key, paths, entries, slots): key for key in pending}
         for task in as_completed(tasks):
@@ -111,6 +113,7 @@ def send(cache=False):
                         f.cancel()
             else:
                 report["sent"][key] = entries[key]
+                bar.set_postfix_str(f"{len(report['sent'])}/{len(entries)} · {Path(key).name}", refresh=False)
                 bar.update(entries[key][0])
                 if len(report["sent"]) % 5 == 0:
                     print("Verified & staged", len(report["sent"]), "/", len(entries),

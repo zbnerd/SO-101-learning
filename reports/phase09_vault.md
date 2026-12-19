@@ -1,0 +1,43 @@
+# 9r-g · 실물 4,367개 시연을 이어 학습하는 순서
+
+GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 아직 캐시 처리량과 학습 시간 단축 효과를 측정하지 않았다.
+
+## 수동 실행
+
+프로젝트 루트에서 다음 명령으로 [실행 파일과 한국어 안내](../research/phase09_vault_manual.py)를 생성한다.
+
+```bash
+python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
+```
+
+각각 **새 비공개 Kaggle 노트북**에서 File → Import Notebook으로 `.ipynb` 한 개를 선택한다. ZIP은 보관용이다. 설정과 입력을 확인하고 Run All을 누른다. 각 결과를 **Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save**로 보존한다. 저장한 버전의 Output 탭에서 기대한 파일을 확인한 뒤 세션을 종료한다.
+
+| 순서 | 파일 | 설정 | 완료 기준 |
+|---|---|---|---|
+| 01 | `01_SO101_Raw_CPU.ipynb` | CPU, Internet On | `Complete 290 290`과 `receipt.json`, 저장본 감사 결과 `anchor.json` |
+| 02 | `02_SO101_Preprocess_CPU_01.ipynb`부터 `_06.ipynb`까지 | CPU, Internet Off | 각 노트북의 `VERIFIED interval` 끝값과 요청한 끝값 일치, `rgb4367/` 저장 |
+| 03 | `03_SO101_Diffusion_GPU_3317.ipynb` | T4 × 2, Internet Off | 재로딩 후 `Verified`, Step 9,793, 2,465,943프레임, `real_diffusion_offline/` 저장 |
+
+### 01 원본 확보
+
+[원본 확보](../research/phase09_vault_send.py)는 고정된 290개 파일 중 이미 확보한 155개를 재사용한다. 처음 가져올 때는 기존 비공개 입력과 이번 작업에 할당한 업로드 권한이 필요하다. 권한이나 토큰을 실행 파일에 포함하지 않는다. `PARTIAL`이 나와도 출력을 저장한다. 저장한 노트북의 주소와 버전으로 영수증을 확인한다. 전체 성공 후 [소유자 등록 코드](../research/phase09_vault_publish.py)로 비공개 원본 Dataset을 등록하고 ready를 확인해야 다음 단계에 진입할 수 있다.
+
+### 02 전처리
+
+`geekdele/so101-bench-real-sample`과 `geekdele/so101-bench-real-av1-4367`을 연결한다. 6개 파일은 순서와 무관하며 각각의 저장 결과가 필요하다. [CPU 전처리](../research/phase09_vault_preprocess.py)의 시작 번호와 끝 번호는 아래와 같다. 끝 번호는 포함하지 않는다.
+
+| 01 | 02 | 03 | 04 | 05 | 06 |
+|---|---|---|---|---|---|
+| 0~48 | 48~96 | 96~145 | 145~193 | 193~241 | 241~289 |
+
+공간 부족으로 조기 종료되면 현재 출력을 저장하고 새 노트북에서 같은 파일의 START_BLOCK을 출력된 다음 번호로 설정한다. 최초 구간의 `timeline.npz`에는 관절·명령·시각·작업·시연과 카메라 유효 정보가 들어간다. 두 카메라의 RGB는 프레임마다 2 × 96 × 128 × 3바이트다. [무손실 코덱](../research/phase09_vault_codec.py)은 64프레임 단위로 첫 프레임과 후속 차분을 uint8 모듈러 연산으로 저장하고 복원 후 픽셀 해시를 확인한다. 저장 용량은 전체 처리 후 확정한다.
+
+### 03 재개와 후속 연구
+
+모든 02 Output과 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. 01의 `anchor.json`도 연결하면 v4 파일 해시를 대조한다. [입력 확인](../research/phase09_vault_state.py) 단계에서 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
+
+첫 재개 시 `Resume Step 3316`과 `Next Step 3317`을 확인한다. 다른 세션에서 다시 이어갈 때는 직전 03 Output도 추가한다. 목차의 학습 진행률에서 두 GPU의 처리량을 확인한다. 종료 후 `real4367_diffusion_resume.pt`와 최종 `real4367_diffusion_bin.pt`, `progress.json`, `coverage.csv`, `alignment.json` 및 양쪽 GPU의 기록을 점검한다. 전체 관절 프레임과 양쪽 영상이 유효한 프레임을 분리한다. [기존 실측](../results/phase09-vault-v1/baseline/summary.json)과 같은 구간 정의로 처리량을 비교한다. ACT·BC는 같은 전처리 자료를 재사용할 후속 학습 대상이다. 사전학습에는 기존 평가 시연도 포함되므로 일반화 성능을 판단할 때 새 독립 평가 자료를 사용한다.
+
+## 확인 범위
+
+[기본 소프트웨어 검사](../tests/test_phase09_vault.py)에는 배포 파일 생성, 기존 소스 해시, 누락·중복 구간 차단, 무손실 왕복이 포함된다. 이 검사만으로 Kaggle의 전처리 완료나 GPU 재개 성공을 판정하지 않는다.

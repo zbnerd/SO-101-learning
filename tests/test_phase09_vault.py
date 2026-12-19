@@ -5,6 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import numpy as np
 
@@ -13,6 +14,8 @@ from phase09_vault_codec import FORMAT, Reader, SIZE, TILE, combined, pack, raw_
 from phase09_vault_metrics import cpu, delta
 from phase09_vault import MEDIA, split
 import phase09_vault_notebook as notebooks
+import phase09_vault_manual as manual
+from phase09_resume_state import V2, sha
 from phase09_vault_send import transfer
 
 
@@ -96,3 +99,53 @@ class Vault(unittest.TestCase):
         e = delta(cpu())
         for key in ("voluntary", "involuntary", "wall_s", "process_cpu_s"):
             self.assertGreaterEqual(e[key],0)
+
+    def test_manual_files_and_pinned_sources(self):
+        with TemporaryDirectory() as temp, patch("builtins.print"):
+            root = Path(temp)
+            manual.build(root)
+            files = sorted(root.glob("*.ipynb"))
+            self.assertEqual(len(files), 8)
+            with zipfile.ZipFile(root/"SO101_3316_Notebooks.zip") as z:
+                self.assertIsNone(z.testzip())
+                self.assertEqual(set(z.namelist()), {p.name for p in files} | {"README_KO.txt"})
+            for p in files:
+                nb = json.loads(p.read_text())
+                cfg = nb["metadata"]["kaggle"]
+                self.assertEqual(cfg["isInternetEnabled"], p == files[0])
+                self.assertEqual(cfg["isGpuEnabled"], p == files[-1])
+                embedded = {}
+                for cell in nb["cells"]:
+                    src = "".join(cell["source"])
+                    if src.startswith("%%writefile "):
+                        header, _, body = src.partition("\n")
+                        name = Path(header).name
+                        self.assertEqual(body, (notebooks.HERE/name).read_text())
+                        embedded[name] = body
+                    elif cell["cell_type"] == "code":
+                        compile(src, p.name, "exec")
+                if p == files[-1]:
+                    for name, digest in V2.items():
+                        self.assertIn(name, embedded)
+                        self.assertEqual(sha(notebooks.HERE/name), digest)
+                    self.assertNotIn("phase09_resume_feed.py", embedded)
+                    self.assertIn("pin_inputs()", p.read_text())
+                    self.assertIn("--cache-only", src)
+                elif p != files[0]:
+                    lo, hi = notebooks.PARTS[files.index(p)-1]
+                    self.assertIn(f"START_BLOCK, STOP_BLOCK = {lo}, {hi}", p.read_text())
+
+    def test_interrupted_and_overlapping_outputs(self):
+        from phase09_vault_codec import REVISION
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root/"rgb-part-097.json"
+            part = dict(revision=REVISION, format=FORMAT, complete=True, start=97, stop=99,
+                        blocks=[{"index":97}, {"index":97}])
+            manifest.write_text(json.dumps(part))
+            with self.assertRaisesRegex(ValueError, "unordered"):
+                combined(root)
+            part["complete"] = False
+            manifest.write_text(json.dumps(part))
+            with self.assertRaisesRegex(ValueError, "Uncommitted"):
+                combined(root)

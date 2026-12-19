@@ -16,16 +16,16 @@ from phase09_vault_codec import Reader, combined, load_timeline, raw_hash
 from phase09_vault_state import verify_saved
 from phase09_vault_metrics import cpu, delta
 
-ROOT = Path("/kaggle/input/datasets/geekdele/so101-bench-real-rgb-4367")
+ROOT = Path(os.environ.get("SO101_CACHE_ROOT", "/kaggle/input/datasets/geekdele/so101-bench-real-rgb-4367"))
 
 
 def contract(root):
     """Pin the complete index and timeline before a single update can run."""
     spec = json.loads(Path(__file__).with_name("vault-contract.json").read_text())
-    for key, digest in spec["index"].items():
-        if sha(root/key) != digest:
-            raise ValueError(f"Cache manifest or timeline changed {key}")
     entries, paths = combined(root)
+    for key, digest in spec["index"].items():
+        if sha(paths[key]) != digest:
+            raise ValueError(f"Cache manifest or timeline changed {key}")
     if hashlib.sha256(json.dumps(entries, sort_keys=True).encode()).hexdigest() != spec["entries"]:
         raise ValueError("Wrong cache version")
     return spec, paths
