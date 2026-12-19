@@ -1,0 +1,40 @@
+{
+  "checkpoint_sha256": "dc1023a29c7ad4db142ab9fa6d2d312e22115ef544b75f508258cf11db7b93a5",
+  "source": {
+    "phase09_real_media.py": "61403edde83495fdf36fe14c9a42e47d4b0056dff6b4a0c05470284e95a1b5fe",
+    "phase09_real_train.py": "1f43924d168daee11d48d61dfc48a67c26b424bbb6546161acac90e38efaa7bf",
+    "phase09_real_models.py": "c43d0a4ad88e5bc73a27619b26dabcd6a77f12bf7b10636fe8179d3d280207f2",
+    "phase09_real_stream.py": "02d9f9e383be8f36baafadc549ceac59e832dd6d75ba88d7620668466d66c84b"
+  },
+  "step": 2913,
+  "cursor": 85,
+  "scale": 2048.0,
+  "lr": 0.0005,
+  "optimizer_states": 73,
+  "sum_loss": 114205.92488507787,
+  "rng_sizes": [
+    [
+      5056,
+      16
+    ],
+    [
+      5056,
+      16
+    ]
+  ],
+  "first_files": [
+    "videos/observation.images.overhead/chunk-000/file-053.mp4",
+    "videos/observation.images.wrist/chunk-000/file-017.mp4",
+    "videos/observation.images.overhead/chunk-000/file-054.mp4",
+    "videos/observation.images.wrist/chunk-000/file-018.mp4"
+  ],
+  "first_missing": [
+    "videos/observation.images.overhead/chunk-000/file-054.mp4",
+    "videos/observation.images.wrist/chunk-000/file-018.mp4",
+    "videos/observation.images.overhead/chunk-000/file-055.mp4",
+    "videos/observation.images.overhead/chunk-000/file-056.mp4"
+  ],
+  "cursor_episode": 1004,
+  "frames": 733728,
+  "missing": 218
+}

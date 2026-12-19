@@ -1,0 +1,25 @@
+{
+  "revision": "4ab389c6f485606b44f48c01a6ab7db1906d1feb",
+  "model": "diffusion",
+  "seed": 43,
+  "step": 2913,
+  "completed_epochs": 0,
+  "current_epoch_episodes": 1004,
+  "consumed_frames": 733728,
+  "unique_episodes": 1004,
+  "unique_frames": 733728,
+  "paired_episodes": 1002,
+  "paired_frames": 732282,
+  "single_view_episodes": 1,
+  "single_view_frames": 766,
+  "joint_only_episodes": 1,
+  "joint_only_frames": 680,
+  "epoch_loss": [],
+  "worker_peak_mib": [
+    729,
+    729
+  ],
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "session_seconds": 3098.347283055
+}

@@ -490,3 +490,9 @@ MUJOCO_LOG.TXT
 !/figures/phase10/hybrid/
 !/figures/phase10/hybrid/*.png
 !/figures/phase10/hybrid/*.zip
+
+# 9r-g. Only non-sensitive checkpoint metadata, never media, weights or episode IDs.
+!/results/phase09-real4367-resume-v1/
+/results/phase09-real4367-resume-v1/*
+!/results/phase09-real4367-resume-v1/resume_audit.json
+!/results/phase09-real4367-resume-v1/progress.json
