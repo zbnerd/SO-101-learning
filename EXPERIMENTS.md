@@ -522,3 +522,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-19 · 9r-g CPU 4구간 저장 확인
 
 [4구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-04/versions/2)의 출력 49개와 RGB 파일 길이 48/48 일치를 확인했다. [저장 기록](results/phase09-vault-v1/benchmark.json)에서 이번 구간은 880개 시연, 404,981프레임이다. 누적 193블록, 2,986개 시연, 1,643,677프레임이며 다음 구간은 블록 193에서 시작한다.
+
+### 2026-12-20 · 9r-g CPU 5구간 저장 확인
+
+[5구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-05/versions/2)의 출력 49개를 확인했다. RGB 48개 파일 길이는 모두 목록과 일치했다. [저장 기록](results/phase09-vault-v1/benchmark.json)에 706개 시연, 410,477프레임을 추가했다. 누적 241블록, 3,692개 시연, 2,054,154프레임이며 마지막 구간은 블록 241에서 시작한다.
