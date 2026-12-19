@@ -111,6 +111,20 @@ def efficiency(results, plan):
                 missing="excluded in development, no independent score",methods=evidence)
 
 
+def paired_regression(row, previous):
+    """10k replays exactly six 9r failures and their round-bin counterfactuals."""
+    old = previous[int(row["seed"])]
+    assert row["group"]=="old_"+row["shape"] and row["policy"] in ("E","K")
+    assert old["shape"]=="square_bin" and old["reason"]=="plan_forecast_lower_link"
+    for k in ("cube_x","cube_y","cube_yaw","dest_x","dest_y","dest_yaw"):
+        assert row[k]==old[k]
+    if row["shape"]=="square_bin":
+        assert (row["initial"],row["scene"])==(old["initial"],old["scene"])
+    else:
+        assert row["shape"]=="round_bin" and row["scene"]!=old["scene"]
+    return int(row["seed"]),row["shape"],row["policy"]
+
+
 def disjoint(rows):
     """Cross-check available ledger entries with seeds and pre- or post-settle digests."""
     seeds = {int(r["seed"]) for r in rows}
@@ -125,9 +139,20 @@ def disjoint(rows):
             if not {"seed","initial"} <= columns:
                 continue
             before = set()
+            paired = []
+            regression = path.relative_to(OUT.parent).as_posix()=="phase10-routes-v1/trials.csv"
+            if regression:
+                previous = {int(r["seed"]):r for r in rows if r["policy"]=="classical"
+                            and r["reason"]=="plan_forecast_lower_link" and int(r["seed"])>=3304000}
             for r in reader:
+                if regression and r["group"].startswith("old_"):
+                    paired.append(paired_regression(r,previous))
+                    continue
                 before.add(r["seed"])
                 assert hashes.isdisjoint((r["initial"],r.get("scene"))),path
+            if regression:
+                expected = {(s,b,k) for s in previous for b in ("round_bin","square_bin") for k in "EK"}
+                assert len(paired)==len(expected)==24 and set(paired)==expected
             assert not seeds.intersection(int(s) for s in before if s and s.isdigit()),path
             summary.append(dict(ledger=str(path.relative_to(OUT.parent)),seeds=len(before),
                                 has_scene=int("scene" in columns),matches=0))

@@ -1,0 +1,43 @@
+reference,exact_p_unadjusted,policy,n,both,neither,gain,loss,net,gained_seeds,lost_seeds
+jaw_fsm,0.25,jaw_scratch,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_fsm,1.0,jaw_full,6,5,1,0,0,0,,
+jaw_fsm,1.0,jaw_ppo,6,5,1,0,0,0,,
+jaw_fsm,1.0,jaw_sac,6,5,1,0,0,0,,
+jaw_fsm,0.25,jaw_scratch_ppo,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_fsm,0.25,jaw_scratch_sac,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_scratch,0.25,jaw_fsm,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch,0.25,jaw_full,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch,0.25,jaw_ppo,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch,0.25,jaw_sac,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch,1.0,jaw_scratch_ppo,6,2,4,0,0,0,,
+jaw_scratch,1.0,jaw_scratch_sac,6,2,4,0,0,0,,
+jaw_full,1.0,jaw_fsm,6,5,1,0,0,0,,
+jaw_full,0.25,jaw_scratch,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_full,1.0,jaw_ppo,6,5,1,0,0,0,,
+jaw_full,1.0,jaw_sac,6,5,1,0,0,0,,
+jaw_full,0.25,jaw_scratch_ppo,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_full,0.25,jaw_scratch_sac,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_ppo,1.0,jaw_fsm,6,5,1,0,0,0,,
+jaw_ppo,0.25,jaw_scratch,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_ppo,1.0,jaw_full,6,5,1,0,0,0,,
+jaw_ppo,1.0,jaw_sac,6,5,1,0,0,0,,
+jaw_ppo,0.25,jaw_scratch_ppo,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_ppo,0.25,jaw_scratch_sac,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_sac,1.0,jaw_fsm,6,5,1,0,0,0,,
+jaw_sac,0.25,jaw_scratch,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_sac,1.0,jaw_full,6,5,1,0,0,0,,
+jaw_sac,1.0,jaw_ppo,6,5,1,0,0,0,,
+jaw_sac,0.25,jaw_scratch_ppo,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_sac,0.25,jaw_scratch_sac,6,2,1,0,3,-3,,3611001 3611002 3611004
+jaw_scratch_ppo,0.25,jaw_fsm,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_ppo,1.0,jaw_scratch,6,2,4,0,0,0,,
+jaw_scratch_ppo,0.25,jaw_full,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_ppo,0.25,jaw_ppo,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_ppo,0.25,jaw_sac,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_ppo,1.0,jaw_scratch_sac,6,2,4,0,0,0,,
+jaw_scratch_sac,0.25,jaw_fsm,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_sac,1.0,jaw_scratch,6,2,4,0,0,0,,
+jaw_scratch_sac,0.25,jaw_full,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_sac,0.25,jaw_ppo,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_sac,0.25,jaw_sac,6,2,1,3,0,3,3611001 3611002 3611004,
+jaw_scratch_sac,1.0,jaw_scratch_ppo,6,2,4,0,0,0,,

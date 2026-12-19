@@ -1,0 +1,76 @@
+seed,group,furthest_failure,last_reasons,families,reasons,collision,drop
+3412001,cube,SELECT_TARGET,target_unconfirmed,object,"{""target_no_consensus"": 2, ""target_unconfirmed"": 13}",0,0
+3412004,cube,VERIFY_GRASP,lift_ik|no_contact,grasp|lift_ik,"{""close_table_or_self"": 1, ""lift_ik"": 11, ""no_contact"": 2, ""residual"": 1}",0,0
+3412005,cube,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3412007,cube,APPROACH,approach_rate,approach,"{""approach_rate"": 15}",0,0
+3412008,cube,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""lower_range"": 1, ""no_contact"": 2, ""plan_budget"": 1, ""plan_envelope"": 11}",0,0
+3412011,cube,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3412013,cube,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""lower_rate"": 1, ""no_contact"": 2, ""plan_budget"": 1, ""plan_envelope"": 11}",0,0
+3412014,cube,REOBSERVE,view_obstacle,approach,"{""view_obstacle"": 15}",0,0
+3412015,cube,VERIFY_FREE_SPACE,lower_link,placement,"{""lower_link"": 2, ""target_scene"": 13}",0,0
+3412017,cube,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3412018,cube,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3412020,cube,SELECT_TARGET,target_not_observed,object,"{""target_no_consensus"": 2, ""target_not_observed"": 13}",0,0
+3412021,cube,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3412022,cube,REOBSERVE,view_obstacle,approach,"{""view_obstacle"": 15}",0,0
+3412023,cube,PLAN_TRANSPORT,plan_budget,transport_search,"{""lower_range"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3412025,cube,SELECT_TARGET,target_not_observed,object,"{""target_no_consensus"": 2, ""target_not_observed"": 13}",0,0
+3412028,cube,REOBSERVE,view_obstacle,approach,"{""view_obstacle"": 15}",0,0
+3412029,cube,PLAN_TRANSPORT,plan_budget,transport_search,"{""lower_range"": 1, ""no_contact"": 2, ""plan_budget"": 10, ""unstable"": 2}",0,0
+3413000,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413001,bin,SELECT_TARGET,target_scene,object,"{""bin_occluded"": 1, ""target_no_consensus"": 2, ""target_scene"": 12}",0,0
+3413002,bin,SELECT_TARGET,target_scene,object,"{""bin_occluded"": 1, ""target_no_consensus"": 2, ""target_scene"": 12}",0,0
+3413003,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413004,bin,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 11, ""plan_envelope"": 1}",0,0
+3413005,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413006,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3413007,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3413009,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""bin_occluded"": 7, ""lower_proxy"": 1, ""no_contact"": 1, ""plan_budget"": 6}",0,0
+3413011,bin,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""approach_initial_interference"": 1, ""plan_budget"": 13, ""plan_envelope"": 1}",0,0
+3413012,bin,OBSERVE,bin_occluded|blind_sweep,occlusion_risk,"{""bin_occluded"": 7, ""blind_sweep"": 8}",0,0
+3413013,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""bin_occluded"": 7, ""no_contact"": 1, ""plan_budget"": 7}",0,0
+3413014,bin,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 11, ""plan_envelope"": 1}",0,0
+3413015,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""plan_budget"": 12, ""unstable"": 2}",0,0
+3413016,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413017,bin,SELECT_TARGET,target_scene,object,"{""bin_occluded"": 1, ""target_no_consensus"": 2, ""target_scene"": 12}",0,0
+3413018,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413019,bin,OBSERVE,bin_occluded|blind_zone,occlusion_risk,"{""bin_occluded"": 7, ""blind_zone"": 8}",0,0
+3413021,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3413022,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""bin_occluded"": 1, ""plan_budget"": 12, ""unstable"": 2}",0,0
+3413023,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""plan_budget"": 14}",0,0
+3413024,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413025,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3413026,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""plan_budget"": 14}",0,0
+3413027,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 12}",0,0
+3413028,bin,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3413029,bin,PLAN_TRANSPORT,plan_budget,transport_search,"{""plan_budget"": 15}",0,0
+3414000,both,VERIFY_FREE_SPACE,no_free_patch,placement,"{""lower_range"": 1, ""no_contact"": 2, ""no_free_patch"": 10, ""unstable"": 2}",0,0
+3414001,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414002,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""lower_proxy"": 1, ""no_contact"": 2, ""plan_budget"": 11}",0,0
+3414003,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""bin_occluded"": 7, ""lower_range"": 1, ""no_contact"": 2, ""plan_budget"": 5}",0,0
+3414004,both,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3414005,both,REOBSERVE,view_shape,object,"{""target_scene"": 10, ""view_shape"": 5}",0,0
+3414006,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414007,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""lower_range"": 1, ""no_contact"": 4, ""plan_budget"": 8, ""target_scene"": 2}",0,0
+3414008,both,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3414009,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414010,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414011,both,VERIFY_FREE_SPACE,no_free_patch,placement,"{""lower_range"": 1, ""no_contact"": 2, ""no_free_patch"": 10, ""unilateral"": 2}",0,0
+3414012,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""plan_budget"": 2, ""target_scene"": 13}",0,0
+3414013,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""bin_occluded"": 7, ""lower_range"": 1, ""no_contact"": 1, ""plan_budget"": 6}",0,0
+3414014,both,VERIFY_FREE_SPACE,no_free_patch,placement,"{""lower_range"": 1, ""no_contact"": 2, ""no_free_patch"": 12}",0,0
+3414015,both,VERIFY_FREE_SPACE,no_free_patch,placement,"{""no_free_patch"": 2, ""target_not_observed"": 3, ""target_scene"": 10}",0,0
+3414016,both,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3414017,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414018,both,SELECT_TARGET,target_scene,object,"{""bin_occluded"": 1, ""target_no_consensus"": 2, ""target_scene"": 12}",0,0
+3414019,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""lower_range"": 1, ""no_contact"": 4, ""plan_budget"": 10}",0,0
+3414020,both,SELECT_TARGET,target_scene,object,"{""target_no_consensus"": 2, ""target_scene"": 13}",0,0
+3414021,both,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0
+3414022,both,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""approach_initial_interference"": 1, ""no_contact"": 2, ""plan_budget"": 10, ""plan_envelope"": 1, ""residual"": 1}",0,0
+3414023,both,PLAN_TRANSPORT,plan_budget|plan_envelope,envelope|transport_search,"{""lower_proxy"": 1, ""no_contact"": 2, ""plan_budget"": 11, ""plan_envelope"": 1}",0,0
+3414024,both,PLAN_TRANSPORT,plan_budget,transport_search,"{""approach_initial_interference"": 1, ""lower_range"": 1, ""no_contact"": 1, ""plan_budget"": 9, ""target_scene"": 3}",0,0
+3414025,both,OBSERVE,bin_occluded|blind_zone,occlusion_risk,"{""bin_occluded"": 7, ""blind_zone"": 8}",0,0
+3414026,both,OBSERVE,bin_occluded|blind_zone,occlusion_risk,"{""bin_occluded"": 7, ""blind_zone"": 8}",0,0
+3414027,both,SELECT_TARGET,target_scene,object,"{""bin_occluded"": 1, ""target_no_consensus"": 2, ""target_scene"": 12}",0,0
+3414028,both,OBSERVE,bin_occluded|blind_zone,occlusion_risk,"{""bin_occluded"": 7, ""blind_zone"": 8}",0,0
+3414029,both,OBSERVE,bin_uncertain|blind_zone,destination|occlusion_risk,"{""bin_uncertain"": 7, ""blind_zone"": 8}",0,0

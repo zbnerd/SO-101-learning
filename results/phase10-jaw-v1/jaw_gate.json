@@ -1,0 +1,95 @@
+{
+  "weights": {
+    "ppo": "125d695aa6efc7b0f21da969388878e6db5a867e6eb2497b199dad3ace33ce95",
+    "sac": "39cdfa229708bc217085c4f0ae969a080aa699f3389d1c44f7fea68bfd144140"
+  },
+  "card": "e88d326235283f0b4a1488ea71bf314770cd72d9804156c7cb3a18caea41cc9f",
+  "seeds": [
+    43,
+    47,
+    53
+  ],
+  "bound": 0.0006,
+  "limits": [
+    0.75,
+    25.0,
+    1300.0
+  ],
+  "train": [
+    3610000,
+    3610001,
+    3610002,
+    3610003,
+    3610004,
+    3610005
+  ],
+  "validation": [
+    3611000,
+    3611001,
+    3611002,
+    3611003,
+    3611004,
+    3611005
+  ],
+  "fault": {
+    "3612000": "empty",
+    "3612002": "unilateral"
+  },
+  "ranks": {
+    "jaw_fsm": {
+      "complete": 5,
+      "strict_complete": 5,
+      "hold": 6,
+      "eligible": true
+    },
+    "jaw_scratch": {
+      "complete": 2,
+      "strict_complete": 2,
+      "hold": 2,
+      "eligible": true
+    },
+    "jaw_full": {
+      "complete": 5,
+      "strict_complete": 5,
+      "hold": 5,
+      "eligible": true
+    },
+    "jaw_ppo": {
+      "complete": 5,
+      "strict_complete": 5,
+      "hold": 5,
+      "eligible": true
+    },
+    "jaw_sac": {
+      "complete": 5,
+      "strict_complete": 5,
+      "hold": 5,
+      "eligible": true
+    },
+    "jaw_scratch_ppo": {
+      "complete": 2,
+      "strict_complete": 2,
+      "hold": 2,
+      "eligible": true
+    },
+    "jaw_scratch_sac": {
+      "complete": 2,
+      "strict_complete": 2,
+      "hold": 2,
+      "eligible": true
+    }
+  },
+  "eligible": [
+    "jaw_fsm",
+    "jaw_scratch",
+    "jaw_full",
+    "jaw_ppo",
+    "jaw_sac",
+    "jaw_scratch_ppo",
+    "jaw_scratch_sac"
+  ],
+  "train_s": 171.586182905,
+  "elapsed_s": 632.1258974620001,
+  "torch": "2.11.0+cpu",
+  "numpy": "2.1.3"
+}

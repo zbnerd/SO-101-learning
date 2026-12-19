@@ -1,0 +1,72 @@
+{
+  "grid": {
+    "classical": 23,
+    "bc_vision_5_43_jaw": 9,
+    "bc_vision_10_43_jaw": 8,
+    "act_full_17_43_jaw": 12,
+    "diffusion_scratch_17_43_jaw": 14,
+    "diffusion_full_17_43_jaw": 20,
+    "bc_vision_30_43_jaw": 10,
+    "bc_vision_50_43_jaw": 1
+  },
+  "transition": {
+    "gain": 6,
+    "loss": 0,
+    "net": 6,
+    "exact_p": 0.03125,
+    "gained": "3304004,3304012,3304014,3304016,3304024,3304029",
+    "lost": ""
+  },
+  "hold": [
+    17,
+    25
+  ],
+  "reason": {
+    "unilateral": 4,
+    "plan_forecast_lower_link": 5,
+    "target_unconfirmed": 1
+  },
+  "validation": {
+    "diffusion_scratch_17_43": {
+      "rmse_deg": 0.24020889401435852,
+      "false_close": 0.40380206343141,
+      "jaw_deg": 0.24522730708122253
+    },
+    "diffusion_full_17_43": {
+      "rmse_deg": 0.1005479022860527,
+      "false_close": 0.027321360336262895,
+      "jaw_deg": 0.10369864106178284
+    }
+  },
+  "union_10h": 45,
+  "control_10h": {
+    "A": 38,
+    "D": 36,
+    "E": 34,
+    "G": 35,
+    "H": 27,
+    "F": 31,
+    "I": 11,
+    "O": 35,
+    "Q": 39,
+    "J": 32,
+    "L": 11,
+    "R": 35,
+    "P": 35,
+    "K": 39,
+    "T": 32
+  },
+  "furthest": {
+    "SELECT_TARGET": 19,
+    "VERIFY_GRASP": 1,
+    "APPROACH": 1,
+    "PLAN_TRANSPORT": 28,
+    "REOBSERVE": 4,
+    "VERIFY_FREE_SPACE": 5,
+    "OBSERVE": 17
+  },
+  "incidents": {
+    "collision": 0,
+    "drop": 0
+  }
+}
