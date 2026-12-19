@@ -1,0 +1,80 @@
+{
+  "id": "geekdele/so101-phase10-residual",
+  "private": true,
+  "device": "cpu",
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-payload-ridge"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "stripped_cells_sha256": "a360e105ec7eb3239ad6c541d7112dc416d7dbf6326cd1635a7f463d1ffce14a",
+  "outputs": {
+    "replay.zip": "0d2cfc466ab014bad7a79c40c44da366b649875a466c8303f2172a05381f7a41",
+    "runtime.json": "5caa1bf27507706fa6579ced9b7fc497748a8736884d21c725403ef78b3a8e95",
+    "sac_train.csv": "eae910a3626db83d556cefc96a088fa9f4903d78814cbdb8a5c011c32d6bcc25",
+    "sac_updates.csv": "22a62d578ff9d088ebfbf34425fc1466b7c2001490f9ece6144fca93dbcbdf34",
+    "sac_protocol.json": "0f2eb691607cb12e3a1c51d02d49579317a5a486f888d1b0bec5ca716873d837",
+    "sac_validation.csv": "8dbad4f228ef35d9a5fae9b4fdd22b610ee46a6fe12f1ccfe377c7a631916903",
+    "sac_events.csv": "446c96c5f114ed6e4ba4bad36babfabea0a47b867a7c9dac1d7dacbcb776010f",
+    "residual_gate.json": "1c762cab36d58c83dd2e79fba2c62e8c46ef424c05dfc6128da20a3be8a57837",
+    "train.csv": "6f7b15b401f4e7d07484e7d3fe30f61058002431d93f2cb12f7301450be82d0c",
+    "updates.csv": "301934da655dedfd1d4f4701d1c976ee9d56be60e784168fd322f4d8b1accd62"
+  },
+  "runtime": {
+    "mujoco": "3.3.7",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu",
+    "dt": 0.00166667,
+    "python": "3.13.18",
+    "workers": 3,
+    "setup": {
+      "SEEDS": [
+        161,
+        263,
+        397
+      ],
+      "BIAS": 0.00045,
+      "JAW": 0.014,
+      "BATCH": 6,
+      "EPOCHS": 5,
+      "SIGMA": 0.65,
+      "EPS": 0.2,
+      "LR": 0.007,
+      "WEIGHTS": [
+        0.0,
+        0.5
+      ],
+      "LIMIT": 30.0,
+      "EVENTS": [
+        "plan",
+        "unilateral",
+        "loss",
+        "friction",
+        "obstacle",
+        "drift",
+        "noise",
+        "timeout",
+        "empty",
+        "moved",
+        "approach",
+        "bin_missing"
+      ],
+      "START": {
+        "train": 3500000,
+        "validation": 3501000,
+        "fault": 3502000,
+        "test": 3503000
+      }
+    },
+    "checkpoint": {
+      "bc": "41f1e19c6e3f4d924a2bd7d96f7574eb04e510c1f86992298df59b30adfb55e1"
+    }
+  },
+  "version": 3,
+  "tracks": 222,
+  "matched_ppo": 144
+}

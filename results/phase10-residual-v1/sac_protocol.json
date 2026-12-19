@@ -1,0 +1,17 @@
+{
+  "alpha": 0.2,
+  "tau": 0.05,
+  "sigma": 0.65,
+  "fit_s": 263.5270730629999,
+  "ppo_repeat_s": 493.03213733800004,
+  "train_records": 72,
+  "first_matches": 18,
+  "validated": true,
+  "sac_sha256": "27c8f0196d57ca79e87a1723cde45c8f9311dcbb9a342a48a54e070e132a953a",
+  "safety_audit": false,
+  "decisions": 120,
+  "pilot_clear": true,
+  "complete": 4,
+  "strict": 4,
+  "elapsed": 848.131307914
+}
