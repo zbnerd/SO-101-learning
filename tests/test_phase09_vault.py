@@ -131,6 +131,8 @@ class Vault(unittest.TestCase):
                 self.assertEqual(cfg["isInternetEnabled"], p == files[0])
                 self.assertEqual(cfg["isGpuEnabled"], p == files[-1])
                 embedded = {}
+                if p != files[0]:
+                    self.assertEqual(sum(c["cell_type"]=="code" for c in nb["cells"]), 1)
                 for cell in nb["cells"]:
                     src = "".join(cell["source"])
                     if src.startswith("%%writefile "):
@@ -140,6 +142,9 @@ class Vault(unittest.TestCase):
                         embedded[name] = body
                     elif cell["cell_type"] == "code":
                         compile(src, p.name, "exec")
+                        if p != files[0]:
+                            self.assertNotIn("%%writefile", src)
+                            embedded = self._boot(src, root, p == files[-1])
                 if p == files[-1]:
                     for name, digest in V2.items():
                         self.assertIn(name, embedded)
@@ -158,6 +163,36 @@ class Vault(unittest.TestCase):
             files[0].write_text("existing raw notebook")
             manual.build(root, keep_raw=True)
             self.assertEqual(files[0].read_text(), "existing raw notebook")
+
+    def _boot(self, source, root, gpu):
+        """Run only notebook startup in an isolated interpreter without repository imports."""
+        with TemporaryDirectory(dir=root) as tmp:
+            runtime = Path(tmp)
+            (runtime/"working").mkdir()
+            for name in ["so101_bench_sample/meta/info.json",
+                         "videos/observation.images.wrist/chunk-000/file-020.mp4",
+                         "timeline.npz", "real_diffusion/real4367_diffusion_resume.pt",
+                         "real_diffusion_continue/real4367_diffusion_resume.pt"]:
+                path = runtime/"input"/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            marker = "show_audit([" if gpu else "build(START_BLOCK,"
+            init, sep, _ = source.partition(marker)
+            self.assertTrue(sep)
+            if not gpu:
+                init = init.replace("shutil.which(\"ffmpeg\")", "True")
+                init += "\nimport phase09_real_media\nassert len(phase09_real_media.MEDIA) == 290\n"
+            script = runtime/"start.py"
+            script.write_text(init.replace("/kaggle/", str(runtime)+"/"))
+            run = subprocess.run([sys.executable, "-I", str(script)], cwd=runtime, text=True,
+                                 capture_output=True, timeout=30)
+            self.assertEqual(run.returncode, 0, run.stderr[-600:])
+            code_dir, = [d for d in (runtime/"temp").glob("so101_*")
+                         if (d/"phase09_real_media.py").exists()]
+            files = {p.name:p.read_text() for p in code_dir.iterdir() if p.is_file()}
+            for name, text in files.items():
+                self.assertEqual(text, (notebooks.HERE/name).read_text())
+            return files
 
     def test_progress_counts_verified_frames_separately_from_decode(self):
         with patch("phase09_vault_progress.monotonic", return_value=0) as clock:

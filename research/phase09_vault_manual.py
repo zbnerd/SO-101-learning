@@ -1,9 +1,12 @@
 """Package user-run notebooks. Never include Kaggle credentials or upload grants."""
 import argparse
+import base64
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import zipfile
+import zlib
 
 import phase09_vault_notebook as jobs
 
@@ -28,6 +31,56 @@ def code(text):
 def load(folder):
     p = next(folder.glob("*.ipynb"))
     return json.loads(p.read_text())
+
+
+def standalone(cells, *, gpu=False):
+    """Make a single cold-start entry point, including the exact pinned source bytes."""
+    sources, steps = {}, []
+    for cell in cells:
+        if cell["cell_type"] != "code":
+            continue
+        src = cell["source"]
+        if src.startswith("%%writefile "):
+            header, _, body = src.partition("\n")
+            name = Path(header).name
+            if name in sources or not name.startswith("phase09_"):
+                raise ValueError(name)
+            sources[name] = body
+        else:
+            steps.append(src)
+    if not sources or len(steps) < 2:
+        raise ValueError("Expected input setup, embedded modules and a run command")
+    raw = json.dumps(sources, sort_keys=True, ensure_ascii=False).encode()
+    packed = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+    bootstrap = f'''# SO-101 소스와 원본 파일 목록을 이 셀에 압축해 보관합니다.
+# 다른 셀의 실행 이력이나 /kaggle/working의 이전 파일은 사용하지 않습니다.
+import base64, hashlib, importlib.util, json, tempfile, zlib
+_payload = {packed!r}
+_raw = zlib.decompress(base64.b64decode(_payload, validate=True))
+if hashlib.sha256(_raw).hexdigest() != {hashlib.sha256(raw).hexdigest()!r}:
+    raise ValueError("내장 코드 검증 실패 · 원본 노트북을 다시 가져오세요.")
+_sources = json.loads(_raw)
+_code_dir = Path(tempfile.mkdtemp(prefix="so101_", dir="/kaggle/temp"))
+for _name, _source in _sources.items():
+    if Path(_name).name != _name or not _name.startswith("phase09_"):
+        raise ValueError(_name)
+    _file = _code_dir / _name
+    _file.write_bytes(_source.encode())
+    if _file.read_bytes() != _source.encode():
+        raise OSError(f"파일 복원 실패 · {{_name}}")
+    if _file.suffix == ".py":
+        sys.modules.pop(_file.stem, None)
+sys.path.insert(0, str(_code_dir))
+importlib.invalidate_caches()
+for _name in _sources:
+    if _name.endswith(".py"):
+        _spec = importlib.util.find_spec(Path(_name).stem)
+        if _spec is None or Path(_spec.origin) != _code_dir / _name:
+            raise ImportError(f"내장 모듈 경로 확인 실패 · {{_name}}")
+print(f"내장 파일 {{len(_sources)}}개 검증 완료 · {{_code_dir}}", flush=True)'''
+    if gpu:
+        bootstrap += "\nwork = _code_dir"
+    return code("\n\n".join([steps[0], bootstrap, *steps[1:]]))
 
 
 def emit(nb, path, *, internet=False, gpu=False):
@@ -106,14 +159,13 @@ def second(folder, part, lo, hi):
 기존 오류 마스크를 유지합니다. 무손실 압축 해제 후 픽셀 SHA-256을 대조합니다.
 블록 0이 있는 첫 구간만 timeline.npz와 저장 형식 비교 결과를 만듭니다.
 결과 경로는 `/kaggle/working/rgb4367/`입니다.""")
-    cells[1:1] = [markdown("## 입력과 구간 확인"), code(f'''import os, sys, shutil
+    cells.insert(1, code(f'''import os, sys, shutil
 from pathlib import Path
 START_BLOCK, STOP_BLOCK = {lo}, {hi}
 if not {lo} <= START_BLOCK < STOP_BLOCK <= {hi}:
     raise ValueError("배정된 블록 범위를 확인하세요.")
 os.chdir("/kaggle/working")
 Path("/kaggle/temp").mkdir(exist_ok=True)
-sys.path.insert(0, os.getcwd())
 inputs = Path("/kaggle/input")
 def unique(marker, handle):
     paths = list(inputs.rglob(marker))
@@ -128,11 +180,11 @@ if not shutil.which("ffmpeg"):
     raise RuntimeError("Kaggle CPU 이미지의 ffmpeg가 필요합니다.")
 if any(Path("rgb4367").glob("rgb-*")):
     raise FileExistsError("기존 출력이 있습니다. 저장 후 새 노트북에서 남은 구간만 실행하세요.")
-print("입력 확인 완료", sample, video.parents[3], "블록", START_BLOCK, "부터", STOP_BLOCK-1, "까지")'''),
-                  markdown("## 무손실 캐시와 타임스탬프 정합 코드")]
-    cells.insert(-1, markdown(f"""# 02 · 전처리 진행률 · {part:02d}/{len(jobs.PARTS):02d}
+print("입력 확인 완료", sample, video.parents[3], "블록", START_BLOCK, "부터", STOP_BLOCK-1, "까지")'''))
+    heading = markdown(f"""# 02 · 전처리 진행률 · {part:02d}/{len(jobs.PARTS):02d}
+아래 코드 셀 하나로 입력 검사, 내장 소스 복원, 검증, 전처리를 순서대로 진행합니다.
 이 노트북에서 검증한 블록과 프레임만 집계합니다. 첫 블록이 저장되면 구간 ETA가 나옵니다.
-상단과 손목의 막대는 각각 현재 영상 한 파일의 디코딩 상태입니다. 다음 파일을 읽을 때 새로 시작합니다."""))
+상단과 손목의 막대는 각각 현재 영상 한 파일의 디코딩 상태입니다. 다음 파일을 읽을 때 새로 시작합니다.""")
     cells[-1] = code(f'''import json
 from phase09_vault_preprocess import build, OUT
 build(START_BLOCK, STOP_BLOCK, "02 · 전처리 {part:02d}/{len(jobs.PARTS):02d}")
@@ -142,6 +194,7 @@ if summary["complete"] and summary["stop"] == STOP_BLOCK:
     print("구간 완료 · 이 노트북의 Output을 저장하세요.")
 else:
     print("부분 저장 · 다음 START_BLOCK =", summary["stop"], "· 나머지 구간이 필요합니다.")''')
+    nb["cells"] = [cells[0], heading, standalone(cells)]
     emit(nb, folder/f"02_SO101_Preprocess_CPU_{part:02d}.ipynb")
 
 
@@ -167,7 +220,7 @@ Run All 후 목차 **학습 진행률**에서 확인하세요. 289개 블록과 
 최초 재개 시 `Resume Step 3316`, `Next Step 3317`, `Restored Frames 835181`을 확인하세요.
 목표는 누적 9,793 Step과 2,465,943프레임입니다. 기본 세션 예산은 9.5시간이며 블록마다 체크포인트를 갱신합니다.
 두 GPU에서 혼합 정밀도로 학습하고 전역 배치 상한은 256입니다. 마지막 `Verified` 출력까지 확인하세요.""")
-    cells.insert(2, markdown("## 오프라인 학습 코드와 기존 모델 정의"))
+    nb["cells"] = [c for c in cells if c["cell_type"] == "markdown"] + [standalone(cells, gpu=True)]
     emit(nb, folder/"03_SO101_Diffusion_GPU_3317.ipynb", gpu=True)
 
 
