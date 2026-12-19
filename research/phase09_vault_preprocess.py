@@ -8,14 +8,13 @@ from time import monotonic
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from tqdm import tqdm
-
 from phase09_real_media import MEDIA, REVISION, _check
 from phase09_real_stream import Camera, Streams, SIZE, read_rows, tensors
 from phase09_resume_feed import decode
 from phase09_resume_state import sha
 from phase09_vault import write
 from phase09_vault_bench import compare
+from phase09_vault_progress import Progress
 from phase09_vault_codec import FORMAT, Reader, pack, load_timeline, save_timeline, raw_hash
 
 ROOT = Path(os.environ.get("SO101_AV1_ROOT", "/kaggle/input/datasets/geekdele/so101-bench-real-av1-4367"))
@@ -23,30 +22,39 @@ OUT = Path("/kaggle/working/rgb4367")
 
 
 class MountedCamera(Camera):
+    def __init__(self, view, directory, roots, progress):
+        super().__init__(view, directory, roots)
+        self.progress = progress
+
     def open(self, rel, length):
         root, = self.roots
+        self.progress.camera(self.view, Path(rel).name, "원본 SHA-256 확인")
         path = _check(root/rel, rel)
         raw = self.directory/f"{self.view}.rgb"
         self.pixels = None
-        with tqdm(total=length, unit="frame", desc=f"{self.view} · {path.name}",
-                  position=self.view+1, mininterval=3, leave=False) as bar:
-            def status(action, done, total, attempt):
-                bar.set_description(f"{self.view} · {path.name} · {action} {attempt}", refresh=False)
-                if done < bar.n:
-                    bar.reset()
-                bar.update(done-bar.n)
-            self.pts = decode(path, raw, length, status)
+        def status(action, done, total, attempt):
+            self.progress.camera(self.view, path.name, action, done, total, attempt)
+        self.pts = decode(path, raw, length, status)
+        status("디코딩 완료", len(self.pts), len(self.pts), 1)
         self.pixels = np.memmap(raw, mode="r", dtype=np.uint8, shape=(len(self.pts), *SIZE))
         self.active = rel
 
 
-def build(start, stop):
+def build(start, stop, title="02 · CPU 전처리"):
     if not 0 <= start < stop <= 289:
         raise ValueError("Invalid split")
+    with Progress(f"{title} · 블록 {start}~{stop-1}", stop-start) as progress:
+        _build(start, stop, progress)
+
+
+def _build(start, stop, progress):
     # Nothing is fetched on a miss. This notebook has Internet disabled.
-    if not all((ROOT/rel).is_file() and (ROOT/rel).stat().st_size == n for rel,(n,_) in MEDIA.items()):
-        raise ValueError("Raw 290-file dataset is not completely mounted")
+    for count, (rel, (n, _)) in enumerate(MEDIA.items(), 1):
+        if not (ROOT/rel).is_file() or (ROOT/rel).stat().st_size != n:
+            raise ValueError(f"Missing or incomplete raw file {rel}")
+        progress.update(stage="원본 파일 크기 확인", sub=("영상", count, len(MEDIA)))
     OUT.mkdir(parents=True, exist_ok=True)
+    progress.update(stage="관절·명령·카메라 시각 정합 및 메타데이터 검사", sub=None)
     rows = read_rows()
     manifest = OUT/f"rgb-part-{start:03d}.json"
     record = dict(format=FORMAT, revision=REVISION, start=start, stop=stop,
@@ -55,6 +63,14 @@ def build(start, stop):
     def add(p):
         record["files"][p.name] = [p.stat().st_size, sha(p)]
 
+    first = rows["starts"][rows["spans"][start][0]]
+    last = rows["starts"][rows["spans"][stop-1][1]]
+    def counters(done, frames, stage):
+        progress.update(done=done, frames=int(frames), total=int(last-first),
+                        size=sum(v[0] for v in record["files"].values()),
+                        free=shutil.disk_usage(OUT).free, stage=stage, sub=None)
+
+    counters(0, 0, "시연 경계와 작업 ID 저장 준비")
     if start == 0:
         path = OUT/"timeline.npz"
         save_timeline(path, rows)
@@ -62,17 +78,18 @@ def build(start, stop):
         for key in ("q", "a", "tid", "ep", "starts", "stamp", "sizes", "views"):
             if not np.array_equal(rows[key], copied[key]):
                 raise ValueError(f"Timeline mismatch {key}")
-        for i, j in rows["spans"]:
+        for count, (i, j) in enumerate(rows["spans"], 1):
             if not all(np.array_equal(x,y) for x,y in zip(tensors(rows,i,j), tensors(copied,i,j), strict=True)):
                 raise ValueError("Rebuilt supervision differs from original")
+            progress.update(stage="기존 학습 입력과 일치 여부 확인", sub=("시계열", count, len(rows["spans"])))
         add(path)
         del copied
     with TemporaryDirectory(dir="/kaggle/temp") as name:
         tmp = Path(name)
         streams = Streams.__new__(Streams)
         streams.directory, streams.rows = tmp, rows
-        streams.cameras = [MountedCamera(v, tmp, [ROOT]) for v in range(2)]
-        for k in tqdm(range(start,stop), desc="Exact RGB blocks", mininterval=15):
+        streams.cameras = [MountedCamera(v, tmp, [ROOT], progress) for v in range(2)]
+        for k in range(start,stop):
             if (shutil.disk_usage(OUT).free < 1_200_000_000 or
                     sum(p.stat().st_size for p in OUT.iterdir() if p.is_file()) >= 18_000_000_000):
                 print("Stopping at a verified block. Continue from", k, flush=True)
@@ -80,17 +97,21 @@ def build(start, stop):
                 break
             tick = monotonic()
             i,j = rows["spans"][k]
+            label = f"블록 ID {k:03d} · 에피소드 {i}~{j-1} · "
+            progress.update(stage=label+"카메라 디코딩과 시각 정합", sub=None)
             issues = streams.block(k)
             if k < 97 and issues:
                 raise ValueError("Previously exposed view no longer aligns")
             data = np.load(tmp/f"batch{k%2}.npy", mmap_mode="r")
             before = raw_hash(data)
             if not k:
+                progress.update(stage=label+"저장 형식별 속도와 용량 비교")
                 record["benchmark"] = compare(data,tmp)
-                print("Formats", record["benchmark"], flush=True)
             elapsed = monotonic()-tick
             path = OUT/f"rgb-{k:03d}.bin"
+            progress.update(stage=label+"RGB 무손실 압축")
             pack(path, data)
+            progress.update(stage=label+"복원 픽셀과 SHA-256 검증")
             verify = hashlib.sha256()
             for tile in Reader(path).tiles():
                 verify.update(memoryview(tile).cast("B"))
@@ -100,10 +121,10 @@ def build(start, stop):
             record["blocks"].append(dict(index=k, episodes=[i,j], frames=len(data),
                 rgb_sha256=before, issues=issues, prepare_s=elapsed, total_s=monotonic()-tick))
             write(manifest, record)
-            print("block", k, "frames", len(data), "MB", round(path.stat().st_size/1e6,1),
-                  "ratio", round(path.stat().st_size/data.nbytes,3), "seconds",
-                  round(monotonic()-tick,1), "free MB", shutil.disk_usage(OUT).free//10**6, flush=True)
+            counters(k+1-start, rows["starts"][j]-first, label+"검증 및 기록 완료")
             del data
     record["complete"] = bool(record["blocks"]) and len(record["blocks"]) == record["stop"]-start
     write(manifest, record)
+    progress.update(stage=("이 구간 검증 완료 · Save Output으로 저장하세요" if record["stop"] == stop
+                           else f"공간 부족 · 부분 저장 후 다음 START_BLOCK = {record['stop']}"))
     print("VERIFIED interval", start, record["stop"], "requested stop", stop, flush=True)

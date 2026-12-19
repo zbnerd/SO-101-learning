@@ -109,7 +109,7 @@ def load_timeline(path):
     return rows
 
 
-def combined(root):
+def combined(root, on_part=None):
     entries, paths, spans = {}, {}, {}
     parts = sorted(root.rglob("rgb-part-*.json"))
     for manifest in parts:
@@ -139,6 +139,8 @@ def combined(root):
             if k in spans:
                 raise ValueError("Duplicate block")
             spans[k] = item
+        if on_part is not None:
+            on_part(len(spans))
     if set(spans) != set(range(289)) or "timeline.npz" not in entries:
         raise ValueError("Cache incomplete, training disabled")
     if sha(paths["timeline.npz"]) != entries["timeline.npz"][1]:

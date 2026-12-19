@@ -130,11 +130,13 @@ if any(Path("rgb4367").glob("rgb-*")):
     raise FileExistsError("기존 출력이 있습니다. 저장 후 새 노트북에서 남은 구간만 실행하세요.")
 print("입력 확인 완료", sample, video.parents[3], "블록", START_BLOCK, "부터", STOP_BLOCK-1, "까지")'''),
                   markdown("## 무손실 캐시와 타임스탬프 정합 코드")]
-    cells.insert(-1, markdown("# 전처리 진행률\n카메라 0은 상단, 1은 손목입니다. 블록 진행률은 검증을 마친 뒤 올라갑니다."))
-    cells[-1] = code('''import json
+    cells.insert(-1, markdown(f"""# 02 · 전처리 진행률 · {part:02d}/{len(jobs.PARTS):02d}
+이 노트북에서 검증한 블록과 프레임만 집계합니다. 첫 블록이 저장되면 구간 ETA가 나옵니다.
+상단과 손목의 막대는 각각 현재 영상 한 파일의 디코딩 상태입니다. 다음 파일을 읽을 때 새로 시작합니다."""))
+    cells[-1] = code(f'''import json
 from phase09_vault_preprocess import build, OUT
-build(START_BLOCK, STOP_BLOCK)
-summary = json.loads((OUT/f"rgb-part-{START_BLOCK:03d}.json").read_text())
+build(START_BLOCK, STOP_BLOCK, "02 · 전처리 {part:02d}/{len(jobs.PARTS):02d}")
+summary = json.loads((OUT/f"rgb-part-{{START_BLOCK:03d}}.json").read_text())
 print("프레임", sum(b["frames"] for b in summary["blocks"]), "파일", len(summary["files"]))
 if summary["complete"] and summary["stop"] == STOP_BLOCK:
     print("구간 완료 · 이 노트북의 Output을 저장하세요.")
@@ -169,13 +171,16 @@ Run All 후 목차 **학습 진행률**에서 확인하세요. 289개 블록과 
     emit(nb, folder/"03_SO101_Diffusion_GPU_3317.ipynb", gpu=True)
 
 
-def build(folder):
+def build(folder, *, keep_raw=False):
     folder.mkdir(parents=True, exist_ok=True)
+    if keep_raw and not (folder/"01_SO101_Raw_CPU.ipynb").is_file():
+        raise FileNotFoundError("01 notebook missing in handoff folder")
     original = jobs.BASE
     try:
         with TemporaryDirectory() as tmp:
             jobs.BASE = Path(tmp)
-            first(folder)
+            if not keep_raw:
+                first(folder)
             for i,(lo,hi) in enumerate(jobs.PARTS, 1):
                 second(folder,i,lo,hi)
             third(folder)
@@ -206,7 +211,8 @@ PARTIAL이면 Output도 저장합니다. 다음 실행에서는 이전 receipt.j
 Add Input에 {jobs.SAMPLE} 및 {jobs.AV1}을 연결합니다.
 02_SO101_Preprocess_CPU_01.ipynb부터 _06.ipynb까지 각기 다른 새 노트북에서 실행합니다.
 각 Output의 rgb4367 폴더에 .bin, rgb-part-*.json이 있고 첫 구간에는 timeline.npz도 있어야 합니다.
-목차의 전처리 진행률에서 아래 완료 문구를 구간별로 확인하세요.
+목차의 전처리 진행률에서 구간별 처리량, 상단·손목 디코딩, 저장량과 ETA를 확인하세요.
+아래 완료 문구와 실제 저장한 구간 끝 번호가 같은지 확인하세요.
 """+ "".join(f"  {i:02d}  VERIFIED interval {lo} {hi} requested stop {hi}\n"
                for i,(lo,hi) in enumerate(jobs.PARTS,1))+f"""
 공간이 부족하면 나온 구간을 저장하고 새 노트북에서 START_BLOCK을 안내된 번호로 바꿔 나머지를 완료하세요.
@@ -215,7 +221,8 @@ Add Input에 {jobs.SAMPLE} 및 {jobs.AV1}을 연결합니다.
 03_SO101_Diffusion_GPU_3317.ipynb를 가져오세요. 전처리 완료와 입력 연결을 확인한 뒤 GPU를 켜세요.
 모든 02 출력과 {jobs.SAVED[0]} v2, {jobs.SAVED[1]} v4를 Add Input으로 연결합니다.
 권장 추가 입력은 01의 anchor.json이 담긴 Output입니다. 후속 재개 시 직전 03 Output도 연결하세요.
-최초 재개는 Step 3316 → 3317입니다. 0부터 학습하지 않습니다. 목차에서 학습 진행률을 선택합니다.
+목차에서 캐시 검증 진행률 → GPU 학습 진행률을 선택합니다. 최초 재개는 Step 3316 → 3317입니다.
+프레임과 Step은 누적값이며 처리 속도와 ETA는 이번 세션 기준입니다.
 최종 Verified, Step 9793, 2,465,943프레임을 확인하고 /kaggle/working/real_diffusion_offline/을 저장합니다.
 도중에 세션이 끝나면 real4367_diffusion_resume.pt, progress.json, coverage.csv 파일이 저장됐는지 확인하세요.
 다음 세션에서 같은 입력에 최신 03 Output까지 추가한 뒤 Run All을 누르면 마지막 저장 블록에 이어서 학습합니다.
@@ -233,4 +240,6 @@ Add Input에 {jobs.SAMPLE} 및 {jobs.AV1}을 연결합니다.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    build(parser.parse_args().folder)
+    parser.add_argument("--keep-raw", action="store_true", help="Update 02 and 03 only")
+    args = parser.parse_args()
+    build(args.folder, keep_raw=args.keep_raw)

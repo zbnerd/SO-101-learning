@@ -10,6 +10,8 @@ GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPE
 python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 ```
 
+이미 01을 실행했다면 위 명령 뒤에 `--keep-raw`를 붙여 01 파일을 보존한다. 새로 만든 02, 03 파일은 아직 실행하지 않은 구간부터 가져온다. 이미 실행 중인 Kaggle 셀에는 로컬 변경이 적용되지 않는다.
+
 각각 **새 비공개 Kaggle 노트북**에서 File → Import Notebook으로 `.ipynb` 한 개를 선택한다. ZIP은 보관용이다. 설정과 입력을 확인하고 Run All을 누른다. 각 결과를 **Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save**로 보존한다. 저장한 버전의 Output 탭에서 기대한 파일을 확인한 뒤 세션을 종료한다.
 
 | 순서 | 파일 | 설정 | 완료 기준 |
@@ -24,6 +26,8 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 
 ### 02 전처리
 
+목차 **02 · 전처리 진행률**에서 현재 구간의 블록 수, 검증을 마친 프레임 수, 처리 속도, 저장량과 남은 공간을 확인한다. [진행 표시](../research/phase09_vault_progress.py)는 노트북에서 2초마다 갱신하고 표시 기능이 없는 실행 환경에서는 30초 간격으로 로그를 남긴다. 상단·손목 카메라의 막대는 각 파일의 디코딩 상태다. 파일이 바뀌면 해당 막대만 다시 시작한다. 첫 블록 저장 후 구간 ETA를 남은 프레임 수 ÷ 시작 이후 평균 검증 속도로 계산한다. 다른 노트북의 진행량은 포함하지 않는다.
+
 `geekdele/so101-bench-real-sample`과 `geekdele/so101-bench-real-av1-4367`을 연결한다. 6개 파일은 순서와 무관하며 각각의 저장 결과가 필요하다. [CPU 전처리](../research/phase09_vault_preprocess.py)의 시작 번호와 끝 번호는 아래와 같다. 끝 번호는 포함하지 않는다.
 
 | 01 | 02 | 03 | 04 | 05 | 06 |
@@ -33,6 +37,8 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 공간 부족으로 조기 종료되면 현재 출력을 저장하고 새 노트북에서 같은 파일의 START_BLOCK을 출력된 다음 번호로 설정한다. 최초 구간의 `timeline.npz`에는 관절·명령·시각·작업·시연과 카메라 유효 정보가 들어간다. 두 카메라의 RGB는 프레임마다 2 × 96 × 128 × 3바이트다. [무손실 코덱](../research/phase09_vault_codec.py)은 64프레임 단위로 첫 프레임과 후속 차분을 uint8 모듈러 연산으로 저장하고 복원 후 픽셀 해시를 확인한다. 저장 용량은 전체 처리 후 확정한다.
 
 ### 03 재개와 후속 연구
+
+목차 **03 · 캐시 검증 진행률**에서 입력 목록에 있는 블록 수와 시계열·저장본 확인 단계를 본다. 목록 289개를 모두 확인한 다음에도 저장본 검사가 남는다. **03 · GPU 학습 진행률**의 [학습 화면](../research/phase09_resume_progress.py)은 누적 Step과 프레임, 실제 저장된 Step을 구분한다. 처리 속도와 ETA는 재개 후 새로 처리한 프레임을 기준으로 계산하며, 두 GPU의 처리 샘플 수, 대기 시간, 사용률과 VRAM을 함께 표시한다.
 
 모든 02 Output과 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. 01의 `anchor.json`도 연결하면 v4 파일 해시를 대조한다. [입력 확인](../research/phase09_vault_state.py) 단계에서 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
 

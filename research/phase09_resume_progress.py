@@ -44,16 +44,17 @@ def panel_lines(e, now, elapsed, since, baseline, stale):
     eta = tqdm.format_interval((total-frames)/rate) if rate else "계산 중"
     if frames == total:
         eta = "00:00"
-    loss = "첫 업데이트 대기" if e["loss"] is None else f"{e['loss']:.6f}"
+    loss = "이번 블록 첫 업데이트 대기" if e["loss"] is None else f"{e['loss']:.6f}"
+    steps = e.get("steps", 9793)
     lines = [
-        f"Diffusion  Epoch 1/1   Step {e['step']:,}/9,793   경과 {tqdm.format_interval(elapsed)}   "
+        f"Diffusion  Epoch 1/1   Step {e['step']:,}/{steps:,}   경과 {tqdm.format_interval(elapsed)}   "
         f"세션 잔여 {tqdm.format_interval(max(0, e['session_hours']*3600-elapsed))}",
-        "전체  "+tqdm.format_meter(frames, total, now-since, initial=baseline, rate=rate or None,
-                                    unit="frame", ncols=88),
-        "에폭  "+tqdm.format_meter(frames, total, elapsed,
-                                    bar_format="{percentage:3.1f}%|{bar:32}| {n_fmt}/{total_fmt}"),
+        "Step    "+tqdm.format_meter(e["step"], steps, elapsed,
+                                      bar_format="{percentage:5.1f}% |{bar:30}| {n_fmt}/{total_fmt}"),
+        "프레임  "+tqdm.format_meter(frames, total, elapsed,
+                                      bar_format="{percentage:5.1f}% |{bar:30}| {n_fmt}/{total_fmt}"),
         f"{frames:,} 프레임   {e['episodes']:,}/4,367 에피소드   두 영상 {e['paired']:,}   "
-        f"이번 세션 {rate:.1f} frame/s   ETA {eta}",
+        f"세션 +{frames-baseline:,}   {rate:.1f} frame/s   ETA {eta}",
         f"블록 Loss {loss}   누적 평균 {e['mean']:.6f}   LR {e['lr']:.6g}",
         f"저장 Step {e['saved']:,}   {e['checkpoint']}",
         e["status"] + (f" · 다음 단계 대기 {stale:.0f}초" if stale >= 12 else ""),
@@ -69,7 +70,7 @@ def panel_lines(e, now, elapsed, since, baseline, stale):
 
 def show_resume(command, work):
     from IPython.display import display
-    panel = display({"text/plain": "T4 × 2 · Quick Save v2 검사 중"}, raw=True, display_id=True)
+    panel = display({"text/plain": "T4 × 2 · 체크포인트와 재개 위치 확인 중"}, raw=True, display_id=True)
     start = last = monotonic()
     draw_at = gpu_at = 0.
     e = None

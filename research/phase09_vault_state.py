@@ -85,13 +85,15 @@ def pin_inputs():
     """Verify numbered CPU outputs before launching either DDP rank in a manual Draft."""
     from phase09_vault_codec import combined, load_timeline
     inputs = Path("/kaggle/input")
-    entries, paths = combined(inputs)
+    entries, paths = combined(inputs, lambda n: print("CACHE_INDEX", n, flush=True))
+    print("CACHE_TIMELINE", flush=True)
     rows = load_timeline(paths["timeline.npz"])
     anchors = {json.loads(p.read_text())["sha256"] for p in inputs.rglob("anchor.json")}
     if len(anchors) > 1:
         raise ValueError("Conflicting checkpoint audits")
     if not anchors:
         print("01 anchor.json 미연결 · v2 원본과 v4 기록 및 학습 상태를 직접 대조합니다.")
+    print("CACHE_ANCHOR", flush=True)
     record = audit(inputs, rows, next(iter(anchors), None))
     spec = dict(frames=2465943, checkpoint=record["sha256"],
                 index={k:v[1] for k,v in entries.items()

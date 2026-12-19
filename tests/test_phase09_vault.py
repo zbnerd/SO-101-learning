@@ -1,6 +1,7 @@
 """Small software contract tests. No dataset, model, network or GPU required."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -17,6 +18,7 @@ import phase09_vault_notebook as notebooks
 import phase09_vault_manual as manual
 from phase09_resume_state import V2, sha
 from phase09_vault_send import transfer
+from phase09_vault_progress import Progress, show_audit
 
 
 class Vault(unittest.TestCase):
@@ -130,10 +132,44 @@ class Vault(unittest.TestCase):
                         self.assertEqual(sha(notebooks.HERE/name), digest)
                     self.assertNotIn("phase09_resume_feed.py", embedded)
                     self.assertIn("pin_inputs()", p.read_text())
+                    self.assertIn("캐시 검증 진행률", p.read_text())
+                    self.assertIn("GPU 학습 진행률", p.read_text())
+                    self.assertIn("phase09_vault_progress.py", embedded)
                     self.assertIn("--cache-only", src)
                 elif p != files[0]:
                     lo, hi = notebooks.PARTS[files.index(p)-1]
                     self.assertIn(f"START_BLOCK, STOP_BLOCK = {lo}, {hi}", p.read_text())
+                    self.assertIn("전처리 진행률", p.read_text())
+                    self.assertIn("phase09_vault_progress.py", embedded)
+            files[0].write_text("existing raw notebook")
+            manual.build(root, keep_raw=True)
+            self.assertEqual(files[0].read_text(), "existing raw notebook")
+
+    def test_progress_counts_verified_frames_separately_from_decode(self):
+        with patch("phase09_vault_progress.monotonic", return_value=0) as clock:
+            p = Progress("02 · 전처리 구간", 48)
+            p.update(done=0, frames=0, total=6000, size=0, free=2_000_000_000)
+            p.camera(0, "top.mp4", "AV1 디코딩", 250, 500)
+            p.camera(1, "wrist.mp4", "AV1 디코딩", 100, 500, 2)
+            clock.return_value = 10
+            panel = p.render()
+            for word in ("0/48", "0/6,000", "첫 블록 검증 후 계산", "상단", "손목",
+                         "50.0%", "20.0%", "재시도 1", "변화 없음 10초"):
+                self.assertIn(word, panel)
+            p.update(done=1, frames=1000)
+            self.assertIn("100.0 frame/s", p.render())
+            self.assertIn("ETA 00:50", p.render())
+            p.update(done=48, frames=6000)
+            self.assertIn("ETA 00:00", p.render())
+
+    def test_audit_progress_and_error_propagation(self):
+        with TemporaryDirectory() as temp, patch("builtins.print") as out, \
+                patch.dict(sys.modules, {"IPython.display":None}):
+            show_audit([sys.executable, "-c", "print('CACHE_INDEX 289')"], Path(temp))
+            self.assertIn("289/289", out.call_args.args[0])
+            with self.assertRaises(subprocess.CalledProcessError):
+                show_audit([sys.executable, "-c", "raise SystemExit(2)"], Path(temp))
+            self.assertIn("중단", out.call_args.args[0])
 
     def test_interrupted_and_overlapping_outputs(self):
         from phase09_vault_codec import REVISION
