@@ -331,3 +331,17 @@ Phase 0은 A 세션 확인, B CPU 게시 및 새 오프라인 세션의 읽기 �
 - [10j](reports/phase10_choice.md)는 폐쇄 직전까지의 16개 관측값으로 상위 정책이 한 번 선택한다. 다른 선택지가 물리적으로 성공한 장면이 훈련 집합에 있는지와 그런 상황을 구별하는 능력을 따로 본다.
 - [10k](reports/phase10_routes.md)는 인양 이후 운반과 하강의 연결 가능성을 비교한다. [경로 생성 모델](reports/phase10_routes_diffusion.md)은 후보만 제안할 수 있다. 기구학과 안전 승인을 고전 제어기에 남긴다.
 - [10l](reports/phase10_hybrid_protocol.md)은 실제 물리 실행과 사후 대응 평가를 분리한다. 기준선, 잔차, 선택, 결합을 각각 비교한다. 검증 중 기각한 모듈의 기여도를 0으로 대입하지 않는다. 적용 기회가 없었던 경우와 적용 후 성과를 구분한다.
+
+## 9r-g 실물 전체 사전학습과 9r-h 데이터 통합
+
+9r-g는 4,367개 시연의 기존 분할을 모두 사용하므로 다음 독립 평가에는 출처와 장면이 겹치지 않는 자료가 필요하다. Diffusion, ACT, BC 순으로 작업 지시별 임베딩과 관절 이력, 상단·손목 영상을 결합한다. 30 Hz의 모든 시점이 한 에폭에 한 번씩 처리됐는지 저장 기록을 검증하고 합성 전문가 시연 미세조정으로 연결한다.
+
+9r-h는 9r-g 완료 후 다음 후보별 이용 조건, 중복, 축·단위, 카메라와 시각 정합성을 확인한다. 현재 다운로드와 통합을 시작하지 않는다.
+
+- `5hadytru/so101_bench_sim`
+- `gpudad/so101_pick_cube_v2`
+- `VShirokun/office-rover-miss-v21`
+- `alexhegit/so101-simstudio-lab01-pnp-agent-yaw-v2`
+- `Jingyi-Z/sotac`
+- `lsalomme/so101-d1v2-cube-pick-place`
+- `lsalomme/so101-d5v1-all-cubes`

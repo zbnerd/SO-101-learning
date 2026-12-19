@@ -466,3 +466,9 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 기본 600회와 선택기 120회는 같은 120개 배치다. [제출 이력](results/phase10-hybrid-v1/submissions.json)에 HTTP 429 거절과 실제 생성한 저장 버전을 구분했다. [GPU 9r-f](reports/phase09_extend_gpu.md)와 [GPU 10k](reports/phase10_routes_diffusion.md)의 v1은 모두 코드만 보관했다. [전체 위치와 재현](reports/phase10_hybrid_files.md)을 참고한다.
 
 Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJoCo 3.3.7로 검증했다. 9r-e 240개, 10i 86개, 10j 72개, 10k 48개, 10l 개발 18개와 독립 720개다. [자동 검증](tests/test_phase10_hybrid.py) 중 최초 전체 비교에서 Python의 튜플과 JSON 배열 차이로 한 건이 실패했다. 평가 명세를 같은 직렬화 형식으로 대조해 기존 시험 포함 385개를 통과했다. 9r-e와 10k가 공유하는 6개 사각 통 회귀만 명시적으로 대조하며 다른 시드·장면 중복 검사는 유지한다.
+
+## 2026-12-19 · 9r-g 입력 연결과 전수 학습 준비
+
+- [비공개 영상 1 v1](https://www.kaggle.com/code/geekdele/so101-phase09-real-media-01/versions/1)에서 기존 표의 4,367개 에피소드와 지시 1,081종을 확인했다. 양쪽 파일이 존재한 43개 28,974시점, 손목만 있던 2개 1,148시점, 둘 다 없던 4,322개 2,435,821시점이다. [원본](https://huggingface.co/datasets/5hadytru/so101_bench_real/tree/4ab389c6f485606b44f48c01a6ab7db1906d1feb)의 290개 MP4 중 기존 3개를 보존했다. 신규 69개 총 14,811,647,365바이트의 해시와 `/kaggle/working/real_media/media_01.json`을 확인했다. 잔여 218개는 연결된 입력을 우선 사용하고 필요할 때만 원본에서 읽는다.
+- 영상 2 묶음과 Diffusion 코드 저장 요청은 HTTP 429로 거절됐다. 기존 작업에 덮어쓰지 않았다. `python3 research/phase09_real_notebook.py diffusion`으로 `experiments/so101-phase09-real4367-diffusion-v1/`에 만든 비공개 T4 × 2용 노트북은 목차의 학습 진행률에서 처리량·ETA·GPU·저장 지점을 표시한다. `act`, `bc`도 같은 방식이다. 최신 세션 체크포인트를 Add Input으로 다시 연결한다.
+- 30 Hz 이력 8개와 현재 상태를 합친 54차원 입력, 두 RGB 영상과 지시별 임베딩을 사용한다. 학습 전용 전수 자료에서 정규화한다. BC는 현재 한 명령, ACT·Diffusion은 미래 8시점까지의 유효한 명령을 현재 관절 기준으로 학습한다. 에피소드 경계 밖의 타깃은 가린다. 전체 프레임 수에 대한 실제 학습 완료는 `/kaggle/working/real_diffusion/coverage.csv`, `progress.json`과 마지막 가중치 재로딩 확인 후 판단한다. 기존 독립 평가 표본도 사용하므로 이전 평가 절차에 연결하지 않는다. 실제 GPU 학습은 미확인이다.
