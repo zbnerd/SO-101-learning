@@ -1,0 +1,18 @@
+{
+  "version": "geekdele/so101-phase10-route-ddim/1",
+  "url": "https://www.kaggle.com/code/geekdele/so101-phase10-route-ddim/versions/1",
+  "cells": 8,
+  "source_sha256": "f30a5081dba04deb85fa393663ed220609b2a0e6ea902f3571e46c3ce5942609",
+  "is_private": true,
+  "inputs": [
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase09-expert-validation"
+  ],
+  "internet": false,
+  "machine": "NvidiaTeslaT4",
+  "image": "",
+  "submission": "--no-run",
+  "runs": 0,
+  "target": "/kaggle/working/routes_ddim/results.json"
+}

@@ -1,0 +1,9 @@
+split,shape,gain,loss,net,exact_p,gained,lost
+dev,round_bin,0,0,0,1.0,,
+dev,square_bin,0,0,0,1.0,,
+dev,E_square_to_round,2,0,2,0.5,"3630003,3630007",
+dev,K_square_to_round,2,0,2,0.5,"3630003,3630007",
+old,round_bin,0,0,0,1.0,,
+old,square_bin,0,0,0,1.0,,
+old,E_square_to_round,6,0,6,0.03125,"3304003,3304007,3304017,3304019,3304023,3304027",
+old,K_square_to_round,6,0,6,0.03125,"3304003,3304007,3304017,3304019,3304023,3304027",

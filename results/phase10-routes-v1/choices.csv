@@ -1,0 +1,17 @@
+track,all,path_m,frames,joint_rad,v,a,jerk,plan_ms,clearance
+dev_round_bin_3630001_E,D,rrt,rrt,rrt,D,D,rrt,D,D
+dev_round_bin_3630003_E,informed,informed,informed,informed,informed,informed,informed,star,informed
+dev_round_bin_3630005_E,noise,noise,noise,noise,noise,noise,noise,noise,informed
+dev_round_bin_3630007_E,B,B,B,B,B,noise,noise,B,D
+dev_round_bin_3630009_E,B,B,B,B,B,B,B,B,R192
+dev_round_bin_3630011_E,B,B,B,B,B,B,B,B,informed
+dev_square_bin_3630001_E,R192,R192,R192,R192,R192,R192,R192,D,R192
+dev_square_bin_3630005_E,noise,noise,noise,noise,noise,smooth,smooth,smooth,R192
+dev_square_bin_3630009_E,informed,informed,informed,noise,informed,informed,informed,B,R192
+dev_square_bin_3630011_E,D,D,D,D,D,D,D,D,D
+old_round_bin_3304003_E,informed,informed,informed,informed,informed,informed,informed,star,R192
+old_round_bin_3304007_E,B,B,B,B,B,B,noise,B,B
+old_round_bin_3304017_E,B,B,B,B,B,B,B,B,smooth
+old_round_bin_3304019_E,D,D,D,D,D,D,D,D,D
+old_round_bin_3304023_E,B,B,B,B,B,B,B,B,D
+old_round_bin_3304027_E,R192,B,B,B,R192,R192,B,D,R192

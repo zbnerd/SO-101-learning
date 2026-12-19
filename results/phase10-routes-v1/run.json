@@ -1,0 +1,56 @@
+{
+  "failed": {
+    "id": "geekdele/so101-phase10-routes",
+    "version": 1,
+    "status": "ERROR",
+    "source": "bdce1d9cc794121d7d254ce52ff03add8c69f8eda0bca1789b8513be81e949cf",
+    "message": "TypeError: Planner.waypoints() missing 1 required positional argument: 'seed'",
+    "location": "phase10_routes_paths.refine",
+    "original": "pl.waypoints(\"B\", seed)",
+    "fix": "pl.waypoints(\"B\", 0, seed)",
+    "included": false,
+    "retained": "Kaggle v1"
+  },
+  "id": "geekdele/so101-phase10-routes",
+  "version": 2,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "gpu": false,
+  "private": true,
+  "source": "767d3b458de6c2b7d74b63d7c8ed6fdbfecd2f0cbd693ed7785d56bbdbacba57",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "hashes": {
+    "runtime.json": "08c7fc13fbc744032a746c8493df98d310f6f9a2d547fb4df14e6c424861b6e0",
+    "trials.csv": "4c3f5c9412ded0dabfd911b58610d866d21f161b937612fe94684fd2eb18d552",
+    "events.csv": "b70275d72f4b2bca1a922436c820777104446f0ebcdaf3d0f8d718f01069eeaa",
+    "walls.csv": "e771380cc4993d583c5854ea1bc43093b176cfabdd2b2e3a81f2083203d6f0b8",
+    "paths.csv": "36ae403285a921cd5f2e68f53977cfd1b8c19afacee7b4be026c4579041ae768",
+    "points.csv": "01f3e9759807f5bcd91ce309689db6d97c12451f8cadc95c6fccfca919867939",
+    "decisions.csv": "364c81be1c93c5a2d25f3978b813ea6ecbda27457ff92ee8a4d0cdafc8153a33",
+    "replay.zip": "1fffc3804056796193aee179b021a09615b2805ff4faebd831e17d6e4d0e7186"
+  },
+  "gate": {
+    "development": [
+      3630001,
+      3630003,
+      3630005,
+      3630007,
+      3630009,
+      3630011
+    ],
+    "regression": [
+      3304003,
+      3304007,
+      3304017,
+      3304019,
+      3304023,
+      3304027
+    ],
+    "risks": [],
+    "completed_alternatives": [],
+    "eligible": false
+  }
+}
