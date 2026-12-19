@@ -22,7 +22,12 @@ from phase09_real_stream import COUNT, N, apply_issues, read_rows, tensors
 from phase09_real_train import atomic, BATCH, INPUT, REVISION, SEED, digest
 from phase09_resume_state import indices, NAME, ORIGIN, position, restore, V2
 
-OUT = Path("/kaggle/working/real_diffusion_continue")
+OFFLINE = "--cache-only" in sys.argv
+if OFFLINE:
+    from phase09_vault_loader import read_rows, restore
+    from phase09_vault_metrics import BlockMeter, measure_allreduce
+
+OUT = Path("/kaggle/working")/("real_diffusion_offline" if OFFLINE else "real_diffusion_continue")
 TEMP = Path("/kaggle/temp/real4367_resume")
 LATEST = OUT/NAME
 
@@ -42,7 +47,8 @@ def supply(rank, rows, cursor):
         meta.update(parent=os.getpid(), cursor=cursor)
         (tmp/"feed.json").write_text(json.dumps(meta, default=lambda x: x.tolist()))
         np.save(tmp/"stamp.npy", rows["stamp"])
-        proc = subprocess.Popen([sys.executable, "-u", "phase09_resume_feed.py", str(tmp)],
+        worker = "phase09_vault_loader.py" if OFFLINE else "phase09_resume_feed.py"
+        proc = subprocess.Popen([sys.executable, "-u", worker, str(tmp)],
                                 start_new_session=True)
 
     def read(number):
@@ -72,7 +78,7 @@ def supply(rank, rows, cursor):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
-def staged(data, rgb, batches, rank, device, stream):
+def staged(data, rgb, batches, rank, device, stream, meter=None):
     """Copy batch k+1 on a transfer stream while batch k is on the compute stream."""
     main = torch.cuda.current_stream(device)
 
@@ -80,9 +86,19 @@ def staged(data, rgb, batches, rank, device, stream):
         idx = batch[rank::2]
         if not 0 < len(idx) <= 128:
             raise ValueError("Invalid rank split")
+        started = monotonic()
+        host = [torch.from_numpy(x[idx]).pin_memory() for x in (*data, rgb)]
+        host.append(torch.from_numpy(idx).pin_memory())
         with torch.cuda.stream(stream):
-            return [torch.from_numpy(x[idx]).pin_memory().to(device, non_blocking=True)
-                    for x in (*data, rgb)] + [torch.from_numpy(idx).pin_memory().to(device, non_blocking=True)]
+            if meter:
+                meter.pin_s += monotonic()-started
+                begin, end = (torch.cuda.Event(enable_timing=True) for _ in range(2))
+                begin.record()
+            batch_on_device = [x.to(device, non_blocking=True) for x in host]
+            if meter:
+                end.record()
+                meter.transfers.append((begin,end))
+            return batch_on_device
 
     upcoming = load(batches[0])
     for b, batch in enumerate(batches):
@@ -142,6 +158,9 @@ def train(rank, device, hours):
     net = RealPolicy("diffusion", len(rows["vocab"])).to(device)
     net.load_state_dict(ck["model"], strict=True)
     ddp = DistributedDataParallel(net, device_ids=[rank], output_device=rank)
+    meter = BlockMeter(device) if OFFLINE else None
+    if meter:
+        ddp.register_comm_hook(meter, measure_allreduce)
     opt = torch.optim.AdamW(net.parameters(), lr=5e-4, weight_decay=1e-4)
     opt.load_state_dict(ck["optimizer"])
     scaler = torch.amp.GradScaler("cuda", init_scale=1024)
@@ -180,7 +199,7 @@ def train(rank, device, hours):
                        step=step, steps=9793, saved=saved, status=status, lr=lr, loss=loss,
                        mean=mean, metrics=metrics, nccl_ms=sync_ms, paired=paired, tmp=str(temp) if temp else "",
                        checkpoint=str(source if saved == session_step else LATEST),
-                       session_hours=hours)
+                       cache_only=OFFLINE, session_hours=hours)
             print("REAL_PROGRESS "+json.dumps(msg, allow_nan=False), flush=True)
 
     if epoch == 0:
@@ -191,6 +210,8 @@ def train(rank, device, hours):
                 if visited != i or frames != rows["starts"][i]:
                     raise ValueError("Cursor jumped")
                 notify(f"블록 {cursor+1}/{len(spans)} · CPU 영상 버퍼 대기", sum_loss/frames)
+                if meter:
+                    meter.begin()
                 wait = monotonic()
                 issues, rgb = read(cursor)
                 decoded.extend(issues)
@@ -208,7 +229,7 @@ def train(rank, device, hours):
                 sync_ms = 0.
                 local = rank_samples[rank]
                 notify(f"블록 {cursor+1} · GPU 전송 및 DDP 학습", sum_loss/frames)
-                for b, batch, inputs in staged(data, rgb, batches, rank, device, stream):
+                for b, batch, inputs in staged(data, rgb, batches, rank, device, stream, meter):
                     x, y, valid, tasks, mask, images, idx = inputs
                     x = (x-s["mean"])/s["sd"]
                     y = (y/s["action_sd"]).masked_fill(~valid[:, :, None], 0)
@@ -278,6 +299,11 @@ def train(rank, device, hours):
                     raise ValueError("Skipped or repeated training example")
                 if paired != int(rows["sizes"][:j][rows["views"][:j].all(1)].sum()):
                     raise ValueError("Incorrect aligned coverage")
+                if meter:
+                    with (OUT/f"rank{rank}.jsonl").open("a") as fp:
+                        record = dict(step=step, cursor=cursor, samples=local, input_wait_s=data_wait,
+                                      forward_ms=forward, backward_ms=backward, **meter.report(temp, cursor))
+                        fp.write(json.dumps(record, allow_nan=False)+"\n")
                 if rank == 0:
                     (temp/f"{cursor}.done").touch()
                 cursor += 1

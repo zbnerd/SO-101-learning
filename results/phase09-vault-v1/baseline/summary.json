@@ -1,0 +1,27 @@
+{
+  "source_step": 2913,
+  "step": 3316,
+  "samples": 101453,
+  "completed_blocks": 12,
+  "seconds_to_saved_block": 434.59521988899996,
+  "frames_s_to_saved_block": 233.44251238177935,
+  "last_block_loss": 0.12116834479732191,
+  "mean_loss": 0.15344695790468443,
+  "last_report_collective_ms_mean": 2.627546333329178,
+  "ranks": [
+    {
+      "samples": 50823,
+      "block_input_wait_s": 370.3133889436722,
+      "wait_fraction": 0.8520880396205324,
+      "block_mean_forward_ms": 35.827929178873696,
+      "block_mean_backward_ms": 41.08301623662313
+    },
+    {
+      "samples": 50630,
+      "block_input_wait_s": 370.350334584713,
+      "wait_fraction": 0.8521730512344434,
+      "block_mean_forward_ms": 36.5295794804891,
+      "block_mean_backward_ms": 40.35268465677897
+    }
+  ]
+}

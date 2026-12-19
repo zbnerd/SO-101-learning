@@ -13,6 +13,12 @@ def activity(tmp, now):
         return []
     lines = []
     root = Path(tmp)
+    if (root/"cache.json").is_file():
+        try:
+            state = json.loads((root/"cache.json").read_text())
+            return [f"오프라인 캐시 · 블록 {state['block']+1} · {state['task']}"]
+        except FileNotFoundError:
+            return []
     for path in sorted(root.glob("[01]-*.json")):
         try:
             entry = json.loads(path.read_text())
@@ -77,6 +83,12 @@ def show_resume(command, work):
         draw_at = now+(2 if panel else 30)
         if now >= gpu_at:
             gpu, gpu_at = _gpu_status(), now+10
+            if "--cache-only" in command:
+                path = Path("/kaggle/working/real_diffusion_offline")
+                path.mkdir(exist_ok=True)
+                with (path/"gpu.jsonl").open("a") as log:
+                    log.write(json.dumps(dict(elapsed=now-start, step=e["step"] if e else None,
+                                              usage=gpu))+"\n")
         lines = (panel_lines(e, now, now-start, since, baseline, now-last)
                  if e else [f"입력 검증 및 두 GPU 복원 중 · {now-start:.0f}초"])
         lines.append(gpu)

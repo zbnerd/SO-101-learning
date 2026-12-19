@@ -1,0 +1,76 @@
+"""Read-only source audit and strict transition from the two saved Diffusion runs."""
+import json
+from pathlib import Path
+
+import numpy as np
+
+from phase09_real_media import REVISION
+from phase09_resume_state import ANCILLARY, NAME, ORIGIN, V2, position, sha
+
+V4 = {
+    "coverage.csv": "b790bd6fda9c44956ad50ef28014d6891a2b00ac708e0000cd1be5c2f88445c3",
+    "alignment.json": ANCILLARY["alignment.json"],
+    "progress.json": "c55a0cdfe9c554decbbc3689f5466ceafece91190944829bd7c02020c4a8566f",
+    "blocks.jsonl": "45c611cc2efae59c4aa8c8263e3bceb6eb1129bf09684aac2a47cab1004071eb",
+}
+COUNTS = (3316, 835181, 1177, [418458, 416723])
+
+
+def verify_saved(inputs, rows, spec, expected=None):
+    import torch
+
+    paths = list(inputs.rglob(NAME))
+    prior, = [p for p in paths if p.parent.name == "real_diffusion"]
+    anchor, = [p for p in paths if p.parent.name == "real_diffusion_continue"]
+    for path, hashes in [(prior, ANCILLARY), (anchor, V4)]:
+        for name, digest in hashes.items():
+            if sha(path.with_name(name)) != digest:
+                raise ValueError(f"Saved companion changed {name}")
+    if sha(prior) != ORIGIN or (expected and sha(anchor) != expected):
+        raise ValueError("Checkpoint hash mismatch")
+    for name, digest in V2.items():
+        if sha(Path(__file__).with_name(name)) != digest:
+            raise ValueError(f"v2 contract changed {name}")
+    progress = json.loads(anchor.with_name("progress.json").read_text())
+    old = torch.load(prior, map_location="cpu", weights_only=True)
+    ck = torch.load(anchor, map_location="cpu", weights_only=True)
+    if (old["spec"] != spec or ck["spec"] != spec or ck["origin"] != ORIGIN or
+            ck["runtime"] != progress["runtime"] or ck["epoch"] or ck["cursor"] != 97 or
+            position(rows, 97) != COUNTS or ck["step"] != 3316 or ck["rank_samples"] != COUNTS[3] or
+            ck["decoded_issues"] or ck["curve"] or not ck["scaler"]["scale"] > 0 or
+            ck["sum_loss"]/835181 != progress["mean_loss"] or len(ck["rng"]) != 2 or
+            not all(torch.equal(v, ck["stats"][k]) for k,v in old["stats"].items())):
+        raise ValueError("Checkpoint state incompatible with Step 3316")
+    coverage = np.loadtxt(anchor.with_name("coverage.csv"), skiprows=1, delimiter=",", dtype=np.int64)
+    passes = np.arange(4367) < 1177
+    used = passes*rows["sizes"]
+    want = np.column_stack((rows["ep"], passes, used, used*rows["views"].all(1),
+                            used[:, None]*rows["views"]))
+    if not np.array_equal(coverage, want):
+        raise ValueError("Prefix coverage or camera mask changed")
+    return ck, anchor
+
+
+def inspect_cpu():
+    import torch
+    from phase09_real_models import RealPolicy
+    from phase09_real_stream import read_rows
+
+    rows = read_rows()
+    spec = dict(kind="diffusion", revision=REVISION, batch=256, seed=43, fps=30,
+                tasks=rows["vocab"], axes=rows["names"], count=4367, frames=2465943, source=V2)
+    ck, path = verify_saved(Path("/kaggle/input"), rows, spec)
+    net = RealPolicy("diffusion", len(rows["vocab"]))
+    net.load_state_dict(ck["model"], strict=True)
+    opt = torch.optim.AdamW(net.parameters(), lr=5e-4, weight_decay=1e-4)
+    opt.load_state_dict(ck["optimizer"])
+    if len(opt.state) != 73 or any(v["step"].item() != 3316 for v in opt.state.values()):
+        raise ValueError("AdamW state mismatch")
+    record = dict(sha256=sha(path), epoch=ck["epoch"], step=ck["step"], cursor=ck["cursor"],
+                  optimizer_states=len(opt.state), lr=opt.param_groups[0]["lr"],
+                  scaler=ck["scaler"]["scale"], sum_loss=ck["sum_loss"],
+                  rng_sizes=[[len(v) for v in r] for r in ck["rng"]],
+                  rows=COUNTS[1], episodes=COUNTS[2], samples=ck["rank_samples"],
+                  blocks=len(rows["spans"]), first_files=rows["sources"][1177])
+    print("Read-only checkpoint audit", record, flush=True)
+    Path("anchor.json").write_text(json.dumps(record, indent=2))

@@ -1,0 +1,54 @@
+{
+  "revision": "4ab389c6f485606b44f48c01a6ab7db1906d1feb",
+  "model": "diffusion",
+  "seed": 43,
+  "step": 3316,
+  "completed_epochs": 0,
+  "current_epoch_episodes": 1177,
+  "unique_episodes": 1177,
+  "consumed_frames": 835181,
+  "unique_frames": 835181,
+  "epoch_loss": [],
+  "worker_peak_mib": [
+    747.21923828125,
+    746.369140625
+  ],
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "session_seconds": 434.59521988899996,
+  "rank_samples": [
+    418458,
+    416723
+  ],
+  "origin": "dc1023a29c7ad4db142ab9fa6d2d312e22115ef544b75f508258cf11db7b93a5",
+  "runtime": {
+    "phase09_resume_feed.py": "658e0b13b8ad9fadc536792b359def9f5402b2928a00fc85109f48c0b03f79ee",
+    "phase09_resume_state.py": "04509c764d529a4c2e2840d74315a017c4f2e2faa716b0e79c92c40ac3b18165",
+    "phase09_resume_progress.py": "6e092b4d5889fa3d9d30eaf33d8110fbee69166c634b1045067658598e3c20af",
+    "phase09_resume_train.py": "72c535fc0ac475532b4dd5c9c7bd791b409d7d20c288e7b50d9aa78d7ed1097e"
+  },
+  "mean_loss": 0.15344695790468443,
+  "source_step": 2913,
+  "telemetry": [
+    {
+      "samples": 418458,
+      "new": 50823,
+      "forward_ms": 15.87630844116211,
+      "backward_ms": 36.11359786987305,
+      "data_wait_s": 23.16668701171875
+    },
+    {
+      "samples": 416723,
+      "new": 50630,
+      "forward_ms": 17.131370544433594,
+      "backward_ms": 30.44826889038086,
+      "data_wait_s": 23.302324295043945
+    }
+  ],
+  "paired_episodes": 1175,
+  "paired_frames": 833735,
+  "single_view_episodes": 1,
+  "single_view_frames": 766,
+  "joint_only_episodes": 1,
+  "joint_only_frames": 680
+}

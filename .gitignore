@@ -496,3 +496,17 @@ MUJOCO_LOG.TXT
 /results/phase09-real4367-resume-v1/*
 !/results/phase09-real4367-resume-v1/resume_audit.json
 !/results/phase09-real4367-resume-v1/progress.json
+
+# CPU-only preparation and training telemetry, never video, tensors or upload handles.
+!/results/phase09-vault-v1/
+/results/phase09-vault-v1/*
+!/results/phase09-vault-v1/baseline/
+/results/phase09-vault-v1/baseline/*
+!/results/phase09-vault-v1/baseline/progress.json
+!/results/phase09-vault-v1/baseline/blocks.jsonl
+!/results/phase09-vault-v1/baseline/summary.json
+!/results/phase09-vault-v1/media_03.json
+!/results/phase09-vault-v1/anchor.json
+!/results/phase09-vault-v1/inventory.json
+!/results/phase09-vault-v1/benchmark.json
+!/results/phase09-vault-v1/contract.json
