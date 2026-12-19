@@ -252,3 +252,11 @@
 |잔차와 실패 복구|△ 부분 검증|[10d](reports/phase10_residual.md)·[10f](reports/phase10_residual_verify.md)에서 파지 직전의 작은 보정과 기존 감독기의 차단을 구분했다. 외란별 차단과 실제 성공은 별개다.|
 |관측·위임·운반의 통합|△ 부분 검증|[10g·h](reports/phase10_reinforcement_learning.md) 단일 큐브 신규 120개에서 Q·K 각각 39건, 고전 A 38건. 두 위치가 함께 바뀌면 후보 15종 모두 0/30이었다.|
 |하강·폐쇄 보정의 기여|△ 부분 검증|[72개 공통 폐쇄](results/phase10-control-v1/gauges.csv)에서 E와 R의 최대 힘 평균은 3.428 N과 2.196 N. [고정 보정 검증](results/phase10-control-v1/midpoint.csv)도 4/6이라 학습의 추가 이득은 미확정이다.|
+
+## 2026-12-19 · 9r-d/e 후속 검증
+
+|기능|판정|검증 범위|
+|---|---|---|
+|폐쇄 1축 실물 가중치 전이|독립 검증 완료|[시연 17개 Diffusion](reports/phase09_adapt_grid.md) 한 시드에서 무작위 14/30, 전이 20/30. 고전 팔과 센서 판정 유지|
+|팔을 포함한 하강·폐쇄|부분 검증|개발 두 BC에서 미완료 및 충돌 경보 1건. 독립 평가 제외|
+|시연 수 절감|부분 검증|[시연 규모와 결과](results/phase09-adapt-v1/grid_efficiency.json)에서 80% 도달 사례 없음. 절감량 미확정|

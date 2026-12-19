@@ -1,0 +1,29 @@
+{
+  "id": "geekdele/so101-phase09-adapt-exam-c",
+  "private": true,
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-full-video",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress"
+  ],
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "source": "1215873e389b257f198019d5ed5a4f4abf0bc33627bd1b857e56fd89a52612af",
+  "outputs": {
+    "grid_c_input.json": "9035edd1a5eb407516574c3cbe0e6256a332491ed1146d35577018a1629a9779",
+    "grid_c_trials.csv": "5af1b1532842d0f0cc3c698fb8ec4165c2e3f2e1cfd1dbda6530c238baa0090f",
+    "grid_c_steps.csv": "705eb6aa8b2064fc4d1056f3c8cae29b9afbfafc9a946c1ea7b7548d50659468",
+    "grid_c_events.csv": "92b34de68f5bda2b3a462d9c1e072f6fbf6cf7d75dbc0fc7686015c97023fc51",
+    "grid_c_replay.zip": "9216156c109705092aa281c7f63001138881e284f63383e21bce90e9895175b2"
+  }
+}

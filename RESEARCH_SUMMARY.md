@@ -176,3 +176,7 @@
 - [10c 운반 후보](reports/phase10_motion.md)와 [10d 잔차](reports/phase10_residual.md)는 감독기가 승인할 수 있는 동작만 제안한다. [10f 외란](reports/phase10_residual_verify.md)에서는 실제 위험 정지를 추가 작업 성공으로 세지 않았다. [10g·h 통합 결과](reports/phase10_reinforcement_learning.md) · [73개 회귀](reports/phase10_generalization.md) · [전체 파일과 실행 버전](reports/phase10_files.md)
 - **신규 단일 큐브 120개에서 고전 FSM 38건, 대상 재확인 Q와 경로 순위를 더한 K는 각각 39건**을 완료했다. 세 방식의 Strict는 36건씩이다. 과거 73건에서는 K와 규칙 U가 같은 2건을 살렸다. 관측 PPO와 규칙의 완료 배치도 같았다. 현재 우선 과제는 목적지와 대상의 추가 관측, 운반·하강 경로 검증이다.
 - [9r의 별도 24개 장면](reports/phase09_adapt_matched.md)에서 합성 시연 17개로 미세조정한 집게 정책과 고전 방식은 각각 20건을 완료했다. 절감한 시연 수는 확정할 수 없다. [잔차 PPO와 고정 보정](results/phase10-control-v1/midpoint.csv)도 각각 4/6으로 동률이었다. Phase 11로 넘어가지 않는다.
+
+## 2026-12-19 · 실물 초기화가 집게의 접촉 유지에 미친 영향
+
+[9r-d/e 후속 결과](reports/phase09_adapt_grid.md)에서 사용자가 저장한 모델 40개를 확인했다. 개발 138회를 거쳐 신규 30장면 × 8종을 평가했다. 실물 가중치로 시작한 Diffusion은 합성 시연 17개에서 무작위 초기화보다 6개 더 완료했다(14→20/30). 이전 성공의 퇴행은 없었다. 고전 제어는 23/30이다. ACT 전이는 양쪽이 한 번 닿은 29개 중 14개에서 접촉을 잃었다. 시연 절감은 아직 확인하지 못했다. [파일 색인과 실행 버전](reports/phase09_adapt_grid_files.md) · [재생](reports/phase10_viewer.md)

@@ -1,0 +1,60 @@
+{
+  "threshold": 24,
+  "n": 30,
+  "training_seed": 43,
+  "missing": "excluded in development, no independent score",
+  "methods": {
+    "bc_scratch": {
+      "completed": {
+        "5": null,
+        "10": null,
+        "17": null,
+        "30": null,
+        "50": null,
+        "100": null
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    },
+    "bc_vision": {
+      "completed": {
+        "5": 9,
+        "10": 8,
+        "17": null,
+        "30": 10,
+        "50": 1,
+        "100": null
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    },
+    "act_scratch": {
+      "completed": {
+        "17": null
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    },
+    "act_full": {
+      "completed": {
+        "17": 12
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    },
+    "diffusion_scratch": {
+      "completed": {
+        "17": 14
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    },
+    "diffusion_full": {
+      "completed": {
+        "17": 20
+      },
+      "first_observed": null,
+      "minimum_in_grid": null
+    }
+  }
+}

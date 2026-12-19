@@ -16,6 +16,18 @@ Kaggle의 물리 실행을 Ubuntu MuJoCo에서 재생합니다. 첫 장면에서
 
 두 물체에서는 첫 큐브를 놓고 HOME 복귀까지 14/20을 기록했습니다. 다음 물체의 하중과 빈 공간을 안전하게 확인하지 못해 두 번째 파지는 허가하지 않았습니다. [여러 물체가 있는 장면의 판정](reports/phase09_fleet_sequence.md)을 함께 참고하세요.
 
+## 9r 실물 가중치 전이와 집게 제어
+
+[사용자 저장 모델 40개와 후속 MuJoCo 평가](reports/phase09_adapt_grid.md) · [결과 파일과 Kaggle 버전](reports/phase09_adapt_grid_files.md)
+
+좁은 범위의 새 장면 30개에서 고전 제어 23개, 실물 초기화 Diffusion 20개, 무작위 초기화 Diffusion 14개를 완료했습니다. 두 Diffusion 모두 합성 시연 17개로 학습했고 집게 한 축만 맡았습니다. 새로 6개를 완료했고 기존 성공을 잃은 장면은 없었습니다. 80% 완료에 필요한 시연 절감량은 아직 확인되지 않았습니다.
+
+```bash
+.venv/bin/python research/phase10_viewer.py --group gpu_test --seed 3304004 --policy diffusion_full_17_43_jaw
+```
+
+위 장면은 무작위 초기화에서 접촉이 불안정했지만 전이 후 HOME까지 마친 기록입니다. `G`로 파지 구간에 맞추고 `Space`로 재생합니다. `5`와 `6`으로 두 모델을 전환합니다.
+
 ## 앞선 연구
 
 **[9q-g 단일 큐브 위치 일반화](reports/phase09_payload.md) · [파지 물체 진단](reports/phase09_payload_pixels.md) · [잔차 BC](reports/phase09_payload_goal.md) · [산출물 색인](reports/phase09_payload_files.md)**

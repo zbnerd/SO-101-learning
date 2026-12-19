@@ -35,3 +35,21 @@ cd /home/rokey/SO101-Robot-Learning/
 화면의 `Audit`와 정답 큐브·목적지 위치, 동일 시드 비교 결과는 사후 채점용이다. 선택된 관측, 확률과 가치 추정치, 하강·폐쇄 보정량은 기록이 있는 정책에만 표시한다. 600 Hz 제어 기록의 30 Hz 요약에 상태 사이의 순간 전이가 빠질 수 있다. 이때 보상 변화는 다음 가시 단계에 귀속하고, 정지 보상은 마지막 프레임에서 표시한다. 카메라 전환은 저장한 관절 상태에서 렌더링한 영상이다. 인양 후 깊이·분리 마스크는 그 시점에 따로 저장한 자료가 있는 경우에만 볼 수 있다.
 
 [재생 코드](../research/phase10_viewer.py) · [지문과 명령 확인](../research/phase10_archive.py) · [검증 테스트](../tests/test_phase10_control.py) · [9o 재생 검증](phase09_fleet_files.md)
+
+## 9r 전이 비교
+
+신규 독립 평가의 3304004에서 `5`는 무작위 Diffusion, `6`은 전이 Diffusion이다. 3304003에서 `1`로 고전 제어의 하강 경로 거부를, `7`로 전이 BC 30의 성공을 확인할 수 있다. `gpu_dev`의 번호 순서는 다르다.
+
+```bash
+.venv/bin/python research/phase10_viewer.py --group gpu_test --seed 3304004 --policy diffusion_full_17_43_jaw
+.venv/bin/python research/phase10_viewer.py --group gpu_test --seed 3304003 --policy bc_vision_30_43_jaw
+```
+
+[실험 보고서](phase09_adapt_grid.md)의 `gpu_dev`와 `gpu_test`에서 GPU는 학습 출처를 뜻한다. 기록은 Kaggle CPU MuJoCo에서 생성했고 로컬에서 정책 추론을 실행하지 않는다. 3302000에서 ACT가 접촉 뒤 다시 열리는 상황과 3302002에서 유지하는 상황을 비교한다.
+
+```bash
+.venv/bin/python research/phase10_viewer.py --group gpu_dev --seed 3302000 --policy act_full_17_43_jaw
+.venv/bin/python research/phase10_viewer.py --group gpu_dev --seed 3302002 --policy act_full_17_43_jaw
+```
+
+`G`로 파지 구간에 맞추고 `Space`로 재생한다. `Z`는 동일 배치의 다음 제어기, `1`은 고전 기준이다. 제어기를 교체하면 첫 프레임에서 정지한다. `A/S`는 같은 정책으로 배치를 바꾼다. `jaw`는 그리퍼 한 축, `close`는 폐쇄 6축, `lower_only`는 하강 6축, `both`는 두 구간 모두 6축이다. `applied frames`는 에피소드 전체에서 학습 정책 명령이 끝까지 적용된 프레임 수다. 개발 기준 미달 정책은 독립 평가에서 선택할 수 없다.

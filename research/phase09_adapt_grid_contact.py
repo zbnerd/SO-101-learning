@@ -42,8 +42,8 @@ def describe(rows, steps):
 
 def figure(steps):
     fig,axes = plt.subplots(2,2,figsize=(10,6),sharex=True,sharey="row",layout="constrained")
-    methods = [("act_full_17","ACT real", "#c46318"), ("bc_vision_5","BC vision","#047969"),
-               ("diffusion_scratch_17","Diffusion scratch","#415a9a")]
+    methods = [("act_full_17","ACT transfer (17)", "#c46318"), ("bc_vision_5","BC vision transfer (5)","#047969"),
+               ("diffusion_scratch_17","Diffusion scratch (17)","#415a9a")]
     for col,seed in enumerate((3302000,3302002)):
         axes[0,col].set_title(f"Development scene {seed}")
         for label,name,color in methods:

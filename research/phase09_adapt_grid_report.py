@@ -1,7 +1,8 @@
 """Matched 9r outcomes, including episodes that ended before policy delegation."""
 from collections import Counter
+import csv
 import json
-from math import sqrt
+from math import comb, sqrt
 from statistics import mean, median
 
 import matplotlib.pyplot as plt
@@ -30,7 +31,10 @@ def pairs(rows):
                 continue
             assert a.keys()==b.keys()
             outcome = Counter((a[s],b[s]) for s in a)
-            yield dict(reference=k,policy=j,n=len(a),both=outcome[1,1],neither=outcome[0,0],
+            change = outcome[0,1]+outcome[1,0]
+            smaller = min(outcome[0,1],outcome[1,0])
+            exact = min(1.,2*sum(comb(change,i) for i in range(smaller+1))/2**change)
+            yield dict(reference=k,exact_p_unadjusted=exact,policy=j,n=len(a),both=outcome[1,1],neither=outcome[0,0],
                        gain=outcome[0,1],loss=outcome[1,0],net=sum(b.values())-sum(a.values()),
                        gained_seeds=" ".join(str(s) for s in sorted(a) if b[s]>a[s]),
                        lost_seeds=" ".join(str(s) for s in sorted(a) if b[s]<a[s]))
@@ -48,7 +52,11 @@ def summary(rows):
                    "strict_complete","fallback",*RISK)}
         applied = sum(int(r["learned"])>0 for r in part)
         clean = sum(not int(r["fallback"] or 0) and int(r["learned"])>0 for r in done)
-        yield dict(policy=k,n=n,**counts,applied_episodes=applied,unassisted_after_handoff=clean,
+        conditional_low,conditional_high = interval(clean,applied)
+        yield dict(policy=k,n=n,strict_low=interval(counts["strict_complete"],n)[0],
+                   strict_high=interval(counts["strict_complete"],n)[1],
+                   conditional_low=conditional_low,conditional_high=conditional_high,
+                   **counts,applied_episodes=applied,complete_no_fallback_after_handoff=clean,
                    rate=len(done)/n,low=low,high=high,conditional=clean/applied if applied else None,
                    strict_rate=counts["strict_complete"]/n,
                    sim_s=mean(float(r["duration"]) for r in part),
@@ -85,6 +93,47 @@ def plot(results):
     plt.close(fig)
 
 
+def efficiency(results, plan):
+    """Do not impute zeroes for models screened out before evaluation."""
+    by_name = {r["policy"]:r["complete"] for r in results}
+    threshold = plan["criterion"]
+    evidence = {}
+    for kind,init in (("bc","scratch"),("bc","vision"),("act","scratch"),("act","full"),
+                      ("diffusion","scratch"),("diffusion","full")):
+        prefix = kind+"_"+init+"_"
+        doses = {int(k.split("_")[2]):by_name.get(k) for k in plan["results"]
+                 if k.startswith(prefix) and k.endswith("_jaw")}
+        smallest = min((n for n,v in doses.items() if v is not None and v>=threshold),default=None)
+        identified = smallest is not None and all(v is not None for n,v in doses.items() if n<smallest)
+        evidence[kind+"_"+init] = dict(completed=doses,first_observed=smallest,
+                                       minimum_in_grid=smallest if identified else None)
+    return dict(threshold=threshold,n=30,training_seed=43,
+                missing="excluded in development, no independent score",methods=evidence)
+
+
+def disjoint(rows):
+    """Cross-check available ledger entries with seeds and pre- or post-settle digests."""
+    seeds = {int(r["seed"]) for r in rows}
+    hashes = {r[k] for r in rows for k in ("scene","initial")}
+    summary = []
+    for path in sorted(OUT.parent.glob("phase*/*.csv")):
+        if path.name.startswith("grid_"):
+            continue
+        with path.open(newline="") as f:
+            reader = csv.DictReader(f)
+            columns = set(reader.fieldnames or [])
+            if not {"seed","initial"} <= columns:
+                continue
+            before = set()
+            for r in reader:
+                before.add(r["seed"])
+                assert hashes.isdisjoint((r["initial"],r.get("scene"))),path
+            assert not seeds.intersection(int(s) for s in before if s and s.isdigit()),path
+            summary.append(dict(ledger=str(path.relative_to(OUT.parent)),seeds=len(before),
+                                has_scene=int("scene" in columns),matches=0))
+    return summary
+
+
 def report():
     dev = [d["meta"] for d in load("dev").values()]
     write(OUT,"grid_dev_summary.csv",list(summary(dev)))
@@ -95,9 +144,11 @@ def report():
     test = [d["meta"] for tag in BATCHES for d in load(tag).values()]
     assert len({r["scene"] for r in test+dev})==36
     assert len(test)==30*(1+len(plan["eligible"]))
+    write(OUT,"grid_overlap.csv",disjoint(test+dev))
     results = list(summary(test))
     write(OUT,"grid_test_summary.csv",results)
     write(OUT,"grid_test_pairs.csv",list(pairs(test)))
+    (OUT/"grid_efficiency.json").write_text(json.dumps(efficiency(results,plan),indent=2)+"\n")
     plot(results)
 
 

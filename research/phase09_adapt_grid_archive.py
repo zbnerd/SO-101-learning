@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from phase09_adapt_archive import FIG, OUT, digest, key, notebook, read, verify
+from phase09_adapt_archive import FIG, OUT, digest, key, notebook, read, source, verify
 from phase09_adapt_grid import CARD, VERSION
 from phase09_adapt_matched_gate import RISK
 
@@ -66,7 +66,16 @@ def names(tag):
 
 def collect(base,tag):
     job = "dose" if tag=="dev" else "exam"+tag
-    receipt = notebook(base/job,1,[])
+    record = OUT/f"grid_{tag}_run.json"
+    if (base/job).exists():
+        receipt = notebook(base/job,1,[])
+    else:
+        receipt = json.loads(record.read_text())
+        meta,cells = source(base/(job+"src"))
+        assert meta["id"]==receipt["id"] and receipt["version"]==1
+        assert meta["is_private"] and not (meta["enable_gpu"] or meta["enable_internet"])
+        assert sorted(meta["kernel_sources"])==sorted(receipt["inputs"])
+        assert digest(json.dumps(cells).encode())==receipt["source"]
     assert not receipt["gpu"] and receipt["private"] and VERSION[:-2] in receipt["inputs"]
     assert receipt["id"]=="geekdele/so101-phase09-adapt-"+("dose" if tag=="dev" else "exam-"+tag)
     folder = base/(job+"out")
@@ -83,7 +92,10 @@ def collect(base,tag):
             assert path.read_bytes()==data,name
         else:
             path.write_bytes(data)
-    (OUT/f"grid_{tag}_run.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    if record.exists():
+        assert receipt==json.loads(record.read_text())
+    else:
+        record.write_text(json.dumps(receipt,indent=2)+"\n")
 
 
 def verify_actions(r,d,proposed):
@@ -104,6 +116,10 @@ def verify_actions(r,d,proposed):
         assert idx==list(range(idx[0],idx[0]+len(idx)))
         np.testing.assert_allclose(d["command"][idx,5],[float(v["jaw_cmd"]) for v in segment],
                                    rtol=1e-6,atol=1e-7)
+        if role!="jaw":
+            # The network emits float32 targets. Dispatch casts the whole vector to float64.
+            for i,step in zip(idx,segment):
+                assert digest(d["command"][i].astype("<f8").tobytes())==step["target"]
     if int(r["complete"]) and role in ("jaw","both","close"):
         assert sum(v["stage"]=="close" for v in actual)==50
 
@@ -141,6 +157,12 @@ def load(tag):
             verify(r,d)
             verify_actions(r,d,steps[r["track"]])
             tracks[key(r)] = dict(**d,meta=r,readings=[])
+    for (group,seed,method),d in tracks.items():
+        if method.endswith("_jaw"):
+            frames = [int(v["frame"]) for v in steps[d["meta"]["track"]] if int(v["applied"])]
+            if frames:
+                classical = tracks[group,seed,"classical"]
+                np.testing.assert_array_equal(d["command"][frames,:5],classical["command"][frames,:5])
     return tracks
 
 

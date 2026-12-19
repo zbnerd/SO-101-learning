@@ -112,3 +112,40 @@ class TransferGrid(unittest.TestCase):
             self.assertTrue(viewer.paused)
         self.assertEqual(seen,set(methods())|{"classical"})
         self.assertEqual(viewer.policy,"classical")
+
+    def test_matched_contrasts_and_missing_doses(self):
+        from phase09_adapt_grid_report import pairs, interval, efficiency
+        sample = [dict(policy=k,seed=s,complete=v) for k,data in (("a",(0,0,1)),("b",(1,1,1)))
+                  for s,v in enumerate(data)]
+        first,reverse = pairs(sample)
+        self.assertEqual((first["gain"],first["loss"],first["net"]),(2,0,2))
+        self.assertEqual(first["exact_p_unadjusted"],.5)
+        self.assertEqual(reverse["net"],-2)
+        self.assertEqual(interval(0,0),(None,None))
+        plan = json.loads(FREEZE.read_text())
+        result = efficiency([dict(policy="bc_vision_10_43_jaw",complete=24)],plan)
+        self.assertEqual(result["methods"]["bc_vision"]["first_observed"],10)
+        self.assertIsNone(result["methods"]["bc_vision"]["minimum_in_grid"])
+        self.assertIsNone(result["methods"]["bc_scratch"]["first_observed"])
+
+    def test_independent_evaluation(self):
+        from phase09_adapt_grid_report import disjoint, efficiency, pairs, summary
+        rows = [d["meta"] for k in BATCHES for d in load(k).values()]
+        plan = json.loads(FREEZE.read_text())
+        self.assertEqual(len(rows),240)
+        self.assertEqual(len({r["initial"] for r in rows}),30)
+        self.assertEqual(len({r["scene"] for r in rows}),30)
+        self.assertEqual({r["policy"] for r in rows},{"classical",*plan["eligible"]})
+        self.assertTrue(disjoint(rows+read(OUT/"grid_dev_trials.csv")))
+        stats = list(summary(rows))
+        self.assertEqual(json.loads((OUT/"grid_efficiency.json").read_text()),
+                         json.loads(json.dumps(efficiency(stats,plan))))
+        for raw,row in zip(read(OUT/"grid_test_summary.csv"),stats,strict=True):
+            self.assertEqual(row["n"],30)
+            self.assertLessEqual(row["strict_complete"],row["complete"])
+            self.assertLessEqual(row["complete"],row["hold"])
+            self.assertLessEqual(row["gate"],row["bilateral"])
+            self.assertEqual(raw,{k:str(v) if v is not None else "" for k,v in row.items()})
+        for r in pairs(rows):
+            self.assertEqual(r["both"]+r["neither"]+r["gain"]+r["loss"],30)
+            self.assertEqual(r["net"],r["gain"]-r["loss"])

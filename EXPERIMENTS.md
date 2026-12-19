@@ -439,3 +439,15 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 ## 2026-12-19 · 9r-e GPU 제출 확인
 
 [adapt-check v1](reports/phase09_adapt_efficiency.md#gpu-확인-결과)에서 Diffusion 두 초기화 각각 800회, T4 두 장에서 51,200행씩 처리하고 두 저장본을 검증했다. 실행 로그 258.18초, [Validation RMSE](results/phase09-adapt-v1/gpu_pair.json) 0.2101°와 0.1108°다. 이전 40개 조건은 이번 실행에 포함하지 않았다. 목차와 진행 표시를 넣은 [40개용 별도 v1](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-progress/versions/1)은 미실행이다.
+
+## 2026-12-19 · 9r-d/e 사용자 저장본 후속 평가
+
+[상세 연구](reports/phase09_adapt_grid.md) · [실행 버전 및 출력 경로](reports/phase09_adapt_grid_files.md)
+
+|비공개 실행|범위와 결과|
+|---|---|
+|adapt-progress v2|T4 두 장, 실행 코드 1,849.43초. 40개 가중치와 40개 곡선, 80개 작업자 기록 대조. 검증 시점 11,053개|
+|adapt-dose v1|CPU, 3302000~3302005 × 23. 138회 중 대상 미확인 23회, 충돌 경보 1회. 고전 제어 외 7개 조건만 통과|
+|adapt-exam-a·b·c 각 v1|CPU, 3304000~3304029 × 8. 240회, 10,150개 집게 명령. 고전 23/30, Diffusion 전이 20/30, 무작위 14/30, ACT 전이 12/30, BC 전이 1~10/30. 위험 사건 0회|
+
+시드별 분할과 가중치를 동결했다. 개발에서 평가 조건을 고른 후 독립 결과를 사용해 설정을 변경하지 않았다. GPU 재학습과 실기 실행은 없었다.
