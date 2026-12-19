@@ -1,0 +1,5 @@
+group,n,home_clear,selected,plan,bilateral,hold,complete,strict_complete,normal,recovery,quality_hold,failure,incident,exported,low,high,stops
+narrow,12,12,11,11,11,11,11,10,8,2,1,1,0,10,0.5519691377470348,0.9530348578161445,"{""quality_hold"": 1, ""target_scene"": 1}"
+cube,12,12,7,7,6,5,2,2,2,0,0,10,0,2,0.04696514218385536,0.4480308622529652,"{""horizon"": 1, ""lift_rate"": 1, ""plan_budget"": 1, ""plan_forecast_lower_link"": 1, ""target_not_observed"": 1, ""target_scene"": 4, ""width"": 1}"
+bin,12,3,5,5,4,4,1,1,0,1,0,11,0,1,0.014865094404917706,0.35387991114110795,"{""blind_zone"": 3, ""plan_budget"": 3, ""target_scene"": 4, ""view_obstacle"": 1}"
+both,12,4,7,7,7,6,1,1,0,1,0,11,0,1,0.014865094404917706,0.35387991114110795,"{""blind_zone"": 2, ""horizon"": 1, ""lift_rate"": 1, ""no_free_patch"": 1, ""plan_budget"": 3, ""target_scene"": 3}"

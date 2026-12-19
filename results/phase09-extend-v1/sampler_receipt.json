@@ -1,0 +1,21 @@
+{
+  "version": "geekdele/so101-phase09-extend-sampler/1",
+  "url": "https://www.kaggle.com/code/geekdele/so101-phase09-extend-sampler/versions/1",
+  "cells": 129,
+  "source_sha256": "2b39045e58b1deadc2bff76536d330b18d554589d40bc725f8325849ef08cb39",
+  "is_private": true,
+  "inputs": [
+    "geekdele/so101-phase09-adapt-check",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase09-scale-gpu"
+  ],
+  "internet": false,
+  "machine": "None",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "outputs": {
+    "sampler.json": "6d85a69d50487c7878c6d81e222eb4536f89d52e5987b30bdab8aa956d187ac5",
+    "sampler_scores.csv": "637a9a00622c07f948c4abec58bc646c386a9486d295a3a97beed50c21e1c15d",
+    "sampler_latency.csv": "5746d0aa0e617d9c36af7c57030129fa6cc8f25650d23854555a4279d1857297"
+  }
+}

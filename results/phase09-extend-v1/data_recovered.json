@@ -1,0 +1,15 @@
+{
+  "shard": 0,
+  "origin": "post-hoc from attempts.csv and CLI file list",
+  "counts": {
+    "normal": 10,
+    "failure": 33,
+    "recovery": 4,
+    "quality_hold": 1
+  },
+  "bytes": 246448224,
+  "files_on_remote": {
+    "audit": 48,
+    "demos": 14
+  }
+}

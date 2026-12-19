@@ -1,0 +1,31 @@
+{
+  "version": "geekdele/so101-phase09-extend-data-00/1",
+  "url": "https://www.kaggle.com/code/geekdele/so101-phase09-extend-data-00/versions/1",
+  "cells": 123,
+  "source_sha256": "72d625f502ff670da08e81112392d87c479cc8345697ccff8b2e8e6893266f85",
+  "is_private": true,
+  "inputs": [
+    "geekdele/so101-phase09-expert-train-a",
+    "geekdele/so101-phase09-expert-train-b",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-stable-reach"
+  ],
+  "internet": false,
+  "machine": "None",
+  "image": "",
+  "outputs": {
+    "attempts.csv": "0ef99366171fa24da3b9c35e8e22995848960b941eb9f5fa7e1db305808ac932",
+    "extend_events.csv": "07b35f9bf0bb100d3d4ed3ecc3a3562944175798790f6678e9925c90900408bd",
+    "extend_plans.csv": "c60e0aacfa38576a00bd4bb5eaf02173ae215b5bdab6be7e0157597917d6ea68",
+    "extend_normal.csv": "c5a3bc3a853286758a21f544acc6d6c25b7b140b0af2bec4e8bfeebe234c7a53",
+    "extend_recovery.csv": "847a85b4cf817381441fde5b1039bfcf28256157ae70d05d9727b2b4ac58187a",
+    "reference.csv": "64222c2f15b3c95f1cfc54ab66f1c00cfa0813e4439593c8dfdf1e2f2a8a2c64"
+  },
+  "status": "ERROR",
+  "reason": "ModuleNotFoundError: No module named 'mujoco'",
+  "log_sha256": "b97d2af012e6cb5d6db0e841d3dd7fbabc2d206b15f0bf8f17b49f2d3c9cb9d8",
+  "error_time_s": 515.503864721,
+  "missing": "extend_data.json"
+}

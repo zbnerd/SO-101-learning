@@ -1,0 +1,17 @@
+{
+  "match": "normal only, same shape, ascending seed",
+  "pairs": [
+    {
+      "shape": "round_bin",
+      "narrow": "3600000",
+      "diverse": "3600002",
+      "group": "cube"
+    },
+    {
+      "shape": "square_bin",
+      "narrow": "3600001",
+      "diverse": "3600043",
+      "group": "cube"
+    }
+  ]
+}

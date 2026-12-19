@@ -1,0 +1,23 @@
+{
+  "seconds": 219.31415480200008,
+  "torch": "2.11.0+cpu",
+  "noise_seed": 803,
+  "post_seed": 1013,
+  "threads": 3,
+  "weights": {
+    "adapt_gpu.json": {
+      "diffusion_scratch_17_43": "1eb7929bc496aba1d2ec3b0015540e10819317037f7f281f179f23db113fc470",
+      "diffusion_full_17_43": "060e31bbab77c08545216f55818ac6ec49e88e2fb8e22bb1798bba78cd88d86f"
+    },
+    "adapt_pair.json": {
+      "diffusion_scratch_17_47": "fe734c0de24fba911f1b830a281629bd3fc3b4cf9625cb4d5f2fda15e6e12b52",
+      "diffusion_full_17_47": "7aed724af99b9821d610ecb8bf7189054800a002c881e84421e6a51e39ee427b"
+    }
+  },
+  "cache_bytes": 814915584,
+  "validation_episodes": 13,
+  "points": 686,
+  "rows": 40,
+  "stride": 16,
+  "phase_cycle": 8
+}
