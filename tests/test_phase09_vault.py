@@ -116,6 +116,36 @@ class Vault(unittest.TestCase):
         for key in ("voluntary", "involuntary", "wall_s", "process_cpu_s"):
             self.assertGreaterEqual(e[key],0)
 
+    def test_offline_draft_pins_verified_parts_and_stops_on_change(self):
+        with TemporaryDirectory() as temp, patch("builtins.print"):
+            root = Path(temp)
+            with patch.object(notebooks, "BASE", root/"generated"):
+                manual.offline(root)
+            meta = json.loads((root/"kernel-metadata.json").read_text())
+            self.assertEqual(meta["machine_shape"], "NvidiaTeslaT4")
+            self.assertTrue(meta["is_private"] and meta["enable_gpu"])
+            self.assertFalse(meta["enable_internet"] or meta["dataset_sources"])
+            self.assertEqual(meta["kernel_sources"], [
+                "geekdele/so101-cache-cpu-4367-repair-01/2",
+                *(f"geekdele/so101-cache-cpu-4367-part-{n:02d}/2" for n in range(2,7)),
+                notebooks.SAVED[0]+"/2", notebooks.SAVED[1]+"/4"])
+            notebook = json.loads((root/meta["code_file"]).read_text())
+            src = "".join(notebook["cells"][-1]["source"])
+            embedded = self._boot(src, root, True)
+            self.assertNotIn("phase09_resume_feed.py", embedded)
+            self.assertIn("--cache-only", src)
+            self.assertLess(src.index("pin_inputs()"), src.index("expected = "))
+            gate = src[src.index("expected = "):src.index("sys.path.insert(0,str(work))")]
+            contract = notebooks.HERE.parent/"results/phase09-vault-v1/contract.json"
+            runtime = root/"vault-contract.json"
+            runtime.write_bytes(contract.read_bytes())
+            exec(gate, {"json":json, "work":root})
+            altered = json.loads(runtime.read_text())
+            altered["index"]["rgb-part-000.json"] = "0"*64
+            runtime.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Repair 01"):
+                exec(gate, {"json":json, "work":root})
+
     def test_manual_files_and_pinned_sources(self):
         with TemporaryDirectory() as temp, patch("builtins.print"):
             root = Path(temp)

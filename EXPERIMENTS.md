@@ -526,3 +526,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-20 · 9r-g CPU 5구간 저장 확인
 
 [5구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-05/versions/2)의 출력 49개를 확인했다. RGB 48개 파일 길이는 모두 목록과 일치했다. [저장 기록](results/phase09-vault-v1/benchmark.json)에 706개 시연, 410,477프레임을 추가했다. 누적 241블록, 3,692개 시연, 2,054,154프레임이며 마지막 구간은 블록 241에서 시작한다.
+
+### 2026-12-20 · 9r-g 전처리 완료와 오프라인 GPU 재개 준비
+
+[6구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-06/versions/2)에서는 675개 시연 411,789프레임을 확인했다. [전체 기록](results/phase09-vault-v1/benchmark.json)에서 6개 목록과 RGB 및 시계열 290개 파일 길이를 대조했다. 289개 블록에 4,367개 시연과 2,465,943프레임이 들어 있다. [고정한 입력 해시](results/phase09-vault-v1/contract.json)와 [노트북 생성기](research/phase09_vault_manual.py)를 이용해 [비공개 GPU v1](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/1)을 실행 없이 등록했다. GPU 할당량은 등록 전 조회 당시 39.56시간 남아 있었다. [실행 지침](reports/phase09_vault.md)에 따라 Step 3,317부터 이어간다. 학습 완료 판정은 실제 실행과 최종 출력 확인 후에 한다.

@@ -1,6 +1,12 @@
 # 9r-g · 실물 4,367개 시연을 이어 학습하는 순서
 
-GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 첫 구간의 CPU 처리량을 측정했다. 전체 캐시의 GPU 공급 속도와 학습 시간 단축 효과는 미측정이다.
+GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 6개 구간의 CPU 전처리와 원격 출력 목록 검증을 마쳤다. 전체 캐시의 GPU 공급 속도와 학습 시간 단축 효과는 미측정이다.
+
+## 현재 실행할 노트북
+
+2026-12-20 현재 [Diffusion 오프라인 GPU v1 편집 화면](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/edit)에서 **Run All**을 한 번 누른다. 기존 CPU 노트북을 다시 실행할 필요가 없다. T4 두 장과 인터넷 비활성화를 확인하고 목차에서 **03 · GPU 학습 진행률**을 선택한다. 최초 재개 시 `Resume Step 3316`, `Next Step 3317`, `Restored Frames 835181`, `DDP World Size 2`와 양쪽 GPU의 샘플 증가를 확인한다.
+
+최종 `Verified`와 Step 9,793을 확인한 뒤 **Save Version → Quick Save → Advanced Settings → Save Output**으로 저장한다. `/kaggle/working/real_diffusion_offline/`의 재개용 파일과 최종 모델을 확인한 뒤 세션을 종료한다. 세션 시간 제한으로 중단되면 마지막 정상 재개 파일을 보존한다. **Save & Run All**로 GPU 학습을 다시 시작하지 않는다.
 
 ## 수동 실행
 
@@ -77,6 +83,26 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 
 [누적 기록](../results/phase09-vault-v1/benchmark.json)에서 블록 0~240과 시연 0~3,691이 공백과 중복 없이 이어졌다. 누적 2,054,154/2,465,943프레임(83.3%)이며 목록을 제외한 RGB와 시계열 합계는 45,556,797,406바이트다. 6구간에서는 241~288번 블록의 675개 시연, 411,789프레임을 확인해야 한다. GPU 재개는 전체 캐시 확인 후 진행한다.
 
+#### 6구간과 전체 저장 검증
+
+2026-12-20 [6구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-06/versions/2)의 코드 셀이 배포본과 일치했다. 241~288번 RGB 파일 48개 모두 원격 파일 길이가 `/kaggle/working/rgb4367/rgb-part-241.json`과 일치했다. 이 구간의 블록 처리 시간 합은 49분 16초다.
+
+| 학습용 CPU 출력 | 블록 | 시연 | 프레임 | 파일 길이 일치 수 |
+|---|---:|---:|---:|---:|
+| [복구 01 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/2) | 0~47 | 560 | 413,387 | 49/49 |
+| [02 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-02/versions/2) | 48~95 | 597 | 413,399 | 48/48 |
+| [03 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-03/versions/2) | 96~144 | 949 | 411,910 | 49/49 |
+| [04 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-04/versions/2) | 145~192 | 880 | 404,981 | 48/48 |
+| [05 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-05/versions/2) | 193~240 | 706 | 410,477 | 48/48 |
+| [06 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-06/versions/2) | 241~288 | 675 | 411,789 | 48/48 |
+| 합계 | 289개 | 4,367 | 2,465,943 | 290/290 |
+
+[저장 기록](../results/phase09-vault-v1/benchmark.json)에서 시연과 블록의 경계가 연속이고 데이터 버전 및 저장 형식이 일치했다. RGB 289개, 시계열 1개와 목록 6개를 포함해 55,249,231,559바이트다. 블록 처리 시간 합은 약 4시간 13분이며 업로드와 세션 준비, 미채택 부분 저장본의 처리 비용은 제외했다. 관절 시점 수는 2,465,943이다. 원래의 카메라 오류 마스크를 유지하므로 두 영상이 유효한 시점 수는 학습 결과의 `coverage.csv`에서 별도 집계한다.
+
+각 CPU 실행에서 압축을 풀어 원본 픽셀과 비교했다. 로컬에서는 원격 파일의 길이와 목록의 해시를 비교했다. 바이너리를 로컬에 받지 않았다. GPU에서 실제 읽을 블록은 압축 파일과 복원 픽셀의 해시를 다시 대조한다.
+
+#### 구간별 실행 참고
+
 목차 **02 · 전처리 진행률**에서 현재 구간의 블록 수, 검증을 마친 프레임 수, 처리 속도, 저장량과 남은 공간을 확인한다. [진행 표시](../research/phase09_vault_progress.py)는 노트북에서 2초마다 갱신하고 표시 기능이 없는 실행 환경에서는 30초 간격으로 로그를 남긴다. 상단·손목 카메라의 막대는 각 파일의 디코딩 상태다. 파일이 바뀌면 해당 막대만 다시 시작한다. 첫 블록 저장 후 구간 ETA를 남은 프레임 수 ÷ 시작 이후 평균 검증 속도로 계산한다. 다른 노트북의 진행량은 포함하지 않는다.
 
 `geekdele/so101-bench-real-sample`과 `geekdele/so101-bench-real-av1-4367`을 연결한다. 6개 파일은 순서와 무관하며 각각의 저장 결과가 필요하다. [CPU 전처리](../research/phase09_vault_preprocess.py)의 시작 번호와 끝 번호는 아래와 같다. 끝 번호는 포함하지 않는다.
@@ -89,9 +115,19 @@ python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so
 
 ### 03 재개와 후속 연구
 
+[비공개 GPU v1](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/1)은 `--no-run`으로 저장했고 다시 내려받은 코드와 8개 입력 이름, 인터넷 끄기, `NvidiaTeslaT4` 설정을 대조했다. 원격 메타데이터에 입력의 버전 번호가 생략되므로 실행 직전에 [고정한 입력 해시](../results/phase09-vault-v1/contract.json)를 재검사한다. 목록 6개와 시계열의 해시, 전체 파일 목록의 해시, 재개 체크포인트 해시가 다르면 분산 학습을 시작하지 않는다. 최종 GPU 배정, 체크포인트 복원 및 처리량은 사용자가 실행한 뒤에 확인할 수 있다.
+
+[생성기](../research/phase09_vault_manual.py)를 이용해 같은 입력을 지정한 노트북과 등록 메타데이터를 다시 만들 수 있다. 저장된 노트북을 실행하려면 이 단계는 생략한다.
+
+```bash
+python3 research/phase09_vault_manual.py ./experiments/so101-diffusion-4367-offline-v1 --offline
+```
+
+처음 97개 블록까지 835,181프레임과 3,316회 업데이트를 확인했다. 남은 192개 블록은 1,630,762프레임과 6,477회 업데이트다. 기존 세션 화면의 188.4프레임/초를 유지한다면 약 2시간 24분이다. [기존 마지막 정상 저장 시점](../results/phase09-vault-v1/baseline/summary.json)의 233.44프레임/초에는 후속 다운로드 정체 시간이 들어가지 않는다. 새 캐시의 속도 향상은 실측 전까지 판단하지 않는다.
+
 목차 **03 · 캐시 검증 진행률**에서 입력 목록에 있는 블록 수와 시계열·저장본 확인 단계를 본다. 목록 289개를 모두 확인한 다음에도 저장본 검사가 남는다. **03 · GPU 학습 진행률**의 [학습 화면](../research/phase09_resume_progress.py)은 누적 Step과 프레임, 실제 저장된 Step을 구분한다. 처리 속도와 ETA는 재개 후 새로 처리한 프레임을 기준으로 계산하며, 두 GPU의 처리 샘플 수, 대기 시간, 사용률과 VRAM을 함께 표시한다.
 
-모든 02 Output과 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. [01의 체크포인트 확인값](../results/phase09-vault-v1/anchor.json)을 03에 내장해 01을 별도로 연결할 필요가 없다. [입력 확인](../research/phase09_vault_state.py) 단계에서 v4 해시, 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
+앞 표의 CPU 출력 6개와 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. [01의 체크포인트 확인값](../results/phase09-vault-v1/anchor.json)을 03에 내장해 01을 별도로 연결할 필요가 없다. [입력 확인](../research/phase09_vault_state.py) 단계에서 v4 해시, 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
 
 첫 재개 시 `Resume Step 3316`과 `Next Step 3317`을 확인한다. 다른 세션에서 다시 이어갈 때는 직전 03 Output도 추가한다. 목차의 학습 진행률에서 두 GPU의 처리량을 확인한다. 종료 후 `real4367_diffusion_resume.pt`와 최종 `real4367_diffusion_bin.pt`, `progress.json`, `coverage.csv`, `alignment.json` 및 양쪽 GPU의 기록을 점검한다. 전체 관절 프레임과 양쪽 영상이 유효한 프레임을 분리한다. [기존 실측](../results/phase09-vault-v1/baseline/summary.json)과 같은 구간 정의로 처리량을 비교한다. ACT·BC는 같은 전처리 자료를 재사용할 후속 학습 대상이다. 사전학습에는 기존 평가 시연도 포함되므로 일반화 성능을 판단할 때 새 독립 평가 자료를 사용한다.
 

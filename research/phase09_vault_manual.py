@@ -230,7 +230,7 @@ print("복구 검증 완료", len(summary["blocks"]), "블록", sum(b["frames"] 
     emit(nb, folder/name)
 
 
-def third(folder):
+def third(folder, *, contract=None):
     nb = load(jobs.gpu(None, manual=True))
     cells = nb["cells"]
     cells[0] = markdown("""# 03 · Diffusion 이어 학습
@@ -252,8 +252,43 @@ Run All 후 목차 **학습 진행률**에서 확인하세요. 289개 블록과 
 최초 재개 시 `Resume Step 3316`, `Next Step 3317`, `Restored Frames 835181`을 확인하세요.
 목표는 누적 9,793 Step과 2,465,943프레임입니다. 기본 세션 예산은 9.5시간이며 블록마다 체크포인트를 갱신합니다.
 두 GPU에서 혼합 정밀도로 학습하고 전역 배치 상한은 256입니다. 마지막 `Verified` 출력까지 확인하세요.""")
+    if contract is not None:
+        # Compare the exact six saved outputs before spawning any torchrun process.
+        cells.insert(-1, code(f'''expected = {contract!r}
+if json.loads((work/"vault-contract.json").read_text()) != expected:
+    raise ValueError("현재 입력이 검증된 6개 전처리 결과와 다릅니다. 1구간은 Repair 01 v2를 연결하세요.")'''))
+        cells[0]["source"] = cells[0]["source"].replace(
+            "Add Input에서 아래 저장 결과를 연결하세요.",
+            "입력 8개를 연결한 비공개 저장본입니다. 중복 추가하지 마세요.\n"
+            "1구간은 Repair 01 v2, 나머지는 Part 02~06 v2를 사용합니다.")
     nb["cells"] = [c for c in cells if c["cell_type"] == "markdown"] + [standalone(cells, gpu=True)]
     emit(nb, folder/"03_SO101_Diffusion_GPU_3317.ipynb", gpu=True)
+
+
+def offline(folder):
+    """Prepare a private T4 x2 draft with the exact validated CPU and checkpoint versions."""
+    data = jobs.HERE.parent/"results/phase09-vault-v1"
+    stats = json.loads((data/"benchmark.json").read_text())
+    contract = json.loads((data/"contract.json").read_text())
+    if (contract["checkpoint"] != json.loads((data/"anchor.json").read_text())["sha256"]
+            or contract["frames"] != 2465943 or len(contract["index"]) != 7):
+        raise ValueError("Incomplete offline input contract")
+    sources = []
+    for i, (lo, hi) in enumerate(jobs.PARTS, 1):
+        row = stats["repair_v2" if i == 1 else f"part{i:02d}_v2"]
+        if (row["status"] != "COMPLETE" or (row["start"],row["stop_exclusive"]) != (lo,hi)
+                or row["size_matches_http_content_range"] != hi-lo+int(lo == 0)
+                or row["manifest_sha256"] != contract["index"][f"rgb-part-{lo:03d}.json"]):
+            raise ValueError(f"Unverified cache part {i}")
+        sources.append(f"{row['kernel']}/{row['version']}")
+    sources.extend([jobs.SAVED[0]+"/2", jobs.SAVED[1]+"/4"])
+    folder.mkdir(parents=True, exist_ok=True)
+    third(folder, contract=contract)
+    meta = dict(id="geekdele/so101-diffusion-4367-offline", title="SO101 Diffusion 4367 Offline",
+                code_file="03_SO101_Diffusion_GPU_3317.ipynb", language="python", kernel_type="notebook",
+                is_private=True, enable_gpu=True, enable_tpu=False, enable_internet=False,
+                machine_shape="NvidiaTeslaT4", dataset_sources=[], kernel_sources=sources)
+    (folder/"kernel-metadata.json").write_text(json.dumps(meta, indent=2)+"\n")
 
 
 def build(folder, *, keep_raw=False):
@@ -327,9 +362,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--keep-raw", action="store_true", help="Update 02 and 03 only")
+    parser.add_argument("--offline", action="store_true", help="Package only the verified eight-input GPU draft")
     parser.add_argument("--repair", type=Path, help="Generate a standalone CPU repair notebook from a saved rgb-part-NNN.json")
     args = parser.parse_args()
-    if args.repair:
+    if args.offline:
+        with TemporaryDirectory() as tmp:
+            jobs.BASE = Path(tmp)
+            offline(args.folder)
+    elif args.repair:
         part = json.loads(args.repair.read_text())
         lo, hi = part["start"], part["stop"]
         index = list(jobs.PARTS).index((lo,hi))+1

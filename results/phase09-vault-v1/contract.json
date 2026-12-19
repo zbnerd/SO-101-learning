@@ -1,0 +1,14 @@
+{
+  "checkpoint": "255829f6a2ae4dd5c3280cce3c7b365bd65bb269ff0d9e5fe4fa7f7733feeae9",
+  "entries": "e4df9221882eed4c2c44bcead594c0c223ccd3688c34191227c3bc56e8d53b8a",
+  "frames": 2465943,
+  "index": {
+    "rgb-part-000.json": "0ff827a53477c974eb885287a1fc0e1b224bf69a92c74895da8908597d7844a8",
+    "rgb-part-048.json": "fec84f5f6583abc442a9379eb4af5894c6b6cf2b6edd517df8245c605c043820",
+    "rgb-part-096.json": "b6ed91ffd5686071bc7302c78d88e5523fa1352b3cc5f85e511d14f0015e61ac",
+    "rgb-part-145.json": "3a574fca88530e3621296b64e8493f5d78f98e6f49b3d81c333853204fd02558",
+    "rgb-part-193.json": "ad8bdffbaa8d9c233471d15a47e6a8cb2a6a3d93b0d0aeafbbeed3ee5e7ddf1d",
+    "rgb-part-241.json": "71efc41a22a89f1de1636185fcaf8e35f90775b394663638bfca36be302e31b7",
+    "timeline.npz": "29aea2e7f5839b7d353c0ae5bdb61fa25068da517a3b48e0c16e236a2c6876b8"
+  }
+}
