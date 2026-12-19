@@ -506,3 +506,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-19 · 9r-g 첫 CPU 캐시의 생성 및 부분 저장
 
 [첫 구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-01/versions/2)에서 413,387프레임을 38분 48초에 검증했다. [실행 기록 및 조회 결과](results/phase09-vault-v1/benchmark.json)에서 48개 블록 중 25개가 원격 목록과 파일 길이 검사에 통과했다. 나머지 23개 및 시계열을 확인하지 못해 GPU 재개를 보류했다. 원격 파일 해시는 Kaggle에서 직접 확인한다. [복구 절차](reports/phase09_vault.md)는 최초 생성 목록에 맞춰 앞 구간을 재사용하고 손상·누락된 블록을 독립 복원한다. [비공개 복구 노트북 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/1)은 실행 없이 저장했다. 원본 영상 및 체크포인트는 변경하지 않았다.
+
+### 2026-12-19 · 9r-g CPU 1구간 복구 및 저장 확인
+
+[복구 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/2)는 원본에서 48블록을 재생성했다. [목록 대조와 원격 크기 검사](results/phase09-vault-v1/benchmark.json)로 413,387프레임과 시계열이 포함된 출력 50개를 확인했다. 최초 부분 저장본은 보존하고 후속 입력으로는 복구 v2를 사용한다. 나머지 다섯 구간까지 289블록을 검증한 후 Step 3,316에서 학습을 재개한다.

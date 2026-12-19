@@ -117,5 +117,29 @@
       },
       "exact": true
     }
-  ]
+  ],
+  "repair_v2": {
+    "kernel": "geekdele/so101-cache-cpu-4367-repair-01",
+    "version": 2,
+    "manifest_sha256": "0ff827a53477c974eb885287a1fc0e1b224bf69a92c74895da8908597d7844a8",
+    "source_sha256": "9d755d4a860cba0108cb7c8193ce6c00e58bddf875ff5bb7e4672f81aa4cc9b8",
+    "start": 0,
+    "stop_exclusive": 48,
+    "listed_files_including_manifest": 50,
+    "size_matches_http_content_range": 49,
+    "bytes_excluding_manifest": 9335946500,
+    "timeline_present": true,
+    "frames": 413387,
+    "episodes": 560,
+    "reused": 0,
+    "rebuilt": 48,
+    "matching_pixel_hashes": 48,
+    "matching_file_hashes_in_manifests": 49,
+    "matching_boundaries_and_masks": true,
+    "block_seconds_sum": 2372.673188071001,
+    "remote_full_binary_rehash": false,
+    "status": "COMPLETE",
+    "checked_at": "2026-12-19T21:07:24+09:00",
+    "output_directory": "/kaggle/working/rgb4367/"
+  }
 }
