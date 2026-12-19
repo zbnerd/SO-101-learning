@@ -1,5 +1,7 @@
 # 9r-e · 합성 시연 수와 갱신 예산
 
+> 후속 기록 · 사용자 저장본 [adapt-progress v2와 개발·독립 제어 비교](phase09_adapt_grid.md)에서 40개 학습의 기록과 체크포인트를 확인했다. 아래 준비 및 미실행 상태는 v1 당시 기록이다.
+
 [5개 시연 학습과 집게축 인계](phase09_adapt.md) · [검증 기반 선택](../research/phase09_adapt_design.py) · [고정한 후보](../research/phase09_adapt_selection.py) · [비공개 CPU v2](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-pilot/versions/2)
 
 ## 질문 두 가지
