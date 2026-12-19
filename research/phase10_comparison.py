@@ -315,6 +315,7 @@ if __name__=="__main__":
     import phase10_diagnostics as diagnostics
     diagnostics.midpoint()
     diagnostics.attribute(test,old)
+    diagnostics.paired_changes()
     diagnostics.penalties()
     diagnostics.transport_pairs(data)
     info = dict(methods=methods,episodes=len(test),regressions=len(old),

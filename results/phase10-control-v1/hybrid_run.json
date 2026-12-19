@@ -1,0 +1,42 @@
+{
+  "id": "geekdele/so101-phase10-observation",
+  "version": 4,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-goal-bc",
+    "geekdele/so101-phase09-payload-ridge",
+    "geekdele/so101-phase10-residual"
+  ],
+  "private": true,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "cells": 132,
+  "device": "CPU",
+  "source": "03efadb73080314017506f01593e13785c89c2724563580e816a0c6dd5c827c0",
+  "outputs": {
+    "dev_events.csv": "8093352dce1f2cbb7a6a2f83505646548f0fdda0965f4ed6ead6211ec981f6cc",
+    "dev_plans.csv": "12dfa8611e3b61f76365d999f6551d83135d4a007b19f29df2614d38cdf12f3e",
+    "dev_readings.csv": "feab0d93f15aa3059245f9f4100342299359db287327666d51c154f5bde08390",
+    "dev_trials.csv": "6738ec420dd3c5e95fe6fd4e52cd5c31d2ee3f24d49a160982a2a762d649ecfc",
+    "events.csv": "678f4b429d77b55c91678f93fcebb9d5bbb8367e63a360d819196d8aab0d0bdf",
+    "midpoint_events.csv": "873a2de64b03e66fe5b10acf174d854fef7b8164df2cfe8c97884a0515984af3",
+    "midpoint_plans.csv": "8b8459d484eceed62e3a2d24cd2023d7ace7dba7893f59838a38e40f417f32b9",
+    "midpoint_readings.csv": "460c400698c87ec2b716fdcc73c921b560817559ccf9c3e40dbea4277317597c",
+    "midpoint_trials.csv": "4c37f2cd1df987b61d6a9e211659e661fc8796935a18465b192814744b25314e",
+    "plans.csv": "c82881099e4544c081b79d8304764d67e9cb2c106f991299c7a03c8624d97d51",
+    "readings.csv": "969320dcf7e9104fbb28a87372b7ff4fbebeee312d4a2e241928dee1ce17b212",
+    "trials.csv": "d0c4347a3874a28994bacae37686ff1e382a0c80669d41521e8a5a293bf8c7b6",
+    "freeze.json": "940afc50c129d2935cc795710d6b889f48f9dd5b1a816e128da6e665fffc9916",
+    "replay.zip": "eb5ce460d612d79d464bb400cfc6ce3c823c272fc89d40a67739a8e17fc113d2"
+  },
+  "archives": {
+    "hybrid0.zip": "0b3f3acec7cd8c5871e5e885c0747975bb9d10423d5a303851b40ed492f0d8b3",
+    "hybrid1.zip": "a339f52f961e8977c6fe7dadf11a4cb7183be02e917e8fbac130748961d36c95",
+    "hybrid2.zip": "8240f7043d9a0f075b737a2c0cde4e4bfcbc29a29b0821cf3091c8025d06eaed",
+    "hybrid3.zip": "7807ec72063d1777b1c61bfaf0864ee898cc5e6842e7ccb3fa6b821435e9f314",
+    "hybrid4.zip": "b995bb71fcd83db1bac4a289a535eb5312f689b7f1a6b764ba8d59fb99f33319",
+    "hybrid5.zip": "d48a3cec1642da33b4b0d64e63322519ba3d723df584c19bd649893ace8bdcb2"
+  }
+}

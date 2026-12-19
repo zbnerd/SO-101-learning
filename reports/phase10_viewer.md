@@ -5,6 +5,8 @@
 ```bash
 cd /home/rokey/SO101-Robot-Learning/
 .venv/bin/python research/phase10_viewer.py
+.venv/bin/python research/phase10_viewer.py --seed 3172005 --policy K
+.venv/bin/python research/phase10_viewer.py --group dose --seed 3303000 --policy full_17
 .venv/bin/python research/phase10_viewer.py --seed 3502000 --policy R
 .venv/bin/python research/phase09_fleet_viewer.py --seed 3204200
 ```
@@ -17,6 +19,8 @@ cd /home/rokey/SO101-Robot-Learning/
 2. `Z`로 같은 배치에서 제어기를 바꾼다. 하단에 표시되는 키와 [정책 기호표](phase10_protocol.md)를 참고한다. 없는 정책에는 다른 궤적을 대입하지 않는다. 명령이 한 건도 없는 보류 사례는 정지 화면으로 보인다.
 3. `Q`는 잔차 PPO의 외란 시험으로 이동한다. 첫 장면 3502000에는 계획 실패가 주입됐다. `Z`로 같은 조건의 고전 제어와 대조한다. 다시 `O`를 누르면 대표 사례로 돌아간다.
 4. `M`으로 [물체별 재생 창](../research/phase09_fleet_viewer.py)을 연다. 이 창에서는 `B`가 형상 전환, `M`이 복수 물체, `Q`가 두 물체 선행 검증이다. 3203000은 기존 물체가 있는 통에 다음 물체를 넣기 전, 3203105는 하강 중 조기 접촉에서 멈춘다. `Y`의 성공은 해당 배치의 첫 과제 기준이다.
+5. `--group dose`에서 `Z`로 [같은 24개 배치](phase09_adapt_matched.md)의 고전 E, 실물 초기화 Diffusion 17개, 재현한 5개 미세조정과 5개 혼합을 전환한다. `matched`, `matched_repeat`, `matched_seeds`는 각각 v3~5의 개발용 재생 묶음이다. 같은 개발 시드여도 저장 버전은 분리한다.
+6. 3172001·3172005에서는 `1`로 예전 A가 왜 움직이지 않았는지 확인하고 `O`로 대표 성공에 돌아갈 수 있다. K와 U는 같은 시드에서 실행 궤적이 같다. 상단과 좌우 카메라의 교차 확인에는 시뮬레이션의 물리 시간이 흐르지 않아, 영상에서 팔이 움직이기 전에 끝난 확인 절차는 `Recheck`로 읽는다. 53에서는 P와 K로 운반 시간을 비교한다.
 
 |통합 창 키|기능|
 |---|---|

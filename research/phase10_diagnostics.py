@@ -167,3 +167,40 @@ def transport_pairs(tracks):
            xlabel="Time since first command (s)",title="Same trajectory to 10.30 s")
     bx.legend(lines,labels,frameon=False,ncol=2,loc="lower center",bbox_to_anchor=(.5,-.43),fontsize=9)
     done(fig,FIG/"seed53.png","Seed 53  /  25 fewer transport frames, less planned clearance")
+
+
+def paired_changes():
+    """Separate matched flips from the marginal success rate for the frozen 10h arms."""
+    pairs = {(r["base"],r["candidate"]):r for r in read(OUT/"pairs.csv")
+             if r["group"]=="all" and r["metric"]=="complete"}
+    comparisons = [
+        ("AD","Multi-view"),("DE","Placement preview"),("DO","First view rule"),
+        ("OP","PPO vs rule"),("PQ","Confirm target"),("QK","Route ranking"),
+        ("AK","Combined vs FSM"),("EF","ACT jaw"),("EI","Diffusion jaw"),
+        ("IT","Transfer vs sim*"),("ET","Transfer vs E"),("EH","Goal BC"),
+        ("EG","Residual BC"),("ER","Residual PPO"),("GR","PPO vs BC residual"),
+        ("PJ","PPO + ACT jaw"),("PL","PPO + Diffusion jaw")]
+    labels,changed = [],[]
+    for (a,b),title in comparisons:
+        if (a,b) not in pairs:
+            continue
+        r = pairs[a,b]
+        assert int(r["n"])==120
+        labels.append(f"{a} → {b}    {title}")
+        changed.append((int(r["gain"]),int(r["loss"])))
+    y = np.arange(len(changed))
+    plus,minus = np.array(changed).T
+    fig,ax = plt.subplots(figsize=(11,7.8))
+    ax.grid(axis="y",visible=False)
+    ax.axvline(0,color="#b1bfc9",lw=1)
+    ax.barh(y,-minus,color=ORANGE,label="Previously complete, now failed")
+    ax.barh(y,plus,color=GREEN,label="Previously failed, now complete")
+    for j,(p,n) in enumerate(changed):
+        ax.text(-n-.4,j,str(-n),ha="right",va="center",c=ORANGE)
+        ax.text(p+.4,j,f"+{p}",va="center",c=GREEN)
+        ax.text(max(plus)+5.5,j,f"{p-n:+d}",ha="center",va="center",weight="bold")
+    ax.text(max(plus)+5.5,-.81,"Net",ha="center",va="center",fontsize=9)
+    ax.set(xlim=(-max(minus)-4,max(plus)+7.8),ylim=(len(labels)-.45,-1.2),yticks=y,yticklabels=labels,
+           xlabel="Episodes  /  * different training budgets and sample sizes")
+    ax.legend(loc="lower center",bbox_to_anchor=(.5,-.16),ncol=2,frameon=False)
+    done(fig,FIG/"changes.png","Who gained and who lost?  /  same 120 scenes, including safety stops")

@@ -39,6 +39,14 @@ def records():
         merge(adapt.load(),"adapt")
         if (adapt.OUT/"factor_trials.csv").exists():
             merge(adapt.load("factor"),"adapt")
+    for name,mode in (("matched",False),("matched_repeat",True),("matched_seeds","seeds")):
+        if (adapt.OUT/(name+"_run.json")).exists():
+            from phase09_adapt_matched_archive import load as matched
+            for (g,s,k),d in matched(mode).items():
+                # v3/v4 test scenes share identical scene and pre-handoff fingerprints.
+                # Preserve the distinct reproductions of the six development scenes.
+                group = "dose" if 3303000<=s<3303024 else name
+                merge({(group,s,k):d},None)
     for key,d in residual.load().items():
         g,s,k = key
         data[d["meta"]["split"],s,k] = d
@@ -102,7 +110,7 @@ class Viewer(Base):
         self.view = self.data["meta"].get("view") or "top"
         self.paused = True
         self.rewards = timeline(self.data)
-        self.compare = self.tracks.get((group,seed,"A"))
+        self.compare = self.tracks.get((group,seed,"A")) or self.tracks.get((group,seed,"classical"))
 
     @property
     def methods(self):
@@ -180,11 +188,13 @@ class Viewer(Base):
                       else m["stop"]+" "+m["failure"]+" "+m["reason"])
         left = (f"{self.group}  #{self.seed}   {name}\n"
                 f"{state}   {self.elapsed:.2f} / {self.duration:.2f} s   {self.speed:g}x\n{status}")
-        if self.compare and self.policy!="A":
+        if self.compare and self.compare is not d:
             base = self.compare["meta"]
             left += "\nFSM comparator   "+("HOME" if passed(self.compare) else base["reason"])
         if m.get("withheld"):
             left += "\nDEVELOPMENT ONLY / withheld"
+        if self.group.startswith("matched") or self.group=="dose":
+            left += "\n9r Diffusion dose study   " + ("Test" if self.group=="dose" else "Dev")
         if m.get("action"):
             left += f"\nTop {'clear' if int(m['home_clear']) else 'unclear'}  ->  {m['action']}"
             if m.get("prob"):
@@ -210,12 +220,20 @@ class Viewer(Base):
             right += "\nInitial cube estimate mm   %.1f  %.1f"%(1000*float(m["x_est"]),1000*float(m["y_est"]))
         right += f"\nL / R   {pads[0]:.2f} / {pads[1]:.2f} N   floor {pads[2]:.2f} N"
         right += f"\nJaw {d['q'][i,5]:.3f} rad    {m['shape']}"
+        if len(d["audit"]):
+            both,lift,seated,at_home = d["audit"][i-1] if i else (False,)*4
+            right += (f"\nFrame audit    pads {int(both)}   lift {int(lift)}"
+                      f"   seated {int(seated)}   pose {int(at_home)}")
+        if self.trace:
+            right += "\nTCP    gold command / cyan recorded"
         if self.depth_key:
             right += f"\nHold snapshot  {self.view}   {('off','depth','mask')[self.mask]}"
             if m.get("min_mm"):
                 right += f"   route {float(m['min_mm']):.1f} mm"
         if end:
             right += f"\nCollision {m['collision'] or '0'}   drop {m['drop'] or '0'}   HOME {m['home'] or '0'}"
+            right += (f"\nSensor check {m.get('verified') or '0'}   strict {m['strict_complete'] or '0'}"
+                      f"   retries {m.get('retries') or '0'}")
         methods = "  ".join((">" if label==self.policy else "")+key+" "+label
                               for key,label in zip(SHORTCUTS,self.methods))
         if len(self.methods)>len(SHORTCUTS):
@@ -230,6 +248,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--assets",type=Path,default=ASSETS)
     p.add_argument("--seed",type=int)
+    p.add_argument("--group",help="Restrict the initial selection, e.g. dose, cube, fault")
     p.add_argument("--policy")
     p.add_argument("--speed",type=float,choices=SPEEDS,default=1.)
     p.add_argument("--check",action="store_true")
@@ -237,7 +256,8 @@ if __name__=="__main__":
     args = p.parse_args()
     tracks = records()
     candidates = {k:d for k,d in tracks.items() if (args.seed is None or k[1]==args.seed)
-                  and (args.policy is None or args.policy==k[2])}
+                  and (args.policy is None or args.policy==k[2])
+                  and (args.group is None or args.group==k[0])}
     if not candidates:
         p.error("No matching recording. A missing policy cannot be synthesized.")
     player = Viewer(tracks,*best(candidates),args.speed)
