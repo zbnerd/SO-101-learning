@@ -154,7 +154,7 @@ Add Input에서 아래 저장 결과를 연결하세요.
 
 - 02 전처리의 모든 Output을 각각 한 번씩 연결합니다. 통합 RGB Dataset을 쓰는 경우 그 하나만 연결합니다.
 - `geekdele/so101-phase09-real4367-diffusion` **v2**, `geekdele/so101-phase09-real4367-resume` **v4**를 모두 연결합니다.
-- 01 Output에 anchor.json이 있으면 함께 연결해 저장본 파일 해시도 대조할 수 있습니다.
+- 01 v1에서 확인한 체크포인트 SHA-256을 내장했습니다. 01 출력은 추가로 연결할 필요가 없습니다.
 - 이 노트북을 다시 이어갈 때는 직전 03의 저장된 Output도 추가하세요.
 
 Run All 후 목차 **학습 진행률**에서 확인하세요. 289개 블록과 프레임 범위, 저장본을 먼저 검증하고
@@ -220,7 +220,7 @@ Add Input에 {jobs.SAMPLE} 및 {jobs.AV1}을 연결합니다.
 03  GPU · T4 × 2 · Internet Off
 03_SO101_Diffusion_GPU_3317.ipynb를 가져오세요. 전처리 완료와 입력 연결을 확인한 뒤 GPU를 켜세요.
 모든 02 출력과 {jobs.SAVED[0]} v2, {jobs.SAVED[1]} v4를 Add Input으로 연결합니다.
-권장 추가 입력은 01의 anchor.json이 담긴 Output입니다. 후속 재개 시 직전 03 Output도 연결하세요.
+01 출력의 체크포인트 SHA-256이 내장되어 있습니다. 후속 재개 시 직전 03 Output도 연결하세요.
 목차에서 캐시 검증 진행률 → GPU 학습 진행률을 선택합니다. 최초 재개는 Step 3316 → 3317입니다.
 프레임과 Step은 누적값이며 처리 속도와 ETA는 이번 세션 기준입니다.
 최종 Verified, Step 9793, 2,465,943프레임을 확인하고 /kaggle/working/real_diffusion_offline/을 저장합니다.

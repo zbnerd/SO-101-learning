@@ -22,6 +22,20 @@ from phase09_vault_progress import Progress, show_audit
 
 
 class Vault(unittest.TestCase):
+    def test_01_receipt_and_resume_identity(self):
+        from phase09_vault_state import COUNTS, V4_SHA256
+        data = notebooks.HERE.parent/"results/phase09-vault-v1"
+        anchor = json.loads((data/"anchor.json").read_text())
+        inventory = json.loads((data/"inventory.json").read_text())
+        self.assertEqual(anchor["sha256"], V4_SHA256)
+        self.assertEqual(tuple(anchor[k] for k in ("step","rows","episodes","samples")), COUNTS)
+        self.assertEqual(inventory["dataset"], notebooks.AV1)
+        self.assertTrue(inventory["private"] and inventory["receipt_matches_source"])
+        self.assertEqual(inventory["failed_transfers"], 0)
+        for view, totals in inventory["views"].items():
+            sizes = [v[0] for k,v in MEDIA.items() if f"/observation.images.{view}/" in k]
+            self.assertEqual(totals, dict(files=len(sizes), bytes=sum(sizes)))
+
     def test_manifest(self):
         self.assertEqual((len(MEDIA), sum(v[0] for v in MEDIA.values())), (290, 59608057019))
         keys = list(MEDIA)[84:]

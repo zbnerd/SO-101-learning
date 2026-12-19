@@ -22,6 +22,8 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 
 ### 01 원본 확보
 
+2026-12-19에 [01 v1](https://www.kaggle.com/code/geekdele/01-so101-raw-cpu/versions/1)의 `/kaggle/working/receipt.json`과 `anchor.json`을 확인했다. [비공개 원본 Dataset v1](https://www.kaggle.com/datasets/geekdele/so101-bench-real-av1-4367/versions/1)은 `ready` 상태다. [등록 대조 결과](../results/phase09-vault-v1/inventory.json)는 상단 230개와 손목 60개, 총 59,608,057,019바이트다. 전송 시 확인한 290건의 크기와 SHA-256이 고정 원본 목록과 일치했다. 등록 후에는 Dataset의 파일별 경로·크기와 전체 용량을 대조했다. 02는 읽는 원본의 해시를 다시 확인한다.
+
 [원본 확보](../research/phase09_vault_send.py)는 고정된 290개 파일 중 이미 확보한 155개를 재사용한다. 처음 가져올 때는 기존 비공개 입력과 이번 작업에 할당한 업로드 권한이 필요하다. 권한이나 토큰을 실행 파일에 포함하지 않는다. `PARTIAL`이 나와도 출력을 저장한다. 저장한 노트북의 주소와 버전으로 영수증을 확인한다. 전체 성공 후 [소유자 등록 코드](../research/phase09_vault_publish.py)로 비공개 원본 Dataset을 등록하고 ready를 확인해야 다음 단계에 진입할 수 있다.
 
 ### 02 전처리
@@ -40,7 +42,7 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 
 목차 **03 · 캐시 검증 진행률**에서 입력 목록에 있는 블록 수와 시계열·저장본 확인 단계를 본다. 목록 289개를 모두 확인한 다음에도 저장본 검사가 남는다. **03 · GPU 학습 진행률**의 [학습 화면](../research/phase09_resume_progress.py)은 누적 Step과 프레임, 실제 저장된 Step을 구분한다. 처리 속도와 ETA는 재개 후 새로 처리한 프레임을 기준으로 계산하며, 두 GPU의 처리 샘플 수, 대기 시간, 사용률과 VRAM을 함께 표시한다.
 
-모든 02 Output과 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. 01의 `anchor.json`도 연결하면 v4 파일 해시를 대조한다. [입력 확인](../research/phase09_vault_state.py) 단계에서 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
+모든 02 Output과 원본 [v2](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-diffusion/versions/2), 재개 [v4](https://www.kaggle.com/code/geekdele/so101-phase09-real4367-resume/versions/4)를 연결한다. [01의 체크포인트 확인값](../results/phase09-vault-v1/anchor.json)을 03에 내장해 01을 별도로 연결할 필요가 없다. [입력 확인](../research/phase09_vault_state.py) 단계에서 v4 해시, 버전별 동반 파일, 모델·옵티마이저, 학습 위치 및 시연별 사용량을 확인한다. [오프라인 로더](../research/phase09_vault_loader.py)는 289개 블록의 연속성과 크기를 검사하고 학습에 쓸 각 블록의 압축 파일과 복원 픽셀을 읽는 시점에 검증한다.
 
 첫 재개 시 `Resume Step 3316`과 `Next Step 3317`을 확인한다. 다른 세션에서 다시 이어갈 때는 직전 03 Output도 추가한다. 목차의 학습 진행률에서 두 GPU의 처리량을 확인한다. 종료 후 `real4367_diffusion_resume.pt`와 최종 `real4367_diffusion_bin.pt`, `progress.json`, `coverage.csv`, `alignment.json` 및 양쪽 GPU의 기록을 점검한다. 전체 관절 프레임과 양쪽 영상이 유효한 프레임을 분리한다. [기존 실측](../results/phase09-vault-v1/baseline/summary.json)과 같은 구간 정의로 처리량을 비교한다. ACT·BC는 같은 전처리 자료를 재사용할 후속 학습 대상이다. 사전학습에는 기존 평가 시연도 포함되므로 일반화 성능을 판단할 때 새 독립 평가 자료를 사용한다.
 

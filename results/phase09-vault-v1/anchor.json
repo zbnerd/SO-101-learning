@@ -1,0 +1,39 @@
+{
+  "sha256": "255829f6a2ae4dd5c3280cce3c7b365bd65bb269ff0d9e5fe4fa7f7733feeae9",
+  "epoch": 0,
+  "step": 3316,
+  "cursor": 97,
+  "optimizer_states": 73,
+  "lr": 0.0005,
+  "scaler": 2048.0,
+  "sum_loss": 128155.98374979224,
+  "rng_sizes": [
+    [
+      5056,
+      16
+    ],
+    [
+      5056,
+      16
+    ]
+  ],
+  "rows": 835181,
+  "episodes": 1177,
+  "samples": [
+    418458,
+    416723
+  ],
+  "blocks": 289,
+  "first_files": [
+    [
+      "videos/observation.images.overhead/chunk-000/file-062.mp4",
+      8395,
+      279.8333333333333
+    ],
+    [
+      "videos/observation.images.wrist/chunk-000/file-019.mp4",
+      45519,
+      1517.3000000000002
+    ]
+  ]
+}

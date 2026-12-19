@@ -1,0 +1,27 @@
+{
+  "kernel": "geekdele/01-so101-raw-cpu",
+  "kernel_version": 1,
+  "receipt_matches_source": true,
+  "failed_transfers": 0,
+  "dataset": "geekdele/so101-bench-real-av1-4367",
+  "dataset_id": 14579293,
+  "version": 1,
+  "private": true,
+  "status": "ready",
+  "get_dataset_total_bytes": 59608057019,
+  "files": 290,
+  "bytes": 59608057019,
+  "views": {
+    "overhead": {
+      "files": 230,
+      "bytes": 48840227973
+    },
+    "wrist": {
+      "files": 60,
+      "bytes": 10767829046
+    }
+  },
+  "original_path_and_length_match": true,
+  "receipt_sha256": "ab17912cb5e61551c81d7274bbfbb7de2b18ad194718e46ffc9840aac5722f87",
+  "remote_file_contents_rehashed": false
+}

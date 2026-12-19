@@ -8,6 +8,8 @@ import numpy as np
 from phase09_real_media import REVISION
 from phase09_resume_state import ANCILLARY, NAME, ORIGIN, V2, position, sha
 
+# Read-only audit in geekdele/01-so101-raw-cpu v1, independent of future mounts.
+V4_SHA256 = "255829f6a2ae4dd5c3280cce3c7b365bd65bb269ff0d9e5fe4fa7f7733feeae9"
 V4 = {
     "coverage.csv": "b790bd6fda9c44956ad50ef28014d6891a2b00ac708e0000cd1be5c2f88445c3",
     "alignment.json": ANCILLARY["alignment.json"],
@@ -27,7 +29,8 @@ def verify_saved(inputs, rows, spec, expected=None):
         for name, digest in hashes.items():
             if sha(path.with_name(name)) != digest:
                 raise ValueError(f"Saved companion changed {name}")
-    if sha(prior) != ORIGIN or (expected and sha(anchor) != expected):
+    if (sha(prior) != ORIGIN or sha(anchor) != V4_SHA256
+            or (expected is not None and expected != V4_SHA256)):
         raise ValueError("Checkpoint hash mismatch")
     for name, digest in V2.items():
         if sha(Path(__file__).with_name(name)) != digest:
@@ -89,10 +92,9 @@ def pin_inputs():
     print("CACHE_TIMELINE", flush=True)
     rows = load_timeline(paths["timeline.npz"])
     anchors = {json.loads(p.read_text())["sha256"] for p in inputs.rglob("anchor.json")}
-    if len(anchors) > 1:
+    if anchors and anchors != {V4_SHA256}:
         raise ValueError("Conflicting checkpoint audits")
-    if not anchors:
-        print("01 anchor.json 미연결 · v2 원본과 v4 기록 및 학습 상태를 직접 대조합니다.")
+    print("01 v1에 기록된 SHA-256으로 Step 3316 체크포인트를 확인합니다.", flush=True)
     print("CACHE_ANCHOR", flush=True)
     record = audit(inputs, rows, next(iter(anchors), None))
     spec = dict(frames=2465943, checkpoint=record["sha256"],
