@@ -1,0 +1,121 @@
+{
+  "notebook": "geekdele/so101-cache-cpu-4367-part-01",
+  "version": 2,
+  "revision": "4ab389c6f485606b44f48c01a6ab7db1906d1feb",
+  "format": "dual-rgb-u8-zstd-v1",
+  "manifest_sha256": "9d755d4a860cba0108cb7c8193ce6c00e58bddf875ff5bb7e4672f81aa4cc9b8",
+  "session_report": {
+    "seconds": 2328,
+    "frames_s": 177.5
+  },
+  "generated": {
+    "blocks": 48,
+    "frames": 413387,
+    "files_excluding_manifest": 49,
+    "bytes_excluding_manifest": 9335946500,
+    "timeline_bytes": 148909252
+  },
+  "snapshot": {
+    "at": "2026-12-19T20:24:51+09:00",
+    "status": "CANCEL_ACKNOWLEDGED",
+    "rgb_manifest_present": true,
+    "range_size_match_blocks": [
+      0,
+      24
+    ],
+    "range_size_match_count": 25,
+    "downloaded_binary_contents": false,
+    "listed_rgb_bytes": 4932907618,
+    "listed_frames": 215095,
+    "missing_blocks_inclusive": [
+      25,
+      47
+    ],
+    "timeline_present": false,
+    "missing_block_original_compute_s": 1120.950326144999
+  },
+  "benchmark_first_512": [
+    {
+      "format": "npy",
+      "frames": 512,
+      "input_bytes": 37748736,
+      "write_s": 0.011887951999995039,
+      "write_cpu_s": 0.011887231000002885,
+      "bytes": 37748864,
+      "sequential": {
+        "seconds": 0.012450748999981442,
+        "cpu_s": 0.012455002999999465,
+        "frames_s": 41122.02406463765
+      },
+      "random_tiles": {
+        "seconds": 0.015176066000037736,
+        "cpu_s": 0.011502954000000898,
+        "frames_s": 33737.33350914044
+      },
+      "exact": true
+    },
+    {
+      "format": "tar",
+      "frames": 512,
+      "input_bytes": 37748736,
+      "write_s": 0.03656556099997488,
+      "write_cpu_s": 0.036567920999999615,
+      "bytes": 37765120,
+      "sequential": {
+        "seconds": 0.028363516000013078,
+        "cpu_s": 0.02835268899999832,
+        "frames_s": 18051.35865383417
+      },
+      "random_tiles": {
+        "seconds": 0.02398632000000589,
+        "cpu_s": 0.023989680999999763,
+        "frames_s": 21345.50026848113
+      },
+      "exact": true
+    },
+    {
+      "format": "hdf5",
+      "frames": 512,
+      "input_bytes": 37748736,
+      "write_s": 0.7826595450000013,
+      "write_cpu_s": 0.586285365000002,
+      "bytes": 29152730,
+      "sequential": {
+        "seconds": 0.23280304499996873,
+        "cpu_s": 0.2316494630000001,
+        "frames_s": 2199.2839483696134
+      },
+      "random_tiles": {
+        "seconds": 0.23194307799997205,
+        "cpu_s": 0.23194283999999854,
+        "frames_s": 2207.438154287414
+      },
+      "exact": true
+    },
+    {
+      "format": "zarr",
+      "frames": 512,
+      "input_bytes": 37748736,
+      "unsupported": "No module named 'zarr'"
+    },
+    {
+      "format": "delta-zstd",
+      "frames": 512,
+      "input_bytes": 37748736,
+      "write_s": 0.2140380779999873,
+      "write_cpu_s": 0.20421292099999988,
+      "bytes": 11711787,
+      "sequential": {
+        "seconds": 0.09606036000002405,
+        "cpu_s": 0.09278357399999848,
+        "frames_s": 5329.98210708217
+      },
+      "random_tiles": {
+        "seconds": 0.09077131700001928,
+        "cpu_s": 0.09077275399999962,
+        "frames_s": 5640.548324311426
+      },
+      "exact": true
+    }
+  ]
+}

@@ -40,14 +40,30 @@ class MountedCamera(Camera):
         self.active = rel
 
 
-def build(start, stop, title="02 · CPU 전처리"):
+def copy_verified(source, path, entry):
+    """Copy read-only Kaggle inputs. Never accept a prefix of a saved file."""
+    size, digest = entry
+    if not source.is_file() or source.stat().st_size != size:
+        return False
+    temporary = path.with_suffix(".partial")
+    try:
+        shutil.copyfile(source, temporary)
+        if temporary.stat().st_size != size or sha(temporary) != digest:
+            return False
+        temporary.replace(path)
+        return True
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def build(start, stop, title="02 · CPU 전처리", *, repair=None):
     if not 0 <= start < stop <= 289:
         raise ValueError("Invalid split")
     with Progress(f"{title} · 블록 {start}~{stop-1}", stop-start) as progress:
-        _build(start, stop, progress)
+        _build(start, stop, progress, repair)
 
 
-def _build(start, stop, progress):
+def _build(start, stop, progress, repair=None):
     # Nothing is fetched on a miss. This notebook has Internet disabled.
     for count, (rel, (n, _)) in enumerate(MEDIA.items(), 1):
         if not (ROOT/rel).is_file() or (ROOT/rel).stat().st_size != n:
@@ -59,6 +75,16 @@ def _build(start, stop, progress):
     manifest = OUT/f"rgb-part-{start:03d}.json"
     record = dict(format=FORMAT, revision=REVISION, start=start, stop=stop,
                   complete=False, files={}, blocks=[])
+    mounted = []
+    if repair:
+        if (repair["format"],repair["revision"],repair["start"],repair["stop"]) != (
+                FORMAT, REVISION, start, stop):
+            raise ValueError("Repair reference differs from requested interval")
+        mounted = [p.parent for p in Path("/kaggle/input").rglob(manifest.name)
+                   if sha(p) == repair["manifest_sha256"]]
+        record["repair"] = dict(source_sha256=repair["manifest_sha256"], reused=[], rebuilt=[])
+        print("일치하는 저장본", len(mounted), "개 · 검증한 파일만 복사합니다." if mounted
+              else "개 · 마운트된 원본 영상에서 이 구간을 재생성합니다.", flush=True)
 
     def add(p):
         record["files"][p.name] = [p.stat().st_size, sha(p)]
@@ -83,6 +109,8 @@ def _build(start, stop, progress):
                 raise ValueError("Rebuilt supervision differs from original")
             progress.update(stage="기존 학습 입력과 일치 여부 확인", sub=("시계열", count, len(rows["spans"])))
         add(path)
+        if repair and record["files"][path.name] != repair["files"][path.name]:
+            raise ValueError("Timeline differs from the original saved manifest")
         del copied
     with TemporaryDirectory(dir="/kaggle/temp") as name:
         tmp = Path(name)
@@ -98,17 +126,36 @@ def _build(start, stop, progress):
             tick = monotonic()
             i,j = rows["spans"][k]
             label = f"블록 ID {k:03d} · 에피소드 {i}~{j-1} · "
+            path = OUT/f"rgb-{k:03d}.bin"
+            if repair:
+                original = repair["blocks"][k-start]
+                if (original["index"] != k or original["episodes"] != [i,j]
+                        or original["frames"] != rows["starts"][j]-rows["starts"][i]
+                        or (k < 97 and original["issues"])):
+                    raise ValueError(f"Original block boundary or mask changed at {k}")
+                progress.update(stage=label+"기존 파일 복사 및 SHA-256 검증", sub=None)
+                entry = repair["files"][path.name]
+                if any(copy_verified(root/path.name, path, entry) for root in mounted):
+                    record["files"][path.name] = entry
+                    record["repair"]["reused"].append(k)
+                    record["blocks"].append(dict(original, total_s=monotonic()-tick))
+                    write(manifest, record)
+                    counters(k+1-start, rows["starts"][j]-first, label+"기존 출력 재사용")
+                    continue
             progress.update(stage=label+"카메라 디코딩과 시각 정합", sub=None)
             issues = streams.block(k)
             if k < 97 and issues:
                 raise ValueError("Previously exposed view no longer aligns")
             data = np.load(tmp/f"batch{k%2}.npy", mmap_mode="r")
             before = raw_hash(data)
-            if not k:
+            if repair:
+                if before != original["rgb_sha256"] or issues != original["issues"]:
+                    raise ValueError(f"Rebuilt RGB or alignment differs at {k}")
+                record["repair"]["rebuilt"].append(k)
+            elif not k:
                 progress.update(stage=label+"저장 형식별 속도와 용량 비교")
                 record["benchmark"] = compare(data,tmp)
             elapsed = monotonic()-tick
-            path = OUT/f"rgb-{k:03d}.bin"
             progress.update(stage=label+"RGB 무손실 압축")
             pack(path, data)
             progress.update(stage=label+"복원 픽셀과 SHA-256 검증")
@@ -122,6 +169,8 @@ def _build(start, stop, progress):
                 rgb_sha256=before, issues=issues, prepare_s=elapsed, total_s=monotonic()-tick))
             write(manifest, record)
             counters(k+1-start, rows["starts"][j]-first, label+"검증 및 기록 완료")
+            if repair:
+                print(f"블록 {k:03d} 복원 검증 완료 · {k+1-start}/{stop-start}", flush=True)
             del data
     record["complete"] = bool(record["blocks"]) and len(record["blocks"]) == record["stop"]-start
     write(manifest, record)

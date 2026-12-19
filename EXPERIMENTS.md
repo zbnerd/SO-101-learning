@@ -502,3 +502,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-19 · 9r-g 원본 290개 준비 완료
 
 [01 CPU v1](https://www.kaggle.com/code/geekdele/01-so101-raw-cpu/versions/1)의 전송 기록과 고정된 원본 목록이 290/290 일치했고 실패는 0개였다. [원본 Dataset v1](https://www.kaggle.com/datasets/geekdele/so101-bench-real-av1-4367/versions/1) 등록 요청은 HTTP 499로 끝났으나 중복 제출 없이 비공개 생성과 ready 상태를 확인했다. 목록 요약에 일시적으로 0바이트가 표시됐다. 상세 조회와 파일별 합계는 각각 59,608,057,019바이트로 일치했다. [등록 결과](results/phase09-vault-v1/inventory.json)와 [저장본 감사](results/phase09-vault-v1/anchor.json)를 보존한다. Step 3,316에서 모델 로드, AdamW 상태 73개, 학습률 0.0005, GradScaler 2048과 양쪽 GPU의 난수 상태 기록을 확인했다. [다음 전처리 및 학습](reports/phase09_vault.md)의 처리량과 재개 성공은 아직 미측정이다.
+
+### 2026-12-19 · 9r-g 첫 CPU 캐시의 생성 및 부분 저장
+
+[첫 구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-01/versions/2)에서 413,387프레임을 38분 48초에 검증했다. [실행 기록 및 조회 결과](results/phase09-vault-v1/benchmark.json)에서 48개 블록 중 25개가 원격 목록과 파일 길이 검사에 통과했다. 나머지 23개 및 시계열을 확인하지 못해 GPU 재개를 보류했다. 원격 파일 해시는 Kaggle에서 직접 확인한다. [복구 절차](reports/phase09_vault.md)는 최초 생성 목록에 맞춰 앞 구간을 재사용하고 손상·누락된 블록을 독립 복원한다. [비공개 복구 노트북 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/1)은 실행 없이 저장했다. 원본 영상 및 체크포인트는 변경하지 않았다.

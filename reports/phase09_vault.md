@@ -1,6 +1,6 @@
 # 9r-g · 실물 4,367개 시연을 이어 학습하는 순서
 
-GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 아직 캐시 처리량과 학습 시간 단축 효과를 측정하지 않았다.
+GPU가 손목 영상 다운로드를 기다리다 멈춘 [기존 실행](../EXPERIMENTS.md)의 체크포인트를 보존하고, 원본 확보와 30 Hz 영상 정합을 CPU에서 먼저 끝낸다. CPU 전처리를 여러 모델이 공유하면 반복 디코딩을 줄일 수 있다. 첫 구간의 CPU 처리량을 측정했다. 전체 캐시의 GPU 공급 속도와 학습 시간 단축 효과는 미측정이다.
 
 ## 수동 실행
 
@@ -12,7 +12,7 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 
 이미 01을 실행했다면 위 명령 뒤에 `--keep-raw`를 붙여 01 파일을 보존한다. 새로 만든 02, 03 파일은 아직 실행하지 않은 구간부터 가져온다. 이미 실행 중인 Kaggle 셀에는 로컬 변경이 적용되지 않는다.
 
-각각 **새 비공개 Kaggle 노트북**에서 File → Import Notebook으로 `.ipynb` 한 개를 선택한다. ZIP은 보관용이다. 설정과 입력을 확인하고 Run All을 누른다. 각 결과를 **Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save**로 보존한다. 저장한 버전의 Output 탭에서 기대한 파일을 확인한 뒤 세션을 종료한다.
+각각 **새 비공개 Kaggle 노트북**에서 File → Import Notebook으로 `.ipynb` 한 개를 선택한다. ZIP은 보관용이다. 새 02 CPU 구간은 입력 확인 후 **Save Version → Save & Run All**로 한 번 실행하는 것을 권장한다. 이미 직접 Run All을 누른 세션은 **Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save**로 보존한다. 두 방식을 연달아 쓰면 중복 실행될 수 있다. 저장한 버전의 Output 탭에서 기대한 파일을 확인한 뒤 세션을 종료한다. 03 GPU는 사용자가 직접 Run All 한다.
 
 | 순서 | 파일 | 설정 | 완료 기준 |
 |---|---|---|---|
@@ -27,6 +27,23 @@ python3 research/phase09_vault_manual.py "$HOME/Downloads/SO101_3316"
 [원본 확보](../research/phase09_vault_send.py)는 고정된 290개 파일 중 이미 확보한 155개를 재사용한다. 처음 가져올 때는 기존 비공개 입력과 이번 작업에 할당한 업로드 권한이 필요하다. 권한이나 토큰을 실행 파일에 포함하지 않는다. `PARTIAL`이 나와도 출력을 저장한다. 저장한 노트북의 주소와 버전으로 영수증을 확인한다. 전체 성공 후 [소유자 등록 코드](../research/phase09_vault_publish.py)로 비공개 원본 Dataset을 등록하고 ready를 확인해야 다음 단계에 진입할 수 있다.
 
 ### 02 전처리
+
+#### 첫 구간 저장본 검증과 복구
+
+[1구간 v2](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-part-01/versions/2)의 실행 화면과 `rgb4367/rgb-part-000.json`은 48블록 413,387프레임 검증을 기록했다. 38분 48초, 177.5프레임/초, 목록 자체를 제외한 49개 파일 9,335,946,500바이트다. 2026-12-19 20시 24분 KST 조회에서 0~24번 25개 파일은 HTTP 범위 응답의 전체 길이가 일치했다. 25~47번 23개와 `timeline.npz`는 보이지 않았다. 저장이 부분적으로 끝난 이유는 확인되지 않았다. [실행 측정과 저장 상태](../results/phase09-vault-v1/benchmark.json)를 구분한다.
+
+[비공개 복구 v1](https://www.kaggle.com/code/geekdele/so101-cache-cpu-4367-repair-01/versions/1)은 기존 1구간 Output과 두 Dataset을 연결해 실행 없이 등록했다. `/kaggle/working/rgb4367/`에 별도 결과를 만든다. 원본 목록 해시와 일치하는 입력에서 파일 크기와 SHA-256을 검증하며 복사한다. 재사용할 수 없는 블록만 AV1에서 생성해 기존 픽셀 해시와 오류 마스크를 대조한다. 기존 출력이 마운트되지 않으면 해당 구간 전체를 복원한다. 시계열도 재생성 후 기존 해시를 확인한다. 23개 블록의 최초 처리 시간 합은 1,121초로, 복사·검사·영상 경계 재디코딩과 저장 비용은 별도다. 실제 복구 실행 및 영구 저장은 미확인이다.
+
+다른 구간에서도 생성 당시 목록은 완전하지만 파일이 빠졌다면 그 버전에서 JSON 한 개만 받아 같은 방법을 적용할 수 있다.
+
+```bash
+kaggle kernels output geekdele/so101-cache-cpu-4367-part-01/2 --file-pattern '^(.*/)?rgb-part-000\.json$' --page-size 100 -p /tmp/so101-part01
+python3 research/phase09_vault_manual.py ~/Downloads/SO101_3316 --repair /tmp/so101-part01/rgb4367/rgb-part-000.json
+```
+
+복구본이 준비되면 RGB 48개, 시계열 1개, 목록 1개를 확인한다. 03에 1구간으로는 검증한 복구본 하나만 연결한다. 부분 저장본과 복구본을 동시에 연결하면 중복 검사에서 중단한다.
+
+첫 512프레임에서 무손실 차분 Zstd는 11.71 MB, NumPy는 37.75 MB였다. 순차 읽기는 각각 5,330 및 41,122프레임/초였다. Zarr는 라이브러리가 없어 측정하지 못했다. 이 결과는 페이지 캐시를 포함한 소규모 CPU 검사다. 실제 학습 처리량은 03에서 확인한다.
 
 2026-12-19에 기존 첫 구간에서 `phase09_real_media`를 찾지 못해 전처리 함수 호출 전에 중단됐다. 당시 Kaggle 원본과 로컬 파일의 코드 셀은 일치했다. 실행 시 파일 상태나 셀 실행 순서는 확인할 수 없었다. 수정한 02와 03은 각각 실행 셀 하나에 필요한 소스와 영상 목록을 압축해 넣었다. 실행할 때 SHA-256과 파일 복원 결과를 확인하고 새 임시 폴더를 모듈 검색 경로 맨 앞에 추가한다. 모듈이 해당 폴더에서 로드되는지 확인한 뒤 기존 처리 코드를 호출한다. 01은 그대로 보존했다.
 

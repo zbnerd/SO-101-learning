@@ -5,7 +5,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import zipfile
 
 import numpy as np
@@ -164,6 +164,69 @@ class Vault(unittest.TestCase):
             manual.build(root, keep_raw=True)
             self.assertEqual(files[0].read_text(), "existing raw notebook")
 
+    def test_repair_notebook_and_copy_checks(self):
+        from phase09_vault_preprocess import copy_verified
+        with TemporaryDirectory() as temp, patch.object(notebooks, "BASE", Path(temp)), patch("builtins.print"):
+            root = Path(temp)
+            path, target = root/"input.bin", root/"out.bin"
+            path.write_bytes(b"intact")
+            entry = [6, sha(path)]
+            self.assertTrue(copy_verified(path, target, entry))
+            path.write_bytes(b"broken")
+            self.assertFalse(copy_verified(path, target, entry))
+            self.assertEqual(target.read_bytes(), b"intact")
+            path.write_bytes(b"small")
+            self.assertFalse(copy_verified(path, target, entry))
+            path.unlink()
+            self.assertFalse(copy_verified(path, target, entry))
+            ref = root/"rgb-part-000.json"
+            data = dict(start=0, stop=1, complete=True, format=FORMAT, revision="test", files={},
+                        blocks=[dict(index=0, episodes=[0,1], frames=1, issues=[], rgb_sha256="a"*64)])
+            ref.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                manual.second(root,1,0,48,repair_manifest=ref)
+            manual.second(root,1,0,1,repair_manifest=ref)
+            notebook = json.loads((root/"02_SO101_Repair_CPU_01.ipynb").read_text())
+            source = "".join(notebook["cells"][-1]["source"])
+            embedded = self._boot(source, root, False)
+            self.assertEqual(json.loads(embedded["phase09_repair.json"])["manifest_sha256"], sha(ref))
+            self.assertIn("repair=reference", source)
+
+    def test_repair_reuses_prefix_and_checks_rebuilt_pixels(self):
+        import phase09_vault_preprocess as prep
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pixels = np.zeros((1,2,*SIZE), dtype=np.uint8)
+            first = root/"rgb-001.bin"
+            pack(first, pixels)
+            rows = {"spans":[(0,1), (1,2), (2,3)], "starts":[0,1,2,3]}
+            ref = dict(start=1, stop=3, complete=True, format=FORMAT, revision=prep.REVISION,
+                       files={f"rgb-{i:03d}.bin":[first.stat().st_size,sha(first)] for i in (1,2)},
+                       blocks=[dict(index=i, episodes=[i,i+1], frames=1, issues=[],
+                                    rgb_sha256=raw_hash(pixels)) for i in (1,2)])
+            source = root/"rgb-part-001.json"
+            source.write_text(json.dumps(ref))
+            ref["manifest_sha256"] = sha(source)
+
+            def decode(streams, k):
+                self.assertEqual(k, 2)
+                np.save(streams.directory/f"batch{k%2}.npy", pixels)
+                return []
+
+            with (patch.object(prep, "MEDIA", {}), patch.object(prep, "read_rows", return_value=rows),
+                  patch.object(prep, "OUT", root/"out"), patch.object(prep.Path, "rglob", return_value=[source]),
+                  patch.object(prep, "TemporaryDirectory", side_effect=lambda dir: TemporaryDirectory(dir=tmp)),
+                  patch.object(prep.Streams, "block", decode), patch("builtins.print")):
+                prep._build(1, 3, Mock(), ref)
+                output = json.loads((prep.OUT/source.name).read_text())
+                self.assertTrue(output["complete"])
+                self.assertEqual(output["repair"]["reused"], [1])
+                self.assertEqual(output["repair"]["rebuilt"], [2])
+                self.assertEqual(output["files"], ref["files"])
+                pixels.fill(1)
+                with self.assertRaisesRegex(ValueError, "Rebuilt RGB"):
+                    prep._build(1, 3, Mock(), ref)
+
     def _boot(self, source, root, gpu):
         """Run only notebook startup in an isolated interpreter without repository imports."""
         with TemporaryDirectory(dir=root) as tmp:
@@ -191,6 +254,9 @@ class Vault(unittest.TestCase):
                          if (d/"phase09_real_media.py").exists()]
             files = {p.name:p.read_text() for p in code_dir.iterdir() if p.is_file()}
             for name, text in files.items():
+                if name == "phase09_repair.json":
+                    self.assertIn("repair=reference", source)
+                    continue
                 self.assertEqual(text, (notebooks.HERE/name).read_text())
             return files
 

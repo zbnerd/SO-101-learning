@@ -142,7 +142,7 @@ print("원본 입력, 전송 대상과 영상 3개 묶음, 저장본 v2 및 v4 �
     emit(nb,folder/"01_SO101_Raw_CPU.ipynb",internet=True)
 
 
-def second(folder, part, lo, hi):
+def second(folder, part, lo, hi, *, repair_manifest=None):
     nb = load(jobs.preprocess(lo, hi))
     cells = nb["cells"]
     cells[0] = markdown(f"""# 02 · CPU 전처리 {part:02d}/{len(jobs.PARTS):02d} · 블록 {lo}~{hi-1}
@@ -150,8 +150,9 @@ def second(folder, part, lo, hi):
 각 구간은 **서로 다른 새 노트북**에서 한 번씩 실행합니다. 순서는 무관합니다.
 
 1. Add Input에서 `{jobs.SAMPLE}`, `{jobs.AV1}` 두 가지를 연결하세요.
-2. Run All → 목차 **전처리 진행률**에서 디코딩과 블록 저장 상태를 확인하세요.
-3. `VERIFIED interval {lo} {hi} requested stop {hi}` 확인 후 Quick Save → Advanced Settings → **Save Output**.
+2. 새 구간은 **Save Version → Save & Run All**로 한 번 실행하세요. 직접 Run All을 이미 눌렀다면
+   목차 **전처리 진행률**에서 완료를 확인하고 Quick Save → Advanced Settings → **Save Output**으로 저장하세요.
+3. `VERIFIED interval {lo} {hi} requested stop {hi}`와 저장된 Output의 RGB 파일 {hi-lo}개, 목록, 첫 구간의 timeline.npz를 확인하세요.
 4. 공간 부족으로 일찍 멈추면 현재 Output도 보존하세요. 같은 파일을 새 노트북에 가져와
    START_BLOCK을 출력된 다음 블록 번호로 바꿔 이어갑니다. 원래 구간과 나머지 구간의 Output을 모두 03에 연결하세요.
 
@@ -194,8 +195,39 @@ if summary["complete"] and summary["stop"] == STOP_BLOCK:
     print("구간 완료 · 이 노트북의 Output을 저장하세요.")
 else:
     print("부분 저장 · 다음 START_BLOCK =", summary["stop"], "· 나머지 구간이 필요합니다.")''')
+    name = f"02_SO101_Preprocess_CPU_{part:02d}.ipynb"
+    if repair_manifest is not None:
+        raw = repair_manifest.read_bytes()
+        ref = json.loads(raw)
+        if (ref["start"] != lo or ref["stop"] != hi or not ref["complete"] or
+                [x["index"] for x in ref["blocks"]] != list(range(lo, hi))):
+            raise ValueError("Need a full reference for this interval")
+        # Include only timing-independent checks, never links or binary data.
+        pin = {k:ref[k] for k in ("start", "stop", "format", "revision", "files")}
+        pin["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
+        pin["blocks"] = [{k:b[k] for k in ("index","episodes","frames","rgb_sha256","issues")}
+                         for b in ref["blocks"]]
+        cells.insert(-1, code("%%writefile /kaggle/working/phase09_repair.json\n"+
+                              json.dumps(pin, sort_keys=True)))
+        name = f"02_SO101_Repair_CPU_{part:02d}.ipynb"
+        cells[0] = markdown(f"""# 02 · 전처리 {part:02d} 복구 · 블록 {lo}~{hi-1}
+**Private · Accelerator None · Internet Off**. 원본 Dataset 두 개와 해당 구간의 기존 Output을 연결합니다.
+새 노트북에서 **Save Version → Save & Run All** 한 번으로 실행하고 저장합니다.
+이미 실행한 세션이 있다면 중복 실행하지 마세요.
+
+기존 Output에서 목록과 SHA-256이 일치하는 블록은 복사합니다. 누락되거나 손상된 블록은 원본에서 복원합니다.
+저장본이 마운트되지 않으면 이 구간 전체를 복원합니다. 복원 픽셀과 오류 마스크를 첫 실행과 비교합니다.
+완료 후 Output에서 `rgb4367/`의 파일을 확인합니다. 03에는 이 구간의 복구본만 한 번 연결하세요.""")
+        cells[-1] = code(f'''from phase09_vault_preprocess import build, OUT
+reference = json.loads((_code_dir/"phase09_repair.json").read_text())
+build(START_BLOCK, STOP_BLOCK, "02 · 복구 {part:02d}", repair=reference)
+summary = json.loads((OUT/f"rgb-part-{{START_BLOCK:03d}}.json").read_text())
+print("재사용", summary["repair"]["reused"], "복원", summary["repair"]["rebuilt"])
+if not summary["complete"] or summary["stop"] != STOP_BLOCK or set(summary["files"]) != set(reference["files"]):
+    raise RuntimeError("복구가 덜 끝났습니다. 이 출력을 03에 연결하지 마세요.")
+print("복구 검증 완료", len(summary["blocks"]), "블록", sum(b["frames"] for b in summary["blocks"]), "프레임")''')
     nb["cells"] = [cells[0], heading, standalone(cells)]
-    emit(nb, folder/f"02_SO101_Preprocess_CPU_{part:02d}.ipynb")
+    emit(nb, folder/name)
 
 
 def third(folder):
@@ -247,8 +279,9 @@ ZIP은 보관용입니다. SO101_3316 폴더에 이미 풀려 있는 .ipynb를 �
 파일마다 아래 절차를 반복합니다.
 1. https://www.kaggle.com/code/new → File → Import Notebook → 해당 .ipynb 한 개를 선택합니다.
 2. 노트북을 Private으로 두고 파일명과 같은 이름을 붙이면 저장 결과를 찾기 쉽습니다.
-3. 아래 단계에 맞게 Accelerator, Internet, Add Input을 설정하고 Run All을 누릅니다.
-4. 출력 확인 후 Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save.
+3. 아래 단계에 맞게 Accelerator, Internet, Add Input을 설정합니다. 새 02 CPU 구간은 Save Version → Save & Run All로 한 번 실행하세요.
+4. 01, 03 또는 이미 직접 Run All을 누른 구간은 Save Version → Quick Save → Advanced Settings → Save Output 켜기 → Save.
+5. 저장된 버전의 실제 Output 파일 수와 범위를 확인한 뒤 세션을 닫습니다. 같은 구간에 두 실행 방식을 연달아 사용하지 마세요.
 5. 저장한 버전의 Output 탭에서 아래 결과 파일을 확인한 뒤 세션을 종료합니다.
    출력이 없다면 세션을 유지하고 Save Output을 확인하세요. 학습이나 다운로드를 다시 실행하지 마세요.
 
@@ -294,5 +327,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--keep-raw", action="store_true", help="Update 02 and 03 only")
+    parser.add_argument("--repair", type=Path, help="Generate a standalone CPU repair notebook from a saved rgb-part-NNN.json")
     args = parser.parse_args()
-    build(args.folder, keep_raw=args.keep_raw)
+    if args.repair:
+        part = json.loads(args.repair.read_text())
+        lo, hi = part["start"], part["stop"]
+        index = list(jobs.PARTS).index((lo,hi))+1
+        args.folder.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory() as tmp:
+            jobs.BASE = Path(tmp)
+            second(args.folder, index, lo, hi, repair_manifest=args.repair)
+    else:
+        build(args.folder, keep_raw=args.keep_raw)
