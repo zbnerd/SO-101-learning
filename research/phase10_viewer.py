@@ -47,6 +47,12 @@ def records():
                 # Preserve the distinct reproductions of the six development scenes.
                 group = "dose" if 3303000<=s<3303024 else name
                 merge({(group,s,k):d},None)
+    if (adapt.OUT/"grid_dev_run.json").exists():
+        from phase09_adapt_grid_archive import load as grid, BATCHES
+        merge(grid("dev"),"gpu_dev")
+        for batch in BATCHES:
+            if (adapt.OUT/f"grid_{batch}_run.json").exists():
+                merge(grid(batch),"gpu_test")
     for key,d in residual.load().items():
         g,s,k = key
         data[d["meta"]["split"],s,k] = d
@@ -195,6 +201,9 @@ class Viewer(Base):
             left += "\nDEVELOPMENT ONLY / withheld"
         if self.group.startswith("matched") or self.group=="dose":
             left += "\n9r Diffusion dose study   " + ("Test" if self.group=="dose" else "Dev")
+        if self.group.startswith("gpu_"):
+            scope = "classical" if self.policy=="classical" else self.policy.split("_43_")[1]
+            left += f"\n9r saved CPU replay   {scope}   {m['learned']} applied frames"
         if m.get("action"):
             left += f"\nTop {'clear' if int(m['home_clear']) else 'unclear'}  ->  {m['action']}"
             if m.get("prob"):
@@ -238,6 +247,10 @@ class Viewer(Base):
                               for key,label in zip(SHORTCUTS,self.methods))
         if len(self.methods)>len(SHORTCUTS):
             methods += "   Z next"
+        if self.group.startswith("gpu_"):
+            j = self.methods.index(self.policy)
+            following = self.methods[(j+1)%len(self.methods)]
+            methods = f"1 classical   Z next ({j+1}/{len(self.methods)})   {following}"
         bottom = (f"{self.note or methods}\nZ method   B group   A/S seed   O gain   Q fault   Y/N pass/fail   M objects   K paths\n"
                   "G grasp  L lift  V carry  P place  J settle  H home  U hold view  C depth  D cloud  . sensor\n"
                   "T top  W wrist  I front  F free  -/= side   Space play   R replay  / reset  [ ] speed  X end   |   RECORDED")
@@ -248,7 +261,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--assets",type=Path,default=ASSETS)
     p.add_argument("--seed",type=int)
-    p.add_argument("--group",help="Restrict the initial selection, e.g. dose, cube, fault")
+    p.add_argument("--group",help="Restrict the initial selection, e.g. gpu_dev, gpu_test, dose, cube, fault")
     p.add_argument("--policy")
     p.add_argument("--speed",type=float,choices=SPEEDS,default=1.)
     p.add_argument("--check",action="store_true")

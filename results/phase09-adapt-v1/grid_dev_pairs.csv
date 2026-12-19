@@ -1,0 +1,507 @@
+reference,policy,n,both,neither,gain,loss,net,gained_seeds,lost_seeds
+classical,bc_scratch_5_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_5_43_jaw,6,4,1,0,1,-1,,3302002
+classical,bc_scratch_10_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_10_43_jaw,6,4,1,0,1,-1,,3302002
+classical,bc_scratch_17_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_scratch_17_43_close,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_scratch_17_43_lower_only,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_scratch_17_43_both,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_17_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,act_scratch_17_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,act_full_17_43_jaw,6,1,1,0,4,-4,,3302000 3302001 3302004 3302005
+classical,diffusion_scratch_17_43_jaw,6,4,1,0,1,-1,,3302002
+classical,diffusion_full_17_43_jaw,6,4,1,0,1,-1,,3302002
+classical,bc_scratch_30_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_30_43_jaw,6,4,1,0,1,-1,,3302002
+classical,bc_scratch_50_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_50_43_jaw,6,1,1,0,4,-4,,3302000 3302001 3302002 3302004
+classical,bc_vision_50_43_close,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_50_43_lower_only,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_50_43_both,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_scratch_100_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+classical,bc_vision_100_43_jaw,6,0,1,0,5,-5,,3302000 3302001 3302002 3302004 3302005
+bc_scratch_5_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_5_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_5_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_5_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_5_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_5_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_5_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_5_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_5_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_5_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_5_43_jaw,classical,6,4,1,1,0,1,3302002,
+bc_vision_5_43_jaw,bc_scratch_5_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_scratch_10_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_10_43_jaw,6,4,2,0,0,0,,
+bc_vision_5_43_jaw,bc_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_scratch_17_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_scratch_17_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_scratch_17_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,act_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,act_full_17_43_jaw,6,0,1,1,4,-3,3302002,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,diffusion_scratch_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_5_43_jaw,diffusion_full_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_5_43_jaw,bc_scratch_30_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_30_43_jaw,6,4,2,0,0,0,,
+bc_vision_5_43_jaw,bc_scratch_50_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_50_43_jaw,6,1,2,0,3,-3,,3302000 3302001 3302004
+bc_vision_5_43_jaw,bc_vision_50_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_50_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_50_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_scratch_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_5_43_jaw,bc_vision_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_scratch_10_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_10_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_10_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_10_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_10_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_10_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_10_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_10_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_10_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_10_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_10_43_jaw,classical,6,4,1,1,0,1,3302002,
+bc_vision_10_43_jaw,bc_scratch_5_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_5_43_jaw,6,4,2,0,0,0,,
+bc_vision_10_43_jaw,bc_scratch_10_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_scratch_17_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_scratch_17_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_scratch_17_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,act_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,act_full_17_43_jaw,6,0,1,1,4,-3,3302002,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,diffusion_scratch_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_10_43_jaw,diffusion_full_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_10_43_jaw,bc_scratch_30_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_30_43_jaw,6,4,2,0,0,0,,
+bc_vision_10_43_jaw,bc_scratch_50_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_50_43_jaw,6,1,2,0,3,-3,,3302000 3302001 3302004
+bc_vision_10_43_jaw,bc_vision_50_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_50_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_50_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_scratch_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_10_43_jaw,bc_vision_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_scratch_17_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_17_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_17_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_17_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_17_43_close,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_close,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_close,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_17_43_close,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_close,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_close,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_close,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_17_43_close,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_close,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_17_43_lower_only,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_lower_only,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_lower_only,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_17_43_lower_only,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_lower_only,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_lower_only,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_lower_only,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_17_43_lower_only,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_lower_only,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_17_43_both,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_both,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_both,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_17_43_both,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_both,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_both,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_17_43_both,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_17_43_both,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_17_43_both,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_vision_17_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_17_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_17_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_vision_17_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_17_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_17_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_17_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_vision_17_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_17_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+act_scratch_17_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+act_scratch_17_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+act_scratch_17_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+act_scratch_17_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+act_scratch_17_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+act_scratch_17_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+act_scratch_17_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+act_scratch_17_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+act_scratch_17_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+act_full_17_43_jaw,classical,6,1,1,4,0,4,3302000 3302001 3302004 3302005,
+act_full_17_43_jaw,bc_scratch_5_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_5_43_jaw,6,0,1,4,1,3,3302000 3302001 3302004 3302005,3302002
+act_full_17_43_jaw,bc_scratch_10_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_10_43_jaw,6,0,1,4,1,3,3302000 3302001 3302004 3302005,3302002
+act_full_17_43_jaw,bc_scratch_17_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_scratch_17_43_close,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_scratch_17_43_lower_only,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_scratch_17_43_both,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_17_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,act_scratch_17_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,diffusion_scratch_17_43_jaw,6,0,1,4,1,3,3302000 3302001 3302004 3302005,3302002
+act_full_17_43_jaw,diffusion_full_17_43_jaw,6,0,1,4,1,3,3302000 3302001 3302004 3302005,3302002
+act_full_17_43_jaw,bc_scratch_30_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_30_43_jaw,6,0,1,4,1,3,3302000 3302001 3302004 3302005,3302002
+act_full_17_43_jaw,bc_scratch_50_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_50_43_jaw,6,0,4,1,1,0,3302005,3302002
+act_full_17_43_jaw,bc_vision_50_43_close,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_50_43_lower_only,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_50_43_both,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_scratch_100_43_jaw,6,0,5,0,1,-1,,3302002
+act_full_17_43_jaw,bc_vision_100_43_jaw,6,0,5,0,1,-1,,3302002
+diffusion_scratch_17_43_jaw,classical,6,4,1,1,0,1,3302002,
+diffusion_scratch_17_43_jaw,bc_scratch_5_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_5_43_jaw,6,4,2,0,0,0,,
+diffusion_scratch_17_43_jaw,bc_scratch_10_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_10_43_jaw,6,4,2,0,0,0,,
+diffusion_scratch_17_43_jaw,bc_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_scratch_17_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_scratch_17_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_scratch_17_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,act_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,act_full_17_43_jaw,6,0,1,1,4,-3,3302002,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,diffusion_full_17_43_jaw,6,4,2,0,0,0,,
+diffusion_scratch_17_43_jaw,bc_scratch_30_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_30_43_jaw,6,4,2,0,0,0,,
+diffusion_scratch_17_43_jaw,bc_scratch_50_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_50_43_jaw,6,1,2,0,3,-3,,3302000 3302001 3302004
+diffusion_scratch_17_43_jaw,bc_vision_50_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_50_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_50_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_scratch_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_scratch_17_43_jaw,bc_vision_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,classical,6,4,1,1,0,1,3302002,
+diffusion_full_17_43_jaw,bc_scratch_5_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_5_43_jaw,6,4,2,0,0,0,,
+diffusion_full_17_43_jaw,bc_scratch_10_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_10_43_jaw,6,4,2,0,0,0,,
+diffusion_full_17_43_jaw,bc_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_scratch_17_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_scratch_17_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_scratch_17_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,act_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,act_full_17_43_jaw,6,0,1,1,4,-3,3302002,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,diffusion_scratch_17_43_jaw,6,4,2,0,0,0,,
+diffusion_full_17_43_jaw,bc_scratch_30_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_30_43_jaw,6,4,2,0,0,0,,
+diffusion_full_17_43_jaw,bc_scratch_50_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_50_43_jaw,6,1,2,0,3,-3,,3302000 3302001 3302004
+diffusion_full_17_43_jaw,bc_vision_50_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_50_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_50_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_scratch_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+diffusion_full_17_43_jaw,bc_vision_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_scratch_30_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_30_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_30_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_30_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_30_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_30_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_30_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_30_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_30_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_30_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_30_43_jaw,classical,6,4,1,1,0,1,3302002,
+bc_vision_30_43_jaw,bc_scratch_5_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_5_43_jaw,6,4,2,0,0,0,,
+bc_vision_30_43_jaw,bc_scratch_10_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_10_43_jaw,6,4,2,0,0,0,,
+bc_vision_30_43_jaw,bc_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_scratch_17_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_scratch_17_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_scratch_17_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,act_scratch_17_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,act_full_17_43_jaw,6,0,1,1,4,-3,3302002,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,diffusion_scratch_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_30_43_jaw,diffusion_full_17_43_jaw,6,4,2,0,0,0,,
+bc_vision_30_43_jaw,bc_scratch_30_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_scratch_50_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_50_43_jaw,6,1,2,0,3,-3,,3302000 3302001 3302004
+bc_vision_30_43_jaw,bc_vision_50_43_close,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_50_43_lower_only,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_50_43_both,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_scratch_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_vision_30_43_jaw,bc_vision_100_43_jaw,6,0,2,0,4,-4,,3302000 3302001 3302004 3302005
+bc_scratch_50_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_50_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_50_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_50_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_50_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_50_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_50_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_50_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_50_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_50_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_jaw,classical,6,1,1,4,0,4,3302000 3302001 3302002 3302004,
+bc_vision_50_43_jaw,bc_scratch_5_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_5_43_jaw,6,1,2,3,0,3,3302000 3302001 3302004,
+bc_vision_50_43_jaw,bc_scratch_10_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_10_43_jaw,6,1,2,3,0,3,3302000 3302001 3302004,
+bc_vision_50_43_jaw,bc_scratch_17_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_scratch_17_43_close,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_scratch_17_43_lower_only,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_scratch_17_43_both,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_17_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,act_scratch_17_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,act_full_17_43_jaw,6,0,4,1,1,0,3302002,3302005
+bc_vision_50_43_jaw,diffusion_scratch_17_43_jaw,6,1,2,3,0,3,3302000 3302001 3302004,
+bc_vision_50_43_jaw,diffusion_full_17_43_jaw,6,1,2,3,0,3,3302000 3302001 3302004,
+bc_vision_50_43_jaw,bc_scratch_30_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_30_43_jaw,6,1,2,3,0,3,3302000 3302001 3302004,
+bc_vision_50_43_jaw,bc_scratch_50_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_50_43_close,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_50_43_lower_only,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_50_43_both,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_scratch_100_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_jaw,bc_vision_100_43_jaw,6,0,5,0,1,-1,,3302005
+bc_vision_50_43_close,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_vision_50_43_close,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_close,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_close,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_vision_50_43_close,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_close,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_close,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_close,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_vision_50_43_close,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_close,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_vision_50_43_lower_only,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_lower_only,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_lower_only,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_vision_50_43_lower_only,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_lower_only,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_lower_only,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_lower_only,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_vision_50_43_lower_only,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_lower_only,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_vision_50_43_both,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_both,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_both,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_vision_50_43_both,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_both,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_both,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_50_43_both,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_vision_50_43_both,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_scratch_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_50_43_both,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_scratch_100_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_100_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_100_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_scratch_100_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_100_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_100_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_scratch_100_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_scratch_100_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_scratch_100_43_jaw,bc_vision_100_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,classical,6,0,1,5,0,5,3302000 3302001 3302002 3302004 3302005,
+bc_vision_100_43_jaw,bc_scratch_5_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_5_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_100_43_jaw,bc_scratch_10_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_10_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_100_43_jaw,bc_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_scratch_17_43_close,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_scratch_17_43_lower_only,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_scratch_17_43_both,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,act_scratch_17_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,act_full_17_43_jaw,6,0,5,1,0,1,3302002,
+bc_vision_100_43_jaw,diffusion_scratch_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_100_43_jaw,diffusion_full_17_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_100_43_jaw,bc_scratch_30_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_30_43_jaw,6,0,2,4,0,4,3302000 3302001 3302004 3302005,
+bc_vision_100_43_jaw,bc_scratch_50_43_jaw,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_50_43_jaw,6,0,5,1,0,1,3302005,
+bc_vision_100_43_jaw,bc_vision_50_43_close,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_50_43_lower_only,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_vision_50_43_both,6,0,6,0,0,0,,
+bc_vision_100_43_jaw,bc_scratch_100_43_jaw,6,0,6,0,0,0,,

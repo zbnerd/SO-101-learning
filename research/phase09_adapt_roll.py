@@ -41,19 +41,22 @@ def candidates(job):
 
 
 @torch.inference_mode()
-def worker(i):
+def worker(i, seeds=None):
     torch.set_num_threads(1)
     sleep(.6*i)
     job = sys.argv[1]
     variants = [("classical",None,None),*candidates(job)]
-    first = 3301000 if job=="pilot" else 3302000
+    if seeds is None:
+        first = 3301000 if job=="pilot" else 3302000
+        seeds = range(first, first+6)
+    batch = seeds[i::3]
     noise = torch.randn(900,8,6,generator=torch.Generator().manual_seed(models.NOISE))
     rows,events,actions = [],[],[]
     with rig() as args:
         t = args[0]
         with t.mj.Renderer(t.m,height=96,width=128) as camera:
-            for seed in range(first+i,first+6,3):
-                with patch.dict(old.START,{"narrow":first}):
+            for seed in batch:
+                with patch.dict(old.START,{"narrow":seeds[0]}):
                     scene = old.layout("narrow",seed)
                 for label,k,weights in variants:
                     task = Task(args,seed,"E",{},camera)
@@ -67,6 +70,9 @@ def worker(i):
                     rows.append(row)
                     events.extend(ev)
                     actions.extend(dict(track=row["track"],**r) for r in task.records)
+                    if job == "dose":
+                        print(f"worker {i} {len(rows)}/{len(batch)*len(variants)} {seed} {label} "
+                              f"{row['stop']} {row['reason']}", flush=True)
                 h.write(f"progress{i}.csv",rows)
     return rows,events,actions
 

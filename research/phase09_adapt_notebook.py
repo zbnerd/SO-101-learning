@@ -27,7 +27,7 @@ def prepare(base, out, job):
     if not gpu:
         src.extend(["phase09-region-test", "phase09-stable-reach"])
     if job in ("evaluate","dose"):
-        src.append("phase09-adapt-gpu")
+        src.append("phase09-adapt-progress")
     meta["kernel_sources"] = ["geekdele/so101-"+x for x in src]
     meta["enable_gpu"] = gpu
     assert meta["is_private"] and not meta["enable_internet"]
@@ -53,6 +53,9 @@ def prepare(base, out, job):
                "dose": [[name+"_dose.py","dose"]], "evaluate": [[name+"_roll.py", "evaluate"]]}[job]
     cells[-1]["source"] = "\n".join(
         f"subprocess.run([sys.executable, '-u', *{c!r}],cwd=work,check=True)" for c in command)
+    if job == "dose":
+        cells.insert(-1, dict(cell_type="markdown",metadata={},source=
+            "# MuJoCo 평가 진행률\n작업자 3개가 각각 46회 실행한다. 학습 및 가중치 갱신은 없다."))
     if gpu:
         if check:
             cells[0]["source"] = ("# 9r 전이학습 · T4 두 장 실행 확인\n"
