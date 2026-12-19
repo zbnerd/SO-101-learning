@@ -165,3 +165,14 @@
 [진단과 통합](reports/phase09_payload.md) · [결과 색인](reports/phase09_payload_files.md)
 
 기존 경로를 막은 후보의 594픽셀 모두 큐브였다. 독립 840회에서 세 시점 분리 D가 이전 E(이번 B)의 완료 26/120을 40/120으로 높였다. 같은 배치의 기본 FSM은 41/120이었다. 넓은 위치에서는 13→14/90으로 차이가 작고 두 위치 동시 이동은 모두 0/30이다. G는 하강 진입 59건을 모두 파지·인양했지만 전체 HOME 완료는 37/120이다. 관측과 경로 확보부터 더 검증해야 한다. 9r-c와 Phase 10은 시작하지 않았다.
+
+## 3df8713 이후 병행 연구 · 2026-12-19
+
+기준 시점에 9q-g 일곱 제어기 중 한 번이라도 성공한 장면은 47/120이었다. 모두 실패한 73개를 회귀 분석에만 사용했다. 그중 44개에서는 모든 제어기가 첫 관측 또는 대상 선택에서 멈췄다. 잔차 BC가 하강에 도달한 59건에서 59건 모두 인양을 유지해도 전체 완료는 37/120이었다. 이 차이를 출발점으로 관측과 계획 선택, 실제 위임 기회, 전체 작업을 분리했다.
+
+- [9o 단독 형상](reports/phase09_fleet.md)에서 큐브·직육면체·원통은 각각 21·25·5건을 30개씩의 독립 장면에서 완료했다. [두 물체](reports/phase09_fleet_sequence.md)에서는 첫 물체를 놓은 뒤 기존 하중과 점유를 확인했다. 둘째 출발 전에 검증이 끝나 전체 순차 성공의 근거는 없다.
+- [9r 전이학습](reports/phase09_adapt.md)에서 실물 초기화의 효과가 큰 후보는 제한된 집게 제어의 Diffusion이었다. [시연 수](reports/phase09_adapt_matched.md)와 [다른 학습 예산](reports/phase09_adapt_efficiency.md)은 구분한다.
+- [10a 환경](reports/phase10_environment.md), [10b 관측 선택](reports/phase10_ppo.md), [보상](reports/phase10_reward.md), [반례](reports/phase10_hacking.md)와 [난이도](reports/phase10_curriculum.md)를 각각 검증했다. 한 번의 선택에서 관측 통과는 PPO·가시성 규칙 모두 25/40이었다. 이 결과에 안착이나 HOME을 포함하지 않았다.
+- [10c 운반 후보](reports/phase10_motion.md)와 [10d 잔차](reports/phase10_residual.md)는 감독기가 승인할 수 있는 동작만 제안한다. [10f 외란](reports/phase10_residual_verify.md)에서는 실제 위험 정지를 추가 작업 성공으로 세지 않았다. [10g·h 통합 결과](reports/phase10_reinforcement_learning.md) · [73개 회귀](reports/phase10_generalization.md) · [전체 파일과 실행 버전](reports/phase10_files.md)
+- **신규 단일 큐브 120개에서 고전 FSM 38건, 대상 재확인 Q와 경로 순위를 더한 K는 각각 39건**을 완료했다. 세 방식의 Strict는 36건씩이다. 과거 73건에서는 K와 규칙 U가 같은 2건을 살렸다. 관측 PPO와 규칙의 완료 배치도 같았다. 현재 우선 과제는 목적지와 대상의 추가 관측, 운반·하강 경로 검증이다.
+- [9r의 별도 24개 장면](reports/phase09_adapt_matched.md)에서 합성 시연 17개로 미세조정한 집게 정책과 고전 방식은 각각 20건을 완료했다. 절감한 시연 수는 확정할 수 없다. [잔차 PPO와 고정 보정](results/phase10-control-v1/midpoint.csv)도 각각 4/6으로 동률이었다. Phase 11로 넘어가지 않는다.

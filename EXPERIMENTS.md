@@ -414,3 +414,24 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 - `payload-preview`는 신규 노트북 HTTP 429 제한으로 버전이 생기지 않았다. 추가 생성 요청을 멈추고 사용자 승인에 따라 이 연구의 `payload-pixels` v1만 보존한 채 v2에 통합 실행을 저장했다. 비공개 CPU 전용이며 GPU 잔여 시간은 CLI로 확인되지 않았다. GPU 요청과 새로운 GPU 학습은 없었다.
 - `payload-pixels` v2는 개발 18×8과 링크 4×3, 독립 120×7, 회귀 10×7을 실행했다. [소스와 자격 동결](results/phase09-payload-v1/runs.json) · [시드별 득실](results/phase09-payload-v1/pairs.csv). A~G의 독립 완료는 순서대로 41, 26, 22, 40, 38, 32, 37건이다. 원래 분포명 대신 합산용 그룹으로 짝을 조회하던 보고서 집계 오류를 시드·정책 키로 고쳤다. 실험을 다시 실행하지 않았다.
 - Ubuntu MuJoCo 3.3.7에서 저장 궤적 910개의 끝 자세를 확인했다. 전체 자동 테스트 259개가 통과했다. 3172023에서 B와 C의 운반 결정 전 저장 궤적 일치도 검사했다.
+
+## 2026-12-19 · 9o, 9r 및 Phase 10 병행
+
+[버전·파일·경로](reports/phase10_files.md) · [명령과 로그 검증](reports/phase10_reproduce.md) · [비교 조건](reports/phase10_protocol.md)
+
+기준 3df8713의 사후 분석은 120개 장면 × 7개 제어기다. [원본 검산](research/phase10_regression.json)에서 기존 완료 41/120, 다중 시점 40/120, 잔차 BC 37/120, 합집합 47/120을 확인했다. 과거 장면은 학습에 추가하지 않았다. 아래 표의 개발·시험·회귀를 합쳐 하나의 성공률로 해석하지 않는다.
+
+|비공개 Kaggle CPU 실행|자료와 결과|
+|---|---|
+|[09-fleet v1~4](reports/phase09_fleet.md)|240건 개발, 30건 재비교, 단독 510·다중 선택 210·과거 5·두 물체 선행 20, 진단 11건. 직육면체 25/30, 큐브 21/30, 원통 5/30 완료. 네 물체 지정 100/120, 접근 계획 78/120. 두 물체 3203105에서 오른쪽 패드와 목표의 조기 접촉 5.438 N.|
+|[09-adapt-pilot v1~2](reports/phase09_adapt.md)|6축 예측 3개 모델 × 8조건, 5개 시연 집게 위임과 실물 초기화·혼합 분리, BC 시연 5·10·17·30·50·100개 × 3개 학습 시드. v2에서 10h 집게 대조도 실행. 개발 BC 0/8로 신규 평가 미진입.|
+|[09-adapt-pilot v3~4](reports/phase09_adapt_matched.md)|v3의 5개 조건이 기존 궤적과 완전히 일치하지 않아 주 시험 보류. 버전을 보존하고 v4 재현 후보를 별도 표시. 같은 좁은 24개에서 미세조정 5개 14, 혼합 5개 18, 미세조정 17개 20, 고전 20건 완료.|
+|[10-observation v1~2](reports/phase10_environment.md)|36회 병렬 측정. 관측 80·24·40개에서 물리 행동별 측정 432·136·220회. PPO 7조건 × 3시드 × 1,152회 선택. [시험 결과](reports/phase10_ppo.md)는 확인 25/40, 한 번이라도 확인할 수 있던 장면 28/40.|
+|[10-residual v1~2](reports/phase10_residual.md)|v1 144회 학습, 24회 검증, 48회 외란 시험. 일부 오류 미노출로 신규 시험은 E·G만 24회 진행. [v2](reports/phase10_residual_verify.md) 재현 및 96회 외란 시험에서 정지 30/30, 복구 11/15로 E·R 동률.|
+|[10-reference v1~2](reports/phase10_generalization.md)|v1 개발 5종 × 8, 신규 600, 회귀 40회. v2 개발 24회와 과거 공통 실패에만 추가한 대조 219회. 규칙 U와 K가 같은 두 장면을 완료.|
+|[10-observation v3](reports/phase10_motion.md)|24개 학습용 장면에서 운반 전 14개 도달, 경로 검사 56회. 개발 24회, 신규 P·K·T 360회, 이전 배치 164회. 기존 시드 53에서 운반이 25프레임 단축돼 K가 29.23초에 복귀.|
+|[09-adapt-gpu v1](reports/phase09_adapt_efficiency.md)|동일 연산 예산 시연 수 비교용 T4 두 장 코드 저장만 수행. 예상 35~60분. GPU 미실행 상태로 시간 및 성적 미측정.|
+|[10-residual v3](reports/phase10_residual_sac.md)|PPO 144궤적과 승인 지문을 보존한 뒤 SAC 72회 학습, 6회 검증. 같은 입력·보상, 각 방법 120회 결정에서 유지 성공 57/60 대 59/60. 검증은 둘 다 4/6 완료했다.|
+|[09-adapt-pilot v5](reports/phase09_adapt_matched.md)|훈련 시드 47·53을 각각 추가해 개발 60회. 기존 시드 43을 포함하면 6개 장면의 3시드 성적은 실물 초기화 후 합성 5개 4·5·5, 5개 혼합과 17개 미세조정은 각각 5·5·5. 무작위 초기화는 모두 0. 별도 Test는 43만 평가했다.|
+|[10-observation v4](reports/phase10_reinforcement_learning.md)|개발 40회, 잔차와 고정 보정 24회, 동결한 O·Q·J·L·R의 독립 600회, O·Q의 회귀 148회. 예상 45~60분, 마지막 로그 47분 29초.|
+|[10h 합동 분석](reports/phase10_reinforcement_learning.md)|같은 신규 120개 × 15종, 별도 기존 배치 회귀 571회. A 38건, P 35건, Q·K 각 39건, G·R 각 35건 완료. [CPU 18개 버전](results/phase10-control-v1/kaggle_costs.csv)의 로그 기준 시간 합계 304.62분은 병렬 구간을 중복 포함한다. 자동 테스트 333개 통과. Ubuntu MuJoCo에서 통합 3,097개와 물체별 59개의 마지막 자세를 대조했다.|

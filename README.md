@@ -1,5 +1,23 @@
 # SO-101 Robot Learning
 
+## 단일 물체 조작, 실물 가중치 전이와 강화학습
+
+[통합 비교](reports/phase10_reinforcement_learning.md) · [실패 73건 분석](reports/phase10_generalization.md) · [물체 17종](reports/phase09_fleet.md) · [실물에서 합성으로 전이](reports/phase09_adapt_matched.md) · [강화학습과 보상](reports/phase10_reward.md) · [전체 파일](reports/phase10_files.md)
+
+새로운 120개 배치에서 15가지 제어 방법을 비교했습니다. 기존 FSM은 38건, 관측 PPO에 대상 재확인을 추가한 방식은 39건을 완료했습니다. 두 방식 모두 엄격한 기준으로는 36건을 통과했습니다. 큐브와 통 위치가 함께 바뀐 30개에서는 어느 방법도 작업을 마치지 못했습니다. [배치별 개선과 회귀](figures/phase10/control/changes.png) · [중단 원인](figures/phase10/control/failures.png)
+
+이전 일곱 제어기가 모두 실패한 73개 시나리오 중 3172001과 3172005에서 큐브를 집고 통에 놓은 뒤 HOME으로 돌아왔습니다. 두 시드 모두 보조 카메라로 작업 대상을 다시 확인했습니다. 같은 절차를 사용하는 가시성 규칙도 같은 궤적으로 완료했습니다. 제한적인 성공 사례를 강화학습의 고유한 개선으로 해석하지 않았습니다.
+
+```bash
+.venv/bin/python research/phase10_viewer.py --seed 3172005 --policy K
+```
+
+Kaggle의 물리 실행을 Ubuntu MuJoCo에서 재생합니다. 첫 장면에서 멈춰 시작하며 `Space`로 재생합니다. `1`로 기존 FSM의 출발 보류, `Z`로 같은 배치의 다음 제어기, `O`로 다른 복구 사례, `Q`로 오류 주입 사례, `M`으로 물체별 창을 확인합니다. [키 설명](reports/phase10_viewer.md) · [재현 방법](reports/phase10_reproduce.md)
+
+두 물체에서는 첫 큐브를 놓고 HOME 복귀까지 14/20을 기록했습니다. 다음 물체의 하중과 빈 공간을 안전하게 확인하지 못해 두 번째 파지는 허가하지 않았습니다. [여러 물체가 있는 장면의 판정](reports/phase09_fleet_sequence.md)을 함께 참고하세요.
+
+## 앞선 연구
+
 **[9q-g 단일 큐브 위치 일반화](reports/phase09_payload.md) · [파지 물체 진단](reports/phase09_payload_pixels.md) · [잔차 BC](reports/phase09_payload_goal.md) · [산출물 색인](reports/phase09_payload_files.md)**
 
 같은 인양 상태에서 집게에 든 큐브가 장애물 두 개로 잡혔습니다. 중복을 분리하자 3172023은 28.83초에 안착과 HOME을 마쳤습니다. 독립 120개 배치의 완료는 기존 단일 시점 FSM 41건, 이전 9q-e 제어기 26건, 세 시점 분리 40건이었습니다.
