@@ -435,3 +435,7 @@ Control v1 파지 결과 필드와 v4 초기화 순서, 본 v4 XML 읽기와 v6 
 |[09-adapt-pilot v5](reports/phase09_adapt_matched.md)|훈련 시드 47·53을 각각 추가해 개발 60회. 기존 시드 43을 포함하면 6개 장면의 3시드 성적은 실물 초기화 후 합성 5개 4·5·5, 5개 혼합과 17개 미세조정은 각각 5·5·5. 무작위 초기화는 모두 0. 별도 Test는 43만 평가했다.|
 |[10-observation v4](reports/phase10_reinforcement_learning.md)|개발 40회, 잔차와 고정 보정 24회, 동결한 O·Q·J·L·R의 독립 600회, O·Q의 회귀 148회. 예상 45~60분, 마지막 로그 47분 29초.|
 |[10h 합동 분석](reports/phase10_reinforcement_learning.md)|같은 신규 120개 × 15종, 별도 기존 배치 회귀 571회. A 38건, P 35건, Q·K 각 39건, G·R 각 35건 완료. [CPU 18개 버전](results/phase10-control-v1/kaggle_costs.csv)의 로그 기준 시간 합계 304.62분은 병렬 구간을 중복 포함한다. 자동 테스트 333개 통과. Ubuntu MuJoCo에서 통합 3,097개와 물체별 59개의 마지막 자세를 대조했다.|
+
+## 2026-12-19 · 9r-e GPU 제출 확인
+
+[adapt-check v1](reports/phase09_adapt_efficiency.md#gpu-확인-결과)에서 Diffusion 두 초기화 각각 800회, T4 두 장에서 51,200행씩 처리하고 두 저장본을 검증했다. 실행 로그 258.18초, [Validation RMSE](results/phase09-adapt-v1/gpu_pair.json) 0.2101°와 0.1108°다. 이전 40개 조건은 이번 실행에 포함하지 않았다. 목차와 진행 표시를 넣은 [40개용 별도 v1](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-progress/versions/1)은 미실행이다.

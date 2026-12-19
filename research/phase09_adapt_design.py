@@ -26,6 +26,11 @@ def design(winner, transfer, kinds):
                     yield n,k,seed,mode
 
 
+def gpu_check_pair():
+    """Extra Diffusion replicate, outside the 40-condition grid."""
+    return [(17, "diffusion", 47, mode) for mode in ("scratch", "full")]
+
+
 def nominated(runs, winner):
     """Pick the primary seed only; never select a seed by its measured performance."""
     choices = []

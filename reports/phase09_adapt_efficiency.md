@@ -105,3 +105,45 @@ kaggle kernels output "$K" -p "$T/efficiencyout" --file-pattern '^(prefix[.]csv|
 .venv/bin/python research/phase09_adapt_report.py
 .venv/bin/python tests/test_phase09_adapt.py
 ```
+
+## 2026-12-19 · Table of contents에서 학습 진행률 확인
+
+- [기존 40개 조건 Draft](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-gpu/edit)의 세션과 출력은 그대로 둔다. 이미 시작한 학습에 새 출력 셀이 자동으로 붙지는 않는다.
+- [진행률을 추가한 40개 조건용 v1](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-progress/versions/1)은 비공개 `--no-run` 저장본이다. 원래 학습과 중복 실행하지 않는다. 다음에 학습할 때 [편집 화면](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-progress/edit)에서 Table of contents → **학습 진행률**로 이동한다. 목차 이동 자체는 학습을 시작하지 않는다.
+- [진행률 출력](../research/phase09_adapt_progress.py)은 노트북 프로세스에서 `tqdm.format_meter`와 IPython의 같은 출력 영역을 사용한다. 두 작업자 중 rank 0 하나만 이벤트를 전달한다. 위쪽은 검증한 체크포인트 수, 아래쪽은 현재 모델의 800회 갱신 중 완료한 횟수다. 20회마다 경과 시간과 예상 잔여 시간을 갱신하고 100회마다 Loss, 검증 표본의 관절 목표 RMSE와 폐쇄 F1을 제시한다. 초기에는 추정할 속도가 없어 `?`가 보일 수 있다. 모델마다 계산량이 달라 전체 예상 시간은 바뀐다.
+- [학습 코드](../research/phase09_adapt_gpu.py)는 두 작업자의 처리량과 최종 파라미터 일치를 확인하고 검증 전체를 채점한 뒤 가중치를 저장한다. 저장한 가중치를 다시 읽고 파라미터 일치 및 `progress.json` 기록을 마친 뒤 모델 수를 올린다. 마지막 완료 문구와 실제 출력 파일을 모두 확인한다. 기존 CLI의 저장 버전 상태와 사용자의 실시간 Draft 진행률은 구분한다.
+
+### 단일 GPU 제출 검증
+
+사용자의 일회 실행 요청에 따라 [별도 비공개 T4 × 2 실행](https://www.kaggle.com/code/geekdele/so101-phase09-adapt-check/versions/1) 한 건을 제출했다. 40개 조건에서 Diffusion의 초기화 시드는 43이다. [별도 시드 47](../research/phase09_adapt_design.py)을 골라 기존 실행과 겹치지 않게 했다. 같은 17개 합성 시연과 같은 순서의 배치에서 무작위 초기화와 실물 가중치 전체 미세조정을 비교한다. 입력·전처리·목표·DDP 갱신 수는 고정한다. 한 시드의 검증 지표이며 폐루프 조작 시험과 구분한다.
+
+두 노트북의 저장본이 각각 제출한 127개 셀과 일치했다. 비공개, 인터넷 차단, T4 설정과 입력 노트북 목록을 대조했다. [생성기](../research/phase09_adapt_notebook.py)는 기존 9p 양식에서 `gpu-progress` 및 `gpu-check`로 두 종류를 생성한다. [표시 테스트](../tests/test_phase09_adapt_progress.py)는 두 조건의 분리, 목차와 실행 셀의 순서, 800회 갱신과 저장 검증 완료의 구분, 모델 교체 및 오류 전달을 확인한다.
+
+### GPU 확인 결과
+
+2026-12-19 13:08 KST에 제출했다. 로그 끝까지 258.18초, 학습 코드 안에서 전체 자료 준비와 두 조건의 검증을 마치기까지 208.38초가 걸렸다. 실행 전 할당 잔여 시간은 43.02시간, 직후 42.95시간이었다. 계정 단위의 반올림 값이다. PyTorch 2.11.0+cu130에서 두 프로세스 모두 Tesla T4를 보고했다. 각 모델에서 한 장당 51,200행(800 × 64)을 처리했고 작업자별 최대 할당 메모리는 무작위 초기화 7,503.5 MiB, 전체 미세조정 7,505.0 MiB였다. 각 모델의 두 최종 파라미터 벡터가 같았고 저장본 재로딩 검사 후 `Verified checkpoints 2`가 출력됐다.
+
+|초기화|모델별 학습·검증 초|RMSE(°)|MAE(°)|집게 RMSE(°)|폐쇄 F1|거짓 폐쇄율|
+|---|---:|---:|---:|---:|---:|---:|
+|무작위|53.13|0.2101|0.1136|0.2265|0.0792|21.19%|
+|실물 Diffusion 29 epoch 가중치에서 시작|52.43|0.1108|0.0584|0.1057|0.4438|4.99%|
+
+17개 Train 시연 14,566개 관측을 반복 표본화했다. 두 조건 모두 별도 Validation 13개 시연의 11,053개 시점에서 최종 6축 오차를 측정했다. 관절 RMSE 상대 감소율은 `1 − 0.110797 / 0.210089`로 47.3%다. 거짓 폐쇄율은 정답 비폐쇄 10,468개에서 각각 2,218개와 522개다. 폐쇄 여부는 연속된 시점의 전문가 직전 명령과 비교해 집게 목표가 0.001 rad 이상 감소했는지로 정했다. 한 시드의 오프라인 결과로 시연 절감이나 파지 성공을 확정할 수 없다. 40개 조건의 모델 선정 및 후속 제어 권한에는 반영하지 않는다.
+
+![초기화에 따른 관절 오차](../figures/phase09/adapt/gpu_pair.png)
+
+그래프는 100회마다 계산한 Train 표본과 Validation 16프레임 간격 표본이다. 표의 최종 채점은 전체 Validation을 사용한다. CLI 로그는 실행 중의 IPython 화면 갱신을 보여주지 않았다. 목차·소스와 Jupyter의 단일 출력 갱신은 확인했다. Kaggle 웹 화면의 실시간 표시는 직접 확인하지 못했다.
+
+**재현과 보존.** 원격 v1의 `/kaggle/working/`에 `adapt_pair.json`, `progress.json`, `diffusion_{scratch,full}_17_47.pt`와 각각의 `_curve.json`이 있다. 아래 명령은 가중치를 내려받거나 재학습하지 않고 [저장본 대조](../research/phase09_adapt_pair_report.py)를 수행한다.
+
+```bash
+cd /home/rokey/SO101-Robot-Learning
+T=$(mktemp -d)
+K=geekdele/so101-phase09-adapt-check/1
+kaggle kernels pull "$K" -m -p "$T/checksrc"
+kaggle kernels files "$K" --page-size 100 > "$T/kfiles"
+kaggle kernels output "$K" -p "$T/saved" --file-pattern '^(adapt_pair[.]json|progress[.]json|diffusion_(full|scratch)_17_47_curve[.]json)$'
+.venv/bin/python research/phase09_adapt_pair_report.py "$T"
+```
+
+[검증 수치 및 저장 지문](../results/phase09-adapt-v1/gpu_pair.json) · [학습 곡선 수치](../results/phase09-adapt-v1/gpu_pair_curve.csv) · [업데이트 순서 및 추가 시드](../research/phase09_adapt_design.py) · [노트북 생성기](../research/phase09_adapt_notebook.py)

@@ -1,4 +1,4 @@
-"""Assemble private, offline 9r-c/d/e notebooks. GPU code is saved with --no-run only."""
+"""Assemble private offline notebooks. The 40-model grid is for manual execution."""
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -7,9 +7,15 @@ from phase09_payload_notebook import create, ROOT
 
 
 def prepare(base, out, job):
+    copy_slug = {"gpu-progress":"adapt-progress","gpu-check":"adapt-check"}.get(job)
+    check = job == "gpu-check"
+    if copy_slug:
+        job = "gpu"
     gpu = job == "gpu"
     assert job in ("pilot", "gpu", "efficiency", "evaluate","dose")
     slug = {"gpu":"adapt-gpu","evaluate":"adapt-deploy","dose":"adapt-dose"}.get(job,"adapt-pilot")
+    if copy_slug:
+        slug = copy_slug
     create(base, out, slug, "data")
     card = out / "kernel-metadata.json"
     meta = json.loads(card.read_text())
@@ -48,8 +54,24 @@ def prepare(base, out, job):
     cells[-1]["source"] = "\n".join(
         f"subprocess.run([sys.executable, '-u', *{c!r}],cwd=work,check=True)" for c in command)
     if gpu:
+        if check:
+            cells[0]["source"] = ("# 9r 전이학습 · T4 두 장 실행 확인\n"
+                "시연 17개와 시드 47에서 Diffusion의 무작위 초기화와 전체 미세조정을 비교한다. "
+                "기존 40개 조건과 별도로 저장한다.")
+            command[0].append("--check-pair")
+        cells[0]["source"] += "\n\n실행 중에는 Table of contents에서 **학습 진행률**을 선택한다."
+        helper = deepcopy(cells[-1])
+        helper["source"] = (ROOT/"research"/"phase09_adapt_progress.py").read_text()
+        heading = deepcopy(cells[0])
+        heading["source"] = (
+            "# 학습 진행률\n"
+            "위 막대는 저장과 재검증을 마친 모델 수, 아래 막대는 현재 모델의 학습 단계다. "
+            "대괄호 안은 경과 시간과 예상 잔여 시간이다. "
+            f"완료되면 마지막 줄에 `Verified checkpoints {2 if check else 40}` 표시가 나온다.")
+        cells[-1:-1] = [helper, heading]
         cells[-1]["source"] = ("import torch\nassert torch.cuda.device_count()==2 and "
-            "all('T4' in torch.cuda.get_device_name(i) for i in range(2))\n"+cells[-1]["source"])
+            "all('T4' in torch.cuda.get_device_name(i) for i in range(2))\n"
+            f"show_training([sys.executable, '-u', *{command[0]!r}], work)")
     path.write_text(json.dumps(book,ensure_ascii=False))
     card.write_text(json.dumps(meta,indent=2))
 
