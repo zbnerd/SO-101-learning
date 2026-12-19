@@ -90,6 +90,17 @@ def collect(base,tag,version=1):
         rec["outputs"][prefix+name] = digest(data)
     if tag=="choice":
         verify_choices(json.loads((folder/"choice_gate.json").read_text()))
+    if tag in ("pilot","selector"):
+        gate = base/"choiceout/choice_gate.json"
+        config = json.loads((out/(prefix+"runtime.json")).read_text())["job"]
+        assert digest(gate.read_bytes())==config["choice"]
+        card = json.loads(gate.read_text())["cards"][0]
+        assert card["seed"]==config["selector_seed"]
+        for r in csv_rows(out/(prefix+"trials.csv")):
+            if r.get("choice"):
+                arm,p = classify(np.array(json.loads(r["features"])),card,"ppo")
+                assert arm==r["choice"]
+                np.testing.assert_allclose(p,json.loads(r["prob"]),atol=1e-10)
     save(out/(prefix+"run.json"),(json.dumps(rec,indent=2)+"\n").encode())
 
 

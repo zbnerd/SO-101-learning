@@ -1,0 +1,52 @@
+{
+  "job": {
+    "label": "pilot",
+    "mode": "dev",
+    "arms": [
+      "E",
+      "select",
+      "hybrid"
+    ],
+    "scenes": [
+      [
+        "narrow",
+        3640000
+      ],
+      [
+        "narrow",
+        3640001
+      ],
+      [
+        "narrow",
+        3640002
+      ],
+      [
+        "narrow",
+        3640003
+      ],
+      [
+        "narrow",
+        3640004
+      ],
+      [
+        "narrow",
+        3640005
+      ]
+    ],
+    "shard": 0,
+    "count": 1,
+    "jaw": "1f26fbf1d4420097d31ae04b07314fbfad130a1a2631f8fdb0cef08641b8c313",
+    "choice": "6178fffa230b604d78336c3e8ff63972995ae9d33de692782cd36f8b47d66d8d",
+    "gpu": null,
+    "correction": "jaw_ppo",
+    "seconds": 30,
+    "physics_hz": 600,
+    "commands_hz": 30,
+    "selector_seed": 43
+  },
+  "mujoco": "3.3.7",
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cpu",
+  "dt": 0.00166667
+}

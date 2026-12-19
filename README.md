@@ -1,5 +1,17 @@
 # SO-101 Robot Learning
 
+## 9r-f와 10i~l · 집게 제어와 정책 선택
+
+새 120개 배치의 [720회 물리 시험](reports/phase10_hybrid.md)에서 일반 Diffusion은 22개, 실물 가중치로 초기화한 Diffusion은 29개를 완료했습니다. 두 방법 모두 그리퍼 폐쇄 한 축만 제어했습니다. 고전 FSM은 41개, 폐쇄 전에 하위 정책을 고르는 PPO는 39개를 완료했습니다.
+
+[비교 그래프](figures/phase10/hybrid/success.png) · [재현과 조작법](reports/phase10_hybrid_protocol.md) · [실험별 파일과 실행 버전](reports/phase10_hybrid_files.md)
+
+Ubuntu에서 아래 명령으로 저장된 물리 궤적을 재생합니다. 스페이스바로 시작하고 숫자 1과 6으로 같은 배치의 기존 FSM과 PPO 선택기를 비교합니다.
+
+```bash
+.venv/bin/python research/phase10_hybrid_viewer.py --seed 3643026 --policy select
+```
+
 ## 단일 물체 조작, 실물 가중치 전이와 강화학습
 
 [통합 비교](reports/phase10_reinforcement_learning.md) · [실패 73건 분석](reports/phase10_generalization.md) · [물체 17종](reports/phase09_fleet.md) · [실물에서 합성으로 전이](reports/phase09_adapt_matched.md) · [강화학습과 보상](reports/phase10_reward.md) · [전체 파일](reports/phase10_files.md)

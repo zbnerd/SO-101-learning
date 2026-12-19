@@ -1,0 +1,65 @@
+{
+  "log_scope": "10l private CPU. Timestamps from local CLI response files, not kernel start times.",
+  "events": [
+    {
+      "job": "control",
+      "response_time_kst": "2026-12-19T15:52:38",
+      "http": null,
+      "earlier_full_capacity": false,
+      "version": 1
+    },
+    {
+      "job": "diffusion",
+      "response_time_kst": "2026-12-19T15:56:04",
+      "http": null,
+      "earlier_full_capacity": true,
+      "version": 1
+    },
+    {
+      "job": "pilot",
+      "response_time_kst": "2026-12-19T15:58:46",
+      "http": 429,
+      "earlier_full_capacity": false,
+      "version": null
+    },
+    {
+      "job": "pilot",
+      "response_time_kst": "2026-12-19T16:03:55",
+      "http": 429,
+      "earlier_full_capacity": false,
+      "version": null
+    },
+    {
+      "job": "pilot",
+      "response_time_kst": "2026-12-19T16:14:03",
+      "http": null,
+      "earlier_full_capacity": false,
+      "version": 1
+    },
+    {
+      "job": "residual",
+      "response_time_kst": "2026-12-19T16:14:23",
+      "http": 429,
+      "earlier_full_capacity": false,
+      "version": null
+    },
+    {
+      "job": "residual",
+      "response_time_kst": "2026-12-19T16:24:35",
+      "http": 429,
+      "earlier_full_capacity": false,
+      "version": null
+    }
+  ],
+  "checked_kst": "2026-12-19T16:31:47",
+  "absent": [
+    "hybrid-residual"
+  ],
+  "remote_trials": {
+    "control": 360,
+    "diffusion": 240,
+    "pilot": 18,
+    "selector": 120,
+    "residual": 0
+  }
+}
