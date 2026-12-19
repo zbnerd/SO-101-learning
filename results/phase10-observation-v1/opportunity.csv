@@ -1,0 +1,41 @@
+seed,chosen,outcome,reason,passing,top,minus_turn,plus_turn,fusion,minus_camera,plus_camera,stop
+3403000,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403001,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403002,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403003,fusion,verified,ok,top fusion plus_camera,both,missing,missing,both,bin,both,failed
+3403004,plus_camera,verified,ok,fusion minus_camera plus_camera,failed,failed,failed,both,both,both,failed
+3403005,plus_camera,destination,bin_uncertain,,failed,failed,failed,failed,failed,failed,failed
+3403006,plus_camera,target,target_scene,,failed,failed,failed,bin,bin,bin,failed
+3403007,fusion,verified,ok,top fusion minus_camera,both,missing,missing,both,both,bin,failed
+3403008,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403009,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403010,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403011,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403012,plus_camera,destination,bin_uncertain,,failed,failed,failed,failed,failed,failed,failed
+3403013,plus_camera,target,target_scene,,failed,failed,failed,bin,bin,bin,failed
+3403014,fusion,target,target_scene,,bin,missing,missing,bin,bin,bin,failed
+3403015,fusion,target,target_scene,,bin,missing,missing,bin,bin,bin,failed
+3403016,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403017,fusion,verified,ok,top fusion minus_camera,both,missing,missing,both,both,bin,failed
+3403018,fusion,alternative,target_scene,minus_camera,bin,missing,missing,bin,both,bin,failed
+3403019,fusion,target,target_not_observed,,bin,missing,missing,bin,bin,bin,failed
+3403020,plus_camera,verified,ok,fusion minus_camera plus_camera,failed,failed,failed,both,both,both,failed
+3403021,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403022,plus_camera,destination,bin_uncertain,,failed,failed,failed,failed,failed,failed,failed
+3403023,plus_camera,destination,bin_uncertain,,failed,failed,failed,failed,failed,failed,failed
+3403024,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403025,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403026,fusion,target,target_scene,,bin,missing,missing,bin,bin,bin,failed
+3403027,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403028,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403029,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403030,fusion,verified,ok,top fusion minus_camera,both,missing,missing,both,both,bin,failed
+3403031,fusion,target,target_scene,,bin,missing,missing,bin,bin,bin,failed
+3403032,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403033,fusion,verified,ok,top fusion minus_camera plus_camera,both,missing,missing,both,both,both,failed
+3403034,fusion,alternative,target_scene,minus_camera,bin,missing,missing,bin,both,bin,failed
+3403035,fusion,target,target_scene,,bin,missing,missing,bin,bin,bin,failed
+3403036,fusion,alternative,target_scene,minus_camera,bin,missing,missing,bin,both,bin,failed
+3403037,plus_camera,verified,ok,fusion minus_camera plus_camera,failed,failed,failed,both,both,both,failed
+3403038,plus_camera,verified,ok,fusion minus_camera plus_camera,failed,failed,failed,both,both,both,failed
+3403039,fusion,verified,ok,top fusion minus_camera,both,missing,missing,both,both,bin,failed

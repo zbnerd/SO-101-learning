@@ -34,6 +34,63 @@ def done(fig,path,title):
     plt.close(fig)
 
 
+def opportunity():
+    """Post-hoc bound for a single decision. Never read by the learner or policy."""
+    check_observation()
+    table = [r for r in read(OBS/"options.csv") if r["split"]=="test"]
+    selected = [r for r in read(OBS/"decisions.csv") if r["arm"]=="ppo" and r["split"]=="test"]
+    codes = ("top","minus_turn","plus_turn","fusion","minus_camera","plus_camera","stop")
+    rows = []
+    for decision in selected:
+        seed = decision["seed"]
+        trials = [r for r in table if r["seed"]==seed]
+        assert len({r["initial"] for r in trials})==1
+        obs = json.loads(trials[0]["features"])
+        by = {int(r["action"]):r for r in trials}
+        assert len(by)==len(trials)
+        assert set(by)==({6} if obs[-1] else {0,3,4,5,6} if obs[19] else set(range(7)))
+        chosen = int(decision["action"])
+        assert int(decision["success"])==(by[chosen]["success"]=="True")
+        values = {codes[j]:("missing" if j not in by else
+                 "both" if by[j]["success"]=="True" else
+                 "bin" if by[j]["found"]=="True" else "failed") for j in range(len(codes))}
+        valid = [k for k,v in values.items() if v=="both"]
+        label = ("verified" if codes[chosen] in valid else "alternative" if valid else
+                 "target" if "bin" in values.values() else "destination")
+        rows.append(dict(seed=seed,chosen=codes[chosen],outcome=label,
+                         reason=decision["reason"],passing=" ".join(valid),**values))
+    assert len(rows)==len({r["seed"] for r in rows})==40
+    save(OBS/"opportunity.csv",rows)
+    # One observed option per cell. Separate unavailable and rejected motions.
+    labels = ("verified","alternative","target","destination")
+    order = sorted(rows,key=lambda r:(labels.index(r["outcome"]),r["seed"]))
+    fig,ax = plt.subplots(figsize=(12,4.7))
+    ax.grid(False)
+    for key,color,title in zip(("missing","failed","bin","both"),
+            ("#dee6eb","#b46142","#eabb52",GREEN),
+            ("Masked","No bin verification","Bin only","Both verified")):
+        dots = [(i,j) for i,r in enumerate(order) for j,c in enumerate(codes[:-1]) if r[c]==key]
+        if not dots:
+            continue
+        x,y = zip(*dots)
+        ax.scatter(x,y,marker="s",s=163,color=color,label=title)
+    ax.scatter(range(len(order)),[codes.index(r["chosen"]) for r in order],
+               s=23,facecolor="white",edgecolor="#152a40",label="PPO choice")
+    ax.set(xticks=range(len(order)),xticklabels=[r["seed"][-2:] for r in order],
+           yticks=range(len(codes)-1),yticklabels=[k.replace("_"," ") for k in codes[:-1]],
+           xlim=(-.65,len(order)-.35),ylim=(5.55,-1.52),
+           xlabel="Test seed suffix (34030xx). Voluntary stop excluded from plot.")
+    for category,name in zip(labels,("PPO verified","Missed","Bin only","No bin")):
+        idx = [i for i,r in enumerate(order) if r["outcome"]==category]
+        if idx:
+            ax.text(mean(idx),-1.05,name+" ("+str(len(idx))+")",ha="center",fontsize=9)
+            if idx[0]:
+                ax.axvline(idx[0]-.5,ymax=.86,color="#5d728b",lw=.7)
+    ax.tick_params(axis="x",labelsize=8)
+    ax.legend(loc="lower center",bbox_to_anchor=(.5,-.37),frameon=False,ncol=5)
+    done(fig,PANELS/"opportunity.png","One observation choice  /  all tested alternatives by scene")
+
+
 def overview():
     check_observation()
     PANELS.mkdir(exist_ok=True,parents=True)
@@ -81,3 +138,4 @@ def overview():
 
 if __name__=="__main__":
     overview()
+    opportunity()

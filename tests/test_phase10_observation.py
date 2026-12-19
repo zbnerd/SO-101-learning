@@ -13,6 +13,18 @@ from phase10_baseline import SRC
 
 
 class ObservationTests(unittest.TestCase):
+    def test_one_decision_posthoc_bound(self):
+        rows = read(OBS/"opportunity.csv")
+        raw = [r for r in read(OBS/"options.csv") if r["split"]=="test"]
+        self.assertEqual(len(rows),40)
+        self.assertEqual(len({r["seed"] for r in rows}),len(rows))
+        self.assertEqual(sum(bool(r["passing"]) for r in rows),28)
+        for r in rows:
+            sample = [s for s in raw if s["seed"]==r["seed"]]
+            self.assertEqual(len(r["passing"].split()),sum(s["success"]=="True" for s in sample))
+            self.assertEqual(r["chosen"] in r["passing"].split(),r["outcome"]=="verified")
+            self.assertEqual(all(s["found"]=="False" for s in sample),r["outcome"]=="destination")
+
     def test_table_boundaries(self):
         check_observation()
         states = {}

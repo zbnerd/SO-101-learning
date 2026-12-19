@@ -46,3 +46,11 @@ $$L=-E[\min(rA,\operatorname{clip}(r,0.8,1.2)A)]+0.05 E[(V-R)^2]-0.02 H(\pi).$$
 ## 재현
 
 [비공개 CPU v2](https://www.kaggle.com/code/geekdele/so101-phase10-observation/versions/2)의 `/kaggle/working/active.pt`는 Kaggle에만 둔다. `python3 research/phase10_notebook.py "$BASE" /tmp/so10/train train`으로 생성하고 `.venv/bin/python research/phase10_archive.py /tmp/so10`으로 v1·v2의 저장본 셀과 결과를 대조한다. 그림은 `.venv/bin/python research/phase10_report.py`로 재생성한다. [실행본 지문](../results/phase10-observation-v1/runs.json)과 v2 Train 행만 사용한 재현에서 가중치 SHA-256이 일치했다.
+
+## 허용한 선택지 중 실제로 다른 결과가 있었나
+
+[시드별 선택지 결과](../results/phase10-observation-v1/opportunity.csv)는 기존 Test 40개의 **사후 진단**이다. 같은 장면의 허용된 모든 단일 행동 중 하나라도 통과한 수를 세면 28/40(70%)이다. PPO는 이 중 25개를 확인했다. 나머지 세 개(3403018, 3403034, 3403036)는 모두 `target_scene`에서 멈췄고 Y −170 mm 시점을 우선하는 행동만 통과했다. 이 시점을 항상 우선한 열만 집계하면 27/40이며 PPO 성공 한 건(3403003)을 잃는다. 세 정책의 설정이나 채택 기준을 이 자료로 바꾸지 않았다.
+
+![시드별 대조](../figures/phase10/observation/opportunity.png)
+
+흰 점은 PPO의 선택, 녹색은 통과, 노란색은 통만 확인, 주황색은 통 검증 실패, 회색은 허용되지 않은 행동이다. `stop`은 표에 남겨두고 그림에서만 생략했다. 모든 허용 행동이 실패한 12건 중 8건은 통을 확인할 수 있어도 큐브를 함께 확인하지 못했고 4건은 어떤 방법으로도 통을 확인하지 못했다. 따라서 1회 선택기만 교체해서 개선할 수 있는 관측은 이 표에서 최대 3건이다. **관측 성공은 파지와 안착까지 완료했다는 뜻이 아니다.** 9q와 같은 추가 재시도나 새로운 행동은 이 상한에 포함되지 않는다.
