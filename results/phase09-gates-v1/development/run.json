@@ -1,0 +1,44 @@
+{
+  "id": "geekdele/so101-gates-development",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "private": true,
+  "gpu": false,
+  "source": "1a0b5a94c9af13120528d3b15e4ad9b5a0d5a21df7998a48857ec0325c3487a5",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote": [
+    "events.csv",
+    "full.zip",
+    "looks.csv",
+    "plans.csv",
+    "progress0.csv",
+    "progress1.csv",
+    "progress2.csv",
+    "replay.zip",
+    "runtime.json",
+    "trials.csv",
+    "views.csv"
+  ],
+  "sha256": {
+    "events.csv": "11262c31816a733ab60b8f042b9b60101cae930df6134262ad2a2eae584fd86e",
+    "looks.csv": "0bea3c24324d853b44399136e37b312c43984ab246f51eb1015539b8d1261c02",
+    "plans.csv": "5f0faeb14c61644db5b6ddb6e00054b888834feb64dee53b77ec7fddf809c232",
+    "replay.zip": "38db0e713b09afea3c83b264a2c14c0f1882a9422717e3f06c2b3d172f7a185d",
+    "runtime.json": "78e52e5d169a691e79b583e787554b51235e74cf128c9fcdd6999b1e245fa3ae",
+    "trials.csv": "aae6792c7e5f91e797f32d46ac94f391a9b2ac29e0bd6daf18ce63cebfdad88e",
+    "views.csv": "0e7254ddd170665c2be792c2854cb5440ab8b4c91df6de0456204ae823e00c87"
+  }
+}

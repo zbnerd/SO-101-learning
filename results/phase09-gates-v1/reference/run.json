@@ -1,0 +1,37 @@
+{
+  "id": "geekdele/so101-gates-reference",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "private": true,
+  "gpu": false,
+  "source": "406e1b08084e8446489369dcc9d4ff42278752f585d44dec9cffe12f45efe737",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote": [
+    "events.csv",
+    "full.zip",
+    "replay.zip",
+    "runtime.json",
+    "trials.csv",
+    "veto.csv"
+  ],
+  "sha256": {
+    "events.csv": "f7463b03f1f37dca73d8f8ad2b779da3a7a3ee3ea270ae236ecc028c8ad23ab7",
+    "replay.zip": "d42261123fb7e01862a09209d0d701deb58c7eb960b0c3ac0661401888165938",
+    "runtime.json": "ceaa13baf903e224d709b88afac6eedf33b0d0ea8c461457e874793d6cc5c754",
+    "trials.csv": "fc05fd64c497d0be9634420bd9bd3eb7ee9d91bf724bca39346d38e8129ba46a",
+    "veto.csv": "83014af4799e138b1cfbcf1b90765d8e94ffadae1b97241cf230250a1559c424"
+  }
+}

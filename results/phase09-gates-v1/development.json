@@ -1,0 +1,117 @@
+{
+  "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "sources": {
+    "gates_control": "9f3a4627814e50c34853387eb1c2cdbbe78579437e9bc89d0a4b465dc8fdc2ab",
+    "gates_roll": "7f7cecbaf90abfd42dc997567033c83e61cf982bb7918497fba4402c7ac4d39b",
+    "gates_entry": "4545c33ee5eef6c2302d69c6e0bf77a7baa0663e5038d006183bd4982befffc2",
+    "gates_probe": "f1bdc5cabb6673da10f4801c93ec1305dd513c28ee58ad1b8988dd47d4e935aa",
+    "reflex_roll": "0838ced9f9b1c07ba3dc79e1a4311b15458a2b68f616fff5916f2b9412518198",
+    "reflex_noise": "9dbf45f65727a9bb37f921b7193522e31cfc605f01fcf9c944531425b7d4ea6f",
+    "sight": "d90c4806554ad27eb679d1346fddcc1c0573a21a6148950e75b81aeeadcee928",
+    "sight_motion": "cd02f90c95c078b51102aeb3bfb553da3d85a8be9c822ae4aa225958c2159047",
+    "fsm_core": "7afa35c5f79359c2d4f6427a9e25c2f8817c2d03d2b68aa45745c3ae6cb8a2c4",
+    "fsm_task": "a9016038f822d54c3b6699551aff33fb000b86416016b26d30deb72f56bf5fa6",
+    "withdraw_policy": "572b16e7fa8549eb131da80b11cbf4f1d7364dff14bd97cfab3a3817fc022dbc",
+    "carry_plan": "82b307f6a9fd3d89cdeedc123b5fa74f79ed22351b1369c9599d248a995da60a",
+    "grasp_handoff": "07fa6948aa05670245c5fde1890efe51dcf6d7abde49e341ddb2309d3159c89a"
+  },
+  "jobs": {
+    "development": [
+      {
+        "group": "narrow",
+        "seed": 3921000,
+        "scene": "ae5ddad35b14e7f017dc9b8992ae42cec7ed9e456496de354ca7859574450d65"
+      },
+      {
+        "group": "cube",
+        "seed": 3922000,
+        "scene": "c14d26a62d7c2020e710622a8e7d7228316b3c054500a5a89330e4837e752a81"
+      },
+      {
+        "group": "bin",
+        "seed": 3923000,
+        "scene": "d7068bd28899c576a21e5fd188505fac51568b992404d16811932c1ff8326ae7"
+      },
+      {
+        "group": "both",
+        "seed": 3924000,
+        "scene": "9a4645b94a72d5510cd651ad0021dcd8cb1aceb57218212b754eeab9005dfa0c"
+      },
+      {
+        "group": "narrow",
+        "seed": 3921001,
+        "scene": "01675ad6f5f039cfa1a24eb7859cf55ef84afdad43dd4dea89ca4c741f2c9ebe"
+      },
+      {
+        "group": "cube",
+        "seed": 3922001,
+        "scene": "649135b8359cba66b4359f77c6090cf9f6b0fca97fba89c1ffea7b5abe2703a3"
+      },
+      {
+        "group": "bin",
+        "seed": 3923001,
+        "scene": "591fea5f7689034187ccd5ece55935e5b01b6911d81a29589e8b704ebc0eeeab"
+      },
+      {
+        "group": "both",
+        "seed": 3924001,
+        "scene": "4f709c3530a77111ce524a25248f4f935279736a111ef394a6db3627a4f06622"
+      },
+      {
+        "group": "narrow",
+        "seed": 3921002,
+        "scene": "eaf02134b2059983af7c32294e0e521efd3dc66ce97b8427347b5d563d54e040"
+      },
+      {
+        "group": "cube",
+        "seed": 3922002,
+        "scene": "6a4f16f7317adaeec1db87f7a5edc2553a72247639c34a8437cefdec5270877b"
+      },
+      {
+        "group": "bin",
+        "seed": 3923002,
+        "scene": "61a1dfc559de179af593ce889159ef69f9e4d6e2e3b1912444a4e7b85d295517"
+      },
+      {
+        "group": "both",
+        "seed": 3924002,
+        "scene": "cb14b9835d5d4228f47b606ef8177366d6aaaafc62a75bac7bce5492b8b4629f"
+      },
+      {
+        "group": "narrow",
+        "seed": 3921003,
+        "scene": "cad0808a8dfaf718b3986deb31af0d7d9d906b21a8ac90c8211d13acc8a2a941"
+      },
+      {
+        "group": "cube",
+        "seed": 3922003,
+        "scene": "3e8fc908346ea36caf1764cc7ce21e5498338077d5e8d6315a326bfa5395cf7f"
+      },
+      {
+        "group": "bin",
+        "seed": 3923003,
+        "scene": "bfff79d6e431ab446175f44456e96f915213a1f24428792466c87bf24484998e"
+      },
+      {
+        "group": "both",
+        "seed": 3924003,
+        "scene": "7b0402de419a33dfd64fa57b5edaf78b704eae114520f9c1266d048eac130f7c"
+      }
+    ]
+  },
+  "rule": {
+    "complete": 1,
+    "risk": 0,
+    "hazard": 0,
+    "hold": "all failed gates remain in denominator",
+    "timing": "600 Hz, 30 Hz control, 30 s, unchanged strict"
+  }
+}

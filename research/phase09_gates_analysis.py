@@ -21,7 +21,7 @@ def plot(path,title,labels,counts,maximum,unit,base=None):
     colors=[BLUE if base is None or v==base else GREEN if v>base else RED for v in counts]
     bars=ax.barh(labels,counts,color=colors,height=.62)
     ax.bar_label(bars,padding=4,fmt="%g")
-    ax.set_xlim(0,maximum*1.07)
+    ax.set_xlim(min(0,1.32*min(counts)),maximum*1.07)
     ax.invert_yaxis()
     ax.set_title(title,loc="left",weight="bold",pad=14)
     ax.set_xlabel(unit)

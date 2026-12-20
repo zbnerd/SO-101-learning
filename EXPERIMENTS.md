@@ -565,3 +565,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-20 · Phase 9s-a~c
 
 [조사와 원자료](reports/phase09_gates_perception.md). 9r-i~m의 480회와 전이 6,414행을 대조했다. 비공개 Kaggle CPU so101-gates-pixels, vision, shadow v1을 사용했다. HOME 120개 인식 판정 일치, 가상 개입 4,480행, 검출 비교 120개와 미등록 10개다. 세 결과는 기존 480회와 합산하지 않는다.
+
+### 9s-d~g 개발 및 동결
+
+9s [운동 진단](reports/phase09_gates_motion.md)과 [개발 규약](results/phase09-gates-v1/development.json)을 분리했다. 각 후보당 개발 장면 16개와 정지 판단 40개다. A~G의 112회, H의 16회에서 모두 각 6회 완료, 위험 기록 0건이다. 센서 외부 보정 오류에서 A가 4건을 통과시켰다. H로 검사만 보강하여 정상 배치 A와 초기 상태, 단계 수, 종료, 폐쇄 직전, 완료와 Strict가 일치함을 확인했다. H와 B~G를 [동결](results/phase09-gates-v1/freeze.json)했다. 3931~3934천 번대 120개와 이전 회귀 55개를 분리한다. 신뢰도, 미분류 픽셀 및 거리 문턱을 완화한 후보는 실행하지 않는다.

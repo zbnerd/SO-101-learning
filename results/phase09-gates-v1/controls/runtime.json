@@ -1,0 +1,1 @@
+{"negative": ["obstacle", "partial", "multiple", "unknown", "same_color", "occupied", "noise", "missing", "extrinsic", "self_hide"], "mujoco": "3.3.7", "dispatch": false}
