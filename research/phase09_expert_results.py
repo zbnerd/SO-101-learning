@@ -10,6 +10,9 @@ def results():
     compressed=load("compress/compression")
     assert len(compressed)==20
     stored={x["id"]:x for x in compressed}
+    receipts=load("calibrated/checksums")
+    reread={(r["id"],r["name"]):r for r in receipts}
+    assert len(stored)==20 and len(reread)==len(receipts)==60
     manifest=json.loads((OUT/"compress/run.json").read_text())
     files={k for k in manifest["remote"] if k.startswith("blocks/")}
     roots=[]
@@ -25,9 +28,15 @@ def results():
         for x in sizes:
             rec=stored[x["id"]]
             assert x["sha"]==rec["hash"] and rec["split"]==meta[x["id"]]["split"]
+            archive_bytes=0
             for fn in ("index.json","payload.zst","views.jsonl","frames.parquet"):
                 if rec[fn]:
                     files.remove("blocks/"+x["id"]+"/"+fn)
+                    proof=reread.pop((x["id"],fn))
+                    assert proof["sha256"]==rec[fn] and int(proof["bytes"])>=0
+                    if fn in ("index.json","payload.zst"):
+                        archive_bytes+=int(proof["bytes"])
+            assert archive_bytes==int(rec["pack_C"])
             r=trials[x["seed"]]
             roots.append(dict(id=x["id"],scene=x["scene"],seed=int(x["seed"]),split=x["split"],source=name,
                 sha256=x["sha"],bytes=int(x["size"]),frames=int(x["frames"]),physics=int(x["steps"]),
@@ -53,10 +62,11 @@ def results():
                     projection.append(dict(job=name,sample=len(selected),method=key,seconds=t,n=n,
                                       GB=unit*n/1e9,max_rate_GB=high*n/1e9,per_block=cap,
                                       blocks=math.ceil(n/cap),admissible=int(key!="reconstruct_D")))
-    assert not files
+    assert not files and not reread
     unique_split(roots)
     save(OUT/"dataset_manifest.json",dict(schema="9u.1",episodes=roots,compressed="geekdele/so101-gates-compress/1/blocks",
-         exact_source_reread=20,all_packed_arrays_checked=True,remote_packed_paths=60,
+         exact_source_reread=20,all_packed_arrays_checked=True,remote_packed_paths=len(receipts),
+         remote_packed_reread=len(receipts),receipts="calibrated/checksums.csv",
          sources="manifest sha256 in ledger and chain sizes.csv, converted hashes in compress/compression.csv"))
     write(OUT/"storage_totals.csv",report)
     write(OUT/"storage_scale.csv",projection)

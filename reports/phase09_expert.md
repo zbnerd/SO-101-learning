@@ -57,3 +57,9 @@ T5 완료 8건의 138,480 물리 스텝을 600으로 나눈 시간과 같은 8�
 기록을 켜고 끈 10쌍에서 600 Hz 전체 명령 해시, 초기 상태, 종료 원인·안전·판정 및 비교한 Python·NumPy·Torch CPU 난수 지문이 일치했다. [개별 비교](../results/phase09-gates-v1/ledger/sizes.csv)의 벽시계 합은 55.83초에서 85.50초로 53.1% 증가했다. 내보내기 포함 202.73초로 263.1% 증가했다. 세 프로세스의 합이며 저장 방식 벤치마크 시간은 제외했다. 측정 순서는 고정되어 있고 실시간 제어 지연을 보증하지 않는다. 10건 중 2건 완료, 2건 운반 탐색 예산 소진, 6건 무명령이다. 진단용 열 건과 분리했다.
 
 [데이터 명세와 사전](phase09_expert_spec.md) · [계획 연구](phase09_tamp.md) · [관련 논문과 구현 조사](phase09_expert_literature.md) · [기록 및 재현 색인](phase09_gates_index.md)
+
+## 원격 보존 및 계획 전용 표본
+
+[calibrated v1](https://www.kaggle.com/code/geekdele/so101-gates-calibrated/versions/1)에서 저장된 압축 출력을 다시 마운트했다. [60개 파일](../results/phase09-gates-v1/calibrated/checksums.csv) 전부 SHA-256을 대조했다. 변환 색인·Parquet 포함 총 350,110,760 B다. [분석 코드](../research/phase09_expert_results.py)는 에피소드별 본문과 색인의 바이트 합도 다시 대조한다. [데이터셋 명세](../results/phase09-gates-v1/dataset_manifest.json)는 20개의 원본 위치와 분할, 각 영수증을 연결한다.
+
+[다중 물체 개발 11건과 과거 5건](../results/phase09-gates-v1/calibrated/sizes.csv)의 본문은 명세 파일 제외 71,164,581 B다. 이 중 계획 기록이 6,987,432 B, 깊이 배열이 30,114,463 B다. 처음 관측한 장면당 한 번만 센서 배열을 담아 여러 계획의 판단 근거로 연결했다. 3961000에는 재배치 경로와 재파지 경로가 모두 있지만 실제 이동 0스텝이므로 용량 외삽에서 제외했다. 다중 물체 연속 동작을 승인하기 전에 임시 안착, 재식별, 기존 안착물 보존을 물리적으로 검증해야 한다. 1,000건 수집은 시작하지 않았다.

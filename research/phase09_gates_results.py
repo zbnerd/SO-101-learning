@@ -130,7 +130,8 @@ def chain():
         if (OUT/"tilts/trials.csv").exists():
             new,=[r for r in load("tilts/trials") if r["seed"]==s]
             assert new["initial"]==x["initial"]
-            row.update(angles=new["reason"] or "COMPLETE",same_commands=x["preclose"]==new["preclose"]!="",
+            row.update(angles=new["reason"] or "COMPLETE",same_preclose=x["preclose"]==new["preclose"]!="",
+                       same_history=x["history_sha"]==new["history_sha"]!="",
                        angles_s=new["elapsed"],angles_strict=new["strict_complete"],angles_risk=int(risk(new)))
         rows.append(row)
     write(OUT/"chain_summary.csv",rows)

@@ -65,3 +65,26 @@ class Order(unittest.TestCase):
     def test_no_unknown_held_track(self):
         with self.assertRaises(ValueError):
             self.world.update([self.a,self.b],"unobserved",True)
+
+    def test_loaded_bin_must_not_be_tared(self):
+        from phase09_tamp_execution import gate,reconcile,Evidence
+        current=replace(self.world,objects=(self.a,replace(self.b,support="bin")))
+        dest=(self.world.bin_xy[0]+.055,self.world.bin_xy[1])
+        current=replace(current,objects=(self.a,replace(current.objects[1],position=self.world.bin_xy)))
+        step=dict(action="deliver",key="A",to=dest)
+        caps={("block","deliver","bin"),("block","deliver","occupied")}
+        self.assertEqual(gate(current,step,caps,True),"unverified_load")
+        current=replace(current,known_load=True)
+        self.assertEqual(gate(current,step,caps,True),"check_fsm")
+        proof=Evidence("A",0,"bin",90,True,True,True,True,True,True,True,True)
+        after=current.update([replace(self.a,support="bin",position=dest),current.objects[1]])
+        for idx,reason in [(0,"placement"),(1,"disturbed")]:
+            obs=list(after.objects)
+            obs[idx]=replace(obs[idx],position=(.20,.08))
+            self.assertEqual(reconcile(current,step,current.update(obs),proof,40)[1],reason)
+        self.assertEqual(gate(current,dict(step,to=(.3,0)),caps,True),"unverified_surface")
+        for base,load in ((0,.24),(.22,.22),(.3,3.1)):
+            self.assertEqual(reconcile(current,step,after,proof,40,[base]*30,[load]*30)[1],"load")
+        self.assertEqual(reconcile(current,step,after,proof,40,[.23]*30,[.44]*30)[1],"verified")
+        self.assertIsNone(reconcile(current,step,after,replace(proof,wrong=True),40)[0])
+        self.assertIsNone(reconcile(current,step,after,replace(proof,home=False),40,[.23]*30,[.44]*30)[0])

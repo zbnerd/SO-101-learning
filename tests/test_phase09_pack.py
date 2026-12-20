@@ -85,7 +85,27 @@ class Storage(unittest.TestCase):
         self.assertEqual(left,0)
         self.assertTrue(confirm(dst,seen,anchor)["complete"])
         with self.assertRaises(ValueError):
+            confirm(dst,[*seen,"block.json"],anchor)
+        with self.assertRaises(ValueError):
             partition(data,self.base/"next",[(dst,[],anchor)])
         (dst/"fixture/index.json").write_bytes(b"bad")
         with self.assertRaises(ValueError):
             confirm(dst,seen,anchor)
+
+    def test_two_blocks_require_a_verified_chain(self):
+        from phase09_expert_block import inventory,partition
+        meta=self.finish()
+        self.db=Episode(self.path.parent,dict(id="second",seed=3951112,split="train",scene="next"))
+        self.finish()
+        data=catalog([self.path.parent])
+        limit=2*meta["raw"]+1_000_000
+        prior=[]
+        for n in (1,2):
+            root=self.base/str(n)
+            stamp,left=partition(data,root,prior,limit)
+            self.assertEqual(left,2-n)
+            prior.append((root,set(inventory(root))|{"block.json"},stamp))
+        with self.assertRaisesRegex(ValueError,"discontinuity"):
+            partition(data,self.base/"wrong",prior[::-1])
+        with self.assertRaisesRegex(ValueError,"no remaining"):
+            partition(data,self.base/"third",prior)

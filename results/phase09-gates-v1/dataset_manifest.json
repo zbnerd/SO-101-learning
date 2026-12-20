@@ -306,5 +306,7 @@
   "exact_source_reread": 20,
   "all_packed_arrays_checked": true,
   "remote_packed_paths": 60,
+  "remote_packed_reread": 60,
+  "receipts": "calibrated/checksums.csv",
   "sources": "manifest sha256 in ledger and chain sizes.csv, converted hashes in compress/compression.csv"
 }

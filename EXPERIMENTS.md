@@ -569,3 +569,11 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 9s-d~g 개발 및 동결
 
 9s [운동 진단](reports/phase09_gates_motion.md)과 [개발 규약](results/phase09-gates-v1/development.json)을 분리했다. 각 후보당 개발 장면 16개와 정지 판단 40개다. A~G의 112회, H의 16회에서 모두 각 6회 완료, 위험 기록 0건이다. 센서 외부 보정 오류에서 A가 4건을 통과시켰다. H로 검사만 보강하여 정상 배치 A와 초기 상태, 단계 수, 종료, 폐쇄 직전, 완료와 Strict가 일치함을 확인했다. H와 B~G를 [동결](results/phase09-gates-v1/freeze.json)했다. 3931~3934천 번대 120개와 이전 회귀 55개를 분리한다. 신뢰도, 미분류 픽셀 및 거리 문턱을 완화한 후보는 실행하지 않는다.
+
+### 2026-12-20 · phase09-gates-v1 · 동결 후 검증
+
+- [9s](reports/phase09_gates.md) final-a/b/c. 비공개 Kaggle CPU 7조건 1,225회. 신규 H 기준 42/120, F 42/120, G 41/120. 회귀 각 0/55. 조기 거부 포함. Oracle은 출발 판정만 별도 대조했다.
+- [9t](reports/phase09_tamp.md) axes·chain. 접근 기울기만 변경해 과거 5건 모두 인양 IK로 실패 위치가 바뀌었다. T5의 60개 중 42개가 복귀까지 예측을 통과했고 10개 장면 중 8개 완료했다. 다중 물체 graph·branch에서 0/11을 보존하고 calibrated에서 인식 7/11, Oracle 9/11 계획을 얻었다.
+- [9u](reports/phase09_expert.md) ledger 기록기 10쌍 일치, chain 회귀 10건과 합쳐 원본 20건. compress에서 저장 방식 비교 및 인덱스 생성, calibrated에서 60파일 원격 해시 일치. 600 Hz, 30 Hz와 관측 트리거를 유지했다. GPU 학습과 대량 수집은 실시하지 않았다.
+
+[실험 버전, 출력 경로, 재현 및 도표](reports/phase09_gates_index.md)

@@ -1,15 +1,15 @@
 """Size-bounded private output allocation using immutable, remotely reread receipts."""
 from pathlib import Path
 import json
-from phase09_expert import wire, unique_split, filehash
+from phase09_expert import wire, unique_split, filehash, verify
 from phase09_expert_pack import pack, LIMIT
 
 
 def inventory(block):
     root=Path(block)
     results={}
-    for p in sorted(root.glob("*/*")):
-        if p.is_file() and not p.parent.name.startswith("."):
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and p!=root/"block.json":
             results[p.relative_to(root).as_posix()]=dict(bytes=p.stat().st_size,sha256=filehash(p))
     return results
 
@@ -21,7 +21,10 @@ def confirm(block,listing,manifest_hash):
         raise ValueError("missing remote anchor")
     data=json.loads(path.read_bytes())
     actual=inventory(block)
-    if not data["complete"] or set(listing)!=(set(actual)|{"block.json"}) or actual!=data["files"]:
+    listing=list(listing)
+    expected={f"{key}/{name}" for key in data["source"] for name in ("payload.zst","index.json")}
+    if (not data["complete"] or not expected or set(actual)!=expected or len(listing)!=len(expected)+1
+            or set(listing)!=expected|{"block.json"} or actual!=data["files"]):
         raise ValueError("remote mismatch")
     return data
 
@@ -55,6 +58,8 @@ def partition(inputs,output,prior=(),limit=LIMIT):
     for k,(path,m) in sorted(inputs.items()):
         if k in done:
             continue
+        if k!=path.name or k!=m["id"] or m!=verify(path):
+            raise ValueError("source changed after catalog")
         # Reserve space for file names and per-episode receipt. Refuse before publishing an overflow.
         estimate=2*int(m["raw"])+1_000_000
         if estimate>remaining:
