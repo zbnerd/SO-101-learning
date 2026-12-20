@@ -17,7 +17,12 @@ NAMES=dict(A="9s H",B="Fixed",C="Auto",D="Auto + carry IK",E="Auto + T5",
            F="Staged",G="Views",H="Views + auto",P="Entry only",L="Lift only")
 
 
-def bank():
+FUSION=ROOT/"results/phase09-fusion-v1"
+XFIG=ROOT/"figures/phase09/fusion"
+NEW=NAMES|dict(I="Views + auto + T5",J="I + shape",K="J + recheck",L="K + hierarchy")
+
+
+def bank(fusion=False):
     tracks={}
     detections=defaultdict(list)
     table=DATA/"review/detections.csv"
@@ -25,18 +30,22 @@ def bank():
         for item in read(table):
             if item["matched"]=="1":
                 detections[item["track"]].append(item)
-    for folder in sorted(DATA.glob("*")):
+    groups=[(DATA/"development",FIG),*((d,XFIG) for d in sorted(FUSION.glob("*")))] if fusion else [
+        (d,FIG) for d in sorted(DATA.glob("*"))]
+    for folder,root in groups:
         if not (folder/"trials.csv").is_file():
             continue
         metadata={}
-        for name in ("choices","poses","angles","views"):
+        for name in ("choices","poses","angles","views","stages"):
             values=defaultdict(list)
             if (folder/(name+".csv")).exists():
                 for row in read(folder/(name+".csv")):
                     values[row["track"]].append(row)
             metadata[name]=values
-        with ZipFile(FIG/folder.name/"replay.zip") as archive:
+        with ZipFile(root/folder.name/"replay.zip") as archive:
             for row in read(folder/"trials.csv"):
+                if fusion and root==FIG and (row["policy"] not in "ACEGH" or row["split"]!="validation"):
+                    continue
                 k=key(row)
                 assert k not in tracks
                 name=row["track"]
@@ -53,7 +62,9 @@ def example(tracks):
         r=tracks[k]["meta"]
         win=r["complete"]=="1"
         gained=win and a.get("complete")=="0"
-        return (gained and m=="H" and a.get("select_ok")=="0" and g=="both",
+        i=tracks.get((g,s,"I"),{}).get("meta",{})
+        return (win and m=="J" and i.get("complete")=="0",
+                gained and m in "IJKL" and g=="both",gained and m in "IJKL",gained and m=="H" and a.get("select_ok")=="0" and g=="both",
                 gained and m=="H" and a.get("select_ok")=="0",gained and g=="both",
                 gained and m=="C",gained,win and m=="C",win)
     return max(tracks,key=quality)
@@ -65,19 +76,24 @@ class Player(Comparison):
     debug=False
     rank=0
     root=None
+    fusion=False
 
     def select(self,*args):
         super().select(*args)
         self.rank=next((int(x["rank"]) for x in self.data["choices"] if x["selected"]=="1"),0)
+        extents=[x for x in self.data["stages"] if x["stage"]=="extent"]
+        self.extent=next((x for x in extents if x["forecast"]=="0"),extents[0] if extents else None)
         self.camera_note=""
         self.packet=0
 
     @property
     def demo(self):
-        return "12345678QUDDCCOTIWFGLVPHX"+"X`"*len(self.tracks)
+        return "1234567890-,QUDDCCOTIWFGLVPHX"+"X`"*len(self.tracks)
 
     def key(self,k):
-        if k=="J":
+        if self.fusion and k in ("9","0","-",","):
+            self.compare({"9":"I","0":"J","-":"K",",":"L"}[k])
+        elif k=="J":
             self.packet+=1
         elif k=="C":
             self.panel=not self.panel
@@ -108,7 +124,9 @@ class Player(Comparison):
         near=self.data["angles"]
         selected=[x for x in near if x["chosen"]=="1" and x["forecast"]=="0"]
         left=out[0][2].replace("9r-g","9v/w")
-        left+="\n"+NAMES[self.policy]+"  "+m["split"]+"    "+self.camera_note
+        if self.fusion:
+            left=left.replace("9v/w","9x")
+        left+="\n"+(NEW if self.fusion else NAMES)[self.policy]+"  "+m["split"]+"    "+self.camera_note
         left+=f'\nTop {m["top"]}   target gate {m["select_ok"]}    looks {m["look_count"]}    {m["reason"]}'
         left+=f'\nTCP pitch {np.degrees(angle(q)):.2f} deg    wrist roll {np.degrees(q[4]):.1f} deg'
         for x in selected:
@@ -116,9 +134,17 @@ class Player(Comparison):
         if self.data["choices"]:
             x=self.data["choices"][self.rank]
             left+=f'\nT5 #{self.rank}   {x["reason"]}   selected {x["selected"]}'
+        if self.extent:
+            a=self.extent
+            left+=f'\nBin XY half (mm)  old {float(a["old_x"])*1000:.1f}  new {float(a["new_x"])*1000:.1f} x {float(a["new_y"])*1000:.1f}  sigma {float(a["sigma"])*1000:.1f}'
+            left+="  preview" if a["forecast"]=="1" else "  transfer"
+        rejected=[a for a in self.data["stages"] if a.get("result") not in (None,"","clear","raised","confirmed")]
+        if rejected:
+            left+=f'\nLast check   {rejected[-1]["stage"]}   {rejected[-1]["result"]}'
         if self.debug:
             left+="\nGT xyz m   "+" ".join(f"{x:.4f}" for x in self.data["cube"][f,:3])
         return [(None,0,left,""),out[1],(None,2,
+            ("9 I   0 J   - K   , L     amber old / cyan new   purple GT (D)\n" if self.fusion else "")+
             "1-8 A-H   M baseline   O perception   Z next   A/S seed   B group   Y/N outcome\n"
             "E/G/L/V/P/H stage   Q proposal   C images  J packet  U points   D GT   F/T/I/W view\n"
             "Space pause   [ ] speed   R reset   X end   K TCP target (gold) / actual (cyan)","")]
@@ -138,6 +164,22 @@ class Display(Cameras):
         for x in p.data["poses"]:
             if int(x["rank"])==p.rank:
                 self.mark(scene,kind.mjGEOM_SPHERE,[float(x[k]) for k in "xyz"],[.0016]*3,[.7,.32,.95,.85])
+        if p.extent:
+            a=p.extent
+            xy=np.array([float(a[k]) for k in ("bin_x","bin_y")])
+            for label,color in (("old",[1,.56,.11,.13]),("new",[.12,.84,.88,.20])):
+                wh=[float(a[label+"_"+k]) for k in "xy"]
+                self.mark(scene,kind.mjGEOM_BOX,[*xy,.025],[*wh,.025],color)
+            self.mark(scene,kind.mjGEOM_CYLINDER,[*xy,.055],[float(a["sigma"]),.002,.001],[.92,.42,.05,.9])
+        if p.debug:
+            meta=p.data["meta"]
+            r=.105 if meta["shape"]=="round_bin" else None
+            theta=float(meta["dest_yaw"])
+            c,s=np.cos(theta),np.sin(theta)
+            rot=np.array([[c,-s,0],[s,c,0],[0,0,1]])
+            self.mark(scene,kind.mjGEOM_CYLINDER if r else kind.mjGEOM_BOX,
+                      [float(meta["dest_x"]),float(meta["dest_y"]),.025],
+                      [r,.025,.001] if r else [.104,.091,.025],[.76,.32,.97,.2],rot)
         if getattr(self,"shown",None)==p.track_key:
             for obj in self.predicted:
                 self.mark(scene,kind.mjGEOM_SPHERE,obj["position"],[.004]*3,[.95,.7,.05,1.])
@@ -261,11 +303,13 @@ if __name__=="__main__":
     cli.add_argument("--seed",type=int)
     cli.add_argument("--policy")
     cli.add_argument("--blocks",type=Path)
+    cli.add_argument("--fusion",action="store_true",help="9x, isolate the former lift-only label L")
     args=cli.parse_args()
-    tracks=bank()
+    tracks=bank(args.fusion)
     match=example({k:v for k,v in tracks.items() if (args.seed is None or k[1]==args.seed)
                    and (not args.policy or k[2]==args.policy)})
     print("paused",match,flush=True)
     player=Player(tracks,*match)
+    player.fusion=args.fusion
     player.root=args.blocks
-    show(player,ASSETS,args.check,Display,"9v + 9w  |  adaptive pitch")
+    show(player,ASSETS,args.check,Display,"9x  |  fusion" if args.fusion else "9v + 9w  |  adaptive pitch")

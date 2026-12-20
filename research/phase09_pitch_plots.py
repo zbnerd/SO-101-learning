@@ -51,7 +51,7 @@ def plot_rates(base,labels,path):
     b.set_title(f"Completed tasks out of {total} per cell")
     save(fig,path/"completion")
     fig,(ax,b)=plt.subplots(1,2,figsize=(11,4.4),layout="constrained")
-    for k,color,r in zip(labels,COLORS,overall):
+    for k,color,r in zip(labels,COLORS+["#b34b77","#4678a0"],overall):
         xx=float(r["mean_elapsed"])
         yy=int(r["complete"])
         ax.scatter(xx,yy,color=color,s=90)
@@ -72,7 +72,11 @@ def plot_rates(base,labels,path):
 
 
 def spatial(rows,labels,path):
-    fig,axes=plt.subplots(2,4,figsize=(13,6),layout="constrained",sharex=True,sharey=True)
+    ncols=3 if len(labels)==9 else 4
+    nrows=(len(labels)+ncols-1)//ncols
+    fig,axes=plt.subplots(nrows,ncols,figsize=(13,3*nrows),layout="constrained",sharex=True,sharey=True)
+    for ax in axes.flat[len(labels):]:
+        ax.axis("off")
     for k,ax in zip(labels,axes.flat):
         current=[r for r in rows if r["policy"]==k]
         u,v,c=np.array([[float(x["cube_x"])*1000,float(x["cube_y"])*1000,flag(x)] for x in current]).T

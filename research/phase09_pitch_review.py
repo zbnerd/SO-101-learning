@@ -235,7 +235,9 @@ def worker(i):
                         if len(idx):
                             stats[stage.lower()+"_end_rad"]=angle(ctl["command"][idx[-1]])
                             stats[stage.lower()+"_delta"]=angle(ctl["command"][idx[-1]])-angle(ctl["command"][max(0,idx[0]-1)])
-                    if len(steps["time"]):
+                    # Pre-dispatch refusals store a zero-row control array and no contact clock.
+                    assert len(steps.get("time",()))==int(x["steps"])
+                    if len(steps["ctrl"]):
                         stats.update(physics_wall_s=steps["wall"][-1],pad_mean=steps["pad"].mean())
                     logs.append(stats)
                     if lost and int(x["hold"]) and x["transfer"]!="1":

@@ -72,6 +72,9 @@ def protocol(job):
     assert keep
     # 'L' in old development meant lift-only. It cannot be shared with hierarchical 9x L.
     common=[dict(x,arms=keep) for x in load(PITCH/"development.json")["jobs"]["development"]]
+    common.extend(dict(seed=int(x["seed"]),group=x["group"],scene=x["scene"],split="regression",arms=keep)
+                  for x in read(OLD/"seeds.csv") if x["reason"] in ("plan_budget","approach_initial_interference"))
+    assert len(common)==30
     extra=[dict(x,split="validation") for x in fresh(4051000,1)]
     check_disjoint(common+extra,prior)
     return registered(path,dict(labels=list(OLD_ARMS)+keep,eligibility=accepted,jobs={job:common+extra},

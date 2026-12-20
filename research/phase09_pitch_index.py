@@ -1,4 +1,4 @@
-"""Index the staged and published 9v/9w delta only. Exclude personal and private files."""
+"""Index the staged and published 9v/9w/9x delta only. Exclude personal and private files."""
 import json
 import subprocess
 from pathlib import Path
@@ -16,24 +16,32 @@ ROLES=dict(run="원격 목록 및 해시",replay="30 Hz 수치 재생",freeze="�
     contrasts="계획 전환",detection="검출 지표",gaps="후보 간섭",integrity="저장본 SHA-256",detections="물체 관측",
     endpoints="정답 IK",reroute="우회 경로",extended="시간 진단",trajectory="동일 배치 관절 시계열",
     completion="완료율과 조건부 결과",workspace="작업공간",tradeoffs="소요 시간과 전환",development="개발 사전 등록")
+ROLES.update(geometry="형상 오차",planning="다중 물체 탐색",clearance="방향별 간격",timing="계획 시간 및 확인 단계",
+             stages="형상과 정밀 검사",shadow="계획 전용 대조",witness="탐색 결과",boundary="형상 포함과 오판",
+             associations="관측 조건별 집계",geometry_summary="형상 비교 요약",comparison="제어기 쌍별 비교")
 TITLES={"research":"연구 코드","tests":"자동 검사","reports":"보고서","figures":"그래프와 재생 기록","results":"지표"}
 JOBS=dict(development="개발 및 회귀",review="동결 결과 사후 점검",sensing="저장 관측 진단")
+
+
+JOBS.update({"x-shapes":"실행 없는 형상·출발 진단","x-dev":"9x 개발 및 회귀","x-multi":"다중 물체 계획 비교"})
 
 
 def main():
     delta=subprocess.check_output(["git","diff","--cached","--name-only","8c50707"],cwd=ROOT,text=True)
     files={p for p in delta.splitlines() if "/" not in p or p.startswith(("research/phase09_pitch",
         "reports/phase09_pitch","figures/phase09/pitch/","results/phase09-pitch-v1/","tests/test_phase09_pitch",
-        "research/phase09_gates_ledger.py"))}
-    lines=["# 9v·9w 산출물과 재현","",
-           "[실행 및 평가](phase09_pitch.md) · [인식과 공간 진단](phase09_pitch_perception.md) · [결정](../DECISIONS.md)","",
+        "research/phase09_gates_ledger.py","results/phase09-fusion-v1/","figures/phase09/fusion/"))}
+    lines=["# 9v·9w·9x 산출물과 재현","",
+           "[실행 및 평가](phase09_pitch.md) · [인식과 공간 진단](phase09_pitch_perception.md) · [9x 통합](phase09_pitch_fusion.md) · [결정](../DECISIONS.md)","",
            "## 비공개 Kaggle CPU 저장본","",
            "버전별 루트는 `/kaggle/working/`이다. 파일명은 각 run.json의 remote에 있다. 원본은 Kaggle에서만 열고 독립 평가 자료를 학습에 쓰지 않는다.","",
            "|버전|용도|원격 파일 수|목록|","|---|---|---:|---|"]
-    for path in sorted(OUT.glob("*/run.json")):
+    for path in sorted([*OUT.glob("*/run.json"),*(ROOT/"results/phase09-fusion-v1").glob("*/run.json")]):
         info=json.loads(path.read_text())
         assert info["private"] and not info["gpu"]
         job=path.parent.name
+        if job.startswith("x-final-"):
+            JOBS[job]="9x 독립 40개 × 동결 후보"
         link=f"https://www.kaggle.com/code/{info['id']}/versions/{info['version']}"
         lines.append(f"|[{job} v{info['version']}]({link})|{JOBS.get(job,'독립 40개 × 8조건')}|{len(info['remote'])}|[목록](../{path.relative_to(ROOT)})|")
     lines.extend(["","## 재현 방법","",
@@ -45,7 +53,10 @@ def main():
           ".venv/bin/python research/phase09_pitch_stats.py",
           ".venv/bin/python research/phase09_pitch_plots.py",
           ".venv/bin/python research/phase09_pitch_viewer.py --check",
-          ".venv/bin/python research/phase09_pitch_viewer.py","```","",
+          ".venv/bin/python research/phase09_pitch_xcpu.py \"$BASE\" \"$TMP/x-shapes\" x-shapes",
+          ".venv/bin/python research/phase09_pitch_xstats.py",
+          ".venv/bin/python research/phase09_pitch_viewer.py --fusion --check",
+          ".venv/bin/python research/phase09_pitch_viewer.py --fusion","```","",
           "원격 검증에는 [회수 코드](../research/phase09_pitch_collect.py)가 원본 생성 폴더, 저장 버전에서 회수한 같은 이름+src 폴더, 파일 목록 files.txt와 지표를 넣은 같은 이름+out 폴더를 요구한다. zip은 30 Hz 궤적과 상태만 담는다. 비공개 원장의 센서와 마스크는 별도로 마운트한 `--blocks` 아래에서만 읽는다."])
     group=None
     for name in sorted(files|{INDEX},key=lambda p:(p.split("/")[0] if "/" in p else "",p)):
