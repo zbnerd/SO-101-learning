@@ -1,0 +1,33 @@
+{
+  "episodes": 10,
+  "complete": 2,
+  "payload": {
+    "raw_A": 385709239.0,
+    "npz_B": 110368865.0,
+    "zstd": 122213946.0,
+    "ref_C": 95841230.0,
+    "reconstruct_D": 55778483.0,
+    "rgb_raw": 257126400.0,
+    "rgb_bytes": 56948037.0,
+    "rgb_png": 50661783.0,
+    "rle_zstd": 118850.0,
+    "seg_zstd": 147347.0,
+    "parquet_physics": 9717645.0,
+    "physics_bytes": 7545939.0,
+    "steps": 46300.0,
+    "frames": 2325.0,
+    "plans_bytes": 178335.0,
+    "depth_bytes": 35128423.0,
+    "contact_bytes": 7477871.0,
+    "native_equal": 24.0,
+    "native_total": 30.0,
+    "baseline_s": 55.83325908100028,
+    "observer_s": 85.50240859399992,
+    "total_s": 202.72876957799986
+  },
+  "average_B": 11036886.5,
+  "seconds_ok": 56.666666666666664,
+  "observer_overhead": 0.5313884591611788,
+  "full_overhead": 2.630967866014958,
+  "reference": "Zstd payload + 32 bytes per ref, no container overhead"
+}

@@ -71,20 +71,31 @@ def create(base, folder, job):
     files=[OUT/"seeds.csv"]
     program="phase09_gates_probe"
     sources=[]
-    if job in ("ledger","chain","graph","holdout","relocate"):
+    if job in ("ledger","chain","graph","holdout","tilts"):
         files += [R/"phase09_expert.py", R/"phase09_expert_storage.py", OUT/"records.json"]
         if job not in ("ledger","graph"):
             files.append(R/"phase09_gates_ledger.py")
+    if job in ("graph","holdout"):
+        files.extend([R/"phase09_tamp.py",R/"phase09_tamp_graph.py"])
+        if job=="graph":
+            files.append(R/"phase09_gates_ledger.py")
+    if job=="compress":
+        files.extend([R/("phase09_expert"+suffix+".py") for suffix in ("","_convert","_pack")])
+        sources.extend(["geekdele/so101-gates-chain/2","geekdele/so101-gates-ledger/1"])
     if job=="oracle":
         files.append(OUT/"pixels/audit.csv")
         sources.append("geekdele/so101-gates-pixels/1")
-    if job in ("axes","chain"):
+    if job=="tilts":
+        files.append(R/"phase09_gates_chain.py")
+    if job in ("axes","chain","tilts"):
         files.append(R/"phase09_gates_entry.py")
     if job=="sweep":
         files.append(R/"phase09_gates_paths.py")
     if job!="pixels":
         files.append(R/"phase09_gates_probe.py")
         program="phase09_gates_"+job
+    if job=="holdout":
+        program="phase09_gates_graph"
     if job in ("development","controls","regression","reference") or job.startswith("final-"):
         from phase09_gates_protocol import sources as code_hashes
         files.extend([R/("phase09_"+name+".py") for name in ("reflex_sense","reflex_control","reflex_noise","reflex_roll","gates_entry","gates_control")])

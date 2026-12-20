@@ -1,0 +1,76 @@
+"""Synthetic schema fixtures only, no robot data or policy execution."""
+import tempfile
+import unittest
+from pathlib import Path
+import numpy as np
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research"))
+from phase09_expert import Episode
+from phase09_expert_convert import views,parquet,rank_sets,catalog
+from phase09_expert_pack import pack,unpack
+
+
+class Storage(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base=Path(tmp.name)
+        self.db=Episode(self.base/"original",dict(id="fixture",seed=3951111,split="train",scene="scene"))
+        self.path=self.db.dst
+
+    def finish(self,completed=True,recovered=False):
+        db=self.db
+        db.event("task",goal="Place the block")
+        db.event("candidate",status="budget",cost=0)
+        db.event("candidate",status="feasible",cost=2)
+        db.event("candidate",status="feasible",cost=1)
+        if recovered:
+            db.event("recovery",reason="scene")
+        fsm=["OBSERVE","RECOVERY" if recovered else "PLAN","HOME","COMPLETE"]
+        db.arrays("sensor","control",q=np.ones((4,6)),time=np.arange(4)/30,
+                  command=np.ones((3,6)),fsm=fsm)
+        db.arrays("sensor","physics",ctrl=np.ones((60,6)),pad=np.zeros((60,2)))
+        db.arrays("sensor","rgb",top=np.zeros((4,96,128,3),np.uint8))
+        db.arrays("labels","audit",flags=np.ones((3,4)))
+        db.arrays("truth","contacts",x=np.empty((0,10)))
+        db.event("evaluation",channel="labels",result=dict(complete=completed,strict_complete=0,
+                 stop="COMPLETE" if completed else "SAFE_STOP"))
+        return db.finish(physics=60,frames=4)
+
+    def test_indices(self):
+        meta=self.finish()
+        data=list(views(self.path,meta,2))
+        self.assertIsNone(data[0][1]["feasible"])
+        self.assertEqual([k for k,_ in data].count("C"),1)
+        self.assertEqual([k for k,_ in data].count("B"),2)
+        for k,r in data:
+            if k=="G":
+                self.assertEqual(r["terminated"],r["action_index"]==2)
+                self.assertFalse(r["truncated"])
+                self.assertNotIn("outcome",r["observation"])
+        self.assertEqual(parquet(self.path,self.base/"test.parquet",0,0),3)
+        with self.assertRaises(ValueError):
+            list(views(self.path,dict(meta,split="regression")))
+
+    def test_failed(self):
+        self.assertFalse({"A","B","C","F"}&{tag for tag,_ in views(self.path,self.finish(False),1)})
+
+    def test_recovered(self):
+        keys={tag for tag,_ in views(self.path,self.finish(recovered=True),1)}
+        self.assertIn("F",keys)
+        self.assertFalse({"A","B","C"}&keys)
+
+    def test_references(self):
+        self.finish()
+        dst=self.base/"result"
+        pack(self.path,dst)
+        self.assertEqual(len(catalog([self.path.parent])),1)
+        with self.assertRaises(FileExistsError):
+            pack(self.path,dst)
+        with self.assertRaises(OSError):
+            pack(self.path,self.base/"short",1)
+        self.assertFalse((self.base/"short").exists())
+        (dst/"payload.zst").write_bytes(b"broken")
+        with self.assertRaises(ValueError):
+            list(unpack(dst))

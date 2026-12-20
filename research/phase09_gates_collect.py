@@ -54,4 +54,4 @@ def collect(root,job,version=1):
 
 if __name__=="__main__":
     for job in sys.argv[2:]:
-        collect(Path(sys.argv[1]),job)
+        collect(Path(sys.argv[1]),job,int(__import__("os").environ.get("KERNEL_VERSION",2 if job=="chain" else 1)))
