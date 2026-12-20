@@ -1,0 +1,11 @@
+{
+  "version": "9u.1",
+  "hierarchy": ["dataset", "experiment", "episode", "scene", "task", "subtask", "query", "candidate", "segment", "control", "physics"],
+  "event": {"id":"episode/channel/index", "parent":"episode or prior event", "kind":"event type", "data":"payload"},
+  "sensor": {"q":"rad", "v":"rad/s", "a":"rad/s²", "ctrl":"rad", "tcp":"m", "rotation":"base_from_gripper", "force":"N, two pads", "load":"N", "time":"simulation s", "rgb":"uint8 RGB", "depth":"m"},
+  "plans": {"query":"observations, goal, solver, budget", "node":"state, parent edge, g, h, priority", "candidate":"track, pose, status, reason, expected effects, cost", "motion":"waypoints, joint and TCP targets, checks"},
+  "truth": {"pose":"world xyz + wxyz", "instance":"geometry ID", "contact":"geom pair, position, normal", "mask":"visible pixels"},
+  "labels": {"success":"bool or null", "strict":"bool or null", "failure":"termination reason", "status":["unseen","budget","rejected","feasible","chosen","executed"]},
+  "storage": {"sensor":"policy-safe fields by allowlist", "truth":"isolated", "plans":"planner only", "labels":"targets and retrospective evaluation only"},
+  "missing": "null or absent, never impute an observation"
+}

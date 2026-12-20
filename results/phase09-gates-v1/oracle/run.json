@@ -1,0 +1,33 @@
+{
+  "id": "geekdele/so101-gates-oracle",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-gates-pixels/1"
+  ],
+  "models": [],
+  "private": true,
+  "gpu": false,
+  "source": "1c825f70bed5ef86c48b7d4c4693560b84c14e457aad7e1e11b27ad0cf84bd9e",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote": [
+    "conditions.csv",
+    "oracle.csv",
+    "runtime.json"
+  ],
+  "sha256": {
+    "conditions.csv": "90465fad0e6f5ad81208733012af0d4555584d4cf682ce4619c9ac053d82b1fb",
+    "oracle.csv": "557697553d2460a632166a8a0870586ef8da21b22669e47ade07ff3bd031c5d9",
+    "runtime.json": "a7a81cb67dff0d853064488d087092adf661c975c2bfa1fc0e79ae5933fca8c6"
+  }
+}

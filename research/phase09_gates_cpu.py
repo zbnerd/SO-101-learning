@@ -71,6 +71,15 @@ def create(base, folder, job):
     files=[OUT/"seeds.csv"]
     program="phase09_gates_probe"
     sources=[]
+    if job in ("ledger","chain","graph","holdout","relocate"):
+        files += [R/"phase09_expert.py", R/"phase09_expert_storage.py", OUT/"records.json"]
+        if job not in ("ledger","graph"):
+            files.append(R/"phase09_gates_ledger.py")
+    if job=="oracle":
+        files.append(OUT/"pixels/audit.csv")
+        sources.append("geekdele/so101-gates-pixels/1")
+    if job in ("axes","chain"):
+        files.append(R/"phase09_gates_entry.py")
     if job=="sweep":
         files.append(R/"phase09_gates_paths.py")
     if job!="pixels":
