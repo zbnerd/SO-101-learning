@@ -1,0 +1,25 @@
+{
+  "base": "942daa693e7dc3c6614ce9701a5ac9dd9a375f19",
+  "trials": 480,
+  "transitions": 6414,
+  "review": 31,
+  "recovered": 8,
+  "common": 55,
+  "fsm": {
+    "COMPLETE": 36,
+    "uncertain_view": 6,
+    "target_not_observed": 3,
+    "target_scene": 23,
+    "approach_ik": 5,
+    "horizon": 1,
+    "plan_budget": 9,
+    "approach_initial_interference": 7,
+    "bin_uncertain": 13,
+    "bin_occluded": 16,
+    "no_free_patch": 1
+  },
+  "budget": {
+    "square_bin": 8,
+    "round_bin": 1
+  }
+}

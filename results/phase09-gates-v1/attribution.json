@@ -1,0 +1,14 @@
+{
+  "n": 23,
+  "alerts": 24,
+  "false_halo": 9,
+  "orphan_only": 0,
+  "flags": {
+    "identity": 5,
+    "occluded": 21,
+    "track": 11,
+    "uncertain": 4,
+    "orphan": 1
+  },
+  "isolated": 7
+}

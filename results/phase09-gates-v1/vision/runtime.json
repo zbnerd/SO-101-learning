@@ -1,0 +1,1 @@
+{"torch": "2.11.0+cpu", "sha": {"grid": "8c2648071be4f4e9648171dd970374ecf862826536fc64faa45614baf5f21b0c", "transfer": "a09a2ce5a81b38827c46ef49015e0ae1803e26eb39c583a3a2fc1fb26ea5d762"}, "ultralytics": "8.3.228", "thresholds": {"A": 0.5, "B": 0.2, "Bt": 0.2, "C": 0.1, "D": 0.5}, "segmentation": "COCO mask + frozen depth classifier"}

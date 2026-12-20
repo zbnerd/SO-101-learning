@@ -561,3 +561,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - [신규 개발](results/phase09-reflex-v1/development.csv)은 단독 72회와 조합 48회다. 12개 배치 중 폐쇄에 7개가 도달했다. BC A3→D4는 단독 D4와 6회 완료·5회 Strict로 동률이었다. ACT A3는 D9보다 한 건 더 완료했다. Diffusion 고정 잡음과 시간 결합을 함께 적용하면 두 패드 접촉이 없었다. [최종 선정](results/phase09-reflex-v1/freeze.json)은 이 단계에서 종료했다.
 - [신규 독립 480회](results/phase09-reflex-v1/independent.csv)는 인식 실패와 출발 보류를 포함해 각 120개다. 완료 / Strict는 FSM 42/37, BC 37/34, ACT 34/7, Diffusion 38/30건이었다. 67개 배치에서 폐쇄 전 멈췄다. 감독기 과부하·충돌·낙하·재접촉은 각각 0건이었다. BC와 ACT가 3802007의 시간 초과를 해결한 반면 3802002에서는 FSM만 완료했다.
 - [별도 난수 대조](results/phase09-reflex-v1/rng_control.csv)는 804~806 고정 18회와 C7 원본 기록 대조 6회를 추가했다. 고정 803~806 완료는 각각 6·0·4·0건이다. 803 단독 결과를 일반화하지 않는다. 비공개 CPU 저장 버전과 오류 이력은 [색인](reports/phase09_reflex_files.md)에 남겼다.
+
+### 2026-12-20 · Phase 9s-a~c
+
+[조사와 원자료](reports/phase09_gates_perception.md). 9r-i~m의 480회와 전이 6,414행을 대조했다. 비공개 Kaggle CPU so101-gates-pixels, vision, shadow v1을 사용했다. HOME 120개 인식 판정 일치, 가상 개입 4,480행, 검출 비교 120개와 미등록 10개다. 세 결과는 기존 480회와 합산하지 않는다.

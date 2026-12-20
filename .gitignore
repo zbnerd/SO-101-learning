@@ -527,3 +527,11 @@ MUJOCO_LOG.TXT
 !/results/phase09-reflex-v1/**/*.csv
 !/results/phase09-reflex-v1/**/*.json
 !/figures/phase09/reflex/*/replay.zip
+
+# 9s reduced metrics and recorded playback only
+!/results/phase09-gates-v1/
+/results/phase09-gates-v1/**
+!/results/phase09-gates-v1/**/
+!/results/phase09-gates-v1/**/*.csv
+!/results/phase09-gates-v1/**/*.json
+!/figures/phase09/gates/*/replay.zip
