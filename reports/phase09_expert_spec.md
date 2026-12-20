@@ -34,3 +34,27 @@ G는 종료와 외부 수집 중단을 분리하고 양측 접촉, 초과 힘, �
 [저장 결과](phase09_expert.md) · [실험 파일 색인](phase09_gates_index.md)
 
 [분할 저장](../research/phase09_expert_block.py)의 partition은 단일 쓰기 프로세스에서 12 GB 이하 블록과 원본 해시 목록을 만들고 남은 에피소드 수를 반환한다. 다음 호출 시에는 이전 각 블록의 읽기 전용 원격 마운트, 외부에서 확인한 파일 목록, 최초 저장한 block.json 해시가 필요하다. confirm이 원격 내용과 중복·누락을 검증하고 이전 원본이 바뀌었으면 중단한다. 잘린 파일과 잘못된 참조를 거부하는 자동 테스트를 수행했다. 12 GB 실블록 전송 실험은 실시하지 않았다.
+
+## 품질 감사와 선택적 로딩
+
+[검사 코드](../research/phase09_expert_quality.py)는 고정 분할, 전환 수, 완료와 엄격 완료의 포함 관계, 사용한 과거·신규 배치 목록 및 원격 해시를 검사한다. [분할별 품질](../results/phase09-gates-v1/split_quality.csv)과 [검사 결과](../results/phase09-gates-v1/quality.json)를 제공한다.
+
+|분할|장면|완료|무명령|G 전이|B 행동 묶음|
+|---|---:|---:|---:|---:|---:|
+|Train|6|2|4|1,700|1,686|
+|Validation|2|0|0|615|0|
+|Test|2|0|2|0|0|
+|회귀|10|8|2|변환 제외|변환 제외|
+
+Test 두 장면은 관측 후 출발을 보류했다. 시간 0에서 종료한 이 기록을 지우거나 가상 정지 명령을 삽입하지 않는다. Validation에는 실패 이력만 있고 정상 모방 시연은 없다. 현재 1,686개 창이 모두 두 장면에서 왔다. 이 표본으로 학습량과 독립 일반화를 평가할 근거는 부족하다. 후속 수집 시 성공·실패·복구의 장면별 분포와 무명령 건수를 추적하고 기존 분할을 보존한다.
+
+[선택 로더](../research/phase09_expert_reader.py)는 원격 재검증 해시로 두 파일을 열 때 한 번 확인한 뒤 센서의 q·time 및 요청한 카메라의 현재와 과거 슬래브를 읽는다. 입력은 (이력 길이, 6) rad, (이력 길이,) 초, 카메라별 (이력 길이, 96, 128, 3) uint8이다. 창의 시작이 장면 앞이거나 끝이 마지막 명령을 넘으면 거부한다. 라벨과 명령은 이 인터페이스에 들어오지 않는다. 합성 원장에서 단위 테스트했다. 원격 60개 파일 검사는 별도 전체 복원 경로로 수행했다.
+
+```python
+from phase09_expert_reader import ObservationReader
+
+# receipts는 calibrated/checksums.csv를 csv.DictReader로 읽은 행 목록이다.
+# directory는 마운트된 blocks/pilot-3951000-on이다.
+with ObservationReader(directory, receipts, split="train", blocked=protected_ids) as reader:
+    observation = reader.observation(1, history=2, cameras=("top", "wrist_cam"))
+```

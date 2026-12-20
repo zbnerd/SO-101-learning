@@ -56,6 +56,8 @@ def main():
                   ".venv/bin/python research/phase09_gates_results.py",
                   ".venv/bin/python research/phase09_tamp_results.py graph branch calibrated"+(" holdout" if (OUT/"holdout/summary.csv").is_file() else ""),
                   ".venv/bin/python research/phase09_expert_results.py",
+                  ".venv/bin/python research/phase09_expert_quality.py",
+                  ".venv/bin/python research/phase09_expert_budget.py",
                   ".venv/bin/python research/phase09_expert_viewer.py --save",
                   ".venv/bin/python research/phase09_gates_viewer.py --check",
                   ".venv/bin/python research/phase09_gates_viewer.py --seed 3802005 --policy T5",

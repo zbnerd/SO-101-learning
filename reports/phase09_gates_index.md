@@ -45,12 +45,14 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 .venv/bin/python research/phase09_gates_results.py
 .venv/bin/python research/phase09_tamp_results.py graph branch calibrated
 .venv/bin/python research/phase09_expert_results.py
+.venv/bin/python research/phase09_expert_quality.py
+.venv/bin/python research/phase09_expert_budget.py
 .venv/bin/python research/phase09_expert_viewer.py --save
 .venv/bin/python research/phase09_gates_viewer.py --check
 .venv/bin/python research/phase09_gates_viewer.py --seed 3802005 --policy T5
 ```
 
-## 파일별 경로와 GitHub 링크 233개
+## 파일별 경로와 GitHub 링크 241개
 
 ### 운영·설계·결정
 
@@ -97,8 +99,10 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/paths/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/paths/replay.zip)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/pixels.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/pixels.png)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/poses.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/poses.png)|
+|그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/recorded_bytes.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/recorded_bytes.png)|
 |축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/reference/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/reference/replay.zip)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/shadow.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/shadow.png)|
+|그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/storage.html`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/storage.html)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/storage.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/storage.png)|
 |저장 실측|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/storage_verified.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/storage_verified.png)|
 |축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/sweep/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/sweep/replay.zip)|
@@ -123,9 +127,12 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |---|---|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_block.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_block.py)|
+|구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_budget.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_budget.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_check.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_check.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_convert.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_convert.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_pack.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_pack.py)|
+|구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_quality.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_quality.py)|
+|구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_reader.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_reader.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_results.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_results.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_split.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_split.py)|
 |구현과 분석|[`/home/rokey/SO101-Robot-Learning/research/phase09_expert_storage.py`](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase09_expert_storage.py)|
@@ -283,6 +290,8 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |동결 계획 규약|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/planning.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/planning.json)|
 |실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/poses.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/poses.csv)|
 |실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/projection.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/projection.csv)|
+|실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/quality.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/quality.json)|
+|실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/recorded_bytes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/recorded_bytes.csv)|
 |실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/records.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/records.json)|
 |상태 전이|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/reference/events.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/reference/events.csv)|
 |원격 파일 목록과 버전|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/reference/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/reference/run.json)|
@@ -295,6 +304,7 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |승인 단일 조건 반사실|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/shadow/shadow.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/shadow/shadow.csv)|
 |승인 단일 조건 반사실|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/shadow/views.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/shadow/views.csv)|
 |실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/shadow_rates.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/shadow_rates.csv)|
+|실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/split_quality.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/split_quality.csv)|
 |실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/storage.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/storage.json)|
 |규모별 외삽|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/storage_scale.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/storage_scale.csv)|
 |형식별 실측|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/storage_totals.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/storage_totals.csv)|

@@ -1,0 +1,83 @@
+{
+  "schema": "9u.1",
+  "paired_pilot": 10,
+  "regression": 10,
+  "distinct_scenes": 20,
+  "compared_external_seeds": 350,
+  "reread_files": 60,
+  "partitions": [
+    {
+      "split": "train",
+      "episodes": 6,
+      "complete": 2,
+      "strict": 2,
+      "zero_steps": 4,
+      "steps": 34000,
+      "A": 22,
+      "B": 1686,
+      "C": 1684,
+      "D": 0,
+      "E": 0,
+      "F": 0,
+      "G": 1700,
+      "H": 1700
+    },
+    {
+      "split": "validation",
+      "episodes": 2,
+      "complete": 0,
+      "strict": 0,
+      "zero_steps": 0,
+      "steps": 12300,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 0,
+      "F": 0,
+      "G": 615,
+      "H": 615
+    },
+    {
+      "split": "test",
+      "episodes": 2,
+      "complete": 0,
+      "strict": 0,
+      "zero_steps": 2,
+      "steps": 0,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 0,
+      "F": 0,
+      "G": 0,
+      "H": 0
+    },
+    {
+      "split": "regression",
+      "episodes": 10,
+      "complete": 8,
+      "strict": 7,
+      "zero_steps": 2,
+      "steps": 138480,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 60,
+      "E": 8,
+      "F": 0,
+      "G": 0,
+      "H": 0
+    }
+  ],
+  "views_only": true,
+  "observed_physical_regrasp": 0,
+  "observed_physical_relocation": 0,
+  "warnings": [
+    "no successful validation or test expert window",
+    "regression excluded from training",
+    "separate runs repeat scenes",
+    "bytes exclude manifests and secondary converted copies"
+  ]
+}

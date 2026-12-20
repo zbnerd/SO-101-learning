@@ -63,3 +63,7 @@ T5 완료 8건의 138,480 물리 스텝을 600으로 나눈 시간과 같은 8�
 [calibrated v1](https://www.kaggle.com/code/geekdele/so101-gates-calibrated/versions/1)에서 저장된 압축 출력을 다시 마운트했다. [60개 파일](../results/phase09-gates-v1/calibrated/checksums.csv) 전부 SHA-256을 대조했다. 변환 색인·Parquet 포함 총 350,110,760 B다. [분석 코드](../research/phase09_expert_results.py)는 에피소드별 본문과 색인의 바이트 합도 다시 대조한다. [데이터셋 명세](../results/phase09-gates-v1/dataset_manifest.json)는 20개의 원본 위치와 분할, 각 영수증을 연결한다.
 
 [다중 물체 개발 11건과 과거 5건](../results/phase09-gates-v1/calibrated/sizes.csv)의 본문은 명세 파일 제외 71,164,581 B다. 이 중 계획 기록이 6,987,432 B, 깊이 배열이 30,114,463 B다. 처음 관측한 장면당 한 번만 센서 배열을 담아 여러 계획의 판단 근거로 연결했다. 3961000에는 재배치 경로와 재파지 경로가 모두 있지만 실제 이동 0스텝이므로 용량 외삽에서 제외했다. 다중 물체 연속 동작을 승인하기 전에 임시 안착, 재식별, 기존 안착물 보존을 물리적으로 검증해야 한다. 1,000건 수집은 시작하지 않았다.
+
+[오프라인 용량 계산기](../figures/phase09/gates/storage.html)를 저장해 브라우저로 열면 에피소드 수·길이와 비교할 빈 공간을 직접 정할 수 있다. [생성기](../research/phase09_expert_budget.py)는 T5 기반 60개 표 조합을 원본 CSV와 대조한다. [실행별 용량](../results/phase09-gates-v1/recorded_bytes.csv)은 재실행한 장면을 별도 기록으로 계산한다. 계획 항목은 관측 기반 plans 채널이며 Oracle 계획은 별도 truth 채널로 기타에 포함되어 있다.
+
+![원본 채널별 저장량](../figures/phase09/gates/recorded_bytes.png)

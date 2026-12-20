@@ -1,0 +1,5 @@
+split,episodes,complete,strict,zero_steps,steps,A,B,C,D,E,F,G,H
+train,6,2,2,4,34000,22,1686,1684,0,0,0,1700,1700
+validation,2,0,0,0,12300,0,0,0,0,0,0,615,615
+test,2,0,0,2,0,0,0,0,0,0,0,0,0
+regression,10,8,7,2,138480,0,0,0,60,8,0,0,0

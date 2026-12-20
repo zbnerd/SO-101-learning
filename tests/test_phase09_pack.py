@@ -109,3 +109,27 @@ class Storage(unittest.TestCase):
             partition(data,self.base/"wrong",prior[::-1])
         with self.assertRaisesRegex(ValueError,"no remaining"):
             partition(data,self.base/"third",prior)
+
+    def test_direct_observation_read(self):
+        from phase09_expert_reader import ObservationReader
+        from phase09_expert import filehash
+        self.finish()
+        dst=self.base/"packed"/"fixture"
+        pack(self.path,dst)
+        receipts=[dict(id="fixture",name=p.name,bytes=p.stat().st_size,sha256=filehash(p)) for p in dst.iterdir()]
+        for opts in (dict(split="train",blocked={3951111}),dict(split="test"),dict(split="regression")):
+            with self.assertRaises(ValueError):
+                ObservationReader(dst,receipts,**opts)
+        with ObservationReader(dst,receipts,split="train") as r:
+            sample=r.observation(2,2,("top",))
+            self.assertEqual(set(sample),{"q","time","top"})
+            self.assertEqual(sample["top"].shape,(2,96,128,3))
+            np.testing.assert_equal(sample["time"],np.array([1,2])/30)
+            with self.assertRaises(ValueError):
+                r.observation(1,1,("truth",))
+            for frame in (-1,0,3,4):
+                with self.assertRaises(IndexError):
+                    r.observation(frame,2)
+        (dst/"index.json").write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError,"receipt mismatch"):
+            ObservationReader(dst,receipts,split="train")
