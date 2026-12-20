@@ -1,0 +1,232 @@
+group,policy,stage,reason,count
+narrow,A,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,A,target,target_unconfirmed,1
+narrow,B,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,B,target,target_unconfirmed,1
+narrow,C,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,C,target,target_unconfirmed,1
+narrow,D,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,D,target,target_unconfirmed,1
+narrow,E,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,E,target,target_unconfirmed,1
+narrow,F,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,F,target,target_unconfirmed,1
+narrow,G,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,G,target,target_unconfirmed,1
+narrow,H,VERIFY_FREE_SPACE,no_free_patch,1
+narrow,H,target,target_unconfirmed,1
+cube,A,target,target_scene,10
+cube,A,lift,lift_rate,1
+cube,A,PLAN_TRANSPORT,plan_envelope,1
+cube,A,planning budget,plan_budget,1
+cube,A,approach IK,approach_ik,1
+cube,A,approach path,approach_rate,1
+cube,B,target,target_scene,10
+cube,B,lift,lift_rate,1
+cube,B,PLAN_TRANSPORT,plan_envelope,1
+cube,B,planning budget,plan_budget,1
+cube,B,approach path,approach_rate,1
+cube,C,target,target_scene,10
+cube,C,lift,lift_rate,1
+cube,C,PLAN_TRANSPORT,plan_envelope,1
+cube,C,planning budget,plan_budget,1
+cube,C,approach path,approach_rate,1
+cube,D,target,target_scene,10
+cube,D,lift,lift_rate,1
+cube,D,PLAN_TRANSPORT,plan_envelope,1
+cube,D,planning budget,plan_budget,1
+cube,D,lookahead,approach_transfer_unverified,1
+cube,E,target,target_scene,10
+cube,E,lookahead,approach_tamp_unverified,1
+cube,E,30s,horizon,1
+cube,F,target,target_scene,10
+cube,F,lift,lift_rate,1
+cube,F,lookahead,approach_tamp_unverified,1
+cube,G,lift,lift_rate,1
+cube,G,target,target_scene,9
+cube,G,PLAN_TRANSPORT,plan_envelope,1
+cube,G,planning budget,plan_budget,1
+cube,G,approach IK,approach_ik,1
+cube,G,approach path,approach_rate,1
+cube,H,lift,lift_rate,1
+cube,H,target,target_scene,9
+cube,H,PLAN_TRANSPORT,plan_envelope,1
+cube,H,planning budget,plan_budget,1
+cube,H,approach path,approach_rate,1
+bin,A,perception,bin_uncertain,9
+bin,A,perception,bin_occluded,10
+bin,A,approach path,approach_initial_interference,7
+bin,A,planning budget,plan_budget,2
+bin,A,target,target_scene,2
+bin,B,perception,bin_uncertain,9
+bin,B,perception,bin_occluded,10
+bin,B,approach path,approach_initial_interference,7
+bin,B,planning budget,plan_budget,2
+bin,B,target,target_scene,2
+bin,C,perception,bin_uncertain,9
+bin,C,perception,bin_occluded,10
+bin,C,approach path,approach_initial_interference,7
+bin,C,planning budget,plan_budget,2
+bin,C,target,target_scene,2
+bin,D,perception,bin_uncertain,9
+bin,D,perception,bin_occluded,10
+bin,D,lookahead,approach_transfer_unverified,7
+bin,D,planning budget,plan_budget,2
+bin,D,target,target_scene,2
+bin,E,perception,bin_uncertain,9
+bin,E,perception,bin_occluded,10
+bin,E,lookahead,approach_tamp_unverified,9
+bin,E,target,target_scene,2
+bin,F,perception,bin_uncertain,9
+bin,F,perception,bin_occluded,10
+bin,F,lookahead,approach_tamp_unverified,9
+bin,F,target,target_scene,2
+bin,G,perception,blind_zone,12
+bin,G,approach path,approach_initial_interference,7
+bin,G,planning budget,plan_budget,2
+bin,G,target,target_scene,5
+bin,G,approach path,approach_path,2
+bin,G,perception,blind_sweep,1
+bin,G,PLAN_TRANSPORT,plan_obscured_or_moving,1
+bin,H,perception,blind_zone,12
+bin,H,approach path,approach_initial_interference,7
+bin,H,planning budget,plan_budget,2
+bin,H,target,target_scene,5
+bin,H,approach path,approach_path,2
+bin,H,perception,blind_sweep,1
+bin,H,PLAN_TRANSPORT,plan_obscured_or_moving,1
+both,A,target,target_scene,11
+both,A,perception,bin_occluded,9
+both,A,perception,bin_uncertain,4
+both,A,approach path,approach_initial_interference,2
+both,A,descent,lower_link,1
+both,A,approach IK,approach_ik,1
+both,B,target,target_scene,11
+both,B,perception,bin_occluded,9
+both,B,perception,bin_uncertain,4
+both,B,approach path,approach_initial_interference,2
+both,B,descent,lower_link,1
+both,B,VERIFY_FREE_SPACE,no_free_patch,1
+both,C,target,target_scene,11
+both,C,perception,bin_occluded,9
+both,C,perception,bin_uncertain,4
+both,C,approach path,approach_initial_interference,2
+both,C,descent,lower_link,1
+both,C,VERIFY_FREE_SPACE,no_free_patch,1
+both,D,target,target_scene,11
+both,D,perception,bin_occluded,9
+both,D,perception,bin_uncertain,4
+both,D,lookahead,approach_transfer_unverified,2
+both,D,descent,lower_link,1
+both,D,VERIFY_FREE_SPACE,no_free_patch,1
+both,E,target,target_scene,11
+both,E,perception,bin_occluded,9
+both,E,perception,bin_uncertain,4
+both,E,lookahead,approach_tamp_unverified,4
+both,F,target,target_scene,11
+both,F,perception,bin_occluded,9
+both,F,perception,bin_uncertain,4
+both,F,lookahead,approach_tamp_unverified,2
+both,F,descent,lower_link,1
+both,F,VERIFY_FREE_SPACE,no_free_patch,1
+both,G,target,target_scene,13
+both,G,perception,blind_zone,7
+both,G,VERIFY_FREE_SPACE,no_free_patch,1
+both,G,approach path,approach_initial_interference,2
+both,G,descent,lower_link,1
+both,G,planning budget,plan_budget,1
+both,G,approach path,approach_path,2
+both,G,approach IK,approach_ik,1
+both,H,target,target_scene,13
+both,H,perception,blind_zone,7
+both,H,VERIFY_FREE_SPACE,no_free_patch,2
+both,H,approach path,approach_initial_interference,2
+both,H,descent,lower_link,1
+both,H,planning budget,plan_budget,1
+both,H,approach path,approach_path,2
+all,A,VERIFY_FREE_SPACE,no_free_patch,1
+all,A,target,target_unconfirmed,1
+all,A,target,target_scene,23
+all,A,lift,lift_rate,1
+all,A,PLAN_TRANSPORT,plan_envelope,1
+all,A,planning budget,plan_budget,3
+all,A,approach IK,approach_ik,2
+all,A,approach path,approach_rate,1
+all,A,perception,bin_uncertain,13
+all,A,perception,bin_occluded,19
+all,A,approach path,approach_initial_interference,9
+all,A,descent,lower_link,1
+all,B,VERIFY_FREE_SPACE,no_free_patch,2
+all,B,target,target_unconfirmed,1
+all,B,target,target_scene,23
+all,B,lift,lift_rate,1
+all,B,PLAN_TRANSPORT,plan_envelope,1
+all,B,planning budget,plan_budget,3
+all,B,approach path,approach_rate,1
+all,B,perception,bin_uncertain,13
+all,B,perception,bin_occluded,19
+all,B,approach path,approach_initial_interference,9
+all,B,descent,lower_link,1
+all,C,VERIFY_FREE_SPACE,no_free_patch,2
+all,C,target,target_unconfirmed,1
+all,C,target,target_scene,23
+all,C,lift,lift_rate,1
+all,C,PLAN_TRANSPORT,plan_envelope,1
+all,C,planning budget,plan_budget,3
+all,C,approach path,approach_rate,1
+all,C,perception,bin_uncertain,13
+all,C,perception,bin_occluded,19
+all,C,approach path,approach_initial_interference,9
+all,C,descent,lower_link,1
+all,D,VERIFY_FREE_SPACE,no_free_patch,2
+all,D,target,target_unconfirmed,1
+all,D,target,target_scene,23
+all,D,lift,lift_rate,1
+all,D,PLAN_TRANSPORT,plan_envelope,1
+all,D,planning budget,plan_budget,3
+all,D,lookahead,approach_transfer_unverified,10
+all,D,perception,bin_uncertain,13
+all,D,perception,bin_occluded,19
+all,D,descent,lower_link,1
+all,E,VERIFY_FREE_SPACE,no_free_patch,1
+all,E,target,target_unconfirmed,1
+all,E,target,target_scene,23
+all,E,lookahead,approach_tamp_unverified,14
+all,E,30s,horizon,1
+all,E,perception,bin_uncertain,13
+all,E,perception,bin_occluded,19
+all,F,VERIFY_FREE_SPACE,no_free_patch,2
+all,F,target,target_unconfirmed,1
+all,F,target,target_scene,23
+all,F,lift,lift_rate,1
+all,F,lookahead,approach_tamp_unverified,12
+all,F,perception,bin_uncertain,13
+all,F,perception,bin_occluded,19
+all,F,descent,lower_link,1
+all,G,VERIFY_FREE_SPACE,no_free_patch,2
+all,G,target,target_unconfirmed,1
+all,G,lift,lift_rate,1
+all,G,target,target_scene,27
+all,G,PLAN_TRANSPORT,plan_envelope,1
+all,G,planning budget,plan_budget,4
+all,G,approach IK,approach_ik,2
+all,G,approach path,approach_rate,1
+all,G,perception,blind_zone,19
+all,G,approach path,approach_initial_interference,9
+all,G,approach path,approach_path,4
+all,G,perception,blind_sweep,1
+all,G,PLAN_TRANSPORT,plan_obscured_or_moving,1
+all,G,descent,lower_link,1
+all,H,VERIFY_FREE_SPACE,no_free_patch,3
+all,H,target,target_unconfirmed,1
+all,H,lift,lift_rate,1
+all,H,target,target_scene,27
+all,H,PLAN_TRANSPORT,plan_envelope,1
+all,H,planning budget,plan_budget,4
+all,H,approach path,approach_rate,1
+all,H,perception,blind_zone,19
+all,H,approach path,approach_initial_interference,9
+all,H,approach path,approach_path,4
+all,H,perception,blind_sweep,1
+all,H,PLAN_TRANSPORT,plan_obscured_or_moving,1
+all,H,descent,lower_link,1
