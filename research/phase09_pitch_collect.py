@@ -14,8 +14,15 @@ from phase09_range_archive import verify
 FIG=ROOT/"figures/phase09/pitch"
 
 
+def allocation(job):
+    if job.startswith("x-"):
+        name="shadow" if job=="x-shapes" else "development" if job=="x-dev" else "freeze"
+        return ROOT/"results/phase09-fusion-v1"/(name+".json")
+    return OUT/("development.json" if job=="development" else "freeze.json")
+
+
 def check(rows,receipts,files,job):
-    spec=load(OUT/("development.json" if job=="development" else "freeze.json"))
+    spec=load(allocation(job))
     expected={(int(s["seed"]),key):s for s in spec["jobs"][job] for key in s.get("arms",spec["labels"])}
     by_track={r["track"]:r for r in receipts}
     assert len(by_track)==len(receipts)==len(rows)==len(expected)
@@ -44,12 +51,28 @@ def collect(folder,job,version=1):
     assert sorted(x.split("/")[1] for x in meta["kernel_sources"])==sorted(x.split("/")[1] for x in live["kernel_sources"])
     files=set((raw/"files.txt").read_text().splitlines())
     assert "runtime.json" in files
-    target=OUT/job
-    play=FIG/job/"replay.zip"
+    target=allocation(job).parent/job
+    chart=FIG.parent/"fusion" if job.startswith("x-") else FIG
+    play=chart/job/"replay.zip"
+    if job.startswith("x-"):
+        assert load(raw/"runtime.json")["allocation"]==digest(allocation(job))
+        if job in ("x-shapes","x-multi"):
+            plan=load(allocation(job))
+            expected={(int(seed),int(level),k) for seed,level in plan["scenes"] for k in [*plan["geometry"],"Oracle"]}
+            queries=read(raw/"planning.csv")
+            assert len(queries)==len(expected)==1320
+            for q in queries:
+                expected.remove((int(q["seed"]),int(q["level"]),q["method"]))
+                assert q["issued"]=="0" and f'expert/{job}-{q["seed"]}-query/manifest.json' in files
+            assert len(set(q["scene"] for q in queries))==110
+            if job=="x-multi":
+                prior=read(target.parent/"x-shapes/planning.csv")
+                assert not {r["scene"] for r in prior}.intersection({r["scene"] for r in queries})
+
     if "trials.csv" in files:
         rows=read(raw/"trials.csv")
         check(rows,read(raw/"receipts.csv"),files,job)
-        assert load(raw/"runtime.json")["allocation"]==digest(OUT/("development.json" if job=="development" else "freeze.json"))
+        assert load(raw/"runtime.json")["allocation"]==digest(allocation(job))
         with ZipFile(raw/"replay.zip") as bundle:
             assert bundle.testzip() is None and len(bundle.namelist())==len(rows)
             for r in rows:

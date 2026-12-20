@@ -544,3 +544,11 @@ MUJOCO_LOG.TXT
 !/results/phase09-pitch-v1/**/*.csv
 !/results/phase09-pitch-v1/**/*.json
 !/figures/phase09/pitch/*/replay.zip
+
+# 9x. Private RGB-D, teacher labels and physics stay on Kaggle.
+!/results/phase09-fusion-v1/
+/results/phase09-fusion-v1/**
+!/results/phase09-fusion-v1/**/
+!/results/phase09-fusion-v1/**/*.csv
+!/results/phase09-fusion-v1/**/*.json
+!/figures/phase09/fusion/*/replay.zip
