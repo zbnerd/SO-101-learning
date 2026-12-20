@@ -534,3 +534,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-20 · 9r-g Diffusion 1에폭 완료
 
 [오프라인 v2](https://www.kaggle.com/code/geekdele/so101-diffusion-4367-offline/versions/2)에서 브라우저 마지막 표시 9,767 이후 최종 Step 9,793과 가중치 2개를 확인했다. [시드 43 기록](results/phase09-vault-v1/offline.json)은 시연 4,367개와 관절 2,465,943시점, 양쪽 영상 2,460,174시점, 누적 훈련 손실 0.131364다. [검증과 재현 방법](reports/phase09_vault.md)에 재개 구간의 시간과 비교 한계를 기록했다.
+
+### 2026-12-20 · 9r-g BC → ACT 오프라인 실행 준비
+
+[비공개 v1](https://www.kaggle.com/code/geekdele/so101-bc-act-4367-offline/versions/1)을 `--no-run`으로 저장하고 다시 받아 소스와 캐시 입력 6개, T4 설정, 인터넷 비활성화를 확인했다. 모델당 시드 43, 1에폭, 최대 배치 256, 목표 9,793회 갱신이다. [검사 6개](tests/test_phase09_pair.py)와 기존 기록 80건의 재생 점검을 통과했다. [실행 및 복원 방법](reports/phase09_pair.md)에 따라 사용자가 실행한 뒤 저장한 버전에서 성적을 확인한다. v1은 학습 결과가 없다.
