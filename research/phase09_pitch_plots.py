@@ -87,7 +87,7 @@ def spatial(rows,labels,path):
     fig.supylabel("Cube Y (mm)")
     save(fig,path/"workspace")
     stages=Counter((x["policy"],cause(x)) for x in rows if not flag(x))
-    keys=sorted(set(k for p,k in stages),key=lambda n:-sum(stages[p,n] for p in labels))
+    keys=sorted(set(k for p,k in stages),key=lambda n:(-sum(stages[p,n] for p in labels),n))
     mat=np.array([[stages[p,k] for p in labels] for k in keys])
     fig,ax=plt.subplots(figsize=(8,max(3,len(keys)*.38)),layout="constrained")
     ax.imshow(mat,aspect="auto",cmap="Oranges",vmin=0)
