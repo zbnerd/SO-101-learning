@@ -2,9 +2,10 @@
 from collections import Counter
 import json
 import sys
-from phase09_gates_analysis import OUT,load,save,write,plot
+from phase09_gates_analysis import OUT,FIG,load,save,write,plot,plt
 from phase09_gates_protocol import digest,R
 from phase09_gates_results import wilson
+from scipy.stats import binomtest
 import numpy as np
 
 
@@ -41,10 +42,63 @@ def freeze():
               pilot=digest(OUT/"calibrated/queries.csv")))
 
 
+def matched(job,normal):
+    """Compare availability of proposals under the same 16-expansion budget."""
+    by_seed={}
+    for r in normal:
+        if r["algorithm"]!="P4" or r["order"]!="cost" or r["buffer"]!="B4":
+            continue
+        key=r["kind"]+"_"+r["mode"]
+        obj=by_seed.setdefault(int(r["seed"]),dict(seed=int(r["seed"]),scene=r["scene"],level=r["level"]))
+        assert obj["scene"]==r["scene"] and key not in obj
+        obj[key]=int(r["plan_found"])
+        obj[key+"_outcome"]=r["status"]
+        obj[key+"_order"]=r["order_found"]
+    by_seed=[by_seed[k] for k in sorted(by_seed)]
+    write(OUT/job/"availability.csv",by_seed)
+    pairs=[]
+    comparisons=[(kind+"_"+a,kind+"_"+b) for kind in ("sensor","oracle")
+                 for a,b in ("AB","BC","CD","CE","CF","DF","EF","AF")]
+    comparisons.extend(("sensor_"+m,"oracle_"+m) for m in "ABCDEF")
+    for a,b in comparisons:
+        win=[r["seed"] for r in by_seed if r[b]>r[a]]
+        loss=[r["seed"] for r in by_seed if r[b]<r[a]]
+        n=len(by_seed)
+        flip=len(win)+len(loss)
+        pairs.append(dict(baseline=a,variant=b,n=n,baseline_plans=sum(r[a] for r in by_seed),
+                          variant_plans=sum(r[b] for r in by_seed),gain=len(win),loss=len(loss),
+                          difference_pp=100*(len(win)-len(loss))/n,
+                          paired_p=binomtest(len(win),flip).pvalue if flip else None,
+                          added_seeds="|".join(map(str,win)),lost_seeds="|".join(map(str,loss))))
+    write(OUT/job/"matched_plans.csv",pairs)
+    if job=="holdout":
+        labels=json.loads((OUT/job/"runtime.json").read_text())["levels"]
+        scenarios=[(i,[r for r in by_seed if int(r["level"])==i]) for i in range(11)]
+        assert len(labels)==11 and all(len(cases)==10 for i,cases in scenarios)
+        fig,axes=plt.subplots(1,2,figsize=(9.5,6.1),sharey=True,layout="constrained")
+        for a,kind in zip(axes,("sensor","oracle")):
+            counts=np.array([[sum(r[kind+"_"+mode] for r in cases) for mode in "ABCDEF"] for _,cases in scenarios])
+            a.imshow(counts,cmap="GnBu",vmin=0,vmax=10,aspect="auto")
+            for (i,j),v in np.ndenumerate(counts):
+                a.text(j,i,str(v),ha="center",va="center",color="white" if v>=7 else "#162e3c")
+            a.set_yticks(range(11),[f"L{i}   {x.replace('_',' ')}" for i,x in enumerate(labels)])
+            a.set_xticks(range(6),list("ABCDEF"))
+            a.tick_params(length=0,pad=7)
+            a.set_title("Sensor" if kind=="sensor" else "Oracle diagnostic",loc="left",pad=14)
+            for spine in a.spines.values():
+                spine.set_visible(False)
+        fig.suptitle("9t   |   Plans found per 10 layouts at each level",size=15,weight="bold")
+        fig.supxlabel("P4 search variants    ·    Geometry only    ·    No physical execution",fontsize=10)
+        fig.savefig(FIG/"scenario_plans.png",dpi=150)
+        plt.close(fig)
+
+
 def describe(job):
     records=rows(job)
     summary=[]
     normal=[r for r in records if int(r["level"])>=0]
+    if job in ("calibrated","holdout"):
+        matched(job,normal)
     legacy=[r for r in records if int(r["level"])<0]
     for k in ("sensor","oracle"):
         for scope,subset in [("all",normal),("legacy",legacy)]+[(str(i),[r for r in normal if int(r["level"])==i]) for i in range(11)]:

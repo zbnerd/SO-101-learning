@@ -58,3 +58,20 @@ from phase09_expert_reader import ObservationReader
 with ObservationReader(directory, receipts, split="train", blocked=protected_ids) as reader:
     observation = reader.observation(1, history=2, cameras=("top", "wrist_cam"))
 ```
+
+### 비공개 CPU에서 블록 한 개씩 저장하기
+
+원본 expert 폴더를 모두 읽기 전용으로 마운트하고 `protected.json`에 공식·회귀 시드와 장면 지문을 JSON 배열로 넣는다. 첫 블록을 만들 때는 다음 예처럼 실행한다. 경로 변수는 실제 입력 버전의 마운트 위치다.
+
+```bash
+python phase09_expert_block.py /kaggle/working/part-001 "$SOURCE_A/expert" "$SOURCE_B/expert" --blocked protected.json
+```
+
+출력에 표시된 SHA-256은 block.json의 해시다. 이 값을 원격 저장본과 독립적으로 보관하고 해당 버전의 전체 파일 목록을 확인한다. `files-001.txt`는 part-001 기준의 상대 경로를 한 줄에 하나씩 담는다. 같은 원본을 다시 연결한 후 남은 에피소드가 있을 때만 다음을 실행한다.
+
+```bash
+python phase09_expert_block.py /kaggle/working/part-002 "$SOURCE_A/expert" "$SOURCE_B/expert" --blocked protected.json \
+    --previous "$SAVED/part-001" files-001.txt "$HASH_001"
+```
+
+세 번째부터는 최초 블록부터 순서대로 --previous 인수를 추가한다. 분할 검증은 파일별 SHA-256, 목록 일치, 블록 순서 및 에피소드 중복을 확인한다. 중단된 부분 폴더를 덮어쓰지 않는다. 같은 세션의 부분 출력도 디스크를 점유하므로 원격에 저장하기 전 총 사용량을 확인한다. 실제 분할은 보수적 여유를 남기므로 계산기의 예상 건수보다 일찍 닫힐 수 있다.

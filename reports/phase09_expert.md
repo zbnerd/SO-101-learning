@@ -67,3 +67,7 @@ T5 완료 8건의 138,480 물리 스텝을 600으로 나눈 시간과 같은 8�
 [오프라인 용량 계산기](../figures/phase09/gates/storage.html)를 저장해 브라우저로 열면 에피소드 수·길이와 비교할 빈 공간을 직접 정할 수 있다. [생성기](../research/phase09_expert_budget.py)는 T5 기반 60개 표 조합을 원본 CSV와 대조한다. [실행별 용량](../results/phase09-gates-v1/recorded_bytes.csv)은 재실행한 장면을 별도 기록으로 계산한다. 계획 항목은 관측 기반 plans 채널이며 Oracle 계획은 별도 truth 채널로 기타에 포함되어 있다.
 
 ![원본 채널별 저장량](../figures/phase09/gates/recorded_bytes.png)
+
+## 신규 110개 장면에서의 저장 비용
+
+[holdout v1](https://www.kaggle.com/code/geekdele/so101-gates-holdout/versions/1)의 원격 파일은 1,104개이고, 그중 원장과 에피소드 자료가 1,100개다. [원격 원장](../results/phase09-gates-v1/holdout/inventory.json) 110개의 해시와 파일 목록을 확인했다. 계획 전용 110개 본문 합계는 323.81 MB다. Depth가 206.78 MB, 센서 측 계획이 24.94 MB, Oracle을 포함한 정답이 85.10 MB다. 센서와 정답을 섞어 학습하지 않는다. 에피소드당 전체 질의 22건을 공유하는 구조로 물리 실행 없는 장면 1개당 2.94 MB다. 본문 해시는 출력 생성 시 자체 확인했고 압축 실험의 60파일과 달리 이 110개의 모든 본문을 두 번째 세션에서 다시 읽지는 않았다.

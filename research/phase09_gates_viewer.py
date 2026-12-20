@@ -198,7 +198,7 @@ class Display(Cameras):
                     with np.load(BytesIO(bundle.read(name))) as z:
                         self.masks=dict(z)
             self.frame(p.data,p.index)
-        if not p.panel or rect.width<1050:
+        if not p.panel or rect.width<1050 or rect.height<690:
             return
         rgb=self.rgb.copy()
         k=METHODS[p.layer]
@@ -207,8 +207,17 @@ class Display(Cameras):
         for r in p.objects[p.seed,k]:
             x,y,u,v=[max(0,int(float(r[j]))) for j in ("left","top","right","bottom")]
             rgb[y:v,x:x+1]=rgb[y:v,u:u+1]=rgb[y:y+1,x:u]=rgb[v:v+1,x:u]=[255,209,40]
-        for i,im in enumerate([rgb,self.depth]):
-            mj.mjr_drawPixels(im[::-1].copy().ravel(),None,mj.MjrRect(rect.width-w-10,105+i*(h+4),w,h),ctx)
+        # Draw both panels above the replay geometry. The table otherwise
+        # occludes part of the RGB raster at the default free-camera angle.
+        from OpenGL import GL
+        depth_test=GL.glIsEnabled(GL.GL_DEPTH_TEST)
+        GL.glDisable(GL.GL_DEPTH_TEST)
+        try:
+            for i,im in enumerate([rgb,self.depth]):
+                mj.mjr_drawPixels(im[::-1].copy().ravel(),None,mj.MjrRect(rect.width-w-10,68+i*(h+4),w,h),ctx)
+        finally:
+            if depth_test:
+                GL.glEnable(GL.GL_DEPTH_TEST)
 
 
 if __name__=="__main__":

@@ -133,3 +133,32 @@ class Storage(unittest.TestCase):
         (dst/"index.json").write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError,"receipt mismatch"):
             ObservationReader(dst,receipts,split="train")
+
+    def test_protected_source_and_partial_directory(self):
+        from phase09_expert_block import main,receipt
+        from contextlib import redirect_stdout
+        import io
+        import json
+        self.finish()
+        protected=self.base/"protected.json"
+        dst=self.base/"block-a"
+        flags=[str(dst),str(self.path.parent),"--blocked",str(protected)]
+        for data in ("[]",'["3951111"]','["scene"]'):
+            protected.write_text(data)
+            with self.assertRaises(ValueError):
+                main(flags)
+        prior=self.base/".block-a-past.partial"
+        prior.mkdir()
+        (prior/"task").write_text("preserved")
+        protected.write_text("[3802005]")
+        out=io.StringIO()
+        with redirect_stdout(out):
+            main(flags)
+        result=json.loads(out.getvalue())
+        self.assertEqual((prior/"task").read_text(),"preserved")
+        self.assertEqual(result["remaining"],0)
+        self.assertGreater(result["bytes"],0)
+        listing=self.base/"listing"
+        listing.write_text("")
+        with self.assertRaises(ValueError):
+            receipt(dst,listing,result["sha256"])

@@ -1,6 +1,7 @@
 """Size-bounded private output allocation using immutable, remotely reread receipts."""
 from pathlib import Path
 import json
+from tempfile import mkdtemp
 from phase09_expert import wire, unique_split, filehash, verify
 from phase09_expert_pack import pack, LIMIT
 
@@ -51,8 +52,9 @@ def partition(inputs,output,prior=(),limit=LIMIT):
     root=Path(output)
     if root.exists():
         raise FileExistsError(root)
-    temp=root.with_name("."+root.name+".partial")
-    temp.mkdir(parents=True)
+    root.parent.mkdir(parents=True,exist_ok=True)
+    # Preserve evidence from an interrupted write without reusing a partial directory.
+    temp=Path(mkdtemp(prefix="."+root.name+"-",suffix=".partial",dir=root.parent))
     remaining=limit
     chosen={}
     for k,(path,m) in sorted(inputs.items()):
@@ -77,3 +79,42 @@ def partition(inputs,output,prior=(),limit=LIMIT):
         raise ValueError("block overflow")
     temp.rename(root)
     return filehash(root/"block.json"),len(inputs)-len(done)-len(chosen)
+
+
+def receipt(mount,files,anchor):
+    """Use the independent versioned remote file list, relative to the saved block."""
+    rows=Path(files).read_text().splitlines()
+    if not rows or not all(row and row==row.strip() for row in rows):
+        raise ValueError("empty or malformed remote listing")
+    return Path(mount),rows,anchor
+
+
+def main(argv=None):
+    """One CPU notebook output per invocation. No data or account network access."""
+    import argparse
+    from phase09_expert_convert import catalog
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination",type=Path)
+    parser.add_argument("archives",type=Path,nargs="+")
+    parser.add_argument("--blocked",type=Path,required=True,help="JSON list of protected seeds and fingerprints")
+    parser.add_argument("--previous",action="append",nargs=3,metavar=("MOUNT","LISTING","SHA256"),default=[])
+    parser.add_argument("--limit",type=int,default=LIMIT)
+    args=parser.parse_args(argv)
+    blocked=json.loads(args.blocked.read_bytes())
+    if not isinstance(blocked,list) or not blocked or any(type(x) not in (int,str) for x in blocked):
+        raise ValueError("expected nonempty protected ID list")
+    blocked={int(x) if isinstance(x,str) and x.isdigit() and len(x)<16 else x for x in blocked}
+    inputs=catalog(args.archives,blocked)
+    for _,meta in inputs.values():
+        if meta["split"] in ("train","validation","test") and (
+            meta.get("oracle") or any(meta.get(k) in blocked for k in ("seed","scene","lineage","placement","trajectory"))
+        ):
+            raise ValueError("protected data in a learning partition")
+    anchors=[receipt(*entry) for entry in args.previous]
+    stamp,remaining=partition(inputs,args.destination,anchors,args.limit)
+    print(json.dumps(dict(block=args.destination.name,sha256=stamp,remaining=remaining,
+                          bytes=sum(p.stat().st_size for p in args.destination.rglob("*") if p.is_file()))))
+
+
+if __name__=="__main__":
+    main()

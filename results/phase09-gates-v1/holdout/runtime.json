@@ -1,0 +1,1 @@
+{"mujoco": "3.3.7", "levels": ["single", "neighbor", "entry", "occlusion", "transport", "two", "regrasp", "two_goals", "same", "random", "mixed"], "pddlstream": false, "dispatch": false, "pilot": false}

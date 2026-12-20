@@ -577,3 +577,5 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - [9u](reports/phase09_expert.md) ledger 기록기 10쌍 일치, chain 회귀 10건과 합쳐 원본 20건. compress에서 저장 방식 비교 및 인덱스 생성, calibrated에서 60파일 원격 해시 일치. 600 Hz, 30 Hz와 관측 트리거를 유지했다. GPU 학습과 대량 수집은 실시하지 않았다.
 
 [실험 버전, 출력 경로, 재현 및 도표](reports/phase09_gates_index.md)
+
+- [9t-f holdout v1](reports/phase09_tamp.md) 동결한 11×10개에서 센서 P4 F 계획 56/110, Oracle 90/110이다. 2,420개 질의와 49,832개 P4 F 후보 기록을 확인했다. 후보 발견만 평가했고 로봇 명령을 보내지 않았다.
