@@ -1,0 +1,25 @@
+{
+  "kernel": "geekdele/so101-real4367-probe",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "cells": "96a35c7653f1ac3aa4e642904d37e0c9c1933a64f653fcf5c31da0efdcd76542",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "private": true,
+  "outputs": {
+    "probe.csv": "c501d765b6346ca78c61b5b5b0a62e9855e0855c751e3a5b87faf0c892bc9a85",
+    "weights.json": "8a00a80de65263e4fe95babae8a3e3bef3605b8ca0d1fe89b6dde47a55985caf"
+  }
+}

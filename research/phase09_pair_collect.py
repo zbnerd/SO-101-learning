@@ -46,10 +46,11 @@ def receipt(base,job,version):
     folder=base/(job+"out")
     names=set((folder/"files.txt").read_text().splitlines())
     required={"weights.json","probe.csv"} if job=="probe" else {
-        "trials.csv","events.csv","runtime.json","replay.zip","full.zip"}
+        "trials.csv","events.csv","decisions.csv","runtime.json","replay.zip","full.zip"}
     if job=="dev":
         required.update(f"loaded{r}.json" for r in range(3))
     assert required<=names
+    assert all((folder/k).is_file() for k in required-{"full.zip"})
     return dict(kernel=cfg["id"],version=version,inputs=cfg["kernel_sources"],
                 cells=sha256(json.dumps(cells).encode()).hexdigest(),image=saved.get("docker_image"),
                 gpu=False,private=True,outputs={p.name:digest(p) for p in sorted(folder.iterdir())
@@ -115,21 +116,31 @@ def collect(base,job,version):
         copyfile(folder/"probe.csv",OUT/"probe.csv")
         dump(OUT/"probe.json",info)
         return
+    protocol=load(OUT/"protocol.json")
+    assert protocol["sources"]==digest(OUT/"training.json")
     if job=="dev":
         weights=load(folder/"loaded0.json")
         assert all(load(folder/f"loaded{i}.json")==weights for i in (1,2))
         assert not (OUT/"weights.json").exists() or load(OUT/"weights.json")==weights
         dump(OUT/"weights.json",weights)
-        protocol=load(OUT/"protocol.json")
         jobs,labels=protocol["dev"],protocol["controllers"]
     else:
         plan=load(OUT/"freeze.json")
         jobs,labels=plan["jobs"][job],plan["eligible"]
         assert plan["weights"]==digest(OUT/"weights.json")
+        assert plan["protocol"]==digest(OUT/"protocol.json")
+        assert plan["dev"]==digest(OUT/"dev/trials.csv")
     rows=read(folder/"trials.csv")
     paired(rows,jobs,labels)
+    for row in rows:
+        if row["group"]!="old":
+            assert row["scene"]==protocol["scenes"][row["seed"]]
+        if row["scope"]!="direct":
+            assert not int(row["fallback"])
+            assert not int(row["complete"]) or row["policy"]=="fsm" or int(row["learned"])
     runtime=load(folder/"runtime.json")
     assert runtime["controllers"]==labels and abs(runtime["dt"]-1/600)<1e-8
+    assert runtime["job"]==job and runtime["weights"]==protocol["sources"]
     forces=[]
     with ZipFile(folder/"replay.zip") as z:
         assert set(z.namelist())=={r["track"]+".npz" for r in rows}

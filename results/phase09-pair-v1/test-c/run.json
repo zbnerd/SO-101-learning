@@ -1,0 +1,48 @@
+{
+  "kernel": "geekdele/so101-real4367-test-c",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "cells": "b9ea40325e3cb33adda40dba82ff06e056e5d019ab21c0385e404fd33d81a27e",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "private": true,
+  "outputs": {
+    "decisions.csv": "a59634bab9a1c19f1fb4f8619ae510116fb598efcf361441f269d3fe6fcd67e8",
+    "events.csv": "7a37a6a42ada3f4a543bf59955e7fcf62ad1da06fee25db05b22e244d0741b17",
+    "replay.zip": "232fbdbf510b4a188c7476c876df058dea7ade21e97792406d23eef5f88819ed",
+    "runtime.json": "cf4f726016351cb591f5c5052efe0f0c4932efe22fad45a862ee0d247dd23e9b",
+    "trials.csv": "e86240b14ccf12e82289d504e5d31c7670189ceac74584e18aa43feba2563e18"
+  },
+  "runtime": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "mujoco": "3.3.7",
+    "dt": 0.00166667,
+    "job": "test-c",
+    "weights": "778fb35e6404839dc239508e48f9ebcb4a7dc8274e7b49cd5dddaf66f3cf2b78",
+    "workers": 3,
+    "controllers": [
+      "fsm",
+      "bc_sim100_jaw",
+      "act_sim100_jaw",
+      "act_transfer17_jaw",
+      "diffusion_real4367_jaw",
+      "diffusion_real34_jaw",
+      "diffusion_sim100_jaw",
+      "diffusion_transfer17_jaw"
+    ]
+  }
+}

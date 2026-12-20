@@ -1,5 +1,5 @@
 """9r-g. Derive descriptive diagnostics and paired comparisons from saved records."""
-from collections import Counter
+from collections import Counter, defaultdict
 from io import BytesIO
 from math import comb, sqrt
 from statistics import mean, median
@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import matplotlib.pyplot as plt
 import numpy as np
 
-from phase09_pair_collect import FIG, OUT, load, write
+from phase09_pair_collect import FIG, OUT, load, write, dump
 from phase09_range_archive import read
 from phase09_range_report import flag, rate, seen
 from phase09_pair_protocol import JOBS
@@ -64,6 +64,24 @@ def probe():
     rows=read(OUT/"probe.csv")
     table={name:aggregate_probe([r for r in rows if r["policy"]==name]) for name in load(OUT/"weights.json")}
     assert len(rows)==156 and len(table)==12
+    coverage={name:frozenset((r["seed"],r["frames"]) for r in rows if r["policy"]==name)
+              for name in table}
+    assert len(set(coverage.values()))==1
+    changes=[]
+    for kind in ("bc","act","diffusion"):
+        def by_seed(tag):
+            return {r["seed"]:r for r in rows if r["policy"]==kind+"_"+tag}
+        old,new=by_seed("real34"),by_seed("real4367")
+        for s in sorted(old):
+            a,b=old[s],new[s]
+            assert all(int(a[k+"_tp"])+int(a[k+"_fn"])==int(b[k+"_tp"])+int(b[k+"_fn"])
+                       for k in ("open","close","roll_pos","roll_neg"))
+            fields=("close_tp","close_fp","open_tp","roll_reversed")
+            changes.append(dict(kind=kind,seed=s,frames=a["frames"],
+                               jaw_rmse_delta_deg=(sqrt(float(b["sse5"]))-sqrt(float(a["sse5"])))
+                                                   /sqrt(int(a["frames"])),
+                               **{f+"_delta":int(b[f])-int(a[f]) for f in fields}))
+    write(OUT/"probe_deltas.csv",changes)
     write(OUT/"metrics.csv",list(table.values()))
     for k,r in table.items():
         print(k,*[round(r[f],5) if r[f] is not None else "-" for f in
@@ -81,7 +99,8 @@ def probe():
                    width=.18,color=color,label=label)
         ax.set(title=title,xticks=range(3),xticklabels=["BC","ACT","Diffusion"])
         ax.spines[["top","right"]].set_visible(False)
-    axes[0,0].legend(fontsize=8)
+    axes[0,0].legend(fontsize=8,ncol=2,loc="upper center")
+    axes[0,0].set_ylim(0,max(m["rmse_deg"] for m in table.values())*1.32)
     fig.suptitle("Same 11,053 expert observations   /   13 simulated validation episodes")
     fig.savefig(FIG/"probe.png",dpi=150)
     plt.close(fig)
@@ -136,6 +155,79 @@ def closure(rows):
     plt.close(fig)
 
 
+def transitions(rows,labels):
+    """Use the shared FSM as the denominator for reaching the point of delegation."""
+    def passed(r):
+        return flag(r,"complete")
+
+    def result(r):
+        return "complete" if passed(r) else r["failure"]+"/"+r["reason"]
+
+    matched=defaultdict(dict)
+    for r in rows:
+        m=matched[(r["group"],int(r["seed"]))]
+        assert r["policy"] not in m
+        m[r["policy"]]=r
+    table=[]
+    for (group,seed),m in sorted(matched.items()):
+        assert m.keys()==set(labels)
+        ref=m["fsm"]
+        reached=bool(ref["close_state"])
+        assert all(r["close_state"]==ref["close_state"] and
+                   r["close_prefix"]==ref["close_prefix"] for r in m.values())
+        old=m["diffusion_real34_jaw"]
+        new=m["diffusion_real4367_jaw"]
+        comparison={f"{k}_{key}":r[key] for k,r in (("old",old),("new",new))
+                    for key in ("strict_complete","push_mm","peak_pad_n","qualified","hold")}
+        table.append(dict(group=group,seed=seed,shape=ref["shape"],opportunity=int(reached),
+                          fsm=result(ref),real34=result(old),real4367=result(new),
+                          change=passed(new)-passed(old),strict_change=flag(new,"strict_complete")-
+                          flag(old,"strict_complete"),any_complete=max(map(passed,m.values())),**comparison,
+                          **{k+"_complete":passed(m[k]) for k in labels if k!="fsm"}))
+    return table
+
+
+def quality(entries):
+    """Separate all assigned scenes from pairs selected for success by both policies."""
+    cases=[r for r in entries if r["group"]!="old"]
+    common=[r for r in cases if r["real34"]==r["real4367"]=="complete"]
+    ref=[r for r in cases if r["real34"]=="complete"]
+    current=[r for r in cases if r["real4367"]=="complete"]
+    assert len(cases)==120
+    doc=dict(n=len(cases),opportunities=sum(r["opportunity"] for r in cases),
+             union=sum(r["any_complete"] for r in cases),joint_n=len(common))
+    for metric in ("strict_complete","hold"):
+        left,right=[{r["seed"]:int(r[p+"_"+metric]) for r in cases} for p in ("old","new")]
+        doc[metric]=paired(left,right)
+    for tag,done in (("old",ref),("new",current)):
+        doc[tag]=dict(complete=len(done),strict=sum(int(r[tag+"_strict_complete"]) for r in done),
+                      push_above_2=sum(float(r[tag+"_push_mm"])>2 for r in done))
+    fig,axs=plt.subplots(1,3,figsize=(11,4),layout="constrained",width_ratios=[1.4,1,1])
+    for i,(tag,color,lab) in enumerate((("old","#516a88","34 demos"),("new","#067768","4,367 demos"))):
+        y=[sum(int(r[tag+"_hold"]) for r in cases),doc[tag]["complete"],doc[tag]["strict"]]
+        bars=axs[0].bar(np.arange(3)+(i-.5)*.37,y,.37,color=color,label=lab)
+        axs[0].bar_label(bars,padding=2)
+    axs[0].set(xticks=range(3),xticklabels=["Hold","HOME","Strict"],ylim=(0,57),
+               title="All 120 new scenes",ylabel="Scenes")
+    axs[0].legend(loc="upper right",fontsize=9)
+    for ax,metric,title in zip(axs[1:],("push_mm","peak_pad_n"),("Peak displacement (mm)","Peak pad force (N)")):
+        x,y=np.array([[float(r[t+"_"+metric]) for r in common] for t in ("old","new")])
+        doc[metric]=dict(old=float(np.median(x)),new=float(np.median(y)),
+                         paired_delta=float(np.median(y-x)),decreased=int(np.sum(y<x)))
+        ax.plot([0,1],[x,y],color="#8493a8",alpha=.7,lw=1)
+        ax.scatter(np.zeros_like(x),x,color="#516a88",s=18)
+        ax.scatter(np.ones_like(y),y,color="#067768",s=18)
+        ax.set(title=title,xticks=[0,1],xticklabels=["34","4,367"],xlim=(-.18,1.18),ylim=(0,None),
+               xlabel=f"Only {len(common)} joint successes")
+        if metric=="push_mm":
+            ax.axhline(2,ls="--",lw=1,color="#ac3947")
+    for ax in axs:
+        ax.spines[["top","right"]].set_visible(False)
+    fig.savefig(FIG/"quality.png",dpi=150)
+    plt.close(fig)
+    dump(OUT/"quality.json",doc)
+
+
 def physical(section):
     dev=section=="dev"
     freeze=load(OUT/"freeze.json")
@@ -143,6 +235,10 @@ def physical(section):
     rows=[r for job in jobs for r in read(OUT/job/"trials.csv")]
     labels=load(OUT/"protocol.json")["controllers"] if dev else freeze["eligible"]
     groups=["narrow"] if dev else [*JOBS,"old","wide","new"]
+    if not dev:
+        transition=transitions(rows,labels)
+        write(OUT/"test_transitions.csv",transition)
+        quality(transition)
     rates,summary,reasons,pairs=[],[],[],[]
     for group in groups:
         groupset={"new":JOBS,"wide":JOBS[1:]}.get(group,[group])
@@ -154,6 +250,12 @@ def physical(section):
             assert len({r["seed"] for r in sample})==len(sample)==expected
             if not dev and group in JOBS:
                 assert sorted(Counter(r["shape"] for r in sample).values())==[15,15]
+            if not dev:
+                offered=[r for r in sample if r["close_state"]]
+                assert all(not flag(r,"complete") or r["close_state"] for r in sample)
+                for key in ("gate","hold","complete","strict_complete"):
+                    rates.append(dict(group=group,policy=name,metric=key,base="close_state",
+                                      **rate(sum(flag(r,key) for r in offered),len(offered))))
             for r in sample:
                 r["safe_stop"]=int(r["stop"]=="SAFE_STOP")
                 r["approach"]=int(seen(r,"REOBSERVE"))
@@ -208,6 +310,23 @@ def physical(section):
         n=[30,30,30,30,5,90,120][j]
         ax.text(j,i,f"{round(v*n)}/{n}",ha="center",va="center",color="white" if v>.56 else "#152e4f")
     fig.savefig(FIG/"outcomes.png",dpi=140)
+    plt.close(fig)
+    # Every new assignment contributes once, including stops before delegation.
+    focus=["fsm","diffusion_real34_jaw","diffusion_real4367_jaw"]
+    failure=Counter((r["policy"],r["reason"]) for r in rows
+                    if r["group"]!="old" and not flag(r,"complete") and r["policy"] in focus)
+    names=sorted({reason for _,reason in failure},key=lambda k:-sum(failure[n,k] for n in focus))
+    fig,ax=plt.subplots(figsize=(9,6),layout="constrained")
+    for i,(label,color) in enumerate(zip(focus,("#464f65","#7d9db2","#007364"))):
+        bars=ax.barh(np.arange(len(names))+(i-1)*.25,[failure[label,k] for k in names],
+                     height=.25,color=color,label=label)
+        ax.bar_label(bars,labels=[str(failure[label,k] or "") for k in names],padding=2,fontsize=8)
+    ax.set(yticks=np.arange(len(names)),yticklabels=names,xlabel="Stopped trials per 120 assignments",
+           title="Recorded stop reasons   /   new scenes only")
+    ax.invert_yaxis()
+    ax.spines[["top","right"]].set_visible(False)
+    ax.legend(loc="lower right",fontsize=8)
+    fig.savefig(FIG/"failures.png",dpi=150)
     plt.close(fig)
 
 

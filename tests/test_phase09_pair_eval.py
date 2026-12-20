@@ -61,6 +61,48 @@ class Results(unittest.TestCase):
         with self.assertRaises(AssertionError):
             report.paired({1:1},{2:1})
 
+    def test_opportunity_and_transitions(self):
+        eligible=self.plan["eligible"]
+        rows=[dict(r) for r in self.dev if r["policy"] in eligible]
+        entries=report.transitions(rows,eligible)
+        self.assertEqual(sum(r["opportunity"] for r in entries),6)
+        self.assertEqual(sum(r["change"] for r in entries),-4)
+        self.assertEqual(sum(r["strict_change"] for r in entries),0)
+        rows[0]["close_prefix"]="inconsistent"
+        with self.assertRaises(AssertionError):
+            report.transitions(rows,eligible)
+
+    def test_all_saved_assignments(self):
+        rows=[]
+        for name,jobs in self.plan["jobs"].items():
+            receipt=archive.load(OUT/name/"run.json")
+            self.assertTrue(receipt["private"] and not receipt["gpu"])
+            for f in ("trials.csv","events.csv","decisions.csv","replay.zip"):
+                parent=archive.FIG if f.endswith(".zip") else OUT
+                self.assertEqual(archive.digest(parent/name/f),receipt["outputs"][f])
+            part=archive.read(OUT/name/"trials.csv")
+            archive.paired(part,jobs,self.plan["eligible"])
+            rows.extend(part)
+        self.assertEqual(len(rows),1000)
+        entries=report.transitions(rows,self.plan["eligible"])
+        saved=archive.load(OUT/"quality.json")
+        new=[r for r in entries if r["group"]!="old"]
+        self.assertEqual(len(new),120)
+        self.assertEqual(sum(r["opportunity"] for r in new),saved["opportunities"])
+        self.assertEqual(sum(r["any_complete"] for r in new),saved["union"])
+        self.assertEqual(sum(r["strict_change"] for r in new),
+                         saved["strict_complete"]["gains"]-saved["strict_complete"]["losses"])
+
+    def test_expert_probes(self):
+        self.assertEqual(archive.digest(OUT/"probe.csv"),archive.load(OUT/"probe.json")["outputs"]["probe.csv"])
+        records=archive.read(OUT/"probe.csv")
+        self.assertEqual(len(records),156)
+        for row in archive.read(OUT/"metrics.csv"):
+            m=report.aggregate_probe([r for r in records if r["policy"]==row["policy"]])
+            self.assertAlmostEqual(m["rmse_deg"],float(row["rmse_deg"]))
+            self.assertEqual(m["close_n"],572)
+            self.assertAlmostEqual(m["close_false"],m["close_fp"]/10468)
+
     def test_match_by_scene_in_viewer(self):
         bank=tracks([OUT/"dev"])
         player=Comparison(bank,"narrow",3700000,"diffusion_real4367_jaw")

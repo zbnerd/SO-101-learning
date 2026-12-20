@@ -546,3 +546,7 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-20 · phase09-pair-v1 개발
 
 [비공개 CPU v1](https://www.kaggle.com/code/geekdele/so101-real4367-dev/versions/1)에서 19조건 × 6배치를 실행했다. [최종 승인 목록](results/phase09-pair-v1/freeze.json)은 8조건이다. [제어 범위와 정지 원인](reports/phase09_pair_eval.md)에 첫 명령 거부와 물리 이동 후 정지를 분리했다. 전체 신경망 자율 실행을 허가하지 않았다.
+
+### 2026-12-20 · phase09-pair-v1 독립 비교
+
+[오프라인 156행 및 물리 1,000회](reports/phase09_pair_eval.md). 신규 120개에서 FSM과 실물 34개 Diffusion 각각 36개, 실물 4,367개 Diffusion 13개 완료. 회귀 5개는 8조건 모두 미완료다. 기존 실물 분할은 재평가하지 않았다.
