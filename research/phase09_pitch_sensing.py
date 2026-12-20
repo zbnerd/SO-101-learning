@@ -15,9 +15,10 @@ from scipy.spatial.distance import cdist
 from phase09_gates_probe import bins,h,fixtures,policy,rig,parallel,detect
 from phase09_gates_graph import fixture, Body,Scene,search,SUPPORTED
 from phase09_gates_axes import fit,passes
-from phase09_expert import wire,verify
+from phase09_expert import wire,verify,filehash
 from phase09_feedback import scenes,h as ref
 from phase09_gates_ledger import episode
+from phase09_pitch_space import envelopes
 
 
 def packet(data,index=None):
@@ -184,6 +185,7 @@ def isolate(root,p):
             return all(sum(o.kind==k for o in x.objects)==pred["request"].count(k) for k in set(pred["request"]))
         s=replace(s,verified=valid and required(s))
         xyz=bins.cloud(frame)[0]
+        clouds={o.key:xyz[data["mask"+o.key]] for o in s.objects}
         def refined(x):
             mask=data["mask"+x.key]
             pts=xyz[mask,:2]
@@ -225,6 +227,7 @@ def isolate(root,p):
     db=episode("sensing",seed,meta["scene"],"diagnostic","query")
     db.meta.update(oracle=True,source_episode=meta["id"])
     check=ik(p,db)
+    spatial=[]
     results=[]
     for mode in (0,7,1,2,3,4,5,6):
         x=replace(s,objects=tuple(change(a,mode) for a in s.objects))
@@ -236,13 +239,34 @@ def isolate(root,p):
         if mode in (6,7):
             x=truth if mode==6 else improved
         def log(kind,parent=None,**kw):
+            if mode==0 and kind=="candidate" and kw["depth"]==1:
+                for gap in envelopes(s,kw["edge"],clouds):
+                    spatial.append(dict(seed=seed,level=level,proposal=len(db.records["truth"]),
+                        role=kw["edge"]["action"],reason=kw["reason"],
+                        entry=int((gap["other"],"entry") in kw["blocking"]),issued=0,**gap))
             return db.event(kind,parent,channel="truth",condition=mode,**kw)
         result=search(x,check,log,"P4","F",16)
         found=bool(result.pop("plan"))
         results.append(dict(seed=seed,level=level,mode=mode,verified=int(x.verified),found=int(found),
             observed=len(s.objects),actual=len(truth.objects),matched=len(pairs),executed=0,**result))
     db.finish(frames=0,physics=0)
-    return results,details
+    return results,details,spatial
+
+
+def verify_development():
+    import csv
+    report=[]
+    path,=[p for p in h.INPUT.rglob("receipts.csv") if (p.parent/"blocks").is_dir()]
+    with path.open() as stream:
+        for r in csv.DictReader(stream):
+            folder=path.parent/r["path"]
+            assert folder.name.startswith("development-")
+            index,payload=folder/"index.json",folder/"payload.zst"
+            size=index.stat().st_size+payload.stat().st_size
+            assert filehash(index)==r["index"] and filehash(payload)==r["payload"] and size==int(r["size"])
+            report.append(dict(track=r["track"],bytes=size,verified=1))
+    assert len(report)==98
+    h.write("integrity.csv",report)
 
 
 def worker(i):
@@ -250,7 +274,7 @@ def worker(i):
     roots=sorted(d for d in h.INPUT.rglob("holdout-*-query") if d.is_dir())
     files={p.name:p for p in h.INPUT.rglob("*_0.npz") if p.parent.name=="sensors"}
     assert len(roots)==110 and len(files)>=120
-    rows,tracks,plans,errors=[],[],[],[]
+    rows,tracks,plans,errors,gaps=[],[],[],[],[]
     with rig() as (t,r,p,model):
         mj,m,_,_,(qa,ua,*_)=p.empty
         scenes.reset(mj,m,p.d,qa,ua,ref.sample(0,"empty"))
@@ -260,16 +284,18 @@ def worker(i):
             rows.extend(summary)
             tracks.append(history)
         for root in roots[i::3]:
-            q,e=isolate(root,p)
+            q,e,g=isolate(root,p)
+            gaps.extend(g)
             plans.extend(q)
             errors.extend(e)
             print("DONE",root.name,flush=True)
         if not i:
             (h.OUT/"runtime.json").write_text(json.dumps(dict(mujoco=mj.__version__,cpu=True,actuation=False)))
-    return rows,tracks,plans,errors
+    return rows,tracks,plans,errors,gaps
 
 
 if __name__=="__main__":
     from phase09_pitch_negative import negative_checks
     h.write("negative.csv",negative_checks())
-    parallel(worker,("variants","tracks","plans","errors"))
+    verify_development()
+    parallel(worker,("variants","tracks","plans","errors","gaps"))

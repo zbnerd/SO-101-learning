@@ -99,3 +99,25 @@ class Archives(unittest.TestCase):
             src=(ROOT/"research"/("phase09_pitch_"+script+".py")).read_text()
             for word in ("phase09_pitch_sensing","phase09_gates_graph","phase09_gates_oracle","body(\"block\")"):
                 self.assertNotIn(word,src)
+
+    def test_heldout_configuration(self):
+        spec=load(OUT/"freeze.json")
+        self.assertEqual(spec["rule"]["timing"],[600,30,30])
+        for key,d in spec["validation"].items():
+            self.assertEqual(d,digest(OUT/"development"/(key+".csv")))
+        for group in ("narrow","cube","bin","both"):
+            seats=[r for job in spec["jobs"].values() for r in job if r["group"]==group]
+            self.assertEqual(len(seats),30)
+            self.assertEqual(sum(x["seed"]%2 for x in seats),15)
+
+    def test_equal_observations_at_freeze(self):
+        self.assertEqual(load(OUT/"freeze.json")["rule"]["interaction"],list("ACGH"))
+        data=OUT/"development"
+        rows=read(data/"trials.csv")
+        one=pool_rows([r for r in rows if r["split"]=="validation"],"ABCDEFGHPL")
+        self.assertEqual(len(one),8)
+        for v in one.values():
+            for a,b in ("AC","GH"):
+                self.assertEqual(v[a]["select_ok"],v[b]["select_ok"])
+                self.assertEqual(v[a]["top"],v[b]["top"])
+        self.assertEqual(len(read(data/"veto.csv")),52)

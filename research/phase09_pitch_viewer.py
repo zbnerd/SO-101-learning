@@ -19,6 +19,12 @@ NAMES=dict(A="9s H",B="Fixed",C="Auto",D="Auto + carry IK",E="Auto + T5",
 
 def bank():
     tracks={}
+    detections=defaultdict(list)
+    table=DATA/"review/detections.csv"
+    if table.exists():
+        for item in read(table):
+            if item["matched"]=="1":
+                detections[item["track"]].append(item)
     for folder in sorted(DATA.glob("*")):
         if not (folder/"trials.csv").is_file():
             continue
@@ -36,7 +42,7 @@ def bank():
                 name=row["track"]
                 with np.load(BytesIO(archive.read(name+".npz"))) as d:
                     verify(row,d)
-                    tracks[k]=dict(d,meta=row,job=folder.name,**{m:v[name] for m,v in metadata.items()})
+                    tracks[k]=dict(d,meta=row,job=folder.name,matches=detections[name],**{m:v[name] for m,v in metadata.items()})
     return tracks
 
 
@@ -47,7 +53,8 @@ def example(tracks):
         r=tracks[k]["meta"]
         win=r["complete"]=="1"
         gained=win and a.get("complete")=="0"
-        return (gained and g=="both",gained and m=="H" and a.get("select_ok")=="0",
+        return (gained and m=="H" and a.get("select_ok")=="0" and g=="both",
+                gained and m=="H" and a.get("select_ok")=="0",gained and g=="both",
                 gained and m=="C",gained,win and m=="C",win)
     return max(tracks,key=quality)
 
@@ -63,13 +70,16 @@ class Player(Comparison):
         super().select(*args)
         self.rank=next((int(x["rank"]) for x in self.data["choices"] if x["selected"]=="1"),0)
         self.camera_note=""
+        self.packet=0
 
     @property
     def demo(self):
         return "12345678QUDDCCOTIWFGLVPHX"+"X`"*len(self.tracks)
 
     def key(self,k):
-        if k=="C":
+        if k=="J":
+            self.packet+=1
+        elif k=="C":
             self.panel=not self.panel
         elif k=="U":
             self.cloud=not self.cloud
@@ -110,7 +120,7 @@ class Player(Comparison):
             left+="\nGT xyz m   "+" ".join(f"{x:.4f}" for x in self.data["cube"][f,:3])
         return [(None,0,left,""),out[1],(None,2,
             "1-8 A-H   M baseline   O perception   Z next   A/S seed   B group   Y/N outcome\n"
-            "E/G/L/V/P/H stage   Q proposal   C camera data   U points   D GT   F/T/I/W view\n"
+            "E/G/L/V/P/H stage   Q proposal   C images  J packet  U points   D GT   F/T/I/W view\n"
             "Space pause   [ ] speed   R reset   X end   K TCP target (gold) / actual (cyan)","")]
 
 
@@ -138,22 +148,66 @@ class Display(Cameras):
                 for pt in self.points:
                     self.mark(scene,kind.mjGEOM_SPHERE,pt,[.0016]*3,[.22,.74,.99,.8])
 
-    def prepare(self,p):
+    def reconstruct(self,p,ctx):
+        # Geometry replay only. No claim of identical pixels or recovery of hidden sensor inputs.
+        mj=self.mj
+        w,h=256,192
+        self.frame(p.data,0)
+        camera=mj.MjvCamera()
+        camera.type=mj.mjtCamera.mjCAMERA_FIXED
+        camera.fixedcamid=self.m.camera("top").id
+        scene=mj.MjvScene(self.m,maxgeom=1200)
+        mj.mjv_updateScene(self.m,self.d,mj.MjvOption(),None,camera,mj.mjtCatBit.mjCAT_ALL,scene)
+        rgb=np.empty((h,w,3),np.uint8)
+        buf=np.empty((h,w),np.float32)
+        rect=mj.MjrRect(0,0,w,h)
+        mj.mjr_setBuffer(mj.mjtFramebuffer.mjFB_OFFSCREEN,ctx)
+        try:
+            mj.mjr_render(rect,scene,ctx)
+            mj.mjr_readPixels(rgb,buf,rect,ctx)
+        finally:
+            mj.mjr_setBuffer(mj.mjtFramebuffer.mjFB_WINDOW,ctx)
+        near=self.m.vis.map.znear*self.m.stat.extent
+        far=self.m.vis.map.zfar*self.m.stat.extent
+        z=near/(1-buf[::-1]*(1-near/far))
+        val=np.clip((.96-z)*2,0,1)
+        self.images=[rgb[::-1].copy(),(255*np.stack((val**2,np.sqrt(val),1-val),2)).astype(np.uint8)]
+        y,x=np.indices(z.shape)
+        f=h/(2*np.tan(np.deg2rad(self.m.cam_fovy[camera.fixedcamid]/2)))
+        rays=np.stack(((x+.5-w/2)*z/f,(h/2-y-.5)*z/f,-z),2)
+        xyz=rays@self.d.cam_xmat[camera.fixedcamid].reshape(3,3).T+self.d.cam_xpos[camera.fixedcamid]
+        self.points=xyz[(xyz[:,:,2]>.002)&(z<1)][::10][:600]
+        p.camera_note="Re-rendered initial pose"
+        self.frame(p.data,p.index)
+        items=p.data["matches"]
+        if items:
+            item=items[p.packet%len(items)]
+            self.predicted=[dict(position=np.array([float(item[k]) for k in "xyz"]),
+                                 dimensions=[float(item["d"+k]) for k in "xyz"])]
+            p.camera_note+=f' | detection #{item["id"]} {item["name"]} {float(item["confidence"]):.2f} at {int(item["tick"])/600:.2f}s'
+
+    def prepare(self,p,ctx):
         self.shown=p.track_key
+        self.mode=(p.packet,p.debug)
         self.predicted=[]
         self.points=[]
         self.images=[]
         p.camera_note="Reduced replay"
         if not p.root:
-            return
+            return self.reconstruct(p,ctx)
         path=p.root/(p.data["job"]+"-"+str(p.seed)+"-"+p.policy)
         if not (path/"index.json").exists():
-            return
+            return self.reconstruct(p,ctx)
         from phase09_expert_pack import unpack
         data=dict(unpack(path))
         records=[json.loads(x) for x in data["sensor.jsonl"].splitlines()]
-        obs=next((x["data"] for x in records if x["kind"]=="observation"),None)
-        i=obs["camera"] if obs else 0
+        ids=[x["data"]["index"] for x in records if x["kind"]=="camera"]
+        if not ids:
+            return self.reconstruct(p,ctx)
+        indexed={x["data"]["camera"]:x["data"] for x in records if x["kind"]=="observation"}
+        first=ids.index(next(iter(indexed))) if indexed else 0
+        i=ids[(first+p.packet)%len(ids)]
+        obs=indexed.get(i)
         d=data.get(f"sensor/depth{i}.npz")
         if d is None:
             return
@@ -178,17 +232,27 @@ class Display(Cameras):
                 l,t,u,v=map(int,a["bbox"])
                 depth[t:v,l:l+1]=depth[t:v,u:u+1]=depth[t:t+1,l:u]=depth[v:v+1,l:u]=[255,212,32]
         depth[unknown]=[250,55,35]
+        if p.debug:
+            truth=data[f"truth/seg{i}.npz"]["block"]
+            depth[truth]=[198,110,245]
         self.images=[depth] if rgb is None else [rgb,depth]
         p.camera_note="Packet "+str(i)+"   "+" ".join(f'{x["class_name"]} #{x["object_id"]} {x["confidence"]:.2f}' for x in self.predicted)
 
     def inset(self,rect,ctx,p):
-        if getattr(self,"shown",None)!=p.track_key:
-            self.prepare(p)
+        if getattr(self,"shown",None)!=p.track_key or self.mode!=(p.packet,p.debug):
+            self.prepare(p,ctx)
         if not p.panel:
             return
-        for i,image in enumerate(self.images):
-            h,w=image.shape[:2]
-            self.mj.mjr_drawPixels(image[::-1].copy().ravel(),None,self.mj.MjrRect(rect.width-w-12,80+i*(h+4),w,h),ctx)
+        from OpenGL import GL
+        depth=GL.glIsEnabled(GL.GL_DEPTH_TEST)
+        GL.glDisable(GL.GL_DEPTH_TEST)
+        try:
+            for i,image in enumerate(self.images):
+                h,w=image.shape[:2]
+                self.mj.mjr_drawPixels(image[::-1].copy().ravel(),None,self.mj.MjrRect(rect.width-w-12,80+i*(h+4),w,h),ctx)
+        finally:
+            if depth:
+                GL.glEnable(GL.GL_DEPTH_TEST)
 
 
 if __name__=="__main__":

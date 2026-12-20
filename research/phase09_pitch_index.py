@@ -1,0 +1,63 @@
+"""Index the staged and published 9v/9w delta only. Exclude personal and private files."""
+import json
+import subprocess
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"results/phase09-pitch-v1"
+INDEX="reports/phase09_pitch_index.md"
+REPO="https://github.com/zbnerd/SO-101-learning/blob/main/"
+ROLES=dict(run="원격 목록 및 해시",replay="30 Hz 수치 재생",freeze="배치와 제어기 동결",runtime="실행 환경",
+    trials="폐루프 실행 결과",events="상태 전이",views="목적지 재관측",looks="베이스 회전",angles="후보 피치",
+    solver="각도 제안별 IK",choices="T5 후보",poses="예측 경로",receipts="원장 영수증",matrix="동일 배치의 완료와 실패",
+    summary="단계별 통과",statistics="전체 분모와 통계",pairs="대응 전환과 검정",interaction="인식 및 피치 교호작용",
+    failures="실패 단계",veto="출발 대조군",negative="모듈 대조군",regression="과거 회귀",overlap="거부 조건 중복",
+    audit="물리 저장본 검사",plans="센서와 정답 계획",errors="추정 차이",tracks="단기 연관",variants="인식 처리 방식",
+    contrasts="계획 전환",detection="검출 지표",gaps="후보 간섭",integrity="저장본 SHA-256",detections="물체 관측",
+    endpoints="정답 IK",reroute="우회 경로",extended="시간 진단",trajectory="동일 배치 관절 시계열",
+    completion="완료율과 조건부 결과",workspace="작업공간",tradeoffs="소요 시간과 전환",development="개발 사전 등록")
+TITLES={"research":"연구 코드","tests":"자동 검사","reports":"보고서","figures":"그래프와 재생 기록","results":"지표"}
+JOBS=dict(development="개발 및 회귀",review="동결 결과 사후 점검",sensing="저장 관측 진단")
+
+
+def main():
+    delta=subprocess.check_output(["git","diff","--cached","--name-only","8c50707"],cwd=ROOT,text=True)
+    files={p for p in delta.splitlines() if "/" not in p or p.startswith(("research/phase09_pitch",
+        "reports/phase09_pitch","figures/phase09/pitch/","results/phase09-pitch-v1/","tests/test_phase09_pitch",
+        "research/phase09_gates_ledger.py"))}
+    lines=["# 9v·9w 산출물과 재현","",
+           "[실행 및 평가](phase09_pitch.md) · [인식과 공간 진단](phase09_pitch_perception.md) · [결정](../DECISIONS.md)","",
+           "## 비공개 Kaggle CPU 저장본","",
+           "버전별 루트는 `/kaggle/working/`이다. 파일명은 각 run.json의 remote에 있다. 원본은 Kaggle에서만 열고 독립 평가 자료를 학습에 쓰지 않는다.","",
+           "|버전|용도|원격 파일 수|목록|","|---|---|---:|---|"]
+    for path in sorted(OUT.glob("*/run.json")):
+        info=json.loads(path.read_text())
+        assert info["private"] and not info["gpu"]
+        job=path.parent.name
+        link=f"https://www.kaggle.com/code/{info['id']}/versions/{info['version']}"
+        lines.append(f"|[{job} v{info['version']}]({link})|{JOBS.get(job,'독립 40개 × 8조건')}|{len(info['remote'])}|[목록](../{path.relative_to(ROOT)})|")
+    lines.extend(["","## 재현 방법","",
+          "저장 버전의 코드와 입력 목록을 우선한다. 같은 실험을 다시 제출하지 않는다. 아래 명령은 시뮬레이션을 수행하지 않는다. `$BASE`는 기존 비공개 goal-viewer 노트북 템플릿, `$TMP`는 별도 작업 폴더다. 동결 원본과 가중치는 덮어쓰지 않는다.","",
+          "```bash","cd "+str(ROOT),
+          "kaggle kernels pull geekdele/so101-phase09-goal-viewer -m -p \"$BASE\"",
+          ".venv/bin/python research/phase09_pitch_cpu.py \"$BASE\" \"$TMP/test-a\" test-a",
+          ".venv/bin/python research/phase09_pitch_aux.py \"$BASE\" \"$TMP/sensing\" sensing",
+          ".venv/bin/python research/phase09_pitch_stats.py",
+          ".venv/bin/python research/phase09_pitch_plots.py",
+          ".venv/bin/python research/phase09_pitch_viewer.py --check",
+          ".venv/bin/python research/phase09_pitch_viewer.py","```","",
+          "원격 검증에는 [회수 코드](../research/phase09_pitch_collect.py)가 원본 생성 폴더, 저장 버전에서 회수한 같은 이름+src 폴더, 파일 목록 files.txt와 지표를 넣은 같은 이름+out 폴더를 요구한다. zip은 30 Hz 궤적과 상태만 담는다. 비공개 원장의 센서와 마스크는 별도로 마운트한 `--blocks` 아래에서만 읽는다."])
+    group=None
+    for name in sorted(files|{INDEX},key=lambda p:(p.split("/")[0] if "/" in p else "",p)):
+        p=Path(name)
+        chapter=TITLES.get(p.parts[0],"연구 관리")
+        if chapter!=group:
+            group=chapter
+            lines.extend(["","## "+chapter,"","|용도|파일 경로 및 GitHub 링크|","|---|---|"])
+        role=ROLES.get(p.stem,chapter)
+        lines.append(f"|{role}|[`{ROOT/name}`]({REPO+name})|")
+    (ROOT/INDEX).write_text("\n".join(lines)+"\n")
+
+
+if __name__=="__main__":
+    main()
