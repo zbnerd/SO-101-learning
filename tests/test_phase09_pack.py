@@ -74,3 +74,18 @@ class Storage(unittest.TestCase):
         (dst/"payload.zst").write_bytes(b"broken")
         with self.assertRaises(ValueError):
             list(unpack(dst))
+
+    def test_require_remote_receipt(self):
+        from phase09_expert_block import inventory,confirm,partition
+        self.finish()
+        dst=self.base/"out"
+        data=catalog([self.path.parent])
+        anchor,left=partition(data,dst)
+        seen=set(inventory(dst))|{"block.json"}
+        self.assertEqual(left,0)
+        self.assertTrue(confirm(dst,seen,anchor)["complete"])
+        with self.assertRaises(ValueError):
+            partition(data,self.base/"next",[(dst,[],anchor)])
+        (dst/"fixture/index.json").write_bytes(b"bad")
+        with self.assertRaises(ValueError):
+            confirm(dst,seen,anchor)

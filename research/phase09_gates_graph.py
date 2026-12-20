@@ -21,7 +21,8 @@ from phase09_expert import wire
 from hashlib import sha256
 
 LEGACY=(11,23,37,53,71)
-PILOT=sys.argv[1]=="graph"
+PILOT=sys.argv[1]!="holdout"
+REFIT=sys.argv[1]!="graph"
 LEVELS=["single","neighbor","entry","occlusion","transport","two","regrasp","two_goals","same","random","mixed"]
 
 
@@ -102,6 +103,18 @@ def experiment(args,seed,level):
     db.meta.update(source_graph=filehash(Path(__file__)),planner=filehash(Path("phase09_tamp.py")),
                    perception=filehash(Path("phase09_tamp_graph.py")))
     original=t.d.qpos.copy()
+    if sys.argv[1] in ("calibrated","holdout"):
+        # Only calibrate the detached kinematic model. It is not the live multi-object table.
+        from phase09_feedback import scenes,h as ref
+        mj,m,_,_,(qa,ua,*_)=p.empty
+        assert p.m is not t.m and p.d is not t.d
+        mj.mj_forward(m,p.d)
+        before=[(int(c.geom1),int(c.geom2)) for c in p.d.contact]
+        scenes.reset(mj,m,p.d,qa,ua,ref.sample(0,"empty"))
+        db.event("event",name="empty_model",previous=before,after=p.d.ncon)
+        stats_cal=dict(initial_contacts=len(before),calibrated_contacts=p.d.ncon)
+    else:
+        stats_cal={}
     estimated=sense(t,r,model,seed,rights,request,db)
     stage,actions,stats=[],[],[]
     for kind in ("sensor","oracle"):
@@ -112,9 +125,31 @@ def experiment(args,seed,level):
             return db.event(key,parent,channel=label,**kwargs)
         log("graph",scene=observed.graph(),source=kind,request=request)
         memo={}
+        shared={}
+        def try_pose(xy,z,yaw):
+            from phase09_gates_axes import fit,passes
+            az=np.arctan2(xy[1],xy[0])
+            xyz=np.r_[xy,z]
+            for tilt in ([.16,.24,.32] if z>.05 else [0.,.08]):
+                for wrist in (0.,1.55,-1.55):
+                    start=np.r_[-az,-.35,.35,1.25,wrist,.4]
+                    tic=perf_counter()
+                    q,info=fit(p,start,xyz,yaw,.4,tilt,reverse=True)
+                    ok=bool(passes(info) and info["contact_free"])
+                    log("ik",goal=xyz,yaw=yaw,tilt=tilt,initial=start,reachable=ok,budget=24,
+                        ms=(perf_counter()-tic)*1000,**info)
+                    if ok:
+                        return True
+            return False
+
         def check(x,end,yaw,via):
-            for xy,z in [(x.position,x.height+.05),(x.position,x.height*.5+.004),*([(via,.115)] if via else []),(end,.105),(end,x.height*.5+.009)]:
+            probes=[(x.position,x.height+.05),(x.position,x.height*.5+.004),*([(via,.115)] if via else []),(end,.105),(end,x.height*.5+.009)]
+            for step,(xy,z) in enumerate(probes):
                 key=(xy,z,round(yaw,5))
+                if REFIT:
+                    if key not in shared:
+                        shared[key]=try_pose(xy,z,yaw)
+                    memo[key]=shared[key]
                 if key not in memo:
                     start=np.r_[-np.arctan2(xy[1],xy[0]),-.35,.35,1.25,cam.geo.wrap(yaw+np.arctan2(xy[1],xy[0]),2*np.pi),.4]
                     tic=perf_counter()
@@ -126,7 +161,7 @@ def experiment(args,seed,level):
                     memo[key]=q is not None
                     log("ik",goal=[*xy,z],yaw=yaw,initial=start,q=q,reachable=q is not None,budget=24,ms=(perf_counter()-tic)*1000)
                 if not memo[key]:
-                    return "pose"
+                    return ("pre","pinch","via","above","place")[step if via or step<2 else step+1] if REFIT else "pose"
             return ""
         trials=[(alg,"F","cost","B4") for alg in ("P0","P1","P2","P3","P4","P6")]
         trials.extend([("P4",m,"cost","B4") for m in "ABCDE"])
@@ -135,13 +170,14 @@ def experiment(args,seed,level):
             trials.extend([("P4","F","cost",b) for b in ("B0","B1","B2","B3")])
         for alg,mode,order,buff in trials:
             memo.clear()
+            cold=len(shared)
             begin=len(db.records[label])
             res=search(observed,check,log,alg,mode,16,order,buff)
             plan=res.pop("plan")
             row=dict(seed=seed,level=level,scene=fp,split=split,kind=kind,algorithm=alg,mode=mode,order=order,buffer=buff,
                 visible=int(observed.verified),buffers=len(observed.buffers),nodes=len(db.records[label])-begin,
-                ik=len(memo),plan_found=int(bool(plan)),executed=0,order_found="|".join(a["action"]+"-"+a["key"] for a in plan),
-                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**res)
+                ik=len(memo),cold=len(shared)-cold,plan_found=int(bool(plan)),executed=0,order_found="|".join(a["action"]+"-"+a["key"] for a in plan),
+                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**res,**stats_cal)
             stage.append(row)
             if alg=="P4" and mode=="F" and order=="cost" and buff=="B4":
                 for key,entry in enumerate(db.records[label][begin:]):
@@ -170,6 +206,7 @@ def experiment(args,seed,level):
                 status=controller.handle(alt,fault,resolve)
                 repeated=controller.handle(alt,fault,resolve)
                 assert repeated=="safe_stop"
+                actions.append(dict(seed=seed,kind=kind,status=status,action="replan",reason=fault,repeated=repeated))
                 log("replan",fault=fault,revision=1,status=status,repeated=repeated,executed=False)
     assert np.array_equal(original,t.d.qpos) and t.d.time==0
     db.arrays("truth","seg0",ids=ortho(t,r),qpos=original)
@@ -199,4 +236,22 @@ def worker(i):
 
 
 if __name__=="__main__":
+    if not PILOT:
+        spec=json.loads(Path("planning.json").read_text())
+        for path,signature in spec["source"].items():
+            assert filehash(Path(path))==signature
     parallel(worker,("queries","edges","sizes"))
+    if sys.argv[1]=="calibrated":
+        import csv
+        receipts=[]
+        base,=[d for d in Path("/kaggle/input").rglob("blocks") if "so101-gates-compress" in d.parts and d.is_dir()]
+        with Path("compression.csv").open() as f:
+            for r in csv.DictReader(f):
+                for fn in ("payload.zst","index.json","views.jsonl","frames.parquet"):
+                    if r[fn]:
+                        path=base/r["id"]/fn
+                        stamp=filehash(path)
+                        assert stamp==r[fn]
+                        receipts.append(dict(id=r["id"],name=fn,bytes=path.stat().st_size,sha256=stamp))
+        assert len(receipts)==60
+        h.write("checksums.csv",receipts)
