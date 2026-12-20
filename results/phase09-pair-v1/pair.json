@@ -1,0 +1,43 @@
+{
+  "kernel": "geekdele/so101-bc-act-4367-offline",
+  "version": 2,
+  "source_matches_v1": true,
+  "cells_sha256": "1a969e1df0a4714207bbf82a3b560ec0c76efa6923dd3a189944533c6963ce63",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2"
+  ],
+  "checkpoints": [
+    "real_act_offline/real4367_act_bin.pt",
+    "real_act_offline/real4367_act_previous.pt",
+    "real_act_offline/real4367_act_resume.pt",
+    "real_bc_offline/real4367_bc_bin.pt",
+    "real_bc_offline/real4367_bc_previous.pt",
+    "real_bc_offline/real4367_bc_resume.pt"
+  ],
+  "bc": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "worker_peak_mib": [
+      743.04541015625,
+      743.04443359375
+    ],
+    "saved_at": "2026-12-20T07:17:36+00:00",
+    "source_step": 0
+  },
+  "act": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "worker_peak_mib": [
+      763.44873046875,
+      763.44775390625
+    ],
+    "saved_at": "2026-12-20T07:50:30+00:00",
+    "source_step": 0
+  }
+}

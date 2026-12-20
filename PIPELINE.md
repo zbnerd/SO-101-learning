@@ -295,3 +295,5 @@
 ### 9r-g · 오프라인 학습과 추론의 경계
 
 [캐시 계약](results/phase09-vault-v1/contract.json)의 목록과 타임라인을 사용한다. 관절 54차원, RGB 두 장과 유효 마스크, 작업 ID를 [학습기](research/phase09_pair_train.py)에 전달한다. 각 모델의 `resume.pt`에는 모든 작업과 학습 상태를 유지하고 `bin.pt`에는 통에 넣는 지시를 반영해 내보낸다. [출력 검사](research/phase09_pair_audit.py) 후에만 관절 단위와 정규화 변환을 검증해 MuJoCo에 연결한다. 기존 경로 승인 및 물리 판정은 변경하지 않는다.
+
+[9r-g 평가](reports/phase09_pair_eval.md)에서는 저장본의 6축 명령을 실물 보정 기울기로 rad에 맞춘다. 집게 조건에서 폐쇄 전까지 FSM이 움직이고, 이후 팔 다섯 축은 기존 명령을 유지한다. 30 Hz 명령별 독립 경로 검사와 600 Hz 접촉 감시를 거친다. [개발에서 고정한 대상](results/phase09-pair-v1/freeze.json)만 신규 배치에 연결한다.

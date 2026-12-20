@@ -14,7 +14,10 @@ from phase09_sight_viewer import Cameras
 def tracks(folders):
     bank, scenes = {}, {}
     for folder in folders:
-        with ZipFile(folder/"replay.zip") as bundle:
+        archive = folder/"replay.zip"
+        if not archive.is_file() and folder.parent.name == "phase09-pair-v1":
+            archive = folder.parents[2]/"figures"/"phase09"/"pair"/folder.name/"replay.zip"
+        with ZipFile(archive) as bundle:
             for row in read(folder/"trials.csv"):
                 k = key(row)
                 if k in bank:
@@ -46,7 +49,16 @@ class Comparison(Browser):
 
     @property
     def demo(self):
-        return "FTWIGLVPH []RZZ"+"X`"*len(self.tracks)
+        return "FTWIGLVPH []RZZOODDM"+"X`"*len(self.tracks)
+
+    def compare(self, policy):
+        """Pause at the same physical time, or the other trial's terminal frame."""
+        if policy not in self.methods:
+            self.note = "No matching recording"
+            return
+        elapsed = self.elapsed
+        self.select(self.group,self.seed,policy)
+        self.elapsed = min(elapsed,self.duration)
 
     def key(self,k):
         self.note = ""
@@ -56,6 +68,15 @@ class Comparison(Browser):
                 self.select(self.group,self.seed,self.methods[index])
             else:
                 self.note = "No recording for this choice"
+        elif k=="O":
+            old,new = ("real34","real4367") if "real34" in self.policy else ("real4367","real34")
+            self.compare(self.policy.replace(old,new) if old in self.policy else "diffusion_real4367_jaw")
+        elif k=="D":
+            base = self.policy.split("_")[0]
+            scope = "jaw" if self.policy.endswith("_direct") else "direct"
+            self.compare(f"{base}_real4367_{scope}")
+        elif k=="M":
+            self.compare("fsm")
         elif k in "SANY":
             choices = sorted(p for p in self.tracks if p[0]==self.group and p[2]==self.policy)
             sign = -1 if k=="A" else 1
@@ -93,7 +114,11 @@ class Comparison(Browser):
             val="--" if t is None else f"{np.degrees(t):.2f}"
             right.append(f"{name:9s} {val:>8}   {np.degrees(q):8.2f}")
         right.append(f"Jaw {d['q'][i,5]:.4f} rad")
-        footer=("Z policy   B group   A/S seed   Y/N success/failure   G/L/V/P/H stage\n"
+        if i:
+            l,r,load=d["sensor"][i-1]
+            right.append(f"Pads {l:.2f} / {r:.2f} N\nLoad {load:.2f} N")
+        footer=("O 34/4367   D jaw/direct   M FSM   Z policy   B group   A/S seed   Y/N outcome\n"
+                "G/L/V/P/H stage   Gold target TCP / cyan actual\n"
                 "Space pause   R restart   [ ] speed   X end   F/T/I/W camera   K target/actual TCP")
         return [(None,j,text,"") for j,text in enumerate((left,"\n".join(right),footer))]
 

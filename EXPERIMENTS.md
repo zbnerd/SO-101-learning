@@ -538,3 +538,11 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 ### 2026-12-20 · 9r-g BC → ACT 오프라인 실행 준비
 
 [비공개 v1](https://www.kaggle.com/code/geekdele/so101-bc-act-4367-offline/versions/1)을 `--no-run`으로 저장하고 다시 받아 소스와 캐시 입력 6개, T4 설정, 인터넷 비활성화를 확인했다. 모델당 시드 43, 1에폭, 최대 배치 256, 목표 9,793회 갱신이다. [검사 6개](tests/test_phase09_pair.py)와 기존 기록 80건의 재생 점검을 통과했다. [실행 및 복원 방법](reports/phase09_pair.md)에 따라 사용자가 실행한 뒤 저장한 버전에서 성적을 확인한다. v1은 학습 결과가 없다.
+
+### 2026-12-20 · 9r-g BC와 ACT 1에폭 저장 확인
+
+[비공개 v2](https://www.kaggle.com/code/geekdele/so101-bc-act-4367-offline/versions/2)의 출력 23개를 확인했다. BC와 ACT 각각 9,793회 갱신, 4,367개 시연을 한 번씩 사용했다. [블록별 결과](results/phase09-pair-v1/training.csv)를 누적해 저장 손실과 대조했고, [검사기](research/phase09_pair_training.py)에서 Diffusion의 사용 범위와 일치함을 확인했다. 모델당 학습 상태 2개 및 추론용 1개를 Kaggle에 유지한다.
+
+### 2026-12-20 · phase09-pair-v1 개발
+
+[비공개 CPU v1](https://www.kaggle.com/code/geekdele/so101-real4367-dev/versions/1)에서 19조건 × 6배치를 실행했다. [최종 승인 목록](results/phase09-pair-v1/freeze.json)은 8조건이다. [제어 범위와 정지 원인](reports/phase09_pair_eval.md)에 첫 명령 거부와 물리 이동 후 정지를 분리했다. 전체 신경망 자율 실행을 허가하지 않았다.

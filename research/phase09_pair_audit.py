@@ -104,7 +104,7 @@ def audit(root, version, diffusion, out):
         check(len({r[key] for r in records.values()})==1,"Model data mismatch "+key)
     out.mkdir(exist_ok=True,parents=True)
     with (out/"training.csv").open("w",newline="") as fp:
-        writer=csv.DictWriter(fp,fieldnames=list(curves[0]))
+        writer=csv.DictWriter(fp,fieldnames=list(curves[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(curves)
     import matplotlib.pyplot as plt

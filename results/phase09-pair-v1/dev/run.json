@@ -1,0 +1,62 @@
+{
+  "kernel": "geekdele/so101-real4367-dev",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "cells": "f606dbdac075363133c6495bc472c64bf6e3e8149af8b6d2d9c934f2dd36a5f0",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "gpu": false,
+  "private": true,
+  "outputs": {
+    "decisions.csv": "37c58f627463b36170ee429249aa4e31e7d4a188e227ca4c474f098d097326c2",
+    "events.csv": "a820c9fdb40c822c13def15b23750446f744b760ae09381ff72fee1218b17cfb",
+    "loaded0.json": "59753b13edbaf74aee6669d76488982278c725524abfd8b6a0ff3c141d9bcdd3",
+    "loaded1.json": "59753b13edbaf74aee6669d76488982278c725524abfd8b6a0ff3c141d9bcdd3",
+    "loaded2.json": "59753b13edbaf74aee6669d76488982278c725524abfd8b6a0ff3c141d9bcdd3",
+    "replay.zip": "e4d154d88697aaaa6eee2b8d56b9187ec70b77f2c44daf7073375561d12725d7",
+    "runtime.json": "101e1b933e836e422e8529450603e32aa2efb088686f65329bf0681dd304bb48",
+    "trials.csv": "28e6695b6af04446466b57a1ec061caf38155f36c5b3859cdaff6f293ce0096b"
+  },
+  "runtime": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "mujoco": "3.3.7",
+    "dt": 0.00166667,
+    "job": "dev",
+    "weights": "778fb35e6404839dc239508e48f9ebcb4a7dc8274e7b49cd5dddaf66f3cf2b78",
+    "workers": 3,
+    "controllers": [
+      "fsm",
+      "bc_real4367_jaw",
+      "bc_real34_jaw",
+      "bc_sim100_jaw",
+      "bc_transfer17_jaw",
+      "act_real4367_jaw",
+      "act_real34_jaw",
+      "act_sim100_jaw",
+      "act_transfer17_jaw",
+      "diffusion_real4367_jaw",
+      "diffusion_real34_jaw",
+      "diffusion_sim100_jaw",
+      "diffusion_transfer17_jaw",
+      "bc_real4367_lower",
+      "bc_real4367_direct",
+      "act_real4367_lower",
+      "act_real4367_direct",
+      "diffusion_real4367_lower",
+      "diffusion_real4367_direct"
+    ]
+  }
+}

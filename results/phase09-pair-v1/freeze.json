@@ -1,0 +1,620 @@
+{
+  "protocol": "83df542bc362dc0561456bfa1a44412702e8cec12ee5c6973ab19c35d66c67f0",
+  "dev": "28e6695b6af04446466b57a1ec061caf38155f36c5b3859cdaff6f293ce0096b",
+  "weights": "8a00a80de65263e4fe95babae8a3e3bef3605b8ca0d1fe89b6dde47a55985caf",
+  "eligible": [
+    "fsm",
+    "bc_sim100_jaw",
+    "act_sim100_jaw",
+    "act_transfer17_jaw",
+    "diffusion_real4367_jaw",
+    "diffusion_real34_jaw",
+    "diffusion_sim100_jaw",
+    "diffusion_transfer17_jaw"
+  ],
+  "results": {
+    "fsm": {
+      "complete": 6,
+      "risk": 0,
+      "accepted": true
+    },
+    "bc_real4367_jaw": {
+      "complete": 0,
+      "risk": 6,
+      "accepted": false
+    },
+    "bc_real34_jaw": {
+      "complete": 0,
+      "risk": 6,
+      "accepted": false
+    },
+    "bc_sim100_jaw": {
+      "complete": 4,
+      "risk": 0,
+      "accepted": true
+    },
+    "bc_transfer17_jaw": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "act_real4367_jaw": {
+      "complete": 0,
+      "risk": 6,
+      "accepted": false
+    },
+    "act_real34_jaw": {
+      "complete": 0,
+      "risk": 6,
+      "accepted": false
+    },
+    "act_sim100_jaw": {
+      "complete": 5,
+      "risk": 0,
+      "accepted": true
+    },
+    "act_transfer17_jaw": {
+      "complete": 4,
+      "risk": 0,
+      "accepted": true
+    },
+    "diffusion_real4367_jaw": {
+      "complete": 2,
+      "risk": 0,
+      "accepted": true
+    },
+    "diffusion_real34_jaw": {
+      "complete": 6,
+      "risk": 0,
+      "accepted": true
+    },
+    "diffusion_sim100_jaw": {
+      "complete": 3,
+      "risk": 0,
+      "accepted": true
+    },
+    "diffusion_transfer17_jaw": {
+      "complete": 4,
+      "risk": 0,
+      "accepted": true
+    },
+    "bc_real4367_lower": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "bc_real4367_direct": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "act_real4367_lower": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "act_real4367_direct": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "diffusion_real4367_lower": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    },
+    "diffusion_real4367_direct": {
+      "complete": 0,
+      "risk": 0,
+      "accepted": false
+    }
+  },
+  "jobs": {
+    "test-a": [
+      [
+        "narrow",
+        3701000
+      ],
+      [
+        "narrow",
+        3701003
+      ],
+      [
+        "narrow",
+        3701006
+      ],
+      [
+        "narrow",
+        3701009
+      ],
+      [
+        "narrow",
+        3701012
+      ],
+      [
+        "narrow",
+        3701015
+      ],
+      [
+        "narrow",
+        3701018
+      ],
+      [
+        "narrow",
+        3701021
+      ],
+      [
+        "narrow",
+        3701024
+      ],
+      [
+        "narrow",
+        3701027
+      ],
+      [
+        "cube",
+        3702000
+      ],
+      [
+        "cube",
+        3702003
+      ],
+      [
+        "cube",
+        3702006
+      ],
+      [
+        "cube",
+        3702009
+      ],
+      [
+        "cube",
+        3702012
+      ],
+      [
+        "cube",
+        3702015
+      ],
+      [
+        "cube",
+        3702018
+      ],
+      [
+        "cube",
+        3702021
+      ],
+      [
+        "cube",
+        3702024
+      ],
+      [
+        "cube",
+        3702027
+      ],
+      [
+        "bin",
+        3703000
+      ],
+      [
+        "bin",
+        3703003
+      ],
+      [
+        "bin",
+        3703006
+      ],
+      [
+        "bin",
+        3703009
+      ],
+      [
+        "bin",
+        3703012
+      ],
+      [
+        "bin",
+        3703015
+      ],
+      [
+        "bin",
+        3703018
+      ],
+      [
+        "bin",
+        3703021
+      ],
+      [
+        "bin",
+        3703024
+      ],
+      [
+        "bin",
+        3703027
+      ],
+      [
+        "both",
+        3704000
+      ],
+      [
+        "both",
+        3704003
+      ],
+      [
+        "both",
+        3704006
+      ],
+      [
+        "both",
+        3704009
+      ],
+      [
+        "both",
+        3704012
+      ],
+      [
+        "both",
+        3704015
+      ],
+      [
+        "both",
+        3704018
+      ],
+      [
+        "both",
+        3704021
+      ],
+      [
+        "both",
+        3704024
+      ],
+      [
+        "both",
+        3704027
+      ],
+      [
+        "old",
+        11
+      ],
+      [
+        "old",
+        53
+      ]
+    ],
+    "test-b": [
+      [
+        "narrow",
+        3701001
+      ],
+      [
+        "narrow",
+        3701004
+      ],
+      [
+        "narrow",
+        3701007
+      ],
+      [
+        "narrow",
+        3701010
+      ],
+      [
+        "narrow",
+        3701013
+      ],
+      [
+        "narrow",
+        3701016
+      ],
+      [
+        "narrow",
+        3701019
+      ],
+      [
+        "narrow",
+        3701022
+      ],
+      [
+        "narrow",
+        3701025
+      ],
+      [
+        "narrow",
+        3701028
+      ],
+      [
+        "cube",
+        3702001
+      ],
+      [
+        "cube",
+        3702004
+      ],
+      [
+        "cube",
+        3702007
+      ],
+      [
+        "cube",
+        3702010
+      ],
+      [
+        "cube",
+        3702013
+      ],
+      [
+        "cube",
+        3702016
+      ],
+      [
+        "cube",
+        3702019
+      ],
+      [
+        "cube",
+        3702022
+      ],
+      [
+        "cube",
+        3702025
+      ],
+      [
+        "cube",
+        3702028
+      ],
+      [
+        "bin",
+        3703001
+      ],
+      [
+        "bin",
+        3703004
+      ],
+      [
+        "bin",
+        3703007
+      ],
+      [
+        "bin",
+        3703010
+      ],
+      [
+        "bin",
+        3703013
+      ],
+      [
+        "bin",
+        3703016
+      ],
+      [
+        "bin",
+        3703019
+      ],
+      [
+        "bin",
+        3703022
+      ],
+      [
+        "bin",
+        3703025
+      ],
+      [
+        "bin",
+        3703028
+      ],
+      [
+        "both",
+        3704001
+      ],
+      [
+        "both",
+        3704004
+      ],
+      [
+        "both",
+        3704007
+      ],
+      [
+        "both",
+        3704010
+      ],
+      [
+        "both",
+        3704013
+      ],
+      [
+        "both",
+        3704016
+      ],
+      [
+        "both",
+        3704019
+      ],
+      [
+        "both",
+        3704022
+      ],
+      [
+        "both",
+        3704025
+      ],
+      [
+        "both",
+        3704028
+      ],
+      [
+        "old",
+        23
+      ],
+      [
+        "old",
+        71
+      ]
+    ],
+    "test-c": [
+      [
+        "narrow",
+        3701002
+      ],
+      [
+        "narrow",
+        3701005
+      ],
+      [
+        "narrow",
+        3701008
+      ],
+      [
+        "narrow",
+        3701011
+      ],
+      [
+        "narrow",
+        3701014
+      ],
+      [
+        "narrow",
+        3701017
+      ],
+      [
+        "narrow",
+        3701020
+      ],
+      [
+        "narrow",
+        3701023
+      ],
+      [
+        "narrow",
+        3701026
+      ],
+      [
+        "narrow",
+        3701029
+      ],
+      [
+        "cube",
+        3702002
+      ],
+      [
+        "cube",
+        3702005
+      ],
+      [
+        "cube",
+        3702008
+      ],
+      [
+        "cube",
+        3702011
+      ],
+      [
+        "cube",
+        3702014
+      ],
+      [
+        "cube",
+        3702017
+      ],
+      [
+        "cube",
+        3702020
+      ],
+      [
+        "cube",
+        3702023
+      ],
+      [
+        "cube",
+        3702026
+      ],
+      [
+        "cube",
+        3702029
+      ],
+      [
+        "bin",
+        3703002
+      ],
+      [
+        "bin",
+        3703005
+      ],
+      [
+        "bin",
+        3703008
+      ],
+      [
+        "bin",
+        3703011
+      ],
+      [
+        "bin",
+        3703014
+      ],
+      [
+        "bin",
+        3703017
+      ],
+      [
+        "bin",
+        3703020
+      ],
+      [
+        "bin",
+        3703023
+      ],
+      [
+        "bin",
+        3703026
+      ],
+      [
+        "bin",
+        3703029
+      ],
+      [
+        "both",
+        3704002
+      ],
+      [
+        "both",
+        3704005
+      ],
+      [
+        "both",
+        3704008
+      ],
+      [
+        "both",
+        3704011
+      ],
+      [
+        "both",
+        3704014
+      ],
+      [
+        "both",
+        3704017
+      ],
+      [
+        "both",
+        3704020
+      ],
+      [
+        "both",
+        3704023
+      ],
+      [
+        "both",
+        3704026
+      ],
+      [
+        "both",
+        3704029
+      ],
+      [
+        "old",
+        37
+      ]
+    ]
+  }
+}
