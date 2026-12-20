@@ -104,7 +104,7 @@ class Capture(Record):
         with patch.object(t,"snapshot",snap),patch.object(watch,"sample",detect),patch.object(a,"authorize",authorize):
             yield
 
-    def export(self,row,ev):
+    def export(self,row,ev,*,native_only=False):
         t,db,mj=self.t,self.db,self.api
         task=db.event("task",goal="Place the designated block inside the bin and return HOME",source="simulated")
         for change in ev:
@@ -131,6 +131,11 @@ class Capture(Record):
             # Isolated label render after the final action, never in a control callback.
             d.qpos[:]=q
             mj.mj_forward(t.m,d)
+            if native_only:
+                # Restore auxiliary-camera extrinsics on this audit copy, never on the plant.
+                cal=sensors["top"][2]
+                d.cam_xpos[t.top]=cal[:3]
+                d.cam_xmat[t.top]=cal[3:12]
             r=self.manager.r
             for num,original in self.frames_rgb:
                 if i==num:
@@ -172,14 +177,16 @@ class Capture(Record):
                 for name in ("top","wrist_cam","front"):
                     j=t.m.camera(name).id
                     sensors[name+"_cal"].append(np.r_[d.cam_xpos[j],d.cam_xmat[j],t.m.cam_fovy[j]])
+                    if native_only:
+                        continue
                     camera.update_scene(d,camera=name,scene_option=t.opts)
                     sensors[name].append(camera.render().copy())
-        rgb=db.arrays("sensor","rgb",**{k:sensors.pop(k) for k in ("top","wrist_cam","front")})
+        rgb=None if native_only else db.arrays("sensor","rgb",**{k:sensors.pop(k) for k in ("top","wrist_cam","front")})
         ts=np.r_[np.arange(0,n,20),n]/600
         u=physical["ctrl"][np.minimum(np.arange(0,n,20)+20,n)-1]
         source=db.arrays("sensor","control",time=ts,v=[*self.qvel,t.d.qvel[t.va]],fsm=[*self.states,row["stop"]],
                          command=u,**sensors)
-        db.event("control",task,"sensor",source=source,hz=30,rgb=rgb,render="reconstructed post-run",states=len(states))
+        db.event("control",task,"sensor",source=source,hz=30,rgb=rgb,render="native packets only" if native_only else "reconstructed post-run",states=len(states))
         flags={}
         if n:
             force=physical["pad"]

@@ -536,3 +536,11 @@ MUJOCO_LOG.TXT
 !/results/phase09-gates-v1/**/*.json
 !/figures/phase09/gates/*/replay.zip
 !/figures/phase09/gates/masks.zip
+
+# 9v / 9w. Private camera and high-frequency data stay on Kaggle.
+!/results/phase09-pitch-v1/
+/results/phase09-pitch-v1/**
+!/results/phase09-pitch-v1/**/
+!/results/phase09-pitch-v1/**/*.csv
+!/results/phase09-pitch-v1/**/*.json
+!/figures/phase09/pitch/*/replay.zip

@@ -1,0 +1,99 @@
+group,policy,stage,reason,count
+cube,A,target,target_scene,1
+cube,A,PLAN_TRANSPORT,plan_envelope,1
+cube,B,target,target_scene,1
+cube,B,PLAN_TRANSPORT,plan_envelope,1
+cube,C,target,target_scene,1
+cube,C,PLAN_TRANSPORT,plan_envelope,1
+cube,D,target,target_scene,1
+cube,D,PLAN_TRANSPORT,plan_envelope,1
+cube,E,target,target_scene,1
+cube,F,target,target_scene,1
+cube,G,PLAN_TRANSPORT,plan_envelope,1
+cube,H,PLAN_TRANSPORT,plan_envelope,1
+cube,P,target,target_scene,1
+cube,P,PLAN_TRANSPORT,plan_envelope,1
+cube,L,target,target_scene,1
+cube,L,PLAN_TRANSPORT,plan_envelope,1
+bin,A,approach path,approach_initial_interference,1
+bin,A,planning budget,plan_budget,1
+bin,B,approach path,approach_initial_interference,1
+bin,B,planning budget,plan_budget,1
+bin,C,approach path,approach_initial_interference,1
+bin,C,planning budget,plan_budget,1
+bin,D,lookahead,approach_transfer_unverified,1
+bin,D,planning budget,plan_budget,1
+bin,E,lookahead,approach_tamp_unverified,2
+bin,F,lookahead,approach_tamp_unverified,2
+bin,G,approach path,approach_initial_interference,1
+bin,G,planning budget,plan_budget,1
+bin,H,approach path,approach_initial_interference,1
+bin,H,planning budget,plan_budget,1
+bin,P,approach path,approach_initial_interference,1
+bin,P,planning budget,plan_budget,1
+bin,L,approach path,approach_initial_interference,1
+bin,L,planning budget,plan_budget,1
+both,A,perception,bin_occluded,1
+both,A,target,target_scene,1
+both,B,perception,bin_occluded,1
+both,B,target,target_scene,1
+both,C,perception,bin_occluded,1
+both,C,target,target_scene,1
+both,D,perception,bin_occluded,1
+both,D,target,target_scene,1
+both,E,perception,bin_occluded,1
+both,E,target,target_scene,1
+both,F,perception,bin_occluded,1
+both,F,target,target_scene,1
+both,G,approach path,approach_initial_interference,1
+both,G,target,target_scene,1
+both,H,approach path,approach_initial_interference,1
+both,H,target,target_scene,1
+both,P,perception,bin_occluded,1
+both,P,target,target_scene,1
+both,L,perception,bin_occluded,1
+both,L,target,target_scene,1
+all,A,target,target_scene,2
+all,A,PLAN_TRANSPORT,plan_envelope,1
+all,A,approach path,approach_initial_interference,1
+all,A,planning budget,plan_budget,1
+all,A,perception,bin_occluded,1
+all,B,target,target_scene,2
+all,B,PLAN_TRANSPORT,plan_envelope,1
+all,B,approach path,approach_initial_interference,1
+all,B,planning budget,plan_budget,1
+all,B,perception,bin_occluded,1
+all,C,target,target_scene,2
+all,C,PLAN_TRANSPORT,plan_envelope,1
+all,C,approach path,approach_initial_interference,1
+all,C,planning budget,plan_budget,1
+all,C,perception,bin_occluded,1
+all,D,target,target_scene,2
+all,D,PLAN_TRANSPORT,plan_envelope,1
+all,D,lookahead,approach_transfer_unverified,1
+all,D,planning budget,plan_budget,1
+all,D,perception,bin_occluded,1
+all,E,target,target_scene,2
+all,E,lookahead,approach_tamp_unverified,2
+all,E,perception,bin_occluded,1
+all,F,target,target_scene,2
+all,F,lookahead,approach_tamp_unverified,2
+all,F,perception,bin_occluded,1
+all,G,PLAN_TRANSPORT,plan_envelope,1
+all,G,approach path,approach_initial_interference,2
+all,G,planning budget,plan_budget,1
+all,G,target,target_scene,1
+all,H,PLAN_TRANSPORT,plan_envelope,1
+all,H,approach path,approach_initial_interference,2
+all,H,planning budget,plan_budget,1
+all,H,target,target_scene,1
+all,P,target,target_scene,2
+all,P,PLAN_TRANSPORT,plan_envelope,1
+all,P,approach path,approach_initial_interference,1
+all,P,planning budget,plan_budget,1
+all,P,perception,bin_occluded,1
+all,L,target,target_scene,2
+all,L,PLAN_TRANSPORT,plan_envelope,1
+all,L,approach path,approach_initial_interference,1
+all,L,planning budget,plan_budget,1
+all,L,perception,bin_occluded,1
