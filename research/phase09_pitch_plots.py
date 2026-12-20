@@ -165,7 +165,45 @@ def pair(rows,path):
     save(fig,path/"trajectory")
 
 
+def sensing():
+    root=OUT/"sensing"
+    if not (root/"contrasts.csv").is_file():
+        return
+    fig,axes=plt.subplots(2,2,figsize=(12,7.8),layout="constrained")
+    ax,b,c,d=axes.flat
+    rows=read(root/"contrasts.csv")
+    total=[int(r["plans"]) for r in rows if r["level"]=="all"]
+    ax.bar(np.arange(8),total,color=[GRAY]+[BLUE]*5+[TEAL,ORANGE])
+    ax.bar_label(ax.containers[0],padding=2)
+    ax.set(xticks=np.arange(8),xticklabels=["O"+str(i) for i in range(8)],ylim=(0,110))
+    ax.set_title("Plans found out of 110  /  no physical execution")
+    gaps=[x for x in read(root/"envelopes.csv") if x["level"]=="2"]
+    b.barh([x["method"].upper() for x in gaps],[int(x["blocked"]) for x in gaps],color=[GRAY]+[BLUE]*5)
+    b.bar_label(b.containers[0],padding=2)
+    b.invert_yaxis()
+    b.set(xlim=(0,460))
+    b.set_title("L2  /  flagged first-edge pairs out of 400")
+    g=read(root/"errors.csv")
+    for k,name,color in (("observed_mm","Original",BLUE),("circle_mm","Surface fit",ORANGE)):
+        values=np.sort([float(x[k])-float(x["nominal_mm"]) for x in g])
+        c.step(values,np.arange(1,len(g)+1)/len(g),label=name,color=color,lw=2)
+    c.axvline(0,ls="--",color=GRAY)
+    c.legend(frameon=False,loc="lower right")
+    c.set(xlabel="Estimated minus registered radius (mm)",ylabel="Cumulative fraction")
+    c.set_title("Matched instances  /  n = "+str(len(g)))
+    obs=read(root/"detection.csv")
+    names=[x["method"] for x in obs]
+    y=np.arange(len(obs))
+    d.barh(y+.18,[int(x["tp"]) for x in obs],height=.34,color=TEAL,label="Cube detected")
+    d.barh(y-.18,[int(x["bin_clear"]) for x in obs],height=.34,color=BLUE,label="Bin clear")
+    d.set(yticks=y,yticklabels=names,xlim=(0,120))
+    d.legend(frameon=False,ncol=2,loc="upper center",bbox_to_anchor=(.5,-.09))
+    d.set_title("Stored final HOME observation  /  n = 120")
+    save(fig,FIG/"perception")
+
+
 def draw():
+    sensing()
     for mode in ("development","test"):
         jobs=["development"] if mode=="development" else list(load(OUT/"freeze.json")["jobs"])
         base,path=(OUT/"development",FIG/"development") if mode=="development" else (OUT,FIG)

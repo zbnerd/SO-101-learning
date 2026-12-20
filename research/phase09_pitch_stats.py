@@ -177,6 +177,49 @@ def sensing():
              rmse=np.sqrt(np.mean(np.square(errors))),p95=np.percentile(errors,95),
              latency=np.mean([float(r["latency_ms"]) for r in group]),bin_clear=sum(r["bin"]=="clear" for r in group)))
     write(base/"detection.csv",totals)
+    gaps=read(base/"gaps.csv")
+    reports=[]
+    for level in [*range(11),"all"]:
+        selected=[r for r in gaps if level=="all" or int(r["level"])==level]
+        for mode in ("disc","aabb","obb","hull","cloud","voxel"):
+            k=mode+"_mm"
+            tested=[x for x in selected if x.get(k)]
+            reports.append(dict(level=level,method=mode,pairs=len(selected),tested=len(tested),
+                blocked=sum(float(x[k])<0 for x in tested),
+                changed_to_positive=sum(flag(x,"entry") and float(x[k])>=0 for x in tested),
+                changed_to_negative=sum(not flag(x,"entry") and float(x[k])<0 for x in tested),
+                veto=sum(flag(x,"entry") for x in selected),dispatch=0))
+    write(base/"envelopes.csv",reports)
+    v=read(base/"tracks.csv")
+    traces=[]
+    for key in ["last","mean","ema","kalman"]:
+        def stats(a):
+            return dict(count=len(a),rmse_mm=np.sqrt(np.mean(np.square(a))),p95_mm=np.percentile(a,95))
+        for n in (0,3):
+            vals=[float(x[key]) for x in v if x.get(key) and (n==0 or int(x["hits"])==n)]
+            if vals:
+                traces.append(dict(method=key,subset="three" if n else "any",**stats(vals)))
+    write(base/"temporal.csv",traces)
+    assert len(read(base/"integrity.csv"))==98
+    assert not any(flag(x,"executed") for x in [*obs,*plans])
+    assert len(read(base/"negative.csv"))==13
+    circles=read(base/"errors.csv")
+    envelope=[]
+    for level in [*range(11),"all"]:
+        for role in ("block","other","all"):
+            g=[x for x in circles if (level=="all" or int(x["level"])==level)
+               and (role=="all" or (x["actual"]=="block")== (role=="block"))]
+            if not g:
+                continue
+            d=np.array([float(x["circle_mm"])-float(x["nominal_mm"]) for x in g])
+            envelope.append(dict(level=level,role=role,n=len(g),mean_error_mm=np.mean(d),
+                  mean_original_mm=np.mean([float(x["inflation_mm"]) for x in g]),under=int((d<0).sum()),
+                  origin_under=sum(float(x["inflation_mm"])<0 for x in g),minimum_mm=d.min(),
+                  match_xy_mm=np.mean([float(x["xy_mm"]) for x in g]),
+                  misclass=sum(x["predicted"]!=x["actual"] for x in g)))
+    write(base/"radii.csv",envelope)
+    save(base/"overview.json",dict(detectors=totals,planning=[x for x in compare if x["level"]=="all"],
+                                  tracking=traces,spatial=[x for x in reports if x["level"]==2]))
 
 
 if __name__=="__main__":

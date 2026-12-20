@@ -121,3 +121,20 @@ class Archives(unittest.TestCase):
                 self.assertEqual(v[a]["select_ok"],v[b]["select_ok"])
                 self.assertEqual(v[a]["top"],v[b]["top"])
         self.assertEqual(len(read(data/"veto.csv")),52)
+
+    def test_planning_only(self):
+        base=OUT/"sensing"
+        table=read(base/"plans.csv")
+        self.assertEqual(len({(r["seed"],r["mode"]) for r in table}),880)
+        legacy={(r["seed"],r["kind"]):r["plan_found"] for r in read(OLD/"holdout/queries.csv")
+                if r["mode"]=="F" and r["algorithm"]=="P4"}
+        for r in table:
+            self.assertFalse(flag(r,"executed"))
+            if r["mode"] in ("0","6"):
+                self.assertEqual(r["found"],legacy[r["seed"],"sensor" if r["mode"]=="0" else "oracle"])
+        self.assertEqual(sum(flag(x,"passed") for x in read(base/"negative.csv")),13)
+        self.assertEqual(sum(flag(x,"verified") for x in read(base/"integrity.csv")),98)
+        self.assertEqual(len(read(base/"variants.csv")),840)
+        first=[x for x in read(base/"gaps.csv") if x["level"]=="2"]
+        self.assertEqual(len(first),400)
+        self.assertTrue(all(flag(x,"entry") and not flag(x,"issued") for x in first))

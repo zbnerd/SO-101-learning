@@ -1,0 +1,14 @@
+case,component,response,expected,passed,issued
+control,match,ok,ok,1,0
+moved,match,ambiguous,ambiguous,1,0
+delayed,match,unconfirmed,unconfirmed,1,0
+wrong_color,match,ambiguous,ambiguous,1,0
+absent,match,scene_change,scene_change,1,0
+id_swap,match,ok,ok,1,0
+ambiguous_return,match,uncertain_return,uncertain_return,1,0
+hold,monitor,,,1,0
+slip,monitor,suspect_slip,suspect_slip,1,0
+loss,monitor,grip_loss,grip_loss,1,0
+one,monitor,unilateral,unilateral,1,0
+load,monitor,excessive_force,excessive_force,1,0
+expired,supervisor,stale,stale,1,0
