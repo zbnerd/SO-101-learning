@@ -28,6 +28,7 @@
 |[reference v1](https://www.kaggle.com/code/geekdele/so101-gates-reference/versions/1)|교정 검사 대조|6|[run.json](../results/phase09-gates-v1/reference/run.json)|
 |[shadow v1](https://www.kaggle.com/code/geekdele/so101-gates-shadow/versions/1)|승인 단일 조건 반사실|3|[run.json](../results/phase09-gates-v1/shadow/run.json)|
 |[sweep v1](https://www.kaggle.com/code/geekdele/so101-gates-sweep/versions/1)|경로 대안|8|[run.json](../results/phase09-gates-v1/sweep/run.json)|
+|[tilts v1](https://www.kaggle.com/code/geekdele/so101-gates-tilts/versions/1)|피치 조정 단독|505|[run.json](../results/phase09-gates-v1/tilts/run.json)|
 |[vision v1](https://www.kaggle.com/code/geekdele/so101-gates-vision/versions/1)|동결 인식기와 상자·마스크|134|[run.json](../results/phase09-gates-v1/vision/run.json)|
 
 [chain v1](https://www.kaggle.com/code/geekdele/so101-gates-chain/versions/1)은 Path 참조 오류로 중단했다. 물리 결과는 v2만 사용했다.
@@ -53,7 +54,7 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 .venv/bin/python research/phase09_gates_viewer.py --seed 3802005 --policy T5
 ```
 
-## 파일별 경로와 GitHub 링크 254개
+## 파일별 경로와 GitHub 링크 263개
 
 ### 운영·설계·결정
 
@@ -99,6 +100,7 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |대응 비교|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/paired.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/paired.png)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/paths.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/paths.png)|
 |축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/paths/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/paths/replay.zip)|
+|그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/pitch.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/pitch.png)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/pixels.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/pixels.png)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/poses.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/poses.png)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/recorded_bytes.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/recorded_bytes.png)|
@@ -109,6 +111,7 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/storage.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/storage.png)|
 |저장 실측|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/storage_verified.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/storage_verified.png)|
 |축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/sweep/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/sweep/replay.zip)|
+|축약 수치 재생|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/tilts/replay.zip`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/tilts/replay.zip)|
 |그림과 재생 자료|[`/home/rokey/SO101-Robot-Learning/figures/phase09/gates/vision.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase09/gates/vision.png)|
 
 ### 상세 보고서
@@ -209,6 +212,7 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |환경·설정|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/chain/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/chain/runtime.json)|
 |에피소드 용량|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/chain/sizes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/chain/sizes.csv)|
 |물리 결과|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/chain/trials.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/chain/trials.csv)|
+|실험 지표|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/chain_paired.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/chain_paired.json)|
 |피치와 사전 계획 비교|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/chain_summary.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/chain_summary.csv)|
 |성공 전환|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/changes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/changes.csv)|
 |압축 및 학습용 참조|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/compress/compression.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/compress/compression.csv)|
@@ -329,6 +333,12 @@ cmp "$tmp/compression.csv" results/phase09-gates-v1/compress/compression.csv
 |경로 대안|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/sweep/sweep.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/sweep/sweep.csv)|
 |물리 결과|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/sweep/trials.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/sweep/trials.csv)|
 |경로 대안|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/sweep/witness.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/sweep/witness.csv)|
+|상태 전이|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/events.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/events.csv)|
+|완료 원장과 파일 검증|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/inventory.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/inventory.json)|
+|원격 파일 목록과 버전|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/run.json)|
+|환경·설정|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/runtime.json)|
+|에피소드 용량|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/sizes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/sizes.csv)|
+|물리 결과|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/tilts/trials.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/tilts/trials.csv)|
 |동결 인식기와 상자·마스크|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/vision/boxes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/vision/boxes.csv)|
 |동결 인식기와 상자·마스크|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/vision/matches.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/vision/matches.csv)|
 |원격 파일 목록과 버전|[`/home/rokey/SO101-Robot-Learning/results/phase09-gates-v1/vision/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase09-gates-v1/vision/run.json)|

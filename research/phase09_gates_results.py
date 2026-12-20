@@ -3,6 +3,8 @@ import json
 import math
 import numpy as np
 from collections import Counter
+from io import BytesIO
+from zipfile import ZipFile
 from scipy.stats import binomtest
 from phase09_gates_analysis import OUT, FIG, load, write, save, plot, plt
 from phase09_pair_collect import risk
@@ -124,17 +126,67 @@ def chain():
         assert old[s]["initial"]==x["initial"]
         c=[a for a in choices if a["seed"]==s]
         pick=[a for a in c if a["selected"]=="1"]
-        row=dict(seed=s,before=old[s]["fsm"],after=x["reason"] or "COMPLETE",choices=len(c),
+        def outcome(r):
+            return "COMPLETE" if r["complete"]=="1" else r["reason"] or r["stop"]
+        row=dict(seed=s,before=old[s]["fsm"],after=outcome(x),choices=len(c),
                  **{k:sum(int(a[k]) for a in c) for k in ("T1","lift","T2","T3","T4")},selected=pick[0]["rank"] if pick else None,
                  preview_ms=sum(float(a["ms"]) for a in c),elapsed_s=x["elapsed"],strict=x["strict_complete"],risk=int(risk(x)))
         if (OUT/"tilts/trials.csv").exists():
             new,=[r for r in load("tilts/trials") if r["seed"]==s]
             assert new["initial"]==x["initial"]
-            row.update(angles=new["reason"] or "COMPLETE",same_preclose=x["preclose"]==new["preclose"]!="",
-                       same_history=x["history_sha"]==new["history_sha"]!="",
-                       angles_s=new["elapsed"],angles_strict=new["strict_complete"],angles_risk=int(risk(new)))
+            row.update(angles=outcome(new),same_preclose=(x["preclose"]==new["preclose"]
+                       if x["preclose"] and new["preclose"] else None),
+                       angles_s=new["elapsed"],angles_strict=new["strict_complete"],angles_risk=int(risk(new)),
+                       angles_steps=new["steps"],t5_steps=x["steps"],angles_hold=new["hold"],t5_hold=x["hold"],
+                       angles_push_mm=new["push_mm"],t5_push_mm=x["push_mm"])
+            def read_replay(job,r):
+                with ZipFile(FIG/job/"replay.zip") as z:
+                    with np.load(BytesIO(z.read(r["track"]+".npz")),allow_pickle=False) as data:
+                        return {k:data[k] for k in ("command","q","time","cube","sensor")}
+            a,b=read_replay("tilts",new),read_replay("chain",x)
+            assert np.array_equal(a["q"][0],b["q"][0]) and np.array_equal(a["cube"][0],b["cube"][0])
+            for k in a:
+                row["same_"+k]=bool(len(a["command"])) and np.array_equal(a[k],b[k])
         rows.append(row)
     write(OUT/"chain_summary.csv",rows)
+    if "angles" in rows[0]:
+        assert len(rows)==len({r["seed"] for r in rows})==10
+        comparison={}
+        for job in ("tilts","chain"):
+            raw=load(job+"/trials")
+            completed=[r for r in raw if int(r["complete"])]
+            n=len(raw)
+            assert n==len(rows)
+            comparison[job]=dict(n=n,complete=len(completed),strict=sum(int(r["strict_complete"]) for r in raw),
+                risk=sum(int(risk(r)) for r in raw),issued_no_command=sum(int(r["steps"])==0 for r in raw),
+                mean_wall_s=np.mean([float(r["elapsed"]) for r in raw]),
+                complete_wall_s=np.mean([float(r["elapsed"]) for r in completed]),
+                complete_sim_s=np.mean([float(r["duration"]) for r in completed]))
+        save(OUT/"chain_paired.json",dict(regression_only=True,methods=comparison,
+             gain=[r["seed"] for r in rows if r["angles"]!="COMPLETE" and r["after"]=="COMPLETE"],
+             loss=[r["seed"] for r in rows if r["angles"]=="COMPLETE" and r["after"]!="COMPLETE"],
+             strict_gain=[r["seed"] for r in rows if r["angles_strict"]=="0" and r["strict"]=="1"],
+             strict_loss=[r["seed"] for r in rows if r["angles_strict"]=="1" and r["strict"]=="0"],
+             identical_replay=[r["seed"] for r in rows if all(r["same_"+k] for k in ("command","q","cube","time","sensor"))]))
+        fig,(left,right)=plt.subplots(1,2,figsize=(10,4.7),layout="constrained")
+        for key,label,color,offset in [("angles","Pitch","#177461",-.18),("after","T5","#2b5e88",.18)]:
+            idx="tilts" if key=="angles" else "chain"
+            record=comparison[idx]
+            vals=[record[k] for k in ("complete","strict","issued_no_command")]
+            left.bar_label(left.bar(np.arange(3)+offset,vals,.34,label=label,color=color),padding=3)
+            seconds=record["mean_wall_s"]
+            right.bar_label(right.bar([label],[seconds],.64,color=color),fmt="%.2f",padding=3)
+        left.set_xticks(range(3),["Complete","Strict","No motion"])
+        left.set_ylim(0,11)
+        left.set_ylabel("Scenes out of ten")
+        left.legend(frameon=False,ncol=2)
+        right.set_ylabel("Mean wall time per scene (s)")
+        right.set_ylim(0,65)
+        for a in (left,right):
+            a.spines[["top","right"]].set_visible(False)
+        fig.suptitle("Pitch fallback vs. full lookahead   |   10 paired diagnostic scenes")
+        fig.savefig(FIG/"pitch.png",dpi=145)
+        plt.close(fig)
     plot("chain","9t  |  Preflight stages on ten diagnostic scenes",["Generated","Entry","Lift","Carry","Release + retract","HOME"],
         [sum(r[k] for r in rows) for k in ("choices","T1","lift","T2","T3","T4")],65,"Candidate count, no execution implied")
 

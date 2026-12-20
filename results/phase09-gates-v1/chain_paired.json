@@ -1,0 +1,35 @@
+{
+  "regression_only": true,
+  "methods": {
+    "tilts": {
+      "n": 10,
+      "complete": 8,
+      "strict": 6,
+      "risk": 0,
+      "issued_no_command": 0,
+      "mean_wall_s": 36.57956208659999,
+      "complete_wall_s": 42.201230264874994,
+      "complete_sim_s": 29.04589142499218
+    },
+    "chain": {
+      "n": 10,
+      "complete": 8,
+      "strict": 7,
+      "risk": 0,
+      "issued_no_command": 2,
+      "mean_wall_s": 54.119221802799984,
+      "complete_wall_s": 63.378276446875,
+      "complete_sim_s": 28.850057699992327
+    }
+  },
+  "gain": [],
+  "loss": [],
+  "strict_gain": [
+    "3801001"
+  ],
+  "strict_loss": [],
+  "identical_replay": [
+    "3802009",
+    "3802010"
+  ]
+}

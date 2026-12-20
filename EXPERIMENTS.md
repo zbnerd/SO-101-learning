@@ -579,3 +579,6 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 [실험 버전, 출력 경로, 재현 및 도표](reports/phase09_gates_index.md)
 
 - [9t-f holdout v1](reports/phase09_tamp.md) 동결한 11×10개에서 센서 P4 F 계획 56/110, Oracle 90/110이다. 2,420개 질의와 49,832개 P4 F 후보 기록을 확인했다. 후보 발견만 평가했고 로봇 명령을 보내지 않았다.
+- [tilts v1](https://www.kaggle.com/code/geekdele/so101-gates-tilts/versions/1) CPU 세션에서 10개를 완료했다. 505개 파일과 원장 10개, 151,720 물리 스텝, [짝별 비교](results/phase09-gates-v1/chain_paired.json)를 검증했다. 기울기 단독 8/10, 엄격 6/10으로 T5와 일반 완료 동일, 엄격 한 건 차이다. HTTP 429 이후 기존 실행 유무를 확인하고 대기해 첫 저장 버전으로 완료했다.
+
+최종 점검에서 CPU 실험 22개 저장 버전의 run.json을 확인했다. chain v1 실패는 별도 보존했다. ROS 2 Jazzy 환경에서 unittest discover 465개가 통과했고 Ubuntu MuJoCo 3.3.7 Viewer에서 1,519개 기록의 최종 자세와 전환을 검사했다. 3802005 시작 화면은 1 T5, 2 기울기 단독, 3 기존 FSM, 4 접근 기울기 단독 순이다.
