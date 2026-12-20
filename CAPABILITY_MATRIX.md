@@ -271,3 +271,6 @@
 | 다른 형상·다중 작업 | [9o 근거](reports/phase09_fleet.md) | 물체가 보인다는 사실만으로 안전한 연속 파지를 인정하지 않는다. 이번 연구의 새 독립 평가에는 넣지 않았다. |
 | 실물 4,367개 학습본 | [9r-g 개발 114건](reports/phase09_pair_eval.md) | BC와 ACT는 폐쇄 과부하, 신규 Diffusion은 집게에서 2/6 완료. 하강·직접 제어는 첫 명령에서 차단됐다. |
 | 실물 4,367개 Diffusion 집게 | [9r-g 독립 평가](reports/phase09_pair_eval.md) | 신규 120개에서 20개 인양 유지와 13개 완료. 기존 실물 Diffusion 36개 완료 대비 하락했다. |
+| 실물 4,367개 동결 모델의 단일 큐브 폐쇄 | [9r-i~l](reports/phase09_reflex.md) | 600 Hz 첫 패드 감지와 30 Hz 보정, 현재 시각의 행동 결합을 평가했다. 하강·팔 5축·인양·운반·HOME은 고전 제어로 유지했다. |
+| 집게 모의 물리 영향 | [9r-m](reports/phase09_reflex_physics.md) | 원래 명령을 적용한 복제 모델에서 계수별 감도를 측정했다. 실기 보정값 및 다른 물체의 접촉 기준은 미확인이다. |
+| 정적 28 mm 큐브 폐쇄 개선 | [신규 480회](results/phase09-reflex-v1/independent.csv) | 좁은 범위에서 FSM·BC·ACT·Diffusion 완료 30·27·26·30/30, Strict 26·24·3·24/30. 양쪽 무작위는 모두 0/30이며 집게 이전에 26건이 중단됐다. |

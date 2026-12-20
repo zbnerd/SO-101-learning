@@ -1,0 +1,131 @@
+{
+  "labels": [
+    "fsm",
+    "bc_A3_D4",
+    "act_A3_D9",
+    "diffusion_B4_C7"
+  ],
+  "jobs": {
+    "joint": [
+      [
+        "narrow",
+        3800000
+      ],
+      [
+        "narrow",
+        3800001
+      ],
+      [
+        "narrow",
+        3800002
+      ],
+      [
+        "narrow",
+        3800003
+      ],
+      [
+        "narrow",
+        3800004
+      ],
+      [
+        "narrow",
+        3800005
+      ],
+      [
+        "cube",
+        3800100
+      ],
+      [
+        "cube",
+        3800101
+      ],
+      [
+        "bin",
+        3800200
+      ],
+      [
+        "bin",
+        3800201
+      ],
+      [
+        "both",
+        3800300
+      ],
+      [
+        "both",
+        3800301
+      ]
+    ]
+  },
+  "selection": {
+    "bc_A3": {
+      "n": 12,
+      "complete": 6,
+      "strict": 2,
+      "risk": 0,
+      "intervention": 0.9142857142857143,
+      "accepted": true
+    },
+    "act_A3": {
+      "n": 12,
+      "complete": 6,
+      "strict": 2,
+      "risk": 0,
+      "intervention": 0.9114285714285715,
+      "accepted": true
+    },
+    "diffusion_B4": {
+      "n": 12,
+      "complete": 5,
+      "strict": 3,
+      "risk": 0,
+      "intervention": 0.0,
+      "accepted": true
+    },
+    "diffusion_C7": {
+      "n": 12,
+      "complete": 6,
+      "strict": 5,
+      "risk": 0,
+      "intervention": 0.0,
+      "accepted": true
+    },
+    "bc_D4": {
+      "n": 12,
+      "complete": 6,
+      "strict": 5,
+      "risk": 0,
+      "intervention": 1.0,
+      "accepted": true
+    },
+    "act_D9": {
+      "n": 12,
+      "complete": 5,
+      "strict": 5,
+      "risk": 0,
+      "intervention": 0.9114285714285715,
+      "accepted": true
+    }
+  },
+  "protocol": "66f7b28835001bb4945bc5b0a9cd4375a630a6f16a8933afcd008a0bb3a4d983",
+  "scenes": {
+    "3800000": "e2bbf148fd683d322c529cdd484d09c8927fb1d05c87192b0c91bc6e78877236",
+    "3800001": "3e67b5efa84ea9c9b8d992753c460adea60934cbcba6437e3164d17f7d6d556e",
+    "3800002": "1e1c7b2c37754153f683c085a6bb204f7376615f75e0ac2823ebce0244cd88ce",
+    "3800003": "ad61d575b78d35c10ba505d8a9e9fbb0eae2e5cefbb7d22da7b53f5d575dd3de",
+    "3800004": "323507a1868dec9ccac63f0e179cf813d6ef98d35872eef8a22aef4ee156da91",
+    "3800005": "e4a166649a8e9a0ccdadda4312afe27ce1ab0266b6c9ba4a7155c9e53c0d1464",
+    "3800100": "25ce1299616919757529b4ac368c7d9faa86c4cab5b096d1eee5b41677ad55c1",
+    "3800101": "088f4d28ad70a8fa54024afd0639a1f0b5bc93b071d4eeccf0b5c9d4dd0d1217",
+    "3800200": "1eaa692a196eecd822217c0c96e0efe04e3f082566264105d89e7fa806bfe961",
+    "3800201": "b435403af645236f207dc3f2cd6b0661de57659667385ede7916184bb33f9ea2",
+    "3800300": "cdd977de24d725401ac671f71fba5be13a8ae097787a588ba3d65fdba1aca35f",
+    "3800301": "d121fd75546b845fddd119b64ead9ff8103f69681e9d5bbe9e0650ce75a5ae8f"
+  },
+  "source": {
+    "roll": "0838ced9f9b1c07ba3dc79e1a4311b15458a2b68f616fff5916f2b9412518198",
+    "sense": "36cc599118f5a2004762abf58e7bfa5a6f8ca53b43004f0f5bd34a9118b16fb0",
+    "noise": "9dbf45f65727a9bb37f921b7193522e31cfc605f01fcf9c944531425b7d4ea6f",
+    "control": "d9fe57558be2f496bdf0b278a5c33e826cf101e4c2c3fbb3358d571a7249cdbd"
+  }
+}

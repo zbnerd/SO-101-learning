@@ -1,0 +1,162 @@
+{
+  "bc_D1": {
+    "n": 6,
+    "complete": 6,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 0.42,
+    "accepted": true
+  },
+  "bc_D2": {
+    "n": 6,
+    "complete": 6,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "bc_D3": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "bc_D4": {
+    "n": 6,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "bc_D5": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "bc_D6": {
+    "n": 6,
+    "complete": 6,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "bc_D7": {
+    "n": 6,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "bc_D8": {
+    "n": 6,
+    "complete": 1,
+    "strict": 1,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "bc_D9": {
+    "n": 6,
+    "complete": 4,
+    "strict": 4,
+    "risk": 0,
+    "intervention": 0.9233333333333333,
+    "accepted": true
+  },
+  "bc_D10": {
+    "n": 6,
+    "complete": 6,
+    "strict": 6,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "act_D1": {
+    "n": 6,
+    "complete": 6,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 0.4,
+    "accepted": true
+  },
+  "act_D2": {
+    "n": 6,
+    "complete": 6,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "act_D3": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "act_D4": {
+    "n": 6,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "act_D5": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "act_D6": {
+    "n": 6,
+    "complete": 1,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "act_D7": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": false
+  },
+  "act_D8": {
+    "n": 6,
+    "complete": 1,
+    "strict": 1,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "act_D9": {
+    "n": 6,
+    "complete": 6,
+    "strict": 6,
+    "risk": 0,
+    "intervention": 0.9133333333333333,
+    "accepted": true
+  },
+  "act_D10": {
+    "n": 6,
+    "complete": 6,
+    "strict": 6,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": false
+  }
+}

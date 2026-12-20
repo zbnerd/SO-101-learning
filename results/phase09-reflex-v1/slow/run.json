@@ -1,0 +1,102 @@
+{
+  "kernel": "geekdele/so101-reflex-slow",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "datasets": [],
+  "private": true,
+  "gpu": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "files": [
+    "decisions.csv",
+    "events.csv",
+    "full.zip",
+    "progress0.csv",
+    "progress1.csv",
+    "progress2.csv",
+    "replay.zip",
+    "runtime.json",
+    "sensors.csv",
+    "trials.csv"
+  ],
+  "cells": "ecf31fff60eb3632d26e143e2477591f7d446b9fc57954a53c482e3000591592",
+  "sources": {
+    "phase09_reflex_sense.py": "55117b03475c831d2551543482e4f2e3a1cf6d39b784b3a1bb2456f1a21ce439",
+    "phase09_reflex_control.py": "c78dff8ddf5d577004fe073aebba5588b42bc84bdbb944defb4bf0c4790fe8a4",
+    "phase09_reflex_noise.py": "f43fd37eb91b0490fd87b73e6bb8981f90746957262764186eb7ba3389c86a51",
+    "phase09_reflex_roll.py": "5cf255477cf2325f4a4b0a5029ed5c418fc460564041b6cada531b51d5920783"
+  },
+  "outputs": {
+    "decisions.csv": "7a58659e046b706ec35cfa71625ccd7ffefec2d740381530613021787971d48d",
+    "events.csv": "5d1c1440a31d2e5d86c0d484878155d3d82abcbf36855b3d86f288948f9174c3",
+    "replay.zip": "c353af59065dfcf0b7317df9ff918c72466ca73892cb2fd923ae167d6285c6d5",
+    "runtime.json": "dd5ab193bcc8445392273f4d6fa4ba656007141eff23926826c183ab158b9618",
+    "sensors.csv": "9d69482cee1e0fa43b849c725727be003bf44c843b50c46f01d1d3bfaf1f6a8c",
+    "trials.csv": "add8f1f18c202c8d173674c660888788f18698c59b321182b44c54f20193a6f8"
+  },
+  "runtime": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "mujoco": "3.3.7",
+    "dt": 0.00166667,
+    "job": "slow",
+    "weights": "778fb35e6404839dc239508e48f9ebcb4a7dc8274e7b49cd5dddaf66f3cf2b78",
+    "workers": 3,
+    "controllers": [
+      "bc_A1",
+      "bc_A2",
+      "bc_A3",
+      "bc_A4",
+      "bc_A5",
+      "bc_A6",
+      "bc_A7",
+      "bc_A8",
+      "act_A1",
+      "act_A2",
+      "act_A3",
+      "act_A4",
+      "act_A5",
+      "act_A6",
+      "act_A7",
+      "act_A8"
+    ],
+    "jobs": [
+      [
+        "narrow",
+        3700000
+      ],
+      [
+        "narrow",
+        3700001
+      ],
+      [
+        "narrow",
+        3700002
+      ],
+      [
+        "narrow",
+        3700003
+      ],
+      [
+        "narrow",
+        3700004
+      ],
+      [
+        "narrow",
+        3700005
+      ]
+    ]
+  }
+}

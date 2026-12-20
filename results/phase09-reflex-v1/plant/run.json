@@ -1,0 +1,34 @@
+{
+  "kernel": "geekdele/so101-reflex-plant",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-reflex-contact/1"
+  ],
+  "datasets": [],
+  "private": true,
+  "gpu": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "files": [
+    "physics.csv"
+  ],
+  "cells": "71ac3dde8ffa55ff60d5a111f998dfc27514882fff6734339a21551ce59fd4b1",
+  "sources": {
+    "phase09_reflex_sense.py": "55117b03475c831d2551543482e4f2e3a1cf6d39b784b3a1bb2456f1a21ce439",
+    "phase09_reflex_control.py": "c78dff8ddf5d577004fe073aebba5588b42bc84bdbb944defb4bf0c4790fe8a4",
+    "phase09_reflex_physics.py": "c2289e19be4029b51e8e7b909d54661b7e8421d6e86fdc2d21a4b216e80250d1"
+  },
+  "outputs": {
+    "physics.csv": "2d3d0173f1ab10ebacad651a308ab7e221e425f0f7c238929406ccebdad74500"
+  }
+}

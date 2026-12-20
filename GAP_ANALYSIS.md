@@ -288,3 +288,9 @@
 | 9r-g 저장 궤적 비교 | 부분 검증 | [Viewer](research/phase09_pair_viewer.py)에서 기존 80건의 마지막 자세를 확인했다. 새 모델을 포함한 [개발 물리 기록 114건](reports/phase09_pair_eval.md)의 종료 자세와 제어기 전환도 확인했다. |
 | 9r-g 폐쇄 1축 독립 비교 | 독립 검증 완료 | [120개와 회귀 5개](reports/phase09_pair_eval.md)에서 8개 제어기를 비교했다. 신규 실물 Diffusion은 13/120 완료. 실물 BC·ACT는 개발 과부하로 제외했다. |
 | 9r-g 팔 위임 | 부분 검증 | 하강·직접 제어 공통 시작 명령이 변화율로 차단됐다. 6축 전체 작업 미검증. |
+| 9r-i 최초 패드 감속 | 부분 검증 | [센서 단위 대조](reports/phase09_reflex.md)에서 신규 12회 모두 양측 대기보다 첫 패드 반응 기회가 많았다. 상시 감속과 감속 시점의 상대 효과 및 실기 센서는 미확인. |
+| 9r-j 추론 잡음 | 부분 검증 | [동일 관측 난수 비교](results/phase09-reflex-v1/seeds/analysis.json)에서 명령 분산은 확인했다. 특정 프레임 잡음만으로 최대 개방 시각을 설명할 수 없다. |
+| 9r-k 시각 정렬 | 부분 검증 | [묶음·결합 비교](results/phase09-reflex-v1/chunk/trials.csv)에서 원래 관절값 기준으로 역변환 후 동일 시각만 결합했다. ACT의 과부하를 제거하지 못했다. |
+| 9r-l 집게 운동·힘 제어 | 부분 검증 | [단독 집게 비교](results/phase09-reflex-v1/drive/trials.csv)에서 운동 제한과 접촉 피드백을 구분했다. 보정이 큰 집게의 성능을 모델 단독으로 귀속할 수 없다. |
+| 9r-m 실물·모의 물리 | 부분 검증 | [실물 전수·복제 108건](reports/phase09_reflex_physics.md). 개별 물체 라벨, 전류·토크·모터 지연과 패드 강성의 독립 실측이 없다. |
+| 동결한 집게 후보 세 개와 FSM 대응 평가 | 독립 검증 완료 | [120개 배치의 동일 상태 비교](results/phase09-reflex-v1/transitions.csv). 전체 완료 FSM 42, BC 37, ACT 34, Diffusion 38건. 67배치에서 집게 권한이 없었다. 다른 형상·다중 물체·실기 및 추가 학습은 미검증이다. |

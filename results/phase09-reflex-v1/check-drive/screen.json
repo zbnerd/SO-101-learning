@@ -1,0 +1,18 @@
+{
+  "bc_D4": {
+    "n": 12,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 1.0,
+    "accepted": true
+  },
+  "act_D9": {
+    "n": 12,
+    "complete": 5,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 0.9114285714285715,
+    "accepted": true
+  }
+}

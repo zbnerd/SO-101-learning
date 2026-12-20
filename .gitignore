@@ -519,3 +519,11 @@ MUJOCO_LOG.TXT
 !/results/phase09-pair-v1/**/*.csv
 !/results/phase09-pair-v1/**/*.json
 !/figures/phase09/pair/*/replay.zip
+
+# 9r-i~m. Reduced replay and measurements only, no sensor image inputs or model weights.
+!/results/phase09-reflex-v1/
+/results/phase09-reflex-v1/**
+!/results/phase09-reflex-v1/**/
+!/results/phase09-reflex-v1/**/*.csv
+!/results/phase09-reflex-v1/**/*.json
+!/figures/phase09/reflex/*/replay.zip

@@ -1,0 +1,130 @@
+{
+  "act_C1": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C2": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C3": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C4": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C5": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C6": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C7": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "act_C8": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_C1": {
+    "n": 6,
+    "complete": 5,
+    "strict": 0,
+    "risk": 1,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_C2": {
+    "n": 6,
+    "complete": 1,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_C3": {
+    "n": 6,
+    "complete": 1,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_C4": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_C5": {
+    "n": 6,
+    "complete": 6,
+    "strict": 1,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_C6": {
+    "n": 6,
+    "complete": 6,
+    "strict": 1,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_C7": {
+    "n": 6,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_C8": {
+    "n": 6,
+    "complete": 3,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  }
+}

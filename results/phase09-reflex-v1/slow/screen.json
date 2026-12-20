@@ -1,0 +1,130 @@
+{
+  "bc_A1": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.5490196078431373,
+    "accepted": false
+  },
+  "bc_A2": {
+    "n": 6,
+    "complete": 5,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.9233333333333333,
+    "accepted": true
+  },
+  "bc_A3": {
+    "n": 6,
+    "complete": 6,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.9233333333333333,
+    "accepted": true
+  },
+  "bc_A4": {
+    "n": 6,
+    "complete": 4,
+    "strict": 4,
+    "risk": 0,
+    "intervention": 0.9233333333333333,
+    "accepted": true
+  },
+  "bc_A5": {
+    "n": 6,
+    "complete": 4,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.9166666666666666,
+    "accepted": true
+  },
+  "bc_A6": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.21568627450980393,
+    "accepted": false
+  },
+  "bc_A7": {
+    "n": 6,
+    "complete": 1,
+    "strict": 0,
+    "risk": 1,
+    "intervention": 0.8255813953488372,
+    "accepted": false
+  },
+  "bc_A8": {
+    "n": 6,
+    "complete": 1,
+    "strict": 0,
+    "risk": 1,
+    "intervention": 0.8255813953488372,
+    "accepted": false
+  },
+  "act_A1": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.48,
+    "accepted": false
+  },
+  "act_A2": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.5185185185185185,
+    "accepted": false
+  },
+  "act_A3": {
+    "n": 6,
+    "complete": 6,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 0.9133333333333333,
+    "accepted": true
+  },
+  "act_A4": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.9133333333333333,
+    "accepted": false
+  },
+  "act_A5": {
+    "n": 6,
+    "complete": 6,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.9033333333333333,
+    "accepted": true
+  },
+  "act_A6": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 6,
+    "intervention": 0.4,
+    "accepted": false
+  },
+  "act_A7": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 0.45555555555555555,
+    "accepted": false
+  },
+  "act_A8": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 0.45555555555555555,
+    "accepted": false
+  }
+}

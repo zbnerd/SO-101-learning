@@ -1,0 +1,226 @@
+{
+  "kernel": "geekdele/so101-reflex-final-a",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "datasets": [],
+  "private": true,
+  "gpu": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "files": [
+    "decisions.csv",
+    "events.csv",
+    "full.zip",
+    "progress0.csv",
+    "progress1.csv",
+    "progress2.csv",
+    "replay.zip",
+    "runtime.json",
+    "sensors.csv",
+    "trials.csv"
+  ],
+  "cells": "5829cf270ca8c166753e35ffd9a124264349e8ea10908d4b106e01d7dad514cd",
+  "sources": {
+    "phase09_reflex_sense.py": "55117b03475c831d2551543482e4f2e3a1cf6d39b784b3a1bb2456f1a21ce439",
+    "phase09_reflex_control.py": "c78dff8ddf5d577004fe073aebba5588b42bc84bdbb944defb4bf0c4790fe8a4",
+    "phase09_reflex_noise.py": "f43fd37eb91b0490fd87b73e6bb8981f90746957262764186eb7ba3389c86a51",
+    "phase09_reflex_roll.py": "0ba19d099667645e374250b294d74a60e5fbd2d71bc9c9c299c5633304a8e74f"
+  },
+  "outputs": {
+    "decisions.csv": "6bcf285814f9d9ecea9da8ea237bd95e9e3dbdc185806309653fb4e37cf64c7b",
+    "events.csv": "6268ac22fa12fc45e477354a93503ccd30846d0fc1140415604bfe998fbfd077",
+    "replay.zip": "43f893b3bc086253fd17366027124c65290a0b8634e819bbfbb473b7b94c10e3",
+    "runtime.json": "c1a46eb1c6e23190c1be521ec2d9b3fd99f7e02f094447b4bee3c30951cec639",
+    "sensors.csv": "eb84dc382ee797efa0b9fa9d7825db43dc5ce73428904f6cf10f9e6bc5353048",
+    "trials.csv": "4c0ab332d99961269ddb85fc7a2209513adb48cdf95c5bf1fb5a2ef1cc152fe4"
+  },
+  "runtime": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "mujoco": "3.3.7",
+    "dt": 0.00166667,
+    "job": "final-a",
+    "weights": "778fb35e6404839dc239508e48f9ebcb4a7dc8274e7b49cd5dddaf66f3cf2b78",
+    "workers": 3,
+    "controllers": [
+      "fsm",
+      "bc_A3_D4",
+      "act_A3",
+      "diffusion_C7"
+    ],
+    "jobs": [
+      [
+        "narrow",
+        3801000
+      ],
+      [
+        "narrow",
+        3801001
+      ],
+      [
+        "narrow",
+        3801006
+      ],
+      [
+        "narrow",
+        3801007
+      ],
+      [
+        "narrow",
+        3801012
+      ],
+      [
+        "narrow",
+        3801013
+      ],
+      [
+        "narrow",
+        3801018
+      ],
+      [
+        "narrow",
+        3801019
+      ],
+      [
+        "narrow",
+        3801024
+      ],
+      [
+        "narrow",
+        3801025
+      ],
+      [
+        "cube",
+        3802000
+      ],
+      [
+        "cube",
+        3802001
+      ],
+      [
+        "cube",
+        3802006
+      ],
+      [
+        "cube",
+        3802007
+      ],
+      [
+        "cube",
+        3802012
+      ],
+      [
+        "cube",
+        3802013
+      ],
+      [
+        "cube",
+        3802018
+      ],
+      [
+        "cube",
+        3802019
+      ],
+      [
+        "cube",
+        3802024
+      ],
+      [
+        "cube",
+        3802025
+      ],
+      [
+        "bin",
+        3803000
+      ],
+      [
+        "bin",
+        3803001
+      ],
+      [
+        "bin",
+        3803006
+      ],
+      [
+        "bin",
+        3803007
+      ],
+      [
+        "bin",
+        3803012
+      ],
+      [
+        "bin",
+        3803013
+      ],
+      [
+        "bin",
+        3803018
+      ],
+      [
+        "bin",
+        3803019
+      ],
+      [
+        "bin",
+        3803024
+      ],
+      [
+        "bin",
+        3803025
+      ],
+      [
+        "both",
+        3804000
+      ],
+      [
+        "both",
+        3804001
+      ],
+      [
+        "both",
+        3804006
+      ],
+      [
+        "both",
+        3804007
+      ],
+      [
+        "both",
+        3804012
+      ],
+      [
+        "both",
+        3804013
+      ],
+      [
+        "both",
+        3804018
+      ],
+      [
+        "both",
+        3804019
+      ],
+      [
+        "both",
+        3804024
+      ],
+      [
+        "both",
+        3804025
+      ]
+    ]
+  }
+}

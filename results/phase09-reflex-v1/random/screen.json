@@ -1,0 +1,98 @@
+{
+  "diffusion_B1": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B2": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 2,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B3": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B4": {
+    "n": 6,
+    "complete": 6,
+    "strict": 4,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_B5": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 5,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B6": {
+    "n": 6,
+    "complete": 5,
+    "strict": 0,
+    "risk": 1,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B7": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B8": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_S4": {
+    "n": 6,
+    "complete": 5,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_S16": {
+    "n": 6,
+    "complete": 2,
+    "strict": 2,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  },
+  "diffusion_B1b": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 4,
+    "intervention": 0.0,
+    "accepted": false
+  },
+  "diffusion_B1c": {
+    "n": 6,
+    "complete": 0,
+    "strict": 0,
+    "risk": 1,
+    "intervention": 0.0,
+    "accepted": false
+  }
+}

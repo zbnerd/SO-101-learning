@@ -1,0 +1,10 @@
+{
+  "diffusion_C7": {
+    "n": 12,
+    "complete": 6,
+    "strict": 5,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  }
+}

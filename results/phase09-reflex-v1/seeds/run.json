@@ -1,0 +1,34 @@
+{
+  "kernel": "geekdele/so101-reflex-seeds",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-reflex-contact/1"
+  ],
+  "datasets": [],
+  "private": true,
+  "gpu": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "files": [
+    "noise.csv",
+    "variation.csv"
+  ],
+  "cells": "8a9201b7e9a18554aba82f06ee6b8485220bfde554806c6dd60aae0599d3d9e8",
+  "sources": {
+    "phase09_reflex_noise.py": "f43fd37eb91b0490fd87b73e6bb8981f90746957262764186eb7ba3389c86a51"
+  },
+  "outputs": {
+    "noise.csv": "c6e2f93a1e47dba904fae6435a60bee96c6e6e619c703b1124501613c934be22",
+    "variation.csv": "cd7de7c7557044ab5a0215f07decda2b9fdcf1e37b658113638b0417b84afba9"
+  }
+}

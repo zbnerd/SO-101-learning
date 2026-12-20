@@ -1,0 +1,10 @@
+{
+  "diffusion_B4": {
+    "n": 12,
+    "complete": 5,
+    "strict": 3,
+    "risk": 0,
+    "intervention": 0.0,
+    "accepted": true
+  }
+}
