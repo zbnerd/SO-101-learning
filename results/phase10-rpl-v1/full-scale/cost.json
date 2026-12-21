@@ -1,0 +1,12 @@
+{
+  "proposals": 4387514,
+  "train_unique": 3895540,
+  "val_unique": 491974,
+  "prior_artifacts_max_bytes": 92560050,
+  "raw_mask_bits_packed_bytes": 6739221504,
+  "flag_bytes": 4932014,
+  "train_overhead_step_upper": 120541,
+  "actual_train_count": null,
+  "rates_are_scenarios": true,
+  "scope": "pre-labeling, no GPU measurement"
+}

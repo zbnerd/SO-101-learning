@@ -57,6 +57,18 @@ def cpu(base, folder, job):
     elif job=="masks":
         path=allocation(job,4211000,60,12)
         script="phase10_rpl_masks"
+    elif job=="mix-bank":
+        path=OUT/"mix-bank.json"
+        if not path.exists():
+            items=fresh(4311000,560)
+            for i,row in enumerate(items):
+                row["split"]="train" if i//4<500 else "validation"
+            other=[r for p in OUT.glob("*.json") if "jobs" in load(p)
+                   for group in load(p)["jobs"].values() for r in group]
+            for key in ("seed","scene"):
+                assert not {r[key] for r in items}&{r[key] for r in other}
+            save(path,dict(base=BASE,jobs={job:items},purpose="paired render training and validation only",version=1))
+        script="phase10_mix_bank"
     elif job=="domain":
         path=OUT/"domain.json"
         if not path.exists():

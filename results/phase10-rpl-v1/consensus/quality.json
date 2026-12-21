@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "single": {
+      "retained": 62,
+      "hit50": 59,
+      "hit75": 52
+    },
+    "dual": {
+      "retained": 59,
+      "hit50": 57,
+      "hit75": 50
+    },
+    "tracked": {
+      "retained": 59,
+      "hit50": 57,
+      "hit75": 50
+    }
+  },
+  "panels": 64,
+  "wrist_probes": 192,
+  "wrist_tracks": 0,
+  "seconds": 85.00695572299998,
+  "teachers": {
+    "E": "577e5e158109f0d42ddde587aec94ed59e8a72cb8995623b727cf5abb3ba3096",
+    "D": "bfaa248ce9d9b215c7082128771dae73050a2491497fdf93c2afe5a15fd7f73b"
+  },
+  "optimizer_steps": 0,
+  "test": 0
+}

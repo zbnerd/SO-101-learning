@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-21",
+  "base": "16f486d49bbbc3a2ed76d666fb8a7a3b43cf5149",
+  "cpu_verified": [
+    "census",
+    "consensus",
+    "command-bank",
+    "full-check",
+    "action-check"
+  ],
+  "gpu_no_run": [
+    "full-real",
+    "actions-real"
+  ],
+  "gpu_verified_outputs": [],
+  "gpu_quota_hours_remaining_at_20h20": 36.78,
+  "tests_passed": 570,
+  "old_recordings_verified": 80,
+  "new_closed_loop_runs": 0,
+  "mix_bank": {
+    "id": "geekdele/so101-rpl-mix-bank",
+    "save_http_status": [
+      429,
+      429,
+      429,
+      429
+    ],
+    "listed_at_20h27": false,
+    "assigned_train": 2000,
+    "assigned_validation": 240,
+    "confirmed_renders": 0,
+    "sources": {
+      "kernel-metadata.json": "94c30d8658e1bb0ab5d2a6fab4cc18254e330bdc27ea10f1d1db23a59dcd76c3",
+      "so101-rpl-mix-bank.ipynb": "43972578a198a70621e1c60392646b1dc4c9d1d05ec2577461668deff696b8d5"
+    }
+  }
+}

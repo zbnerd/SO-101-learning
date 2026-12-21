@@ -11,7 +11,7 @@ import numpy as np
 import phase09_pitch_collect as old
 from phase10_rpl_notebook import FIG, OUT, digest, save, load
 
-JOBS={"fusion":1,"depth":1,"episodes":1,"masks":3,"check":3,"reuse":2,"seg":1,"bridge":1,"paths":2,"routes":1,"real-views":3,"real-labels":1,"transfer-check":2,"sim2real":1,"cross":2,"domain":2,"field-check":1,"coverage":1,"field-v2":1,"receipt-v2":1}
+JOBS={"fusion":1,"depth":1,"episodes":1,"masks":3,"check":3,"reuse":2,"seg":1,"bridge":1,"paths":2,"routes":1,"real-views":3,"real-labels":1,"transfer-check":2,"sim2real":1,"cross":2,"domain":2,"field-check":1,"coverage":1,"field-v2":1,"receipt-v2":1,"consensus":1,"census":1,"full-real":1,"command-bank":1,"full-check":1,"action-check":1,"actions-real":1,"mix-bank":1}
 
 
 def collect(folder,job):
@@ -20,7 +20,7 @@ def collect(folder,job):
     meta,cells=old.source(folder/(job if v==1 else f"{job}-v{v}"))
     live,saved=old.source(folder/(ref+"src"))
     assert cells==saved and meta["id"]==live["id"]=="geekdele/so101-rpl-"+job
-    gpu=job in ("routes","seg","sim2real")
+    gpu=job in ("routes","seg","sim2real","full-real","actions-real")
     for x in (meta,live):
         assert x["is_private"] and x["enable_gpu"]==gpu and not x["enable_internet"] and not x["enable_tpu"]
         if gpu:

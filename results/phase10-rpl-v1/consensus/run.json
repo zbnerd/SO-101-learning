@@ -1,0 +1,28 @@
+{
+  "id": "geekdele/so101-rpl-consensus",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1",
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-sim2real/2",
+    "geekdele/so101-rpl-real-labels/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "95f7dc233b8df9d7ed8fe5b70631f3f5f13316e1b6d60bc3bd1c37243716031f",
+  "count": 2,
+  "inventory": "cc4eabd8b10fa0aebb6b86af7a3f5e4c2addeed928f92154db005a2f0c7b54fb",
+  "collected": {
+    "quality.json": "4f78d6ea08483256029abd2c7a9dbb478e1290f53ba1874a2e5aa8a1847a4554",
+    "panels.csv": "3a273e94cd7085ce08b181b19ff290a516ddee03eb83fc575700d17af6fcf275"
+  }
+}

@@ -351,3 +351,7 @@ flowchart LR
 2. 실물 B를 우선 학습한다. 별도 A에서 합성 기준선을 얻고 B→C→G, A→D와 E를 대조한다. F는 10.11의 행동 환경과 안전 검증 후 비교한다.
 3. 10.2 RGB → 통 후보와 불확실성 → 기하 확인. 10.3 관절 이력·추정 장면 → 운반 경로 후보 → FK·IK·속도·가속도·jerk·충돌·미관측 영역 검증 → FSM과 독립 감독기. 학습 출력에는 실행 권한이 없다.
 4. 정적 MuJoCo 양성·음성 쌍과 실물 검토 표본을 각각 채점한다. 이후 미사용 폐루프 배치, 외부 실물 영상, 하드웨어 계측 검증을 거친다. 배포 승인은 별도다.
+
+### Phase 10 · 실물 캐시 재사용
+
+[실행 순서와 복구](reports/phase10_full.md)를 따른다. 6개 v2 Output과 Phase 1 분할 → census → consensus 및 command-bank → full-check와 action-check → Full-Real 및 Actions-Real 수동 학습 → 버전·목록·원장 검사 순이다. 검증을 마친 행동도 TAMP와 기존 안전 감독기를 거치기 전에는 제안만 가능하다.

@@ -1,0 +1,55 @@
+{
+  "verified": true,
+  "sources": {
+    "phase10_rpl_real": "0aa9e3f274654e302eb6e5b64ecf996630c8b0bfc49028e1619d268c3dde6fca",
+    "phase10_full_cache": "2c5154d1faf80617311e5fe679cbbbfe04a5b6ad3035231a7784f4493f9f5fed",
+    "phase09_real_models": "c43d0a4ad88e5bc73a27619b26dabcd6a77f12bf7b10636fe8179d3d280207f2",
+    "phase10_full_commands": "333d883f0b9023ebdbb7d2ef22ebad5dd7b02afe0d2822ade5c1bb6f05bd0fc9",
+    "phase10_rpl_train": "7346ba3ecaf52363caa51a8c54aa4f8865cf8b477da81adbbcabff027093fbc6",
+    "phase10_rpl_progress": "ea2429cfbf20ed68d388ce8b0922eeda4db66bc0b59a78dff46ed4814d834ba4",
+    "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+    "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+    "phase10_full_teacher": "15f95d8ba5e445daf92c3996e393adf74202c909e9ff367281a50a64337b4c68",
+    "phase10_full_label": "a03d8c79c0d7ff01d3e768c2eaf75d0f1b9fe6d87c12cf85f8466c59d4b0b9e8",
+    "phase10_full_batches": "2d0c8c19fd4b6ca9fe863da3f76a9ac3222d67bce14c96b14448e2b639465b6d",
+    "phase10_full_train": "62908d31cd498d07e1f70ec0e792ed20e4d5f3e8bf977fead019138feff05d26",
+    "phase10_action_data": "7b5784a5a6f13ef6e66888bd8950a6e1c06a3fece52da81c8be1b38c1747f869",
+    "phase10_action_models": "2a3d0b8205d6244fa7c4e95abfc71571e81020b5d419f4b21ed7c54d646530e8",
+    "phase10_action_check": "648e570ff3702fbfb60cb4d34cc7f82e4dae2d69d16f81afef15703807280c80"
+  },
+  "metrics": [
+    {
+      "windows": 1921919,
+      "steps": 15015,
+      "episodes": 3492,
+      "tail": [
+        64,
+        63
+      ],
+      "candidates": 304287,
+      "both": 1915727,
+      "neither": 2257
+    },
+    {
+      "windows": 243613,
+      "steps": 1904,
+      "episodes": 437,
+      "tail": [
+        15,
+        14
+      ],
+      "candidates": 36603,
+      "both": 242879,
+      "neither": 665
+    }
+  ],
+  "optimizer_steps": 0,
+  "models": [
+    "bc",
+    "goal_bc",
+    "act",
+    "diffusion"
+  ],
+  "mode": "scratch",
+  "test_windows": 0
+}

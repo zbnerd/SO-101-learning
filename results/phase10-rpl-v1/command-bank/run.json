@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-rpl-command-bank",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "2fc650585ad013ce43e80753c5cff4bdfb6f19f1d5defe07db0fd656630fce11",
+  "count": 4,
+  "inventory": "aa4e1bc7c77768875c03523926c0c5a0bded89162fab45c827cf34242479b1c8",
+  "collected": {
+    "commands.json": "a25b90c97399c15def728e916f5af9d417a90c0ff62e547d3e5d917ef0377071"
+  }
+}

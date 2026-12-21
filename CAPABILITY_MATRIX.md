@@ -313,3 +313,12 @@
 |시뮬레이션과 실물 표본 채점|부분 검증|[채점 입력](results/phase10-rpl-v1/field-check/interface.json). [E 실물 근사 61/64, 합성 120/120, 합성 오검출 0/120](results/phase10-rpl-v1/sim2real-v2/scores.csv). 실행 성공률 미측정|
 |학생 정책의 관측 계약|부분 검증|[입력 검사](research/phase10_rpl_student.py). 실제 센서 검증, 안전 감독기 대체 계측, 실기 이전 미완료|
 |무작위화 후 RL과 실기 배포|미구현|[조건 F와 한계](reports/phase10_sim2real.md). 기존 예비 RL 이력 보존|
+
+### Phase 10 실물 전수 연구
+
+|능력|상태|검증 근거와 잔여 범위|
+|---|---|---|
+|고정 분할의 실물 전수 RGB와 행동 창 구성|부분 검증|[289블록과 실제 로더](reports/phase10_full.md) 확인. Test 보류|
+|목적지 자동 라벨과 상단 분할|부분 검증|[검토 원장](results/phase10-rpl-v1/consensus/panels.csv) 64개. 독립 정답과 GPU 학습 대기|
+|BC·Goal-BC·ACT·Diffusion 생성|부분 검증|[CPU 입력 검사](results/phase10-rpl-v1/action-check/actions.json) 완료. 실제 운반과 안전 검증 대기|
+|비율 비교 및 A~H 대응 통계|구현 완료, 미검증|[비교 코드](research/phase10_full_protocol.py) 단위 검사. 모델 선정과 신규 평가 전|

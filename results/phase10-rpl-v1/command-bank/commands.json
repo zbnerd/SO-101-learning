@@ -1,0 +1,101 @@
+{
+  "counts": [
+    {
+      "split": "train",
+      "windows": 1921919,
+      "episodes": 3492,
+      "weak": 304287,
+      "candidate_spans": 3645,
+      "weak_episodes": 1826,
+      "weak_tasks": 315,
+      "sha256": "bcb0e8fc40ee28814eb2291bb33cddf0fb116a10b0bb0c703242a3e6d80d33b0",
+      "bytes": 2677743
+    },
+    {
+      "split": "validation",
+      "windows": 243613,
+      "episodes": 437,
+      "weak": 36603,
+      "candidate_spans": 444,
+      "weak_episodes": 219,
+      "weak_tasks": 57,
+      "sha256": "d5163b01aea9f98e80878f109ce664d80023ea1db97e021145fadee53e27151e",
+      "bytes": 340568
+    }
+  ],
+  "train_quantiles": [
+    0.9546539187431335,
+    13.859790802001953
+  ],
+  "cards": [
+    {
+      "kind": "bc",
+      "mode": "scratch",
+      "trainable": 268310,
+      "clean_split": true,
+      "compatible": true
+    },
+    {
+      "kind": "bc",
+      "mode": "vision",
+      "trainable": 98182,
+      "clean_split": false,
+      "compatible": true
+    },
+    {
+      "kind": "bc",
+      "mode": "full",
+      "trainable": 268310,
+      "clean_split": false,
+      "compatible": true
+    },
+    {
+      "kind": "act",
+      "mode": "scratch",
+      "trainable": 363734,
+      "clean_split": true,
+      "compatible": true
+    },
+    {
+      "kind": "act",
+      "mode": "vision",
+      "trainable": 242822,
+      "clean_split": false,
+      "compatible": true
+    },
+    {
+      "kind": "act",
+      "mode": "full",
+      "trainable": 363734,
+      "clean_split": false,
+      "compatible": true
+    },
+    {
+      "kind": "diffusion",
+      "mode": "scratch",
+      "trainable": 455254,
+      "clean_split": true,
+      "compatible": true
+    },
+    {
+      "kind": "diffusion",
+      "mode": "vision",
+      "trainable": 285126,
+      "clean_split": false,
+      "compatible": true
+    },
+    {
+      "kind": "diffusion",
+      "mode": "full",
+      "trainable": 455254,
+      "clean_split": false,
+      "compatible": true
+    }
+  ],
+  "stats_sha256": "a9dfe2178a8186af3797cba233b7c9603b1ff6e6b83be3938cb8ab145c8e677f",
+  "test_windows": 0,
+  "success_truth": null,
+  "optimizer_steps": 0,
+  "units": "dataset-native",
+  "split": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd"
+}

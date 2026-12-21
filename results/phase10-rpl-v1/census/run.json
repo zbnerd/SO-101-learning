@@ -1,0 +1,23 @@
+{
+  "id": "geekdele/so101-rpl-census",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1"
+  ],
+  "models": [],
+  "source": "7866ff6874f3bfee11e59c751a068ceb78a67759d290f7f451edeaa4398e4376",
+  "count": 3,
+  "inventory": "1bf8ecb449bd3d80297e2c4595eb40ec56967885b38ed04c3f36a7569af5a589",
+  "collected": {
+    "census.json": "aa2b560e6d4e99725a404378cdc9d2cb98fa22d5611d6be49993907c2ee0e08e",
+    "blocks.csv": "3b5cc2c289962f785f2d4335c4b2f88bcf0668f005bbc638053c5a4589b8a3e2"
+  }
+}

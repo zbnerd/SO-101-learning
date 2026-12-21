@@ -95,3 +95,7 @@ RGB uint8 [N,96,128,3]을 [N,3,96,128]로 바꾸고 255로 나눈 뒤 384×512�
 [학습기](../research/phase10_rpl_train.py)는 시작·20스텝·에폭 경계에서 모델·옵티마이저·스케줄러·GradScaler·두 rank의 RNG·시드·진행 위치·이력·구성 해시를 교대로 원자 저장한다. 이전 버전과 설정이 다르면 자동 초기화를 중단한다. 동일 에폭의 순열에서 처리한 전역 배치를 건너뛰고 두 rank에 겹치지 않게 배정한다. 실제 CUDA 복구 시험은 아직이다.
 
 재현 시 저장소 루트에서 `research/phase10_rpl_live.py JOB FOLDER`로 coverage, real-views, real-labels, transfer-check, sim2real, field-check를 생성한다. domain과 cross는 `research/phase10_rpl_notebook.py BASE FOLDER JOB`에 기존 Phase 9 CPU 템플릿을 전달한다. GPU 노트북은 --no-run으로만 등록한다. Quick Save 버전의 소스, 파일 목록, 각 폴더 progress.json을 점검한 뒤 `research/phase10_rpl_saved.py sim2real VERSION SOURCE OUTPUT`으로 곡선과 원장을 작성한다. 그 후 `research/phase10_rpl_live.py field FOLDER VERSION`으로 비공개 CPU 채점본을 만든다. 기존 저장본에 결과를 덮어쓰지 않는다.
+
+## 후속 실물 캐시 전수 연구
+
+[전체 Train 규약과 실행 결과](phase10_full.md)에 전수 순회, 자동 라벨, 행동 창, 혼합 비율 및 독립 평가 조건을 분리했다. 기존 파일럿 성적은 그대로 보존한다.

@@ -630,3 +630,9 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 - [T4 × 2 저장본](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/2)의 6조건, 단계당 6에폭, 총 3,168스텝. [학습 곡선](figures/phase10/rpl/sim2real-v2.png)과 [보존 검사](results/phase10-rpl-v1/receipt-v2/receipt.json)에서 24개 가중치 파일, 두 rank의 상태와 마지막 재개본의 일치를 확인했다. CUDA 복구 재실행은 하지 않았다.
 - [고정 최종본 대조](reports/phase10_sim2real_v2.md). A·B·C·D·E·G 순으로 실물 근사 외곽 적중은 0·62·2·63·61·61/64, 합성 적중은 120·1·120·0·120·0/120, 합성 부재 오검출은 0·2·0·17·0·14/120이었다. [장면별 1,824행](results/phase10-rpl-v1/field-v2/field.csv), [대응 통계](results/phase10-rpl-v1/sim2real-v2/paired.csv). 실물 음성, 실제 작업 완료, 배포 성능은 미측정이다.
 - GPU 추가 실행 없이 CPU에서 저장본을 점검하고 정적 영상을 채점했다. 자동 테스트 557개 통과. 원본 RGB와 가중치는 비공개 Kaggle에 유지했다.
+
+### 2026-12-21 · 실물 전수 입력
+
+[Phase 10 실물 전수 실험](reports/phase10_full.md)에서 비공개 CPU v1 다섯 건을 확인했다. census 289블록과 4,440,167 유효 RGB, consensus 64개 상단 검토 장면과 손목 192관측, command-bank 1,921,919 Train 창, full-check 42장과 action-check 4개 정책의 순전파 검사다. [원본과 버전](reports/phase10_full_index.md)에 기록한 두 GPU v1은 --no-run이다. 사용자의 저장 출력 확인 전에는 학습 건수에 포함하지 않는다.
+
+신규 합성 mix-bank의 CPU 제출은 약 2·4·8분 대기 후에도 SaveKernel HTTP 429로 등록되지 않았다. [상태 기록](results/phase10-rpl-v1/full-scale/readiness.json)에 2,240개 배정만 남겼다. Run All 대기 중인 두 실물 GPU 실험이나 시뮬레이션 실패로 합산하지 않는다.

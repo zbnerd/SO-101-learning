@@ -125,3 +125,7 @@
 - 새로 만들 때만 [기존 CPU 템플릿](../research/phase09_pair_cpu.py)과 `research/phase10_rpl_notebook.py BASE OUTPUT JOB`을 사용한다. JOB은 episodes, bridge, masks, depth, fusion이다. [생성기](../research/phase10_rpl_draft.py)의 reuse(folder), vision(folder, "check", 3), routes(folder, "paths")는 각각 캐시 대조·비전 검증·경로 입력 검사를 생성한다. 각 실행본의 소스와 출력 목록, 관련 지표만 회수하고 [검증기](../research/phase10_rpl_collect.py)로 대조한다. 기존 슬러그에는 재제출하지 않는다.
 - GPU 코드는 vision(folder, "seg", 3), routes(folder, "routes")로 재구성할 수 있다. [코드 및 데이터 서명 회귀](../tests/test_phase10_rpl.py)와 실제 저장본 대조를 구분한다. 사용자가 저장한 버전은 번호를 지정해 소스·목록·progress.json만 회수한 후 `research/phase10_rpl_saved.py seg VERSION SRC METRICS` 또는 routes로 검사한다. METRICS에는 파일명만 있는 files.txt와 모델 하위 디렉터리의 progress.json을 둔다. 모델 재로딩은 후속 비공개 CPU에서 별도 확인한다.
 - [9y 진단](phase09_close.md), [전체 경로와 링크](phase10_rpl_index.md), [채택 기록](../DECISIONS.md), [검증 범위](../CAPABILITY_MATRIX.md)를 함께 유지한다.
+
+## 후속 실물 캐시 전수 연구
+
+[전체 Train 규약과 실행 결과](phase10_full.md)에 전수 순회, 자동 라벨, 행동 창, 혼합 비율 및 독립 평가 조건을 분리했다. 기존 파일럿 성적은 그대로 보존한다.
