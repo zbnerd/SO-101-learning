@@ -1,7 +1,7 @@
 """Assemble read-only diagnosis jobs separately from the executable candidate bundle."""
 from pathlib import Path
 import sys
-from phase09_pitch_cpu import FILES,OLD,BASE,R,OUT,notebook,save,digest,load,rename,hashes
+from phase09_pitch_cpu import FILES,OLD,BASE,R,ROOT,OUT,notebook,save,digest,load,rename,hashes
 
 
 def create(base,folder,job):

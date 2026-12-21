@@ -87,7 +87,7 @@ def results(root,subset):
         bounds=support_check(tracks,stages)
         write(root/"support_check.csv",bounds)
         total["support_rows"]=len(bounds)
-        total["shortfalls"]=sum(x["new_residual_mm"]<0 for x in bounds)
+        total["shortfalls"]=sum(int(x["new_residual_mm"]<0) for x in bounds)
         groups=defaultdict(list)
         for job in plan["jobs"]:
             for r in read(root/job/"choices.csv"):
@@ -110,6 +110,23 @@ def results(root,subset):
         table=read(root/subset/"audit.csv")
         total.update(verified=len(table),common_failures=len({x["track"].split("_")[1] for x in table if flag(x,"common")}),
                      minimum_bin_mm=min(float(x["bin_mm"]) for x in table))
+        by_track={x["track"]:x for x in tracks}
+        negative=[x for x in table if float(x["bin_mm"])<0]
+        total["raw_distance"]=dict(
+            negative=len(negative), zero=sum(float(x["bin_mm"])==0 for x in table),
+            scenes=len({by_track[x["track"]]["scene"] for x in negative}),
+            negative_with_command=sum(int(x["commands"])>0 for x in negative),
+            negative_after_start=sum(float(x["at_s"])>0 for x in negative),
+            links=Counter(x["link"] for x in negative),
+            stops=Counter(by_track[x["track"]]["reason"] for x in negative))
+        if subset=="review":
+            points=read(root/subset/"endpoints.csv")
+            total["isolated_ik"]={mode:{k:sum(int(x[k]) for x in points if x["mode"]==mode)
+                                   for k in ("pre","down","lift","dispatch")}
+                                  for mode in ("zero","starts","angles","symmetry")}
+            paths=read(root/subset/"reroute.csv")
+            total["replan"]=dict(anchors=len({x["track"] for x in paths}),tested=len(paths),
+                                found=sum(int(x["found"]) for x in paths), reasons=Counter(x["reason"] for x in paths))
         obs=read(root/subset/"detections.csv")
         for k in plan["labels"]:
             panel=[x for x in obs if x["track"].endswith("_"+k)]
@@ -154,6 +171,8 @@ def transitions(metrics):
 
 
 if __name__=="__main__":
-    for base,name in ((PITCH,"review"),(OUT,"x-audit")):
+    for base,name in ((PITCH,"review"),(OUT,"x-audit"),(ROOT/"results/phase09-redesign-v1","y-audit")):
+        if name=="y-audit" and not (base/name/"audit.csv").exists():
+            continue
         if all((base/key/"trials.csv").exists() for key in load(base/"freeze.json")["jobs"]):
             results(base,name)

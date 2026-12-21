@@ -1,4 +1,4 @@
-"""Index the staged and published 9v/9w/9x delta only. Exclude personal and private files."""
+"""Index the staged and published 9v/9w/9x/9y delta only. Exclude personal and private files."""
 import json
 import subprocess
 from pathlib import Path
@@ -26,22 +26,40 @@ JOBS=dict(development="개발 및 회귀",review="동결 결과 사후 점검",s
 JOBS.update({"x-shapes":"실행 없는 형상·출발 진단","x-dev":"9x 개발 및 회귀","x-multi":"다중 물체 계획 비교"})
 
 
+JOBS.update({"y-check":"9y 센서 복원·추적 대조","x-audit":"9x 센서·물리 원장 대조","y-probe":"9y 정지 진단·안전 대조",
+             "y-dev":"9y 개발·회귀","y-audit":"9y 센서·물리 원장 대조"})
+ROLES.update(probe="9y 진단 배치와 안전 조건",requests="추가 관측 요청",first="첫 회전 판정",safety="안전 음성 대조",
+             witness="계획 발견",blind="관측 자세와 간격",detect="센서 검출",oracle="정답 개입 비교",
+             perception="출발과 작업 지표",effects="대응 비교",teacher="사후 평가",sources="원자료 목록")
+
+
+ROLES.update(challenge="객체 단위 대조 사전 명세", challenges="객체 단위 교란 반응", restored="원본 대조",
+             clearance_cases="거부 자세 고정 목록", clearance_posthoc="접촉과 간격 구간 대조",
+             clearance_summary="재관측 거부 검증 요약", initial_margin="회전 전 여유",
+             paired_effects="동일 배치 변화와 신뢰구간", support_check="보정 외곽 여유",precheck="후보 선택 대조",
+             verification="원장 대조 집계", detector_summary="물체 검출과 추적 지표", review="재관측과 계획 회복")
+
+
 def main():
     delta=subprocess.check_output(["git","diff","--cached","--name-only","8c50707"],cwd=ROOT,text=True)
     files={p for p in delta.splitlines() if "/" not in p or p.startswith(("research/phase09_pitch",
-        "reports/phase09_pitch","figures/phase09/pitch/","results/phase09-pitch-v1/","tests/test_phase09_pitch",
+        "reports/phase09_pitch","reports/phase09_y","tests/test_phase09_y",
+        "figures/phase09/redesign/","results/phase09-redesign-v1/","figures/phase09/pitch/","results/phase09-pitch-v1/","tests/test_phase09_pitch",
         "research/phase09_gates_ledger.py","results/phase09-fusion-v1/","figures/phase09/fusion/"))}
-    lines=["# 9v·9w·9x 산출물과 재현","",
-           "[실행 및 평가](phase09_pitch.md) · [인식과 공간 진단](phase09_pitch_perception.md) · [9x 통합](phase09_pitch_fusion.md) · [결정](../DECISIONS.md)","",
+    lines=["# 9v·9w·9x·9y 산출물과 재현","",
+           "[실행 및 평가](phase09_pitch.md) · [인식과 공간 진단](phase09_pitch_perception.md) · [9x 통합](phase09_pitch_fusion.md) · [9y 인식](phase09_pitch_redesign.md) · [결정](../DECISIONS.md)","",
            "## 비공개 Kaggle CPU 저장본","",
            "버전별 루트는 `/kaggle/working/`이다. 파일명은 각 run.json의 remote에 있다. 원본은 Kaggle에서만 열고 독립 평가 자료를 학습에 쓰지 않는다.","",
            "|버전|용도|원격 파일 수|목록|","|---|---|---:|---|"]
-    for path in sorted([*OUT.glob("*/run.json"),*(ROOT/"results/phase09-fusion-v1").glob("*/run.json")]):
+    lines.append("|[y-dev v1](https://www.kaggle.com/code/geekdele/so101-pitch-y-dev/versions/1)|메서드 이름 충돌로 실행 오류, 평가 제외|미집계|[보존 명세](../results/phase09-redesign-v1/development.json)|")
+    for path in sorted([*OUT.glob("*/run.json"),*(ROOT/"results/phase09-fusion-v1").glob("*/run.json"),*(ROOT/"results/phase09-redesign-v1").glob("*/run.json")]):
         info=json.loads(path.read_text())
         assert info["private"] and not info["gpu"]
         job=path.parent.name
         if job.startswith("x-final-"):
             JOBS[job]="9x 독립 40개 × 동결 후보"
+        if job.startswith("y-final-"):
+            JOBS[job]="9y 독립 40개 × 동결 후보"
         link=f"https://www.kaggle.com/code/{info['id']}/versions/{info['version']}"
         lines.append(f"|[{job} v{info['version']}]({link})|{JOBS.get(job,'독립 40개 × 8조건')}|{len(info['remote'])}|[목록](../{path.relative_to(ROOT)})|")
     lines.extend(["","## 재현 방법","",
@@ -56,7 +74,14 @@ def main():
           ".venv/bin/python research/phase09_pitch_xcpu.py \"$BASE\" \"$TMP/x-shapes\" x-shapes",
           ".venv/bin/python research/phase09_pitch_xstats.py",
           ".venv/bin/python research/phase09_pitch_viewer.py --fusion --check",
-          ".venv/bin/python research/phase09_pitch_viewer.py --fusion","```","",
+          ".venv/bin/python research/phase09_pitch_evidence.py",
+          ".venv/bin/python research/phase09_pitch_ycpu.py \"$BASE\" \"$TMP/y-probe\" y-probe",
+          ".venv/bin/python research/phase09_pitch_yplots.py",
+          '.venv/bin/python research/phase09_pitch_ycpu.py "$BASE" "$TMP/y-dev" y-dev',
+          '.venv/bin/python research/phase09_pitch_yclearcpu.py "$TMP/y-dev"',
+          ".venv/bin/python research/phase09_pitch_ybounds.py",
+          ".venv/bin/python research/phase09_pitch_ystats.py",
+          ".venv/bin/python research/phase09_pitch_yviewer.py --check","```","",
           "원격 검증에는 [회수 코드](../research/phase09_pitch_collect.py)가 원본 생성 폴더, 저장 버전에서 회수한 같은 이름+src 폴더, 파일 목록 files.txt와 지표를 넣은 같은 이름+out 폴더를 요구한다. zip은 30 Hz 궤적과 상태만 담는다. 비공개 원장의 센서와 마스크는 별도로 마운트한 `--blocks` 아래에서만 읽는다."])
     group=None
     for name in sorted(files|{INDEX},key=lambda p:(p.split("/")[0] if "/" in p else "",p)):
