@@ -624,3 +624,9 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 - coverage v1은 289블록의 메타데이터로 Train 3,493개 중 상단 유효 3,483개, 1,969,217시점을 확인했다. real-views v1은 마운트 순서, v2는 검은 영상 검출 시 멈췄다. v3에서 블록 번호순 정렬, 카메라 오류 마스크, 검은 손목 2장 및 중복 35장 제외 후 표본 Train 13,911장과 Validation 1,738장을 얻었다.
 - real-labels v1은 통 외곽 근사 마스크 1,668/170장을 구성했다. transfer-check v1은 두 입력, v2는 혼합까지 세 입력의 모델 호환성과 손실 계산을 확인했다. 최적화 0회. sim2real v1은 비공개 T4 두 장용 코드 저장본이다.
 - cross v1은 실행용 관측 경계가 정답 요청을 거부했다. v2는 분리된 채점 렌더러에서 120쌍을 만들었다. field-check v1은 실물 검토 64장과 합성 240장 파일을 검사하고 4장에 대해 입출력을 확인했다. domain v1은 직렬화된 시간 간격 검사에서 멈췄다. v2는 기존 기록과 동일한 dt를 확인하고 정적 48장과 물리 복제 16건을 검증했다. 학습·실기 성적은 미측정이다.
+
+## 2026-12-21 · Phase 10.2 · sim2real v2
+
+- [T4 × 2 저장본](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/2)의 6조건, 단계당 6에폭, 총 3,168스텝. [학습 곡선](figures/phase10/rpl/sim2real-v2.png)과 [보존 검사](results/phase10-rpl-v1/receipt-v2/receipt.json)에서 24개 가중치 파일, 두 rank의 상태와 마지막 재개본의 일치를 확인했다. CUDA 복구 재실행은 하지 않았다.
+- [고정 최종본 대조](reports/phase10_sim2real_v2.md). A·B·C·D·E·G 순으로 실물 근사 외곽 적중은 0·62·2·63·61·61/64, 합성 적중은 120·1·120·0·120·0/120, 합성 부재 오검출은 0·2·0·17·0·14/120이었다. [장면별 1,824행](results/phase10-rpl-v1/field-v2/field.csv), [대응 통계](results/phase10-rpl-v1/sim2real-v2/paired.csv). 실물 음성, 실제 작업 완료, 배포 성능은 미측정이다.
+- GPU 추가 실행 없이 CPU에서 저장본을 점검하고 정적 영상을 채점했다. 자동 테스트 557개 통과. 원본 RGB와 가중치는 비공개 Kaggle에 유지했다.

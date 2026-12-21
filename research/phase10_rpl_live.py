@@ -112,6 +112,12 @@ def coverage(folder):
            CACHE+["geekdele/so101-phase01-pca/1"],title="전체 실물 캐시 · 학습 범위와 카메라 메타데이터")
 
 
+def receipt(folder):
+    cfg=load(OUT/"sim2real-v2/saved.json")
+    create(folder,"receipt-v2",cfg,["phase10_rpl_receipt"],["geekdele/so101-rpl-sim2real/2"],
+           title="저장한 6개 조건의 마지막 가중치와 재개 파일 대조")
+
+
 def field(folder,version=0):
     cfg=config()
     data=load(OUT/"real-labels/quality.json")
@@ -133,4 +139,4 @@ if __name__=="__main__":
         field(Path(sys.argv[2]),int(sys.argv[3]))
     else:
         {"real-views":sample,"real-labels":labels,"transfer-check":check,
-         "sim2real":sim2real,"field-check":field,"coverage":coverage}[sys.argv[1]](Path(sys.argv[2]))
+         "sim2real":sim2real,"field-check":field,"coverage":coverage,"receipt-v2":receipt}[sys.argv[1]](Path(sys.argv[2]))

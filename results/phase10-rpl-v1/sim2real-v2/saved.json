@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "id": "geekdele/so101-rpl-sim2real",
+  "inventory": "f46f3864dd812fe4df45c99d92ffdd7f293becb2309442fdf0fac2190d36e7b0",
+  "metrics": [
+    {
+      "model": "bin_B",
+      "progress": "80fc666c5c08319ac67015fb4939ddcf686af3843801734c3f7dc69339839148",
+      "steps": 630,
+      "resume": "resume-0.pt"
+    },
+    {
+      "model": "bin_A",
+      "progress": "b5e8df30491328f819cd1afdbc10affa2b44e1221998944f889b46ddfd41899c",
+      "steps": 216,
+      "resume": "resume-1.pt"
+    },
+    {
+      "model": "bin_C",
+      "progress": "da8067f85a5f1dbef070fc6f405feef75e0a8b6a2b61dfb133297eaaacdb81c4",
+      "steps": 216,
+      "resume": "resume-1.pt"
+    },
+    {
+      "model": "bin_D",
+      "progress": "05c0fa935e2986bf09fe7183bda90ab798b830851a3f1557d74f6f9decc2eb91",
+      "steps": 630,
+      "resume": "resume-0.pt"
+    },
+    {
+      "model": "bin_E",
+      "progress": "29b368aaae43a82a7d43854d802ba8d4593ce83253c5047d1b5e6607c835a01e",
+      "steps": 846,
+      "resume": "resume-0.pt"
+    },
+    {
+      "model": "bin_G",
+      "progress": "fc08a36f28dfb8afd15870e8ba0e8a8925206f6d8af1a9195c820dc3f2d649fb",
+      "steps": 630,
+      "resume": "resume-0.pt"
+    }
+  ],
+  "weight_reload_verified": false
+}

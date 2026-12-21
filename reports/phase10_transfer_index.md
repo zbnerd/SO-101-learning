@@ -4,7 +4,7 @@
 
 ## 비공개 Kaggle 버전
 
-GPU는 코드만 등록했다. CPU 표본·영상과 향후 가중치는 비공개 저장본에만 보관한다. 웹 편집 주소에는 /edit를 사용한다.
+GPU v1은 코드 등록, v2는 사용자 실행과 출력 저장이다. CPU 표본·영상과 가중치는 비공개 저장본에만 보관한다. 웹 편집 주소에는 /edit를 사용한다.
 
 |Kaggle|검사 범위|/kaggle/working 하위 경로|
 |---|---|---|
@@ -12,10 +12,13 @@ GPU는 코드만 등록했다. CPU 표본·영상과 향후 가중치는 비공�
 |[real-views v3](https://www.kaggle.com/code/geekdele/so101-rpl-real-views/versions/3)|실물 표본|train_rgb.npz, validation_rgb.npz, tasks.json, sample.json, train_chart.png|
 |[real-labels v1](https://www.kaggle.com/code/geekdele/so101-rpl-real-labels/versions/1)|약한 라벨과 별도 검토 표본|real_bin.npz, review.npz, quality.json, counts.csv, weak_chart.png, review_chart.png|
 |[transfer-check v2](https://www.kaggle.com/code/geekdele/so101-rpl-transfer-check/versions/2)|실물·합성·혼합 CPU 검사|transfer.json|
-|[sim2real v1](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/1)|T4 두 장, 사용자 Run All 대기|예정 rpl_bin_{B,A,C,D,E,G}/ 아래 best.pt, final.pt, resume-0.pt, resume-1.pt, progress.json, train.log|
+|[sim2real v1](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/1)|T4 두 장용 코드 등록|예정 rpl_bin_{B,A,C,D,E,G}/ 아래 best.pt, final.pt, resume-0.pt, resume-1.pt, progress.json, train.log|
 |[domain v2](https://www.kaggle.com/code/geekdele/so101-rpl-domain/versions/2)|개발 분포|domain.json, appearance.csv, clones.csv|
 |[cross v2](https://www.kaggle.com/code/geekdele/so101-rpl-cross/versions/2)|정적 목적지 유무 쌍|cross.csv, 시드-존재여부.npz|
 |[field-check v1](https://www.kaggle.com/code/geekdele/so101-rpl-field-check/versions/1)|별도 채점 인터페이스|interface.json|
+|[sim2real v2](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/2)|학습 완료와 출력 저장|각 rpl_bin_{B,A,C,D,E,G}/ 아래 best.pt, final.pt, resume-0.pt, resume-1.pt, progress.json, train.log|
+|[receipt-v2 v1](https://www.kaggle.com/code/geekdele/so101-rpl-receipt-v2/versions/1)|24개 체크포인트 읽기와 상태 검사|receipt.json|
+|[field-v2 v1](https://www.kaggle.com/code/geekdele/so101-rpl-field-v2/versions/1)|실물 64장과 MuJoCo 120쌍의 6개 모델 결과|field.json, field.csv|
 
 ## 로컬 절대 경로와 원격 링크
 
@@ -70,8 +73,31 @@ GPU는 코드만 등록했다. CPU 표본·영상과 향후 가중치는 비공�
 |약한 라벨과 별도 검토 표본 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/real-labels/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/real-labels/run.json)|
 |실물 표본 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/real-views/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/real-views/run.json)|
 |실물 표본|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/real-views/sample.json`|[sample.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/real-views/sample.json)|
-|T4 두 장, 사용자 Run All 대기 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real/run.json)|
+|T4 두 장용 코드 등록 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real/run.json)|
 |실물·합성·혼합 CPU 검사 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/transfer-check/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/transfer-check/run.json)|
 |실물·합성·혼합 CPU 검사|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/transfer-check/transfer.json`|[transfer.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/transfer-check/transfer.json)|
 |자동 테스트|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_rpl.py`|[test_phase10_rpl.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_rpl.py)|
 |자동 테스트|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_transfer.py`|[test_phase10_transfer.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_transfer.py)|
+
+## 사용자 저장본 v2와 별도 정적 평가
+
+[결과 해석과 재현](phase10_sim2real_v2.md) · [적용 결정](../DECISIONS.md)
+
+|용도|로컬 절대 경로|GitHub|
+|---|---|---|
+|6조건 학습 곡선|`/home/rokey/SO101-Robot-Learning/figures/phase10/rpl/sim2real-v2.png`|[sim2real-v2.png](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/rpl/sim2real-v2.png)|
+|두 환경별 결과|`/home/rokey/SO101-Robot-Learning/figures/phase10/rpl/sim2real_v2_field.png`|[sim2real_v2_field.png](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/rpl/sim2real_v2_field.png)|
+|실측 보고서|`/home/rokey/SO101-Robot-Learning/reports/phase10_sim2real_v2.md`|[phase10_sim2real_v2.md](https://github.com/zbnerd/SO-101-learning/blob/main/reports/phase10_sim2real_v2.md)|
+|대응 통계와 그림 생성|`/home/rokey/SO101-Robot-Learning/research/phase10_rpl_generalize.py`|[phase10_rpl_generalize.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_rpl_generalize.py)|
+|체크포인트 검사|`/home/rokey/SO101-Robot-Learning/research/phase10_rpl_receipt.py`|[phase10_rpl_receipt.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_rpl_receipt.py)|
+|장면별 결과|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/field-v2/field.csv`|[field.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/field-v2/field.csv)|
+|원격 점수와 모델 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/field-v2/field.json`|[field.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/field-v2/field.json)|
+|field-v2 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/field-v2/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/field-v2/run.json)|
+|재개·최고·최종본 검증|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/receipt-v2/receipt.json`|[receipt.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/receipt-v2/receipt.json)|
+|receipt-v2 입력·버전·해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/receipt-v2/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/receipt-v2/run.json)|
+|에폭별 손실과 AP|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real-v2/curve.csv`|[curve.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real-v2/curve.csv)|
+|정확 McNemar와 Holm 보정|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real-v2/paired.csv`|[paired.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real-v2/paired.csv)|
+|GPU v2 1차 목록 검사|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real-v2/saved.json`|[saved.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real-v2/saved.json)|
+|상세 점수|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real-v2/scores.csv`|[scores.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real-v2/scores.csv)|
+|점수와 대응 통계|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/sim2real-v2/scores.json`|[scores.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/sim2real-v2/scores.json)|
+|회귀 검증|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_transfer_saved.py`|[test_phase10_transfer_saved.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_transfer_saved.py)|

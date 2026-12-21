@@ -231,4 +231,4 @@
 
 ## Phase 10 · Robot Policy Learning for Sim-to-Real Transfer
 
-[실물 우선 파일럿](reports/phase10_sim2real.md)에서 4,367개 시연의 캐시 범위를 확인하고 상단 영상 1,668장과 합성 576장을 이용할 여섯 인식 조건을 준비했다. [실험 색인](reports/phase10_transfer_index.md) · [입력 분포](figures/phase10/rpl/sim2real_shift.png). 학습과 실기 이전은 미확인이다. 전체 캐시 대상 라벨 확장과 운반 정책의 실물 센서 적합성 검증이 남았다.
+[실물 우선 파일럿](reports/phase10_sim2real.md)에서 4,367개 시연의 캐시 범위를 확인하고 상단 영상 1,668장과 합성 576장을 이용할 여섯 인식 조건을 준비했다. [실험 색인](reports/phase10_transfer_index.md) · [입력 분포](figures/phase10/rpl/sim2real_shift.png). [v2](reports/phase10_sim2real_v2.md)에서 6조건 3,168스텝을 완료했다. E 혼합 모델은 실물 영상 근사 윤곽 61/64, MuJoCo 정적 양성 120/120, 음성 오검출 0/120이었다. 실제 로봇 전이는 미검증이다. 전체 캐시 대상 라벨 확장과 운반 정책의 실물 센서 적합성 검증이 남았다.

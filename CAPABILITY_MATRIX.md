@@ -308,8 +308,8 @@
 |기능|상태|근거와 다음 검증|
 |---|---|---|
 |실물 캐시 범위와 통 약한 라벨|부분 검증|[전수 집계](results/phase10-rpl-v1/coverage/coverage.csv), [표본](results/phase10-rpl-v1/real-labels/counts.csv). 독립 라벨 검수와 음성 장면 필요|
-|실물·합성·혼합 YOLO|부분 검증|[CPU 입출력](results/phase10-rpl-v1/transfer-check/transfer.json). GPU 최적화, 전이 후 성적 미확인|
+|실물·합성·혼합 YOLO|부분 검증|[CPU 입출력](results/phase10-rpl-v1/transfer-check/transfer.json). [GPU 6조건 완료](reports/phase10_sim2real_v2.md), [체크포인트 24개](results/phase10-rpl-v1/receipt-v2/receipt.json) 확인. 장애 후 재개 시험 보류|
 |시각 및 물리 환경 변화|부분 검증|[48개 관측](results/phase10-rpl-v1/domain/appearance.csv), [16개 정적 복제](results/phase10-rpl-v1/domain/clones.csv). 폐루프 미검증|
-|시뮬레이션과 실물 표본 채점|부분 검증|[채점 입력](results/phase10-rpl-v1/field-check/interface.json). 실물 시연과 시뮬레이션 분리. 실행 성공률 미측정|
+|시뮬레이션과 실물 표본 채점|부분 검증|[채점 입력](results/phase10-rpl-v1/field-check/interface.json). [E 실물 근사 61/64, 합성 120/120, 합성 오검출 0/120](results/phase10-rpl-v1/sim2real-v2/scores.csv). 실행 성공률 미측정|
 |학생 정책의 관측 계약|부분 검증|[입력 검사](research/phase10_rpl_student.py). 실제 센서 검증, 안전 감독기 대체 계측, 실기 이전 미완료|
 |무작위화 후 RL과 실기 배포|미구현|[조건 F와 한계](reports/phase10_sim2real.md). 기존 예비 RL 이력 보존|

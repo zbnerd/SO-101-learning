@@ -2,11 +2,11 @@
 
 2026-12-21 · [9y 종료](phase09_close.md) · [산출물과 버전](phase10_rpl_index.md) · [자동 테스트](../tests/test_phase10_rpl.py) · [의사결정](../DECISIONS.md)
 
-최종 목표는 실제 SO-101의 범용 Pick & Place다. [전이 실험 계획과 진행 상태](phase10_sim2real.md)를 우선 적용한다. 실물 사전학습 → MuJoCo 변형과 복구 → 실제 영상 재검증 → 별도 승인 후 실기 검증 순이다. 목적지 통 분할과 운반 경로 생성을 독립 평가한다. GPU 학습 성적 및 새 정책의 물리 완료율은 아직 없다.
+최종 목표는 실제 SO-101의 범용 Pick & Place다. [전이 실험 계획과 진행 상태](phase10_sim2real.md)를 우선 적용한다. 실물 사전학습 → MuJoCo 변형과 복구 → 실제 영상 재검증 → 별도 승인 후 실기 검증 순이다. 목적지 통 분할과 운반 경로 생성을 독립 평가한다. [GPU v2 목적지 분할과 정적 평가](phase10_sim2real_v2.md)를 완료했다. 새 정책의 물리 완료율은 미측정이다.
 
-## 현재 실행 순서
+## 인식 파일럿 실행 이력
 
-[비공개 실물 우선 노트북](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/edit)에서 Run All 한 번으로 B·A·C·D·E·G 파일럿을 실행한다. 전이 단계당 6에폭, 총 3,168스텝이다. 마지막에 6개 폴더의 Save Output을 선택한다. F는 이후 10.11의 행동 정책 실험이다. [전체 범위 집계](../results/phase10-rpl-v1/coverage/coverage.csv)와 실제 라벨 사용량을 구분한다.
+[비공개 실물 우선 노트북](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/edit)에서 B·A·C·D·E·G 파일럿을 실행했다. 전이 단계당 6에폭, 총 3,168스텝이다. [v2](https://www.kaggle.com/code/geekdele/so101-rpl-sim2real/versions/2)에서 6개 폴더의 출력을 확인했다. F는 이후 10.11의 행동 정책 실험이다. [전체 범위 집계](../results/phase10-rpl-v1/coverage/coverage.csv)와 실제 라벨 사용량을 구분한다.
 
 ## 기존 합성 기준선과 운반 경로 노트북 실행 이력
 

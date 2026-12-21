@@ -1,0 +1,212 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "model": "bin_B",
+      "best_epoch": 6,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 630,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 620,
+          "cursor": 95,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92559730,
+      "files": {
+        "resume-0.pt": "a04b4990c1730a1c3771b71cbdd73ecddf9cefedd280db67f38669bc0a4feb45",
+        "resume-1.pt": "285b08eb7b21ecffffd12ba89dde4206c45b8ed30ba3ca8eb2a24df7e7028767",
+        "best.pt": "2a0b4cb65eb92b9b905b018fadb90b9fa2d760b3e6d6f67508cbae66796b609f",
+        "final.pt": "2a0b4cb65eb92b9b905b018fadb90b9fa2d760b3e6d6f67508cbae66796b609f"
+      }
+    },
+    {
+      "model": "bin_A",
+      "best_epoch": 6,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 200,
+          "cursor": 20,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 216,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92559730,
+      "files": {
+        "resume-0.pt": "e1c5aeb6848099743c9dda5f23d414cc3e291bf00f852aa8e72bf3490c4fc05e",
+        "resume-1.pt": "38b33df07dd962a6e87ba78844e5d479858ad97509a66bf23ccb35a5d93004bc",
+        "best.pt": "25ce6cf1190821a245a0d45f5831dc1cb221e40defb2e2c6ccfb8cb43b576a6b",
+        "final.pt": "25ce6cf1190821a245a0d45f5831dc1cb221e40defb2e2c6ccfb8cb43b576a6b"
+      }
+    },
+    {
+      "model": "bin_C",
+      "best_epoch": 6,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 200,
+          "cursor": 20,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 216,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92559986,
+      "files": {
+        "resume-0.pt": "88206bd3fbcd94aa7d46eeecc8328b09b8a02aec2c6fdfc645e02fb94e6830d0",
+        "resume-1.pt": "c9aa0628dd6a122025754d9b5ba0c92589b0d4bb708f077641051f425779387e",
+        "best.pt": "a6ac404fd9e3aface1a461434ed59111d8ecfd8fe710772e140db94707453728",
+        "final.pt": "a6ac404fd9e3aface1a461434ed59111d8ecfd8fe710772e140db94707453728"
+      }
+    },
+    {
+      "model": "bin_D",
+      "best_epoch": 5,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 630,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 620,
+          "cursor": 95,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92560050,
+      "files": {
+        "resume-0.pt": "3fc45c32e3b5b1e1337a5f0f12f8e7fb52ce630678ff9abb726adc4b7962b122",
+        "resume-1.pt": "0661f1a5f84264118ed6ebcc78938ea59db8debb30a3cb3779530abed821c64b",
+        "best.pt": "de45c5cf619d1b87750e4e8ee0ebb208e257f6d78f39213a5d6cce0d91a3fdbb",
+        "final.pt": "bfaa248ce9d9b215c7082128771dae73050a2491497fdf93c2afe5a15fd7f73b"
+      }
+    },
+    {
+      "model": "bin_E",
+      "best_epoch": 5,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 846,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 840,
+          "cursor": 135,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92559730,
+      "files": {
+        "resume-0.pt": "ffd5749e44c2c48af2737694158ec7f1b5bb995d5e14d42412003c747e24da5c",
+        "resume-1.pt": "960c6f7525e3a0c36cc9cbc5ddfd070a7c979398ea23047644234366ef15f478",
+        "best.pt": "378ef08ece56646832b22fec6d1627a53b1c52999b89039c16f230118837b7b9",
+        "final.pt": "577e5e158109f0d42ddde587aec94ed59e8a72cb8995623b727cf5abb3ba3096"
+      }
+    },
+    {
+      "model": "bin_G",
+      "best_epoch": 4,
+      "final_epoch": 6,
+      "slots": [
+        {
+          "name": "resume-0.pt",
+          "step": 630,
+          "cursor": 0,
+          "epoch": 6,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        },
+        {
+          "name": "resume-1.pt",
+          "step": 620,
+          "cursor": 95,
+          "epoch": 5,
+          "scaler": 64.0,
+          "optimizer_states": 290,
+          "rng_ranks": 2
+        }
+      ],
+      "t4_mentions": 2,
+      "ddp": true,
+      "bytes": 92560050,
+      "files": {
+        "resume-0.pt": "7ff74ffaaae7485d1a09ab9ff70c3fc458dd671c4c37c13b7757e6729c022330",
+        "resume-1.pt": "77650958216f921453da57ef501e9b1595913dfc4e6459b45d216dfdcbe55c8f",
+        "best.pt": "31943c54a561e36056e13da27ba42a59f20747630e0548de0e462ebf4aa35cf1",
+        "final.pt": "fd69b7cdce31aac54ed48bc47e266898bf1c27c57f6a74aa1430475ec67b5920"
+      }
+    }
+  ],
+  "torch": "2.11.0+cpu",
+  "optimizer_steps": 0,
+  "verified": true
+}

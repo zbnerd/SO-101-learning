@@ -1,0 +1,16 @@
+{
+  "id": "geekdele/so101-rpl-receipt-v2",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-rpl-sim2real/2"
+  ],
+  "models": [],
+  "source": "3b520d8f56a1267a15d59cc1fa6212f116e0f1b2c4f7cb988b6cfdeb1a297069",
+  "count": 1,
+  "inventory": "9f82babad9a076126ee86458097cd1a99ca38ed06587a7a9648d9b9a8bc0e51c",
+  "collected": {
+    "receipt.json": "a3ffbf2454092d25b9852fa3240b281b93223796dda95b91b8bf0c279666e462"
+  }
+}
