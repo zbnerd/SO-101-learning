@@ -63,7 +63,12 @@ def latest(out,signature):
 
 
 def train(cfg,rank,device):
-    if "stage" in cfg:
+    screen="ratio" in cfg
+    if screen:
+        import phase10_mix_data as api
+        from phase10_resume_amp import guarded_step
+        api.configure(cfg)
+    elif "stage" in cfg:
         import phase10_rpl_transfer as api
         api.configure(cfg)
     elif cfg["kind"]=="seg":
@@ -89,12 +94,17 @@ def train(cfg,rank,device):
     n=len(train_set)
     if "train" in cfg:
         assert n==cfg["train"] and len(val_set)==cfg["validation"]
-    if not n or not val_set or n%2 or len(val_set)%2 or batch%2:
-        raise ValueError("DDP requires two nonempty equal shards without padding")
+    # Uneven validation is fine if both ranks still see the same number of batches.
+    if not n or not val_set or n%2 or len(val_set)%batch==1 or batch%2:
+        raise ValueError("DDP requires two nonempty shards and aligned forwards")
     steps=math.ceil(n/batch)
     total=steps*epochs
     if not rank:
         print(cfg, "Train",n,"Validation",len(val_set),"DDP World Size 2",flush=True)
+    def record(event):
+        if not rank:
+            with (out/"precision.jsonl").open("a") as f:
+                f.write(json.dumps(event,allow_nan=False)+"\n")
     def loader(source,ids):
         # Keep the pilot split in host RAM. Preload the next page through the pinning thread.
         return DataLoader(source,sampler=ids,batch_size=batch//2,collate_fn=api.collate,
@@ -105,6 +115,7 @@ def train(cfg,rank,device):
     best=-math.inf
     epoch=cursor=step=0
     cumulative=0.
+    curve=[]
     restored=latest(out,signature)
     torch.manual_seed(seed+rank)
     if restored:
@@ -115,11 +126,16 @@ def train(cfg,rank,device):
         scaler.load_state_dict(state["scaler"])
         epoch,cursor,step=state["epoch"],state["cursor"],state["step"]
         log,best,cumulative=state["log"],state["best"],state["cumulative"]
+        if screen:
+            curve=state["curve"]
+            if len(curve)!=step:
+                raise ValueError("Incomplete saved learning curve")
         if step!=steps*epoch+cursor or not 0<=cursor<=steps or len(log)!=epoch:
             raise RuntimeError("Checkpoint cursor mismatch")
         recover(state["rng"][rank],device)
         if not rank and source.parent!=out:
-            for artifact in (source,source.with_name("best.pt"),source.with_name("final.pt"),source.with_name("progress.json")):
+            for artifact in (source,source.with_name("best.pt"),source.with_name("final.pt"),
+                             source.with_name("progress.json"),source.with_name("precision.jsonl")):
                 if artifact.exists() and not (out/artifact.name).exists():
                     shutil.copyfile(artifact,out/artifact.name)
         del state,restored
@@ -132,6 +148,7 @@ def train(cfg,rank,device):
     saved=step
     slot=1-int(source.stem.split("-")[-1]) if step else 0
     values=np.zeros(1+len(cfg["loss"]))
+    rates=[0.,0.]
     def update(stage):
         if rank:
             return
@@ -149,14 +166,22 @@ def train(cfg,rank,device):
         nonlocal saved,slot
         states=[None,None]
         dist.all_gather_object(states,rng(device))
+        if screen:
+            local=(epoch*n+min(cursor*batch,n)-initial_samples)//2
+            dist.all_gather_object(rates,local/max(.001,time.monotonic()-start))
         if not rank:
             path=out/f"resume-{slot}.pt"
             record=dict(signature=signature,config=cfg,net=model.state_dict(),opt=opt.state_dict(),
                         sched=sched.state_dict(),scaler=scaler.state_dict(),rng=states,epoch=epoch,
                         cursor=cursor,step=step,log=log,best=best,cumulative=cumulative)
+            progress=dict(step=step,epoch=epoch,cursor=cursor,total=total,
+                          saved=str(path),completed=epoch==epochs,mean=cumulative/max(1,step),history=log)
+            if screen:
+                record["curve"]=curve
+                progress.update(curve=curve,signature=signature,rank_samples=[step*batch//2]*2,
+                                rank_rates=rates,world_size=2)
             atomic(path,lambda f:torch.save(record,f))
-            dump(out/"progress.json",dict(step=step,epoch=epoch,cursor=cursor,total=total,
-                 saved=str(path),completed=epoch==epochs,mean=cumulative/max(1,step),history=log))
+            dump(out/"progress.json",progress)
             saved=step
             slot=1-slot
             update("완료" if epoch==epochs else "저장 완료")
@@ -173,27 +198,34 @@ def train(cfg,rank,device):
         ids=torch.randperm(n,generator=torch.Generator().manual_seed(seed+epoch)).tolist()
         ids=ids[cursor*batch+rank::2]
         for raw in loader(train_set,ids):
-            opt.zero_grad(set_to_none=True)
             data=move(raw)
-            with torch.autocast("cuda",dtype=torch.float16):
-                loss,parts,_=api.forward(net,data)
-            if not torch.isfinite(loss).item():
-                raise FloatingPointError("Non-finite training loss")
-            scaler.scale(loss).backward()
-            scaler.unscale_(opt)
-            torch.nn.utils.clip_grad_norm_(model.parameters(),10.,error_if_nonfinite=True)
-            scaler.step(opt)
-            scaler.update()
+            retried=False
+            if screen:
+                loss,parts,retried=guarded_step(net,data,opt,scaler,1.,step+1,api.forward,record)
+            else:
+                opt.zero_grad(set_to_none=True)
+                with torch.autocast("cuda",dtype=torch.float16):
+                    loss,parts,_=api.forward(net,data)
+                if not torch.isfinite(loss).item():
+                    raise FloatingPointError("Non-finite training loss")
+                scaler.scale(loss).backward()
+                scaler.unscale_(opt)
+                torch.nn.utils.clip_grad_norm_(model.parameters(),10.,error_if_nonfinite=True)
+                scaler.step(opt)
+                scaler.update()
             step+=1
             cursor+=1
             values=torch.cat([loss.detach().float().reshape(1),parts.detach().flatten().float()])
             dist.all_reduce(values)
             values=values.cpu().numpy()/2
             cumulative+=float(values[0])
+            if screen:
+                curve.append(dict(step=step,loss=float(values[0]),components=values[1:].tolist(),
+                                  lr=sched.get_last_lr()[0],fp32=bool(retried)))
             if not rank and (step==initial+1 or time.monotonic()-last>=1 or cursor==steps):
                 update("학습")
                 last=time.monotonic()
-            if step%20==0 and cursor<steps:
+            if (step%20==0 or retried) and cursor<steps:
                 save(epoch,cursor)
         assert cursor==steps
         update("검증")
@@ -206,11 +238,12 @@ def train(cfg,rank,device):
                 loss,parts,pred=api.forward(net,data)
                 if not torch.isfinite(loss).item():
                     raise FloatingPointError("Non-finite validation loss")
-                costs.append(float(loss))
+                costs.extend([float(loss)]*(len(data["img"]) if screen else 1))
                 samples.extend(api.score(data,pred))
         results=[None,None]
         dist.all_gather_object(results,(samples,costs))
-        metric=api.report(results[0][0]+results[1][0])
+        metric=(api.report_by_rank(results[0][0],results[1][0]) if screen
+                else api.report(results[0][0]+results[1][0]))
         val=float(np.mean(results[0][1]+results[1][1]))
         objective=(float(np.mean([metric[k]["mask_ap"] for k in ("round_bin","square_bin")]))
                    if cfg["kind"]=="seg" else -val)

@@ -359,3 +359,5 @@ flowchart LR
 ### Phase 10.2 · Full-Real v2 중단 이후
 
 v2 → resume-audit → [Full-Continue](reports/phase10_resume.md) 순서로 재개한다. 복구본은 원본 데이터 서명과 새 코드의 해시를 분리하고 v2 입력을 유지한다. 검증·커서 확인 후 Step 16,201 또는 더 최근 정상 저장본의 다음 스텝에서 시작한다.
+
+[Phase 10.2~10.4 실행 순서](reports/phase10_finish.md)는 Full-Continue v2 저장 검증, 독립된 Actions-Guard 실물 행동 학습, Mix-Screen 혼합 비교다. Full의 부재 오경보 때문에 해당 분할 출력을 실행 승인에 연결하지 않는다. 기존 센서와 독립 안전 검증을 유지한다.

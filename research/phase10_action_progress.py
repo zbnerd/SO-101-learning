@@ -19,6 +19,7 @@ def panel(d):
            "Train Step "+meter(d["cursors"][0],d["steps"][0]),
            "Validation Step "+meter(d["cursors"][1],d["steps"][1]),
            f'시연 {d["episodes"]:,}/{d["targets"]:,}   Train {d["train"]:,}   검증 {d["val"]:,}   {elapsed:.1f}창/s   저장 Step {d["saved"]}   LR {d["lr"]:.6g}']
+    lines.append(f'동일 배치 FP32 재계산 {d.get("fp32_retries",0)}회')
     for i,key in enumerate(d["models"]):
         line=f'{key:12s} Loss {d["loss"][i]:.5f}   Train 평균 {d["average"][i]:.5f}'
         if d["val"]:

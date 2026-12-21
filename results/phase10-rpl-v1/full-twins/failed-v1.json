@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "job": "geekdele/so101-rpl-full-twins",
+  "status": "ERROR",
+  "outputs": 0,
+  "reason": "ModuleNotFoundError: No module named 'ultralytics'",
+  "log_sha256": "4c32ed6ecc397bb95be0c767e82245798bde72776fd9489c9b8eb0ad1f745e4d",
+  "submitted_notebook": "166136ce50f577d6c324523c7c00f070b264535922ad8d06a8d871b051638f1f"
+}

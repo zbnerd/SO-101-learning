@@ -1,0 +1,3 @@
+{"step": 32469, "precision": "amp", "failure": "norm", "scale": 16384.0, "action": "retry_same_batch_fp32", "next_scale": 64.0}
+{"step": 51841, "precision": "amp", "failure": "norm", "scale": 32768.0, "action": "retry_same_batch_fp32", "next_scale": 64.0}
+{"step": 68478, "precision": "amp", "failure": "norm", "scale": 32768.0, "action": "retry_same_batch_fp32", "next_scale": 64.0}

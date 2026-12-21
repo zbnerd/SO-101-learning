@@ -99,13 +99,14 @@ def action_check(folder):
            title="4개 행동 정책 · 관측과 동작 텐서 검사")
 
 
-def actions(folder):
+def actions(folder,guard=False):
+    job="actions-guard" if guard else "actions-real"
     receipt=load(OUT/"action-check/actions.json")
     assert receipt["verified"] and receipt["mode"]=="scratch" and not receipt["optimizer_steps"]
     cfg=action_config()
-    assert all(receipt["sources"][m]==sha256(module_text("actions-real",m).encode()).hexdigest() for m in ACTIONS)
+    assert all(receipt["sources"][m]==sha256(module_text(job,m).encode()).hexdigest() for m in ACTIONS)
     assert all(r["windows"]==c["windows"] for r,c in zip(receipt["metrics"],cfg["command_bank"]["counts"],strict=True))
-    create(folder,"actions-real",cfg,ACTIONS+["phase10_action_train","phase10_action_progress"],
+    create(folder,job,cfg,ACTIONS+(["phase10_resume_amp"] if guard else [])+["phase10_action_train","phase10_action_progress"],
            ACTION_INPUTS,gpu=True,title="실물 명령 학습 · BC, 지시 조건부 BC, ACT, Diffusion")
     path=folder/load(folder/"kernel-metadata.json")["code_file"]
     book=load(path)
@@ -120,9 +121,12 @@ Train 1,921,919창, Validation 243,613창, Test 제외. 서로 다른 Loss 숫�
 100스텝마다 교대 저장한다. 설정 예산 9시간에서 부분 종료하면 Save Output 후 다음 세션에 연결한다.
 같은 시연의 미래 명령은 정답으로만 사용한다. 출력 경로는 /kaggle/working/rpl_actions_real/ 이다."""
     cells[-1]["source"]="from phase10_action_progress import run\nrun(work,hours=9.0)"
-    compile(cells[-1]["source"],"actions-real","exec")
+    if guard:
+        cells[-2]["source"]+="\n두 GPU의 수치 이상을 함께 검사해 같은 배치를 FP32로 한 번 재시도한다. 재시도 성공 직후 저장하며 FP32 이상은 즉시 중단한다."
+    compile(cells[-1]["source"],job,"exec")
     save(path,book)
 
 
 if __name__=="__main__":
-    {"census":census,"consensus":quality,"command-bank":commands,"action-check":action_check,"actions-real":actions,"full-check":lambda p:full(p,False),"full-real":full}[sys.argv[1]](Path(sys.argv[2]))
+    {"census":census,"consensus":quality,"command-bank":commands,"action-check":action_check,"actions-real":actions,
+     "actions-guard":lambda p:actions(p,True),"full-check":lambda p:full(p,False),"full-real":full}[sys.argv[1]](Path(sys.argv[2]))

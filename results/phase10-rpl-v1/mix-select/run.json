@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-rpl-mix-select",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1",
+    "geekdele/so101-rpl-full-continue/2",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [],
+  "source": "25962ca857b4a8719b3deab82c808a3d0b2ddb7723bc890736cd3fe07dada2dd",
+  "count": 2,
+  "inventory": "d81798e2f60743afa3980297e89a1da8f0a63b112c122f1964c780ffbcf676d5",
+  "collected": {
+    "screen.json": "99f787ac33bebc73f1718cc320ff7ef7ed2a7cf2dca335199cea803faf0f4474"
+  }
+}

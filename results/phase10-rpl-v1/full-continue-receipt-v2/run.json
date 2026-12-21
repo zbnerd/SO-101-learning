@@ -1,0 +1,16 @@
+{
+  "id": "geekdele/so101-rpl-full-continue-receipt-v2",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-rpl-full-continue/2"
+  ],
+  "models": [],
+  "source": "b8ba02125d42562c5908f2b15b5fbc7a86b074b807c22567f85402311c6f834f",
+  "count": 1,
+  "inventory": "1145897fb1f8eaa1837593b5b2af2afb3bb154a255981cee4886c8ffd29dc62d",
+  "collected": {
+    "full_receipt.json": "eb93081e962d24cfd7b6f3908f18268decd24fa5d6aca607818843a7bd6f6dce"
+  }
+}

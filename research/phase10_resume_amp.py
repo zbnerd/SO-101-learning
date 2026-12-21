@@ -25,14 +25,17 @@ def rollback(saved,device):
         torch.cuda.set_rng_state(cuda,device)
 
 
-def guarded_step(net,batch,opt,scaler,weight,step,forward,report):
-    device=batch["img"].device
+def guarded_step(net,batch,opt,scaler,weight,step,forward,report,*,groups=None):
+    device=next(net.parameters()).device
+    groups=(net,) if groups is None else tuple(groups)
+    if not groups:
+        raise ValueError("Missing gradient groups")
     before=snapshot(net,device)
     for amp in (True,False):
         opt.zero_grad(set_to_none=True)
         # The segmentation loss helper replaces batch["img"] with an upsampled float image.
         with torch.autocast(device.type,enabled=amp):
-            loss,parts,_=forward(net,dict(batch))
+            loss,parts,_=forward(net,dict(batch) if isinstance(batch,dict) else batch)
         total=loss.float()*weight
         if amp:
             scaler.scale(total).backward()
@@ -42,7 +45,8 @@ def guarded_step(net,batch,opt,scaler,weight,step,forward,report):
         # Complete the reducer on both ranks before deciding whether to retry.
         flag=(~torch.isfinite(torch.cat([total.detach().view(1),parts.detach().flatten()])).all()).int()
         try:
-            torch.nn.utils.clip_grad_norm_(net.parameters(),10.,error_if_nonfinite=True)
+            for group in groups:
+                torch.nn.utils.clip_grad_norm_(group.parameters(),10.,error_if_nonfinite=True)
         except RuntimeError as error:
             if "non-finite" not in str(error):
                 raise
@@ -61,7 +65,7 @@ def guarded_step(net,batch,opt,scaler,weight,step,forward,report):
                    scale=scaler.get_scale())
         if not amp:
             report(dict(event,action="stop"))
-            raise FloatingPointError(f"Full-Real step {step}: non-finite FP32 {event['failure']}. No update.")
+            raise FloatingPointError(f"Step {step}: non-finite FP32 {event['failure']}. No update.")
         reduced=max(1.,min(64.,scaler.get_scale()*.5))
         scaler.update(new_scale=reduced)
         report(dict(event,action="retry_same_batch_fp32",next_scale=reduced))

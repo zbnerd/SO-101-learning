@@ -1,0 +1,3 @@
+domain,n,both_masks,twin_overlap50,median_twin_iou,median_center_shift_px,top_hit,any_hit,any_hit_001
+stock,240,233,233,0.8487012982368469,2.9433465003967285,0,0,0
+randomized,240,205,182,0.864502489566803,2.160510778427124,0,0,0

@@ -77,7 +77,7 @@ def inspect_run(cfg,root):
 if __name__=="__main__":
     torch.set_num_threads(2)
     settings=json.loads(Path("rpl.json").read_text())
-    folder="rpl_actions_real" if settings["job"]=="actions-real" else "rpl_full_real"
+    folder="rpl_actions_real" if settings["job"] in ("actions-real","actions-guard") else "rpl_full_real"
     progress,=Path("/kaggle/input").rglob(folder+"/progress.json")
     result=inspect_run(settings,progress.parent)
     Path("/kaggle/working/full_receipt.json").write_text(json.dumps(result,indent=2))

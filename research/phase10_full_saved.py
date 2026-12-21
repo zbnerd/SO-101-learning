@@ -20,6 +20,8 @@ def config(job):
         if job=="full-continue":
             from phase10_resume_book import continuation
             continuation(folder)
+        elif job=="actions-guard":
+            actions(folder,guard=True)
         else:
             {"full-real":full,"actions-real":actions}[job](folder)
         meta,cells=source(folder)

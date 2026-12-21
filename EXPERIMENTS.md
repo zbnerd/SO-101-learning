@@ -640,3 +640,7 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 ### 2026-12-21 · Full-Real v2와 비공개 CPU 후속 3건
 
 [원본과 복구 기록](reports/phase10_resume_index.md)에서 실물 라벨 289블록과 두 체크포인트를 확인했다. 1,186,545개 적격 Train 영상 중 259,200개 저장, Validation 0개다. gradient norm 오류로 중단됐다. resume-audit v1 확인, review-parent v1 336장 추출, mix-bank v1 신규 합성 4,960장 생성이 완료됐다. full-continue v1은 --no-run으로 등록했다.
+
+### 2026-12-22 · Phase 10.2~10.4
+
+[Full-Continue v2와 후속 검사](reports/phase10_finish.md)에서 실물 상단 목적지 마스크 Train 1,186,545장, Validation 125,507장, Test 0장으로 1 Epoch를 마쳤다. Full-Shift v1의 동결 모델 3개 × 1,024장에 이어 Full-Twins v1의 패키지 경로 오류를 수정하고 v2에서 480쌍을 채점했다. 438쌍 중 415쌍이 통을 제거해도 예측 IoU 0.50 이상이었다. Mix-Select와 Mix-Inputs에서 2,299장과 두 초기화 입력을 검사했다. 후속 GPU 학습은 별도다.

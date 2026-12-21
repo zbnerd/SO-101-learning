@@ -1,0 +1,12 @@
+{
+  "job": "geekdele/so101-rpl-mix-screen",
+  "date_kst": "2026-12-22",
+  "no_run": true,
+  "attempts": [
+    {"minute_kst": "01:12", "http": 429},
+    {"minute_kst": "01:14", "http": 429},
+    {"minute_kst": "01:18", "version": 1, "saved_without_running": true}
+  ],
+  "remote_source_equal": true,
+  "output_files_at_registration": 0
+}

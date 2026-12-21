@@ -1,0 +1,34 @@
+{
+  "checked": [
+    "screen_common_075_0",
+    "screen_full_075_1"
+  ],
+  "verified": true,
+  "optimizer_steps": 0,
+  "config": {
+    "seed": 803,
+    "index": "8bbc25be8ffd6e6cd8e180f75a2cb6955821d3b4a4296a6856dd006850ebfdbf",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "full": "a78669d7149427a4fd9e39f38c72b656c466a65e6165722d214cbee9640400af",
+    "lr": 0.0005,
+    "epochs": 1,
+    "batch": 16,
+    "train": 2000,
+    "validation": 1175,
+    "loss": [
+      "box",
+      "mask",
+      "cls",
+      "dfl"
+    ],
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_full_protocol": "bc2391145e579f46582b060c879888a6ebe3946cab8e4fef1d2ae4e3085d8028",
+      "phase10_mix_data": "f5bb15ca939b2c28782f315e305884f9115895e2c5b6f9e911e6f4afebb23f61",
+      "phase10_mix_check": "1ebb5ac15d97eac821cc836d2425b11bd141a701003eb323a6c247a0fc47ccb3"
+    }
+  },
+  "torch": "2.11.0+cpu"
+}

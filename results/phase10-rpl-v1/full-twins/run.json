@@ -1,0 +1,21 @@
+{
+  "id": "geekdele/so101-rpl-full-twins",
+  "version": 2,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-real-labels/1",
+    "geekdele/so101-rpl-full-continue/2",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "52876502ba84f0c16596dd1172213b1f18e9b68891eb31941f21cc26ca0af738",
+  "count": 1,
+  "inventory": "9d9adede92bb676fcf7ba5bae73a9ccc8e7ba235e6f6a867fe60cbd465f15e95",
+  "collected": {
+    "twins.csv": "0230ec8b8b5887e8e678e7b7c13e8dec7f2b598bedd0650c211b0b698902e108"
+  }
+}

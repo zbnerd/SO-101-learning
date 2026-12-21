@@ -1,0 +1,43 @@
+{
+  "job": "full-continue",
+  "version": 2,
+  "slots": [
+    {
+      "name": "resume-0.pt",
+      "cursor": [
+        74160,
+        7800
+      ],
+      "optimizer_states": 290,
+      "samples": [
+        593273,
+        593272
+      ],
+      "scaler": 256.0,
+      "ranks": 2
+    },
+    {
+      "name": "resume-1.pt",
+      "cursor": [
+        74160,
+        7845
+      ],
+      "optimizer_states": 290,
+      "samples": [
+        593273,
+        593272
+      ],
+      "scaler": 256.0,
+      "ranks": 2
+    }
+  ],
+  "verified": true,
+  "optimizer_steps": 0,
+  "torch": "2.11.0+cpu",
+  "sha256": {
+    "resume-0.pt": "28521fb0fe0c2cc5a2abfcbfc12ed9723a2729657bbf2714b37f316ba14dfefc",
+    "resume-1.pt": "c9a19833a94b4256cc022ce0f3e1b8a1b85c68ecb3e7cb4ecaa0742b5c3ad55b",
+    "best.pt": "a78669d7149427a4fd9e39f38c72b656c466a65e6165722d214cbee9640400af",
+    "final.pt": "a78669d7149427a4fd9e39f38c72b656c466a65e6165722d214cbee9640400af"
+  }
+}

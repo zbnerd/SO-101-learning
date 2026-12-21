@@ -1,0 +1,11 @@
+baseline,model,domain,metric,n,retained,gain,loss,failed,change_pp,exact_p
+B,Full,real,hit,64,62,1,0,1,1.5625,1.0
+E,Full,real,hit,64,61,2,0,1,3.125,0.5
+B,Full,stock,hit,240,0,0,0,240,0.0,1.0
+E,Full,stock,hit,240,0,0,240,0,-100.0,1.131959884853339e-72
+B,Full,stock,false_alarm,240,0,240,0,0,100.0,1.131959884853339e-72
+E,Full,stock,false_alarm,240,0,240,0,0,100.0,1.131959884853339e-72
+B,Full,randomized,hit,240,0,0,0,240,0.0,1.0
+E,Full,randomized,hit,240,0,0,225,15,-93.75,3.7092061506874214e-68
+B,Full,randomized,false_alarm,240,0,210,0,30,87.5,1.2154326714572542e-63
+E,Full,randomized,false_alarm,240,0,210,0,30,87.5,1.2154326714572542e-63

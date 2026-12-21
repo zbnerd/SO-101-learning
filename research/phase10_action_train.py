@@ -14,8 +14,14 @@ from phase10_full_train import latest,expired
 from phase10_rpl_train import atomic,dump,rng,recover
 from phase10_action_data import read,batches,move
 from phase10_action_models import KEYS,Policies
+from phase10_resume_amp import guarded_step
 
 OUT=Path("/kaggle/working/rpl_actions_real")
+
+
+def policy_loss(net,batch):
+    parts=net(*batch).float()
+    return parts.sum(),parts,None
 
 
 def run(cfg,device,rank):
@@ -41,6 +47,7 @@ def run(cfg,device,rank):
     samples=[0,0]
     current=np.zeros(4)
     last=slot=0
+    retries=0
     state=latest(OUT,signature)
     torch.manual_seed(seed+rank)
     if state:
@@ -52,6 +59,7 @@ def run(cfg,device,rank):
         opt.load_state_dict(ck["opt"])
         scheduler.load_state_dict(ck["scheduler"])
         scaler.load_state_dict(ck["scaler"])
+        retries=ck["fp32_retries"]
         totals[:]=ck["totals"]
         samples=ck["rank_samples"]
         for i,c in enumerate(cursors):
@@ -61,7 +69,7 @@ def run(cfg,device,rank):
         slot=1-int(path.stem[-1])
         recover(ck["rng"][rank],device)
         if path.parent!=OUT and not rank:
-            for source in (path,path.with_name("history.jsonl")):
+            for source in (path,path.with_name("history.jsonl"),path.with_name("precision.jsonl")):
                 if source.exists():
                     atomic(OUT/source.name,lambda f:copy_file(source,f))
         del ck,state
@@ -75,6 +83,11 @@ def run(cfg,device,rank):
     wait=compute=0.
     act_sd=torch.as_tensor(stats["action_sd"],device=device)
 
+    def report(event):
+        if not rank:
+            with (OUT/"precision.jsonl").open("a") as f:
+                f.write(json.dumps(event,allow_nan=False)+"\n")
+
     def display(stage):
         if rank:
             return
@@ -86,7 +99,7 @@ def run(cfg,device,rank):
                  loss=current.tolist(),average=means[0,0,:4].tolist(),val_loss=means[1,0,:4].tolist(),
                  mae=means[1,0,4:].tolist(),proxy_mae=means[1,1,4:].tolist(),
                  val_candidates=int(totals[1,1,8]),models=KEYS,rank_samples=samples,stats=times,
-                 saved=last,lr=scheduler.get_last_lr()[0])
+                 saved=last,lr=scheduler.get_last_lr()[0],fp32_retries=retries)
         dump(Path("actions-live.json"),row)
         return row
 
@@ -105,7 +118,8 @@ def run(cfg,device,rank):
             ck=dict(signature=signature,config=cfg,net=model.state_dict(),opt=opt.state_dict(),
                     scheduler=scheduler.state_dict(),scaler=scaler.state_dict(),step=last,
                     epoch=int(done),cursor=last,validation_step=cursors[1],rank_samples=samples,
-                    totals=totals.tolist(),rng=states,world_size=2,schedule=steps,complete=done)
+                    totals=totals.tolist(),rng=states,world_size=2,schedule=steps,complete=done,
+                    fp32_retries=retries)
             path=OUT/f"resume-{slot}.pt"
             atomic(path,lambda f:torch.save(ck,f))
             slot=1-slot
@@ -132,24 +146,18 @@ def run(cfg,device,rank):
             assert len(weak)==len(range(a+rank,z,2))
             begin,end=[torch.cuda.Event(enable_timing=True) for _ in range(2)]
             begin.record()
+            retried=False
             if not s:
-                opt.zero_grad(set_to_none=True)
-            with torch.set_grad_enabled(not s),torch.autocast("cuda",enabled=not s):
-                losses=ddp(*b).float()
-            if not torch.isfinite(losses).all():
-                raise FloatingPointError("Non-finite policy loss")
-            if not s:
-                scaler.scale(losses.sum()*(2/(z-a))).backward()
-                scaler.unscale_(opt)
-                for child in model.networks.values():
-                    torch.nn.utils.clip_grad_norm_(child.parameters(),10.,error_if_nonfinite=True)
-                scaler.step(opt)
-                scaler.update()
+                _,losses,retried=guarded_step(ddp,b,opt,scaler,2/(z-a),i+1,policy_loss,
+                                              report,groups=model.networks.values())
+                retries+=int(retried)
                 scheduler.step()
                 samples[0]+=(z-a+1)//2
                 samples[1]+=(z-a)//2
                 error=torch.zeros_like(losses)
             else:
+                with torch.no_grad():
+                    losses=ddp(*b).float()
                 proposals=model.actions(*b[:-1],seed+2*i+rank)
                 error=torch.stack([((proposals[k][:,0]-b[-1][:,0])*act_sd).abs().mean(1)
                                    for k in KEYS],1)
@@ -172,7 +180,7 @@ def run(cfg,device,rank):
                 if expired(device):
                     save()
                     return
-            if (i+1)%cfg["save_steps"]==0 or (not s and (i+1)==steps[0]):
+            if retried or (i+1)%cfg["save_steps"]==0 or (not s and (i+1)==steps[0]):
                 save()
             tic=time.monotonic()
     save(True)

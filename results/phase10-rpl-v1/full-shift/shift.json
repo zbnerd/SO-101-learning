@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "B": {
+      "seconds": 82.70214767799996,
+      "domains": {
+        "real": {
+          "n": 64,
+          "positive": 64,
+          "top1_hits": 62,
+          "recall": 0.96875,
+          "negatives": 0,
+          "false_alerts": 0,
+          "false_rate": null
+        },
+        "stock": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 0,
+          "recall": 0.0,
+          "negatives": 240,
+          "false_alerts": 0,
+          "false_rate": 0.0
+        },
+        "randomized": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 0,
+          "recall": 0.0,
+          "negatives": 240,
+          "false_alerts": 0,
+          "false_rate": 0.0
+        }
+      }
+    },
+    "E": {
+      "seconds": 80.95848072399997,
+      "domains": {
+        "real": {
+          "n": 64,
+          "positive": 64,
+          "top1_hits": 61,
+          "recall": 0.953125,
+          "negatives": 0,
+          "false_alerts": 0,
+          "false_rate": null
+        },
+        "stock": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 240,
+          "recall": 1.0,
+          "negatives": 240,
+          "false_alerts": 0,
+          "false_rate": 0.0
+        },
+        "randomized": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 225,
+          "recall": 0.9375,
+          "negatives": 240,
+          "false_alerts": 0,
+          "false_rate": 0.0
+        }
+      }
+    },
+    "Full": {
+      "seconds": 83.95228896399999,
+      "domains": {
+        "real": {
+          "n": 64,
+          "positive": 64,
+          "top1_hits": 63,
+          "recall": 0.984375,
+          "negatives": 0,
+          "false_alerts": 0,
+          "false_rate": null
+        },
+        "stock": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 0,
+          "recall": 0.0,
+          "negatives": 240,
+          "false_alerts": 240,
+          "false_rate": 1.0
+        },
+        "randomized": {
+          "n": 480,
+          "positive": 240,
+          "top1_hits": 0,
+          "recall": 0.0,
+          "negatives": 240,
+          "false_alerts": 210,
+          "false_rate": 0.875
+        }
+      }
+    }
+  },
+  "config": {
+    "review": "0f2cc96acae93e6b79522a68723f59b3d8acc3d1458ca8ee07500de3c2718387",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "sha256": {
+      "B": "2a0b4cb65eb92b9b905b018fadb90b9fa2d760b3e6d6f67508cbae66796b609f",
+      "E": "577e5e158109f0d42ddde587aec94ed59e8a72cb8995623b727cf5abb3ba3096",
+      "Full": "a78669d7149427a4fd9e39f38c72b656c466a65e6165722d214cbee9640400af"
+    },
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+      "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3",
+      "phase10_full_shift": "a2c8364ee896b7b0d805074f05f71bad667aa3a1dc59f9593474ecb79e109ae9"
+    }
+  },
+  "optimizer_steps": 0,
+  "commands": 0,
+  "torch": "2.11.0+cpu"
+}

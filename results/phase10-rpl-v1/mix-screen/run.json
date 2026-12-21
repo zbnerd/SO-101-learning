@@ -1,0 +1,16 @@
+{
+  "id": "geekdele/so101-rpl-mix-screen",
+  "version": 1,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-mix-select/1",
+    "geekdele/so101-rpl-mix-bank/1",
+    "geekdele/so101-rpl-full-continue/2"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "ddc225295d96dc46b7add484e4d68c0c074fac34919d4832357982c1f5708fc5"
+}

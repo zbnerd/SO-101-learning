@@ -12,7 +12,14 @@ V1="7534a779364ce383973f1622b1bbc1c17b20dec7"
 
 
 def module_text(job,name):
-    if job in ("full-real","full-check","actions-real","action-check") and name=="phase10_full_train":
+    if ((job=="full-continue-receipt-v2" and name=="phase10_full_receipt")
+            or (job in ("full-real","full-check","actions-real","action-check","actions-guard",
+                         "full-continue","sim2real","field") and name=="phase10_rpl_train")
+            or (job=="actions-real" and name in ("phase10_action_train","phase10_action_progress"))
+            or (job=="full-continue" and name=="phase10_resume_amp")):
+        parent="250eea1f7648d79c8e63f560ca4a3ddaf7c881a7"
+        return subprocess.check_output(["git","show",parent+":research/"+name+".py"],cwd=R,text=True)
+    if job in ("full-real","full-check","actions-real","actions-guard","action-check") and name=="phase10_full_train":
         parent="62d1c3947d7b121b2c6f7917c0af25bc23f34b79"
         return subprocess.check_output(["git","show",parent+":research/"+name+".py"],cwd=R,text=True)
     # Rebuilding the two archived drafts must reproduce their exact checkpoint signatures.

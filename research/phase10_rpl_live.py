@@ -127,7 +127,10 @@ def field(folder,version=0):
         if version<2 or not (OUT/f"sim2real-v{version}/saved.json").exists():
             raise ValueError("Verify the saved GPU version and all six final files first")
         inputs.append(f"geekdele/so101-rpl-sim2real/{version}")
-        cfg["train_sources"]={s:digest(R/(s+".py")) for s in IO+["phase10_rpl_train","phase10_rpl_progress"]}
+        from phase10_rpl_draft import module_text
+        from hashlib import sha256
+        cfg["train_sources"]={s:sha256(module_text("sim2real",s).encode()).hexdigest()
+                              for s in IO+["phase10_rpl_train","phase10_rpl_progress"]}
         test=load(OUT/"field-check/interface.json")
         assert all(test["sources"][s]==digest(R/(s+".py")) for s in IO+["phase10_rpl_field"])
     create(folder,f"field-v{version}" if version else "field-check",cfg,IO+["phase10_rpl_field"],inputs,YOLO,
