@@ -1,0 +1,133 @@
+{
+  "scenes": 57,
+  "repeats": 45,
+  "matched": 31,
+  "no_turn": 14,
+  "all_first": {
+    "n": 33,
+    "gate": {
+      "blind_zone": 31,
+      "blind_sweep": 2
+    },
+    "link": {
+      "shoulder": 33
+    },
+    "cause": {
+      "bin": 33
+    },
+    "reference": {
+      "conservative_at_pose": 10,
+      "within_margin": 1,
+      "interference": 12,
+      "unresolved_zero": 10
+    },
+    "estimate_mm": [
+      -25.600000000000005,
+      -15.737754550903468,
+      7.9956140406506195
+    ],
+    "actual_mm": [
+      -22.18551522155358,
+      0.0,
+      57.3110831823637
+    ],
+    "checks": [
+      0.0,
+      0.0,
+      248.0
+    ],
+    "elapsed_ms": [
+      6.191247999993266,
+      9.053060999974605,
+      90.6977220000158
+    ],
+    "obb_over_8": 0,
+    "no_allowance_over_8": 7,
+    "teacher_aabb_over_8": 15,
+    "teacher_obb_over_8": 15
+  },
+  "within_repeats": {
+    "blind_zone": {
+      "n": 29,
+      "gate": {
+        "blind_zone": 29
+      },
+      "link": {
+        "shoulder": 29
+      },
+      "cause": {
+        "bin": 29
+      },
+      "reference": {
+        "conservative_at_pose": 8,
+        "within_margin": 1,
+        "interference": 12,
+        "unresolved_zero": 8
+      },
+      "estimate_mm": [
+        -25.600000000000005,
+        -22.990929129773004,
+        7.556222286065964
+      ],
+      "actual_mm": [
+        -22.18551522155358,
+        0.0,
+        45.52905458371202
+      ],
+      "checks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "elapsed_ms": [
+        6.191247999993266,
+        8.925633999979254,
+        14.605900999981714
+      ],
+      "obb_over_8": 0,
+      "no_allowance_over_8": 5,
+      "teacher_aabb_over_8": 12,
+      "teacher_obb_over_8": 12
+    },
+    "blind_sweep": {
+      "n": 2,
+      "gate": {
+        "blind_sweep": 2
+      },
+      "link": {
+        "shoulder": 2
+      },
+      "cause": {
+        "bin": 2
+      },
+      "reference": {
+        "unresolved_zero": 1,
+        "conservative_at_pose": 1
+      },
+      "estimate_mm": [
+        7.993147679803247,
+        7.994380860226933,
+        7.9956140406506195
+      ],
+      "actual_mm": [
+        0.0,
+        28.65554159118185,
+        57.3110831823637
+      ],
+      "checks": [
+        227.0,
+        237.5,
+        248.0
+      ],
+      "elapsed_ms": [
+        61.837643999979264,
+        76.26768299999753,
+        90.6977220000158
+      ],
+      "obb_over_8": 0,
+      "no_allowance_over_8": 2,
+      "teacher_aabb_over_8": 2,
+      "teacher_obb_over_8": 2
+    }
+  }
+}

@@ -5,5 +5,163 @@
   "packets": 6021,
   "exact": 2760,
   "comparisons": 2760,
-  "n": 960
+  "n": 960,
+  "verified": 960,
+  "common_failures": 70,
+  "minimum_bin_mm": -18.79358064128483,
+  "raw_distance": {
+    "negative": 80,
+    "zero": 539,
+    "scenes": 10,
+    "negative_with_command": 0,
+    "negative_after_start": 0,
+    "links": {
+      "shoulder": 80
+    },
+    "stops": {
+      "bin_uncertain": 48,
+      "blind_zone": 18,
+      "bin_occluded": 12,
+      "target_scene": 2
+    }
+  },
+  "isolated_ik": {
+    "zero": {
+      "pre": 68,
+      "down": 68,
+      "lift": 67,
+      "dispatch": 0
+    },
+    "starts": {
+      "pre": 68,
+      "down": 68,
+      "lift": 67,
+      "dispatch": 0
+    },
+    "angles": {
+      "pre": 70,
+      "down": 70,
+      "lift": 70,
+      "dispatch": 0
+    },
+    "symmetry": {
+      "pre": 70,
+      "down": 70,
+      "lift": 70,
+      "dispatch": 0
+    }
+  },
+  "replan": {
+    "anchors": 5,
+    "tested": 20,
+    "found": 0,
+    "reasons": {
+      "envelope": 5,
+      "budget": 15
+    }
+  },
+  "A": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "B": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "C": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "D": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "E": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "F": {
+    "packets": 321,
+    "overlap": 315,
+    "class_ok": 297,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 244,
+      "occluded": 36,
+      "uncertain": 35
+    },
+    "rmse_mm": 2.504211948474467,
+    "mean_iou": 0.9919519231792875
+  },
+  "G": {
+    "packets": 417,
+    "overlap": 408,
+    "class_ok": 381,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 307,
+      "occluded": 54,
+      "uncertain": 47
+    },
+    "rmse_mm": 2.5252956247066627,
+    "mean_iou": 0.9931736661800872
+  },
+  "H": {
+    "packets": 417,
+    "overlap": 408,
+    "class_ok": 381,
+    "visible_without_match": 6,
+    "status": {
+      "visible": 307,
+      "occluded": 54,
+      "uncertain": 47
+    },
+    "rmse_mm": 2.5252956247066627,
+    "mean_iou": 0.9931736661800872
+  }
 }

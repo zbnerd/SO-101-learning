@@ -592,3 +592,14 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - [9v·9w 독립군](reports/phase09_pitch.md) 비공개 test-a·b·c v1 각각 320회. 3991~3994 계열 120개 × 8조건에서 A~H 완료 수는 45, 46, 46, 46, 48, 48, 46, 47이고 Strict는 39, 40, 40, 40, 48, 42, 40, 41이다. [동일 초기 상태별 비교](results/phase09-pitch-v1/matrix.csv)를 기준으로 한다.
 - [9w sensing v1](reports/phase09_pitch_perception.md) 같은 110개 장면에서 O0~O7 계획 질의 880건, 120개 HOME 입력의 7방식 처리 840건. 입력 영상이 같은 처리 결과를 독립 표본으로 세지 않는다.
 - [9x](reports/phase09_pitch_fusion.md) x-shapes v1에서 형상 11종과 정답의 계획 질의 1,320건, 출발 및 회귀 대조 78건을 기록했다. x-dev v1 물리 156회와 기존 공통 기록 40회를 대조했다. 9v 개발군과 다른 4051~4054 계열에서 36회, 공통 3981~3984 계열에서 32회, 별도 과거 회귀에서 88회 신규 실행했다. 기존 9v·9w 독립 결과는 자격 판정에 쓰지 않았다.
+
+### 2026-12-21 · 9x 복수 물체 대조 및 9y 기록 감사
+
+- [x-multi v1](https://www.kaggle.com/code/geekdele/so101-pitch-x-multi/versions/1)에서 [새 110개 × 12개 방식](results/phase09-fusion-v1/x-multi/witness.csv) 1,320건 모두 명령 0건이었다. 관측 외접원과 볼록 껍질의 계획 발견은 각각 80·85개였고, 위험 간격 오승인은 0·14건이었다. 단일 물체 폐루프와 분리한다.
+- [9y 기존 기록](results/phase09-redesign-v1/history/summary.json)에서 최초 거부 31개, 재확인 통과 8개, 잔여 23개다. [9s의 같은 초기 물리 상태](results/phase09-redesign-v1/history/regression.csv) 161행 중 대상 확인 3회, 완료 0회다. 9x 독립 자료는 개발에서 제외했다.
+
+- 2026-12-21 [9x x-final-a·b·c v1](reports/phase09_pitch_fusion.md) 120×9 물리 시험. H → I에서 4062028 완료, 4061005 시간 초과. I → J에서 4062021 인양 후 경로 거부. [대응 검정](results/phase09-fusion-v1/paired_effects.csv).
+
+- 2026-12-21 · [9v·9w review](reports/phase09_pitch.md) 960개와 [9x x-audit](reports/phase09_pitch_fusion.md) 1,080개 원장 일치. 각각 10·9개 배치의 어깨와 통 사이 음수 간격은 모두 첫 자세에 있었고 제어 명령 0개였다.
+
+- 2026-12-21 · [9y-dev v1 실행 오류](reports/phase09_pitch_redesign.md). 기존 안착 함수와 보조 시점 검사 함수의 이름이 충돌했다. 진행 로그 20건을 제외하고 v2에서 동일 조건으로 재검증한다.

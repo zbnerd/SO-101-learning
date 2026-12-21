@@ -1,0 +1,1 @@
+{"job": "x-final-b", "mujoco": "3.3.7", "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]", "allocation": "fe116b292b1f4c2672d14f83f52a29c31de505ad4256104ca6ccff472cf93b2b", "model": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44", "hz": 600}

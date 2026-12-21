@@ -1,0 +1,203 @@
+group,policy,stage,reason,count
+narrow,E,30s,horizon,1
+narrow,I,30s,horizon,1
+narrow,J,30s,horizon,1
+narrow,K,30s,horizon,1
+narrow,L,30s,horizon,1
+cube,A,planning budget,plan_budget,3
+cube,A,approach IK,approach_ik,1
+cube,A,target,target_not_observed,1
+cube,A,target,target_scene,6
+cube,A,approach path,approach_rate,1
+cube,C,planning budget,plan_budget,3
+cube,C,target,target_not_observed,1
+cube,C,target,target_scene,6
+cube,C,approach path,approach_rate,1
+cube,E,lookahead,approach_tamp_unverified,3
+cube,E,target,target_not_observed,1
+cube,E,target,target_scene,6
+cube,G,planning budget,plan_budget,3
+cube,G,approach IK,approach_ik,1
+cube,G,target,target_not_observed,1
+cube,G,target,target_scene,6
+cube,G,approach path,approach_rate,1
+cube,H,planning budget,plan_budget,3
+cube,H,target,target_not_observed,1
+cube,H,target,target_scene,6
+cube,H,approach path,approach_rate,1
+cube,I,lookahead,approach_tamp_unverified,3
+cube,I,target,target_not_observed,1
+cube,I,target,target_scene,6
+cube,J,lookahead,approach_tamp_unverified,2
+cube,J,target,target_not_observed,1
+cube,J,target,target_scene,6
+cube,J,PLAN_TRANSPORT,plan_envelope,1
+cube,K,lookahead,approach_tamp_unverified,2
+cube,K,target,target_not_observed,1
+cube,K,target,target_scene,6
+cube,K,PLAN_TRANSPORT,plan_envelope,1
+cube,L,lookahead,approach_tamp_unverified,2
+cube,L,target,target_not_observed,1
+cube,L,target,target_scene,6
+cube,L,PLAN_TRANSPORT,plan_envelope,1
+bin,A,target,target_scene,3
+bin,A,perception,bin_uncertain,9
+bin,A,perception,bin_occluded,10
+bin,A,approach path,approach_initial_interference,4
+bin,A,planning budget,plan_budget,3
+bin,A,descent,lower_link,1
+bin,C,target,target_scene,3
+bin,C,perception,bin_uncertain,9
+bin,C,perception,bin_occluded,10
+bin,C,approach path,approach_initial_interference,4
+bin,C,planning budget,plan_budget,3
+bin,C,descent,lower_link,1
+bin,E,target,target_scene,3
+bin,E,perception,bin_uncertain,9
+bin,E,perception,bin_occluded,10
+bin,E,lookahead,approach_tamp_unverified,8
+bin,G,target,target_scene,6
+bin,G,perception,blind_zone,12
+bin,G,approach path,approach_initial_interference,6
+bin,G,approach path,approach_path,2
+bin,G,planning budget,plan_budget,3
+bin,G,descent,lower_link,1
+bin,H,target,target_scene,6
+bin,H,perception,blind_zone,12
+bin,H,approach path,approach_initial_interference,6
+bin,H,approach path,approach_path,2
+bin,H,planning budget,plan_budget,3
+bin,H,descent,lower_link,1
+bin,I,target,target_scene,6
+bin,I,perception,blind_zone,12
+bin,I,lookahead,approach_tamp_unverified,12
+bin,J,target,target_scene,6
+bin,J,perception,blind_zone,12
+bin,J,lookahead,approach_tamp_unverified,12
+bin,K,target,target_scene,6
+bin,K,perception,blind_zone,12
+bin,K,lookahead,approach_tamp_unverified,12
+bin,L,target,target_scene,6
+bin,L,perception,blind_zone,12
+bin,L,lookahead,approach_tamp_unverified,12
+both,A,target,target_scene,10
+both,A,perception,bin_occluded,12
+both,A,perception,bin_uncertain,2
+both,A,planning budget,plan_budget,2
+both,A,descent,lower_link,1
+both,A,approach path,approach_initial_interference,1
+both,A,VERIFY_FREE_SPACE,no_free_patch,1
+both,C,target,target_scene,10
+both,C,perception,bin_occluded,12
+both,C,perception,bin_uncertain,2
+both,C,planning budget,plan_budget,2
+both,C,descent,lower_link,1
+both,C,approach path,approach_initial_interference,1
+both,C,VERIFY_FREE_SPACE,no_free_patch,1
+both,E,target,target_scene,10
+both,E,perception,bin_occluded,12
+both,E,perception,bin_uncertain,2
+both,E,lookahead,approach_tamp_unverified,5
+both,G,target,target_scene,17
+both,G,perception,blind_sweep,1
+both,G,perception,blind_zone,4
+both,G,approach path,approach_initial_interference,3
+both,G,planning budget,plan_budget,2
+both,G,descent,lower_link,1
+both,G,VERIFY_FREE_SPACE,no_free_patch,1
+both,H,target,target_scene,17
+both,H,perception,blind_sweep,1
+both,H,perception,blind_zone,4
+both,H,approach path,approach_initial_interference,3
+both,H,planning budget,plan_budget,2
+both,H,descent,lower_link,1
+both,H,VERIFY_FREE_SPACE,no_free_patch,1
+both,I,target,target_scene,17
+both,I,perception,blind_sweep,1
+both,I,perception,blind_zone,4
+both,I,lookahead,approach_tamp_unverified,7
+both,J,target,target_scene,17
+both,J,perception,blind_sweep,1
+both,J,perception,blind_zone,4
+both,J,lookahead,approach_tamp_unverified,7
+both,K,target,target_scene,17
+both,K,perception,blind_sweep,1
+both,K,perception,blind_zone,4
+both,K,lookahead,approach_tamp_unverified,7
+both,L,target,target_scene,17
+both,L,perception,blind_sweep,1
+both,L,perception,blind_zone,4
+both,L,lookahead,approach_tamp_unverified,7
+all,A,planning budget,plan_budget,8
+all,A,approach IK,approach_ik,1
+all,A,target,target_not_observed,1
+all,A,target,target_scene,19
+all,A,approach path,approach_rate,1
+all,A,perception,bin_uncertain,11
+all,A,perception,bin_occluded,22
+all,A,approach path,approach_initial_interference,5
+all,A,descent,lower_link,2
+all,A,VERIFY_FREE_SPACE,no_free_patch,1
+all,C,planning budget,plan_budget,8
+all,C,target,target_not_observed,1
+all,C,target,target_scene,19
+all,C,approach path,approach_rate,1
+all,C,perception,bin_uncertain,11
+all,C,perception,bin_occluded,22
+all,C,approach path,approach_initial_interference,5
+all,C,descent,lower_link,2
+all,C,VERIFY_FREE_SPACE,no_free_patch,1
+all,E,30s,horizon,1
+all,E,lookahead,approach_tamp_unverified,16
+all,E,target,target_not_observed,1
+all,E,target,target_scene,19
+all,E,perception,bin_uncertain,11
+all,E,perception,bin_occluded,22
+all,G,planning budget,plan_budget,8
+all,G,approach IK,approach_ik,1
+all,G,target,target_not_observed,1
+all,G,target,target_scene,29
+all,G,approach path,approach_rate,1
+all,G,perception,blind_zone,16
+all,G,approach path,approach_initial_interference,9
+all,G,approach path,approach_path,2
+all,G,descent,lower_link,2
+all,G,perception,blind_sweep,1
+all,G,VERIFY_FREE_SPACE,no_free_patch,1
+all,H,planning budget,plan_budget,8
+all,H,target,target_not_observed,1
+all,H,target,target_scene,29
+all,H,approach path,approach_rate,1
+all,H,perception,blind_zone,16
+all,H,approach path,approach_initial_interference,9
+all,H,approach path,approach_path,2
+all,H,descent,lower_link,2
+all,H,perception,blind_sweep,1
+all,H,VERIFY_FREE_SPACE,no_free_patch,1
+all,I,30s,horizon,1
+all,I,lookahead,approach_tamp_unverified,22
+all,I,target,target_not_observed,1
+all,I,target,target_scene,29
+all,I,perception,blind_zone,16
+all,I,perception,blind_sweep,1
+all,J,30s,horizon,1
+all,J,lookahead,approach_tamp_unverified,21
+all,J,target,target_not_observed,1
+all,J,target,target_scene,29
+all,J,PLAN_TRANSPORT,plan_envelope,1
+all,J,perception,blind_zone,16
+all,J,perception,blind_sweep,1
+all,K,30s,horizon,1
+all,K,lookahead,approach_tamp_unverified,21
+all,K,target,target_not_observed,1
+all,K,target,target_scene,29
+all,K,PLAN_TRANSPORT,plan_envelope,1
+all,K,perception,blind_zone,16
+all,K,perception,blind_sweep,1
+all,L,30s,horizon,1
+all,L,lookahead,approach_tamp_unverified,21
+all,L,target,target_not_observed,1
+all,L,target,target_scene,29
+all,L,PLAN_TRANSPORT,plan_envelope,1
+all,L,perception,blind_zone,16
+all,L,perception,blind_sweep,1

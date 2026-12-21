@@ -93,3 +93,11 @@ H는 개발에서 기존 IK 실패 5개를 복구한 최소 변경인 C를 G와 
 - 기록된 충돌, 낙하, 잘못된 조작, 후퇴 재접촉, 과부하는 모두 0회였다. 동일 장면을 반복하므로 이를 독립적인 무사고 960배치로 해석하지 않는다. 79개라는 연구 목표와 차이가 크고 70개 배치는 8개 모두 실패했다. 9v와 9w만의 결과로는 기본 FSM 교체를 보류한다.
 
 [실패 단계](../figures/phase09/pitch/failures.png) · [작업공간](../figures/phase09/pitch/workspace.png) · [각도와 관절 여유](../figures/phase09/pitch/angles.png) · [대응 전환 및 비용](../figures/phase09/pitch/tradeoffs.png) · [동일 시드 궤적](../figures/phase09/pitch/trajectory.png)
+
+### 사후 원장 검사와 미완료 70개 배치
+
+[review v1](https://www.kaggle.com/code/geekdele/so101-pitch-review/versions/1)은 [저장본 960개](../results/phase09-pitch-v1/review/audit.csv)를 다시 열어 인덱스·압축본·내부 데이터와 명세 해시, 제어 명령·센서와 재생값을 대조했다. [검증표](../results/phase09-pitch-v1/verification.json)에서 960개 모두 일치했다. MuJoCo의 링크와 통 간 거리 최솟값이 음수인 80행은 10개 배치의 초기 어깨와 통 사이에서 발생했다. 해당 80행은 전부 명령 0회다. 최솟값이 0인 539행을 접촉으로 판정하지 않았다. 30 Hz로 표본화한 사후 간격과 600 Hz 물리 과정의 비의도적 접촉은 별도로 관리한다.
+
+- 모든 제어기가 미완료인 70개에서 정답 좌표를 격리한 [정적 끝점 검사](../results/phase09-pitch-v1/review/endpoints.csv)를 수행했다. 0 rad와 초기값 하나로 상단 68개, 하강 68개, 인양 끝점 67개였다. 초기값을 4개로 늘려도 같았다. 0~0.48 rad를 0.08 rad 간격으로 시험하면 세 끝점 각 70개, 대칭 방향 추가 후에도 각 70개였다. 빈 장면의 관절 해로 실제 접촉, 경로 연속성, 장애물 회피 가능성을 판단할 수 없다.
+- 실제 인양 유지 이후 운반하지 못한 중복 제거 관절 이력 5개에서 [정답 목적지 우회 진단](../results/phase09-pitch-v1/review/reroute.csv) 20회가 모두 실패했다. 높이 변경 5회는 외곽, 측면과 RRT 예산 64·256은 각 5회 예산 소진이다. 이 범위에서 운반 해는 미확인이다. 공통 미완료 중 시간 상한에 걸린 경우가 없어 연장한 시도는 없다.
+- [사후 마스크 대조](../results/phase09-pitch-v1/review/detections.csv)는 같은 배치의 여러 시점을 포함한다. [진단 실행 코드](../research/phase09_pitch_review.py)에서 원래 제어기의 관측으로 정답을 되돌려 보내지 않는다.

@@ -1,0 +1,1 @@
+{"mujoco": "3.3.7", "dispatch": "horizon only", "hz": 30, "job": "review", "allocation": "159c4b44b46d0d1ce871c99c1b847563e9524a2a999ac5a2311cabcd3f8f4d4c", "host": {"cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz", "affinity": 4, "cpu_max": "400000 100000", "workers": 3}}

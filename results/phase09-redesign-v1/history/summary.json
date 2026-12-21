@@ -1,0 +1,177 @@
+{
+  "archive": {
+    "option": {
+      "blind_sweep": {
+        "limiting_links": {},
+        "missing_scene": 20,
+        "records": 28,
+        "replay_linked": 0,
+        "scene_values": 4,
+        "seed_values": 15,
+        "steps_zero": 8,
+        "with_preview": 0
+      },
+      "blind_zone": {
+        "limiting_links": {},
+        "missing_scene": 140,
+        "records": 194,
+        "replay_linked": 0,
+        "scene_values": 27,
+        "seed_values": 55,
+        "steps_zero": 54,
+        "with_preview": 0
+      },
+      "target_scene": {
+        "limiting_links": {},
+        "missing_scene": 0,
+        "records": 127,
+        "replay_linked": 0,
+        "scene_values": 59,
+        "seed_values": 59,
+        "steps_zero": 126,
+        "with_preview": 0
+      }
+    },
+    "trial": {
+      "blind_sweep": {
+        "limiting_links": {
+          "shoulder": 21
+        },
+        "missing_scene": 15,
+        "records": 47,
+        "replay_linked": 0,
+        "scene_values": 7,
+        "seed_values": 8,
+        "steps_zero": 47,
+        "with_preview": 21
+      },
+      "blind_zone": {
+        "limiting_links": {
+          "shoulder": 210
+        },
+        "missing_scene": 103,
+        "records": 616,
+        "replay_linked": 0,
+        "scene_values": 127,
+        "seed_values": 164,
+        "steps_zero": 616,
+        "with_preview": 210
+      },
+      "target_scene": {
+        "limiting_links": {},
+        "missing_scene": 284,
+        "records": 1947,
+        "replay_linked": 92,
+        "scene_values": 281,
+        "seed_values": 383,
+        "steps_zero": 1931,
+        "with_preview": 0
+      }
+    },
+    "veto": {
+      "blind_sweep": {
+        "limiting_links": {},
+        "missing_scene": 0,
+        "records": 0,
+        "replay_linked": 0,
+        "scene_values": 0,
+        "seed_values": 0,
+        "steps_zero": 0,
+        "with_preview": 0
+      },
+      "blind_zone": {
+        "limiting_links": {},
+        "missing_scene": 0,
+        "records": 0,
+        "replay_linked": 0,
+        "scene_values": 0,
+        "seed_values": 0,
+        "steps_zero": 0,
+        "with_preview": 0
+      },
+      "target_scene": {
+        "limiting_links": {},
+        "missing_scene": 74,
+        "records": 74,
+        "replay_linked": 0,
+        "scene_values": 0,
+        "seed_values": 13,
+        "steps_zero": 0,
+        "with_preview": 0
+      }
+    }
+  },
+  "dispatch": false,
+  "regression": {
+    "complete": 0,
+    "pairs": 161,
+    "reasons": {
+      "target_scene": 158,
+      "view_obstacle": 3
+    }
+  },
+  "replay": {
+    "bin": {
+      "arm_loss": 6,
+      "class_counts": {
+        "round_bin": 10,
+        "square_bin": 13
+      },
+      "guard_without_pixel_loss": 6,
+      "low_confidence": 0,
+      "max_error_mm": 2.0611486855186483,
+      "median_error_mm": 0.9911934071305369,
+      "nonunique_match": 0,
+      "status_counts": {
+        "occluded": 12,
+        "visible": 11
+      },
+      "track_changes": 0
+    },
+    "combinations": {
+      "identity|occluded": 4,
+      "identity|occluded|orphan": 1,
+      "occluded": 7,
+      "occluded|track": 7,
+      "occluded|track|uncertain": 2,
+      "track|uncertain": 2
+    },
+    "concurrent_single_pixel": 1,
+    "cube": {
+      "arm_loss": 9,
+      "class_counts": {
+        "block": 18,
+        "brick": 2,
+        "unknown": 3
+      },
+      "guard_without_pixel_loss": 3,
+      "low_confidence": 12,
+      "max_error_mm": 13.376509697611581,
+      "median_error_mm": 1.480298133896832,
+      "nonunique_match": 0,
+      "status_counts": {
+        "occluded": 12,
+        "uncertain": 4,
+        "visible": 7
+      },
+      "track_changes": 0
+    },
+    "failures": 23,
+    "flags": {
+      "identity": 5,
+      "occluded": 21,
+      "orphan": 1,
+      "track": 11,
+      "uncertain": 4
+    },
+    "initial_scene": 31,
+    "median_sample_ms": 96.77827350000712,
+    "retry_entered": 10,
+    "retry_failures": [
+      "3802028",
+      "3804004"
+    ],
+    "retry_passed": 8,
+    "sole_single_pixel": 0
+  }
+}
