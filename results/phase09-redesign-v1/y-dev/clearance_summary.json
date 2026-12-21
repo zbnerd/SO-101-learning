@@ -1,0 +1,128 @@
+{
+  "9s_E_zone": {
+    "n": 43,
+    "total": {
+      "penetration": 14,
+      "above_margin": 22,
+      "within_margin": 7
+    },
+    "zero": {
+      "within_margin": 5,
+      "above_margin": 10
+    },
+    "gap": {
+      "gap_mm": {
+        "n": 43,
+        "over_8": {}
+      },
+      "obb_mm": {
+        "n": 43,
+        "over_8": {}
+      },
+      "teacher_obb_mm": {
+        "n": 43,
+        "over_8": {
+          "above_margin": 20
+        }
+      }
+    },
+    "maximum_width_mm": 4.0545344859310717e-13,
+    "closest_link": {
+      "shoulder": 43
+    },
+    "raw_zero_with_positive_lower_bound": 15
+  },
+  "9s_FG_zone": {
+    "n": 29,
+    "total": {
+      "above_margin": 14,
+      "penetration": 12,
+      "within_margin": 3
+    },
+    "zero": {
+      "within_margin": 2,
+      "above_margin": 6
+    },
+    "gap": {
+      "gap_mm": {
+        "n": 29,
+        "over_8": {}
+      },
+      "obb_mm": {
+        "n": 29,
+        "over_8": {}
+      },
+      "teacher_obb_mm": {
+        "n": 29,
+        "over_8": {
+          "above_margin": 12
+        }
+      }
+    },
+    "maximum_width_mm": 2.984279490192421e-13,
+    "closest_link": {
+      "shoulder": 29
+    },
+    "raw_zero_with_positive_lower_bound": 8
+  },
+  "9s_E_sweep": {
+    "n": 2,
+    "total": {
+      "above_margin": 2
+    },
+    "zero": {
+      "above_margin": 1
+    },
+    "gap": {
+      "gap_mm": {
+        "n": 2,
+        "over_8": {}
+      },
+      "obb_mm": {
+        "n": 2,
+        "over_8": {}
+      },
+      "teacher_obb_mm": {
+        "n": 2,
+        "over_8": {
+          "above_margin": 2
+        }
+      }
+    },
+    "maximum_width_mm": 8.171241461241152e-14,
+    "closest_link": {
+      "shoulder": 2
+    },
+    "raw_zero_with_positive_lower_bound": 1
+  },
+  "development": {
+    "n": 2,
+    "total": {
+      "above_margin": 2
+    },
+    "zero": {
+      "above_margin": 1
+    },
+    "gap": {
+      "gap_mm": {
+        "n": 2,
+        "over_8": {}
+      },
+      "obb_mm": {
+        "n": 2,
+        "over_8": {}
+      },
+      "teacher_obb_mm": {
+        "n": 2,
+        "over_8": {
+          "above_margin": 1
+        }
+      }
+    },
+    "maximum_width_mm": 1.6697754290362354e-13,
+    "closest_link": {
+      "shoulder": 2
+    },
+    "raw_zero_with_positive_lower_bound": 1
+  }
+}

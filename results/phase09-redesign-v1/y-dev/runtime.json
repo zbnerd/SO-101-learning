@@ -1,0 +1,1 @@
+{"job": "y-dev", "mujoco": "3.3.7", "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]", "allocation": "8cb130f28f4e869039e4b63359c8348a8f4e4b042cf36642d0dc0797f9aaa7a8", "dispatch": true, "model": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44", "hz": 600, "deadline": 30, "workers": 3}
