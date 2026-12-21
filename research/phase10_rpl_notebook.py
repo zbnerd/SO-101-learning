@@ -57,6 +57,22 @@ def cpu(base, folder, job):
     elif job=="masks":
         path=allocation(job,4211000,60,12)
         script="phase10_rpl_masks"
+    elif job=="domain":
+        path=OUT/"domain.json"
+        if not path.exists():
+            info=load(OUT/"real-views/sample.json")["stats"]["train"]
+            save(path,dict(base=BASE,jobs={job:fresh(4251000,4)},input=info["sha256"],count=info["overhead"],
+                           purpose="static sensor distribution and cloned model check only",version=1))
+        script="phase10_rpl_domain"
+    elif job=="cross":
+        path=OUT/"cross.json"
+        if not path.exists():
+            items=fresh(4241000,30)
+            for row in items:
+                row.update(split="test")
+            save(path,dict(base=BASE,jobs={job:items},purpose="held-out paired real-to-sim RGB test",
+                           confidence=.25,mask_iou=.5,version=1))
+        script="phase10_rpl_cross"
     elif job in ("depth","fusion"):
         path=OUT/"masks.json"
         save(root/"mask_index.json",dict(index=digest(OUT/"masks/masks.csv")))
@@ -78,7 +94,10 @@ def cpu(base, folder, job):
         files.append(root/"mask_index.json")
     if job=="fusion":
         files.append(R/"phase10_rpl_depth.py")
-    notebook(base,folder,job,script,files,["geekdele/so101-rpl-masks/3"] if job in ("depth","fusion") else [])
+    inputs=["geekdele/so101-rpl-masks/3"] if job in ("depth","fusion") else []
+    if job=="domain":
+        inputs.append("geekdele/so101-rpl-real-views/3")
+    notebook(base,folder,job,script,files,inputs)
     rename(folder,job)
     m=folder/"kernel-metadata.json"
     meta=load(m)
@@ -88,6 +107,8 @@ def cpu(base, folder, job):
     slug="so101-rpl-"+job
     meta.update(id="geekdele/"+slug,title="SO101 RPL "+job.title(),code_file=slug+".ipynb")
     book["cells"][0]["source"]="# Phase 10.4 · "+job+"\n새 학습·검증 장면의 독립 기록. 시뮬레이터 정답은 교사와 사후 채점에만 사용한다."
+    if job=="cross":
+        book["cells"][0]["source"]="# Phase 10.2 · 실물 → MuJoCo\n목적지 유무 120쌍. 학습과 모델 선택에서 제외한 정적 시험이다."
     save(m,meta)
     dest=folder/meta["code_file"]
     dest.write_text(json.dumps(book,ensure_ascii=False))

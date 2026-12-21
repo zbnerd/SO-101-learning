@@ -19,18 +19,18 @@ def filehash(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def model():
+def model(names=NAMES):
     import phase05_yolo_check as pin
     from copy import deepcopy
     pt,=[p for p in INPUT.rglob("yolo11n-seg.pt") if filehash(p)==WEIGHT]
     source=pin.load_model(pt,"cpu").model
     from ultralytics.nn.tasks import SegmentationModel
     from ultralytics.cfg import get_cfg
-    net=SegmentationModel(deepcopy(source.yaml),ch=3,nc=len(NAMES),verbose=False)
+    net=SegmentationModel(deepcopy(source.yaml),ch=3,nc=len(names),verbose=False)
     net.load(source,verbose=False)
     net.args=get_cfg()
     net.args.overlap_mask=False
-    net.names=dict(enumerate(NAMES))
+    net.names=dict(enumerate(names))
     for name,p in net.named_parameters():
         p.requires_grad_(".dfl." not in name)
     return net
@@ -103,12 +103,12 @@ def forward(module,batch):
     return loss.sum()/len(x),parts,pred
 
 
-def score(batch,pred):
+def score(batch,pred,names=NAMES):
     """One Boolean mask per visible instance. Match in score order within each image and class."""
     from ultralytics.utils.nms import non_max_suppression
     from ultralytics.utils.ops import process_mask
     z,(_,_,protos)=pred
-    detections=non_max_suppression(z.float().clone(),.01,.7,nc=len(NAMES),max_det=50,max_time_img=3.)
+    detections=non_max_suppression(z.float().clone(),.01,.7,nc=len(names),max_det=50,max_time_img=3.)
     rows=[]
     for i,det in enumerate(detections):
         take=batch["batch_idx"]==i
@@ -117,7 +117,7 @@ def score(batch,pred):
         guess=[]
         if len(det):
             masks=process_mask(protos[i].float(),det[:,6:],det[:,:4],(384,512),upsample=True)
-            masks=F.interpolate(masks[:,None].float(),size=(192,256),mode="nearest")[:,0].bool()
+            masks=F.interpolate(masks[:,None].float(),size=gt.shape[-2:],mode="nearest")[:,0].bool()
             for j,(c,p) in enumerate(zip(det[:,5].long().tolist(),det[:,4].tolist())):
                 if c in cls:
                     truth=gt[cls.index(c)]
@@ -129,10 +129,10 @@ def score(batch,pred):
     return rows
 
 
-def report(rows):
-    # This scene family has at most one instance of each of the six classes.
+def report(rows,names=NAMES):
+    # These scene families have at most one labelled instance of each class.
     result={}
-    for k,name in enumerate(NAMES):
+    for k,name in enumerate(names):
         n=sum(k in cls for cls,_ in rows)
         if n==0:
             continue

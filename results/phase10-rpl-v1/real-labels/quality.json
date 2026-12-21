@@ -1,0 +1,44 @@
+{
+  "index": "2ea4d335b66481b38b7c316e539917a45faf51048c4484edc1aababa0ed2d5c1",
+  "verified": true,
+  "train": 1668,
+  "validation": 170,
+  "bytes": 41706793,
+  "torch": "2.11.0+cpu",
+  "wheel": "8.3.228",
+  "nparams": 2842803,
+  "loss_io": [
+    0.3747252821922302,
+    1.5821388959884644,
+    2.6045751571655273,
+    1.0020073652267456
+  ],
+  "optimizer_steps": 0,
+  "classes": [
+    "plastic_bin"
+  ],
+  "stats": {
+    "train": {
+      "eligible": 4317,
+      "used": 1668,
+      "episodes": 1158,
+      "ddp_reserved": 1,
+      "rejected": 2648,
+      "templates": 35
+    },
+    "validation": {
+      "eligible": 438,
+      "used": 170,
+      "episodes": 111,
+      "ddp_reserved": 0,
+      "rejected": 268,
+      "templates": 20
+    }
+  },
+  "sample": "987129ebeb39a8bed891bd5322152c4fac675ce8a62984dd9490b3ab39119a34",
+  "review": "0f2cc96acae93e6b79522a68723f59b3d8acc3d1458ca8ee07500de3c2718387",
+  "review_count": 64,
+  "threshold": 0.6,
+  "seconds": 39.929462715,
+  "labels": "template pseudo-labels"
+}

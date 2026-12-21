@@ -1,0 +1,91 @@
+{
+  "base": "7fb659dace9dbe69e7fddcde5eac68f0c1582510",
+  "jobs": {
+    "domain": [
+      {
+        "group": "narrow",
+        "seed": 4251000,
+        "scene": "02f651d5da82917b09db24c5945ae081e581e4cf5d049bd4aabb4044ba74fee4"
+      },
+      {
+        "group": "cube",
+        "seed": 4252000,
+        "scene": "0423650a4c902b37c7ca544461730f26686db647ce9f7c8ca172ed8d111f3427"
+      },
+      {
+        "group": "bin",
+        "seed": 4253000,
+        "scene": "582fa686c05afe6beee0a81010f05cd483f655d3c5875b787c3aa805a854125d"
+      },
+      {
+        "group": "both",
+        "seed": 4254000,
+        "scene": "6379ff9d7d1b4a6259efbc2b99af153bb15454daaa340d6dd3a4d81b24fffd09"
+      },
+      {
+        "group": "narrow",
+        "seed": 4251001,
+        "scene": "cbe8cb40234e5f7827289b9e2189c3f8cdd7915d031054fd63f496725f8a22ac"
+      },
+      {
+        "group": "cube",
+        "seed": 4252001,
+        "scene": "316b5633c5ebfe2f40963c2eb3fba9994ffe8e5d8d0c75eba24f9f64cbb968f3"
+      },
+      {
+        "group": "bin",
+        "seed": 4253001,
+        "scene": "f74b685fad092d98c4ac390b31bcb46a80b57a9b9d8d92204c923a17cc22d000"
+      },
+      {
+        "group": "both",
+        "seed": 4254001,
+        "scene": "26b2b97fa8c513fa73798c4bc8684b82ae05fd0bff4be1c0f59a4a37774af94a"
+      },
+      {
+        "group": "narrow",
+        "seed": 4251002,
+        "scene": "fae6e4bfd530d5ece3e3aa71015f28291192eaf8b3792e7b80d673ab23a0b211"
+      },
+      {
+        "group": "cube",
+        "seed": 4252002,
+        "scene": "fc6cdecd958c362091da414a81805d247c4c76fa930edb2361cbacdf198b6aee"
+      },
+      {
+        "group": "bin",
+        "seed": 4253002,
+        "scene": "d02245bbf822cc35f9c185b6dc1d3bab2dd73cf300237c6014112d31f6a0a3c9"
+      },
+      {
+        "group": "both",
+        "seed": 4254002,
+        "scene": "1b28b461907d7c11a477ef6bf630548cd7c202e400005527637094fefa82171c"
+      },
+      {
+        "group": "narrow",
+        "seed": 4251003,
+        "scene": "b122a6e1ad25fd7e4c5c872f520c3f6e9e26cef213d4f652c78b672c62392ca4"
+      },
+      {
+        "group": "cube",
+        "seed": 4252003,
+        "scene": "58c67e111f39e5e02f3e899aaab3ebd5ef41297fa23f867d0f5939e371f3512f"
+      },
+      {
+        "group": "bin",
+        "seed": 4253003,
+        "scene": "1ad86a29b190dd55239422c405b24a53a8430235643873fdd635f8d5b68a13bc"
+      },
+      {
+        "group": "both",
+        "seed": 4254003,
+        "scene": "99082016bac4b5db74e5acedb31057b8c91d55e74bc7b2057d3162091bb3ae14"
+      }
+    ]
+  },
+  "input": "4c8138dc4ff9f58e9e26ca9b88c4fe1d14f19729a6606736880c29e375e32201",
+  "count": 6937,
+  "purpose": "static sensor distribution and cloned model check only",
+  "version": 1
+}

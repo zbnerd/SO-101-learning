@@ -228,3 +228,7 @@
 ## 2026-12-21 · Phase 9 종료 및 Robot Policy Learning
 
 [9y](reports/phase09_close.md) G의 목적지 이동 조건에서 60개 중 24개가 대상까지 확인됐고 이 중 21개가 전체 경로 검사에서 멈췄다. [Phase 10](reports/phase10_rpl.md)은 전용 인스턴스 분할과 신규 관절 경로 생성에 집중한다. Kaggle CPU로 720뷰와 80개 시도, Strict 40개 시연을 확보했다. [GPU 저장본 두 개와 결과 색인](reports/phase10_rpl_index.md)은 수동 실행용이다. 신규 모델의 성능과 독립군 완료율은 아직 없다.
+
+## Phase 10 · Robot Policy Learning for Sim-to-Real Transfer
+
+[실물 우선 파일럿](reports/phase10_sim2real.md)에서 4,367개 시연의 캐시 범위를 확인하고 상단 영상 1,668장과 합성 576장을 이용할 여섯 인식 조건을 준비했다. [실험 색인](reports/phase10_transfer_index.md) · [입력 분포](figures/phase10/rpl/sim2real_shift.png). 학습과 실기 이전은 미확인이다. 전체 캐시 대상 라벨 확장과 운반 정책의 실물 센서 적합성 검증이 남았다.

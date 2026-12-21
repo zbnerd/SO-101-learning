@@ -1,0 +1,15 @@
+{
+  "real_panels": 64,
+  "simulation_pairs": 120,
+  "forward_io": 4,
+  "trained": false,
+  "sources": {
+    "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+    "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+    "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+    "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+    "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3"
+  },
+  "optimizer_steps": 0,
+  "commands": 0
+}

@@ -1,0 +1,47 @@
+{
+  "verified": true,
+  "optimizer_steps": 0,
+  "io": {
+    "real": {
+      "index": "2ea4d335b66481b38b7c316e539917a45faf51048c4484edc1aababa0ed2d5c1",
+      "train": 1668,
+      "validation": 170,
+      "loss_io": [
+        1.0282883644104004,
+        2.530172824859619,
+        2.649305820465088,
+        1.1783943176269531
+      ]
+    },
+    "sim": {
+      "index": "ed048ac09827f7212a41d38e952845ba8d9e83d62f6eeb01cb7b1cadbfb0baca",
+      "train": 576,
+      "validation": 144,
+      "loss_io": [
+        0.5366564393043518,
+        1.243027925491333,
+        2.6783416271209717,
+        0.7683223485946655
+      ]
+    },
+    "mixed": {
+      "index": "3f260d1c6f66d6ce91ce3d87f8f256cb69c9ada5a0e8506abdf45fa9dd39832a",
+      "train": 2244,
+      "validation": 314,
+      "loss_io": [
+        1.1666491031646729,
+        2.3445470333099365,
+        2.690880060195923,
+        1.0822612047195435
+      ]
+    }
+  },
+  "sources": {
+    "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+    "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+    "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+    "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+    "phase10_rpl_transfer_check": "e2cb0d2e16cfb8ae66b300c010644186a6b9e57ab9a1d6c03205381c9f166140"
+  },
+  "torch": "2.11.0+cpu"
+}

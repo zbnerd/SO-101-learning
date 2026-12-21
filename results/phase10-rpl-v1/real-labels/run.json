@@ -1,0 +1,20 @@
+{
+  "id": "geekdele/so101-rpl-real-labels",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-real-views/3"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "e5222897b46ee6a9a981599f851d70cfec650b585ecf528b54bb235fdc822723",
+  "count": 6,
+  "inventory": "5523a2088995ee6c9d67a1ab1d31dce59e1f59a00ece293b835bf79a421dd060",
+  "collected": {
+    "quality.json": "441ff6a1733cab243484e12a5aa708ca7a147a22530263603e8fe93ec755e6df",
+    "counts.csv": "56d78d3b444a9dd26c383a338c4c37738a39c2ef1f61c1e75c62af996bbe6497"
+  }
+}

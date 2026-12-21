@@ -1,11 +1,21 @@
 """Create private offline GPU drafts and CPU input checks. Does not submit any kernel."""
 import json
 from pathlib import Path
+from hashlib import sha256
+import subprocess
 import sys
 from phase10_rpl_notebook import R, OUT, save, load, digest
 
 VISION_INPUTS=["geekdele/so101-phase05-yolo-check/1"]
 YOLO=["ultralytics/yolo11-seg/PyTorch/default/1"]
+V1="7534a779364ce383973f1622b1bbc1c17b20dec7"
+
+
+def module_text(job,name):
+    # Rebuilding the two archived drafts must reproduce their exact checkpoint signatures.
+    if job in ("seg","routes","check") and name in ("phase10_rpl_train","phase10_rpl_vision"):
+        return subprocess.check_output(["git","show",V1+":research/"+name+".py"],cwd=R,text=True)
+    return (R/(name+".py")).read_text()
 
 
 def create(folder,job,config,modules,kernels,models=(),gpu=False,setup="",title=""):
@@ -22,10 +32,11 @@ def create(folder,job,config,modules,kernels,models=(),gpu=False,setup="",title=
     if gpu:
         cell("import torch\nassert torch.cuda.device_count()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2)), 'T4 × 2 설정을 확인하세요.'")
     cell("from pathlib import Path\nimport os,sys,json,subprocess,hashlib,tempfile\nPath('/kaggle/temp').mkdir(exist_ok=True,parents=True)\nwork=Path(tempfile.mkdtemp(dir='/kaggle/temp',prefix='rpl_'))")
-    config["sources"]={s:digest(R/(s+".py")) for s in modules}
+    texts={s:module_text(job,s) for s in modules}
+    config["sources"]={s:sha256(texts[s].encode()).hexdigest() for s in modules}
     for name in modules:
         path=R/(name+".py")
-        code=path.read_text()
+        code=texts[name]
         compile(code,name,"exec")
         cell(f"src={code!r}\nassert hashlib.sha256(src.encode()).hexdigest()=={config['sources'][name]!r}\n(work/{path.name!r}).write_text(src)")
     cell(f"config={config!r}\n(work/'rpl.json').write_text(json.dumps(config))\nsys.path.insert(0,str(work))\n"+setup)
@@ -34,7 +45,10 @@ def create(folder,job,config,modules,kernels,models=(),gpu=False,setup="",title=
         cmd=["-m","torch.distributed.run","--standalone","--nproc_per_node=2","phase10_rpl_train.py"]
     else:
         cmd=[modules[-1]+".py"]
-    cell(f"subprocess.run([sys.executable,'-u',*{cmd!r}],cwd=work,check=True)")
+    if gpu and "phase10_rpl_progress" in modules:
+        cell(f"from phase10_rpl_progress import run\nrun(work,[sys.executable,'-u',*{cmd!r}],config)")
+    else:
+        cell(f"subprocess.run([sys.executable,'-u',*{cmd!r}],cwd=work,check=True)")
     meta=dict(id="geekdele/"+slug,title="SO101 RPL "+job.title(),code_file=slug+".ipynb",language="python",
               kernel_type="notebook",is_private=True,enable_gpu=gpu,enable_tpu=False,enable_internet=False,
               dataset_sources=[],competition_sources=[],kernel_sources=kernels,model_sources=list(models))

@@ -1,0 +1,26 @@
+{
+  "id": "geekdele/so101-rpl-cross",
+  "version": 2,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "288e6a35afd0ed73fdb988bdcc2e52f5ea61096f1f10c3db573f471c9d481287",
+  "count": 241,
+  "inventory": "4492ed8a4a948271492278b1dfea41430ca404d7767cf78d8bee018fe64c6861",
+  "collected": {
+    "cross.csv": "a4c586ef6fbbde829a1ca02b6fdb0f644b481a9baf6106c39db60a9a1dff366c"
+  }
+}

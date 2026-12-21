@@ -7,9 +7,7 @@ import os
 import random
 import pickle
 import shutil
-import subprocess
 import time
-from datetime import timedelta
 import numpy as np
 import torch
 from torch import distributed as dist
@@ -64,23 +62,11 @@ def latest(out,signature):
     return torch.load(path,weights_only=True,map_location="cpu"),path
 
 
-def display(step,total,ep,loss,mean,lr,t0,initial,batch,extra):
-    seconds=time.monotonic()-t0
-    rate=(step-initial)/max(seconds,.001)
-    print(f"Epoch {ep} | {step}/{total} ({100*step/total:.1f}%) | Loss {loss:.5f} | 평균 {mean:.5f} | "
-          f"LR {lr:.3g} | {rate*batch:.1f} samples/s | ETA {timedelta(seconds=round((total-step)/max(rate,1e-6)))} | "
-          f"GPU당 {step*batch//2} samples | {extra}",flush=True)
-    cmd=["nvidia-smi","--query-gpu=index,utilization.gpu,memory.used,memory.total","--format=csv,noheader,nounits"]
-    try:
-        for line in subprocess.check_output(cmd,text=True,timeout=3).splitlines():
-            i,u,m,t=line.split(", ")
-            print(f"GPU {i} {u}% VRAM {m}/{t} MiB",flush=True)
-    except (OSError,subprocess.SubprocessError,ValueError) as exc:
-        print("nvidia-smi",exc,flush=True)
-
-
 def train(cfg,rank,device):
-    if cfg["kind"]=="seg":
+    if "stage" in cfg:
+        import phase10_rpl_transfer as api
+        api.configure(cfg)
+    elif cfg["kind"]=="seg":
         import phase10_rpl_vision as api
     else:
         import phase10_rpl_routes as api
@@ -101,6 +87,8 @@ def train(cfg,rank,device):
     scaler=torch.amp.GradScaler("cuda",init_scale=64.)
     train_set,val_set=api.data(cfg["index"])
     n=len(train_set)
+    if "train" in cfg:
+        assert n==cfg["train"] and len(val_set)==cfg["validation"]
     if not n or not val_set or n%2 or len(val_set)%2 or batch%2:
         raise ValueError("DDP requires two nonempty equal shards without padding")
     steps=math.ceil(n/batch)
@@ -131,7 +119,7 @@ def train(cfg,rank,device):
             raise RuntimeError("Checkpoint cursor mismatch")
         recover(state["rng"][rank],device)
         if not rank and source.parent!=out:
-            for artifact in (source,source.with_name("best.pt"),source.with_name("progress.json")):
+            for artifact in (source,source.with_name("best.pt"),source.with_name("final.pt"),source.with_name("progress.json")):
                 if artifact.exists() and not (out/artifact.name).exists():
                     shutil.copyfile(artifact,out/artifact.name)
         del state,restored
@@ -140,21 +128,44 @@ def train(cfg,rank,device):
     assert agreement[0]==agreement[1]
     initial=step
     start=last=time.monotonic()
+    initial_samples=epoch*n+min(cursor*batch,n)
+    saved=step
+    slot=1-int(source.stem.split("-")[-1]) if step else 0
+    values=np.zeros(1+len(cfg["loss"]))
+    def update(stage):
+        if rank:
+            return
+        seconds=max(.001,time.monotonic()-start)
+        finished=cursor==0 and bool(log)
+        samples=epoch*n+min(cursor*batch,n)
+        mean=(log[-1]["mean_train_loss"] if finished else
+              (cumulative-(log[-1]["sum"] if log else 0.))/max(1,cursor))
+        dump(Path("live.json"),dict(kind=cfg["kind"],step=step,steps=steps,total=total,epochs=epochs,
+            epoch=epoch+int(not finished),cursor=steps if finished else cursor,stage=stage,
+            saved=saved,lr=sched.get_last_lr()[0],loss=float(values[0]),average=cumulative/max(1,step),
+            parts=dict(zip(cfg["loss"],values[1:].tolist())),mean=mean,val=log[-1] if log else None,
+            fresh=step>initial,samples=samples,samples_s=(samples-initial_samples)/seconds,rate=(step-initial)/seconds))
     def save(epoch,cursor):
+        nonlocal saved,slot
         states=[None,None]
         dist.all_gather_object(states,rng(device))
         if not rank:
-            path=out/f"resume-{(step//20+epoch)%2}.pt"
+            path=out/f"resume-{slot}.pt"
             record=dict(signature=signature,config=cfg,net=model.state_dict(),opt=opt.state_dict(),
                         sched=sched.state_dict(),scaler=scaler.state_dict(),rng=states,epoch=epoch,
                         cursor=cursor,step=step,log=log,best=best,cumulative=cumulative)
             atomic(path,lambda f:torch.save(record,f))
             dump(out/"progress.json",dict(step=step,epoch=epoch,cursor=cursor,total=total,
                  saved=str(path),completed=epoch==epochs,mean=cumulative/max(1,step),history=log))
+            saved=step
+            slot=1-slot
+            update("완료" if epoch==epochs else "저장 완료")
             print("저장 완료",step,path,flush=True)
         dist.barrier(device_ids=[rank])
     if not step:
         save(0,0)
+    else:
+        update("복원 완료")
     while epoch<epochs:
         net.train()
         if hasattr(api,"training"):
@@ -179,13 +190,13 @@ def train(cfg,rank,device):
             dist.all_reduce(values)
             values=values.cpu().numpy()/2
             cumulative+=float(values[0])
-            if not rank and (step==initial+1 or time.monotonic()-last>=8 or cursor==steps):
-                display(step,total,epoch+1,values[0],cumulative/step,sched.get_last_lr()[0],start,initial,batch,
-                        dict(zip(cfg["loss"],values[1:].round(5).tolist())))
+            if not rank and (step==initial+1 or time.monotonic()-last>=1 or cursor==steps):
+                update("학습")
                 last=time.monotonic()
             if step%20==0 and cursor<steps:
                 save(epoch,cursor)
         assert cursor==steps
+        update("검증")
         net.eval()
         samples=[]
         costs=[]
@@ -203,6 +214,8 @@ def train(cfg,rank,device):
         val=float(np.mean(results[0][1]+results[1][1]))
         objective=(float(np.mean([metric[k]["mask_ap"] for k in ("round_bin","square_bin")]))
                    if cfg["kind"]=="seg" else -val)
+        if "stage" in cfg:
+            objective=metric["plastic_bin"]["mask_ap"]
         log.append(dict(epoch=epoch+1,step=step,validation_loss=val,metrics=metric,
                         mean_train_loss=(cumulative-(log[-1]["sum"] if log else 0.))/steps,sum=cumulative))
         if not rank:
@@ -210,12 +223,16 @@ def train(cfg,rank,device):
             if objective>best:
                 atomic(out/"best.pt",lambda f:torch.save(dict(net=model.state_dict(),config=cfg,
                                                     metric=metric,epoch=epoch+1,step=step),f))
+            if epoch+1==epochs:
+                atomic(out/"final.pt",lambda f:torch.save(dict(net=model.state_dict(),config=cfg,
+                                                     metric=metric,epoch=epoch+1,step=step),f))
         best=max(objective,best)
         sched.step()
         epoch+=1
         cursor=0
         save(epoch,cursor)
     if not rank:
+        update("완료")
         print("학습 완료 · Save Version → Quick Save → Save Output",out,flush=True)
 
 

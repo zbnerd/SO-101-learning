@@ -17,7 +17,7 @@
 | 7 | ACT | `reports/phase07_act.md` |
 | 8 | Diffusion Policy | `reports/phase08_diffusion_policy.md` |
 | 9 | 전체 Train 학습·MuJoCo 정책 비교와 23단계 작업 검증 | [설계](PIPELINE.md) · [기능별 근거](GAP_ANALYSIS.md) |
-| 10 | Robot Policy Learning | [10.1~10.14](reports/phase10_rpl.md) · [강화학습 예비 연구](reports/phase10_reinforcement_learning.md) |
+| 10 | Robot Policy Learning for Sim-to-Real Transfer | [10.1~10.14](reports/phase10_rpl.md) · [강화학습 예비 연구](reports/phase10_reinforcement_learning.md) |
 | 11 | Imitation Learning + RL | `reports/phase11_imitation_rl.md` |
 | 12 | VLA | `reports/phase12_vla.md` |
 | 13 | 실제 SO-101 배포 준비 | `reports/phase13_real_robot_deployment.md` |
@@ -291,9 +291,15 @@
 - 관측되지 않은 공간, 추적이 끊긴 물체를 지우지 않는다. 미확인 영역이 남아 있고 모든 동작과의 안전한 분리를 입증하지 못하면 보류한다. 기존 30초, 30 Hz 제어와 600 Hz 물리, 관절·운동·거리·접촉력·하중 제한과 독립 감독기 및 Strict를 유지한다. 비공개 Kaggle CPU만 사용한다. 기존 FSM, 원장, 가중치와 분할을 보존하며 추가 학습·외부 데이터·실기·Phase 11은 보류한다.
 - [9y 종료](reports/phase09_close.md)로 Phase 9를 닫는다. 후속 연구는 Phase 10에 등록한다.
 
-### Phase 10 · Robot Policy Learning
+### Phase 10 · Robot Policy Learning for Sim-to-Real Transfer
 
 - 10a~10l의 기존 예비 강화학습 기록과 코드·시드·분할을 보존한다. 신규 연구는 [10.1~10.14](reports/phase10_rpl.md)의 소수점 표기를 쓴다. 10.1 정책 감사, 10.2 목적지 인식, 10.3 운반 경로 생성, 10.4 신규 학습 원장이 우선이다. 10.5 이후는 설계 단계다.
 - 과거 독립군과 파생 사례는 사후 분석·회귀에만 사용한다. 신규 장면에서 시드·장면 지문 단위로 Train과 Validation을 분리한다. 기하 기각과 안전 정지, 미실행과 물리 실패를 구분한다. 정답은 교사 라벨과 사후 채점에만 사용한다.
 - 기존 9y G와 Classical FSM을 고정한다. 생성 경로와 추정 형상은 후보로만 쓰며 미확인 공간, 관절, 운동 한계, 충돌, 접촉, 낙하, 600Hz 안전 검사, 30Hz 제어, 30초 기한과 Strict 기준을 유지한다. 안전 정지를 우회하지 않는다.
 - Kaggle 비공개 CPU에서 생성과 검증을 수행한다. T4 두 장용 새 노트북은 --no-run으로 등록하고 사용자가 직접 학습을 시작한다. 실기·Phase 11은 보류한다.
+
+#### 실물 우선 전이 연구
+
+- [전이 규약](reports/phase10_sim2real.md)에 따라 Real → Simulation → Real을 기본으로 한다. 10.2 목적지 인식과 10.3 운반 경로 생성이 우선이다. 합성 학습, 시각·물리 무작위화, 시뮬레이션 RL, 전이와 미세조정을 연구 범위에 포함한다. GPU 실행은 사용자만 한다.
+- A 합성, B 실물, C 실물→합성, D 합성→실물, E 혼합, F 실물→무작위화→RL, G 실물→합성→실물의 모델·원장·체크포인트와 이전 결과를 분리한다. 모델 선택에 쓰지 않은 배치와 실물 검증을 별도로 기록한다.
+- 정책 입력은 현장에서 확보하고 시각을 정합한 관측으로 제한한다. 정답 상태·접촉 상대·정확한 접촉력·충돌 여부는 교사와 사후 채점에만 둔다. 미확인 센서나 안전 근거가 빠지면 실행을 보류한다. 실물 영상 성적, MuJoCo 성적, 실기 작업 성적을 구분한다. 실기 검증 전에는 전이 성공으로 판정하지 않는다. 실기와 Phase 11은 별도 승인 전까지 보류한다.

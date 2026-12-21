@@ -302,3 +302,14 @@
 |10.3 경로 생성|부분 검증|[6종 CPU 검사](results/phase10-rpl-v1/paths/paths.json). 학습·생성 후보 물리 실행 미검증|
 |10.4 시연 원장|부분 검증|[80건](results/phase10-rpl-v1/paths/paths.csv). 40개 Strict, 넓은 통 이동 성공 시연 부족|
 |10.5~10.14 신규 규약|미구현|[설계와 데이터 요구사항](reports/phase10_rpl.md). 기존 예비 연구와 구분|
+
+## Phase 10 · Sim-to-Real 이전 가능성
+
+|기능|상태|근거와 다음 검증|
+|---|---|---|
+|실물 캐시 범위와 통 약한 라벨|부분 검증|[전수 집계](results/phase10-rpl-v1/coverage/coverage.csv), [표본](results/phase10-rpl-v1/real-labels/counts.csv). 독립 라벨 검수와 음성 장면 필요|
+|실물·합성·혼합 YOLO|부분 검증|[CPU 입출력](results/phase10-rpl-v1/transfer-check/transfer.json). GPU 최적화, 전이 후 성적 미확인|
+|시각 및 물리 환경 변화|부분 검증|[48개 관측](results/phase10-rpl-v1/domain/appearance.csv), [16개 정적 복제](results/phase10-rpl-v1/domain/clones.csv). 폐루프 미검증|
+|시뮬레이션과 실물 표본 채점|부분 검증|[채점 입력](results/phase10-rpl-v1/field-check/interface.json). 실물 시연과 시뮬레이션 분리. 실행 성공률 미측정|
+|학생 정책의 관측 계약|부분 검증|[입력 검사](research/phase10_rpl_student.py). 실제 센서 검증, 안전 감독기 대체 계측, 실기 이전 미완료|
+|무작위화 후 RL과 실기 배포|미구현|[조건 F와 한계](reports/phase10_sim2real.md). 기존 예비 RL 이력 보존|

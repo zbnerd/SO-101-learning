@@ -22,6 +22,8 @@ def functions(file,names):
     module=ast.parse((ROOT/"research"/("phase10_rpl_"+file+".py")).read_text())
     module.body=[f for f in module.body if isinstance(f,ast.FunctionDef) and f.name in names]
     ops={"np":np}
+    if file=="vision":
+        ops["NAMES"]=("block","round_bin","square_bin","arm","gripper","obstacle")
     exec(compile(module,file,"exec"),ops)
     return ops
 
@@ -111,8 +113,7 @@ class PolicyAudit(unittest.TestCase):
 
     def test_label_matching(self):
         report=functions("vision",{"report"})
-        report["NAMES"]=("cube",)
-        r=report["report"]([([0],[(0,.9,.99),(0,.8,.99)]),([],[])])["cube"]
+        r=report["report"]([([0],[(0,.9,.99),(0,.8,.99)]),([],[])],("cube",))["cube"]
         self.assertEqual((r["precision"],r["recall"],r["mask_ap"]),(.5,1.,1.))
 
     def test_exact_shards_after_resume(self):

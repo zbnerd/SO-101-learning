@@ -1,0 +1,4 @@
+split,episodes,frames,overhead,wrist,paired,neither,mentioned_frames,mentioned_episodes,overhead_episodes
+train,3493,1974306,1969217,1971974,1969217,2332,1374907,2173,3483
+validation,437,250168,249488,249488,249488,680,,,
+test,437,241469,241469,241469,241469,0,,,

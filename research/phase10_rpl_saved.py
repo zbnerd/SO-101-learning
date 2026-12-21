@@ -29,7 +29,12 @@ def audit(job,version,src,folder):
     if not (meta["is_private"] and meta["id"]==expected["id"] and
             sha256(json.dumps(cells).encode()).hexdigest()==expected["source"]):
         raise ValueError("Review saved source differences before attributing metrics")
-    modes=["seg"] if job=="seg" else list(load(OUT/"paths/paths.json")["models"])
+    if job=="sim2real":
+        domain={"B":"real","A":"sim","C":"sim","D":"real","E":"mixed","G":"real"}
+        counts=load(OUT/"transfer-check/transfer.json")["io"]
+        modes=["bin_"+tag for tag in domain]
+    else:
+        modes=["seg"] if job=="seg" else list(load(OUT/"paths/paths.json")["models"])
     target=OUT/f"{job}-v{version}"
     if target.exists():
         raise FileExistsError(target)
@@ -42,7 +47,15 @@ def audit(job,version,src,folder):
         prefix="rpl_"+k+"/"
         path=folder/(prefix+"progress.json")
         p=load(path)
-        validate(p,36 if job=="seg" else 28,24 if job=="seg" else 16)
+        if job=="sim2real":
+            steps=(counts[domain[k[-1]]]["train"]+15)//16
+            validate(p,steps,6)
+            if not all(prefix+x in inventory for x in ("final.pt","resume-0.pt","resume-1.pt")):
+                raise ValueError("Missing final or rotating checkpoint "+k)
+            if not all(np.isfinite(r["metrics"]["plastic_bin"]["mask_ap"]) for r in p["history"]):
+                raise ValueError("Missing finite bin metrics")
+        else:
+            validate(p,36 if job=="seg" else 28,24 if job=="seg" else 16)
         if not all(prefix+x in inventory for x in ("progress.json","best.pt",Path(p["saved"]).name)):
             raise ValueError("Missing saved artifacts for "+k)
         for r in p["history"]:
@@ -69,6 +82,6 @@ def audit(job,version,src,folder):
 
 if __name__=="__main__":
     job,version,src,folder=sys.argv[1:]
-    if job not in {"seg","routes"} or int(version)<2:
+    if job not in {"seg","routes","sim2real"} or int(version)<2:
         raise ValueError("Use a saved training version")
     audit(job,int(version),Path(src),Path(folder))
