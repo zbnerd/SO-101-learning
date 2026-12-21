@@ -603,3 +603,5 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - 2026-12-21 · [9v·9w review](reports/phase09_pitch.md) 960개와 [9x x-audit](reports/phase09_pitch_fusion.md) 1,080개 원장 일치. 각각 10·9개 배치의 어깨와 통 사이 음수 간격은 모두 첫 자세에 있었고 제어 명령 0개였다.
 
 - 2026-12-21 · [9y-dev v1 실행 오류](reports/phase09_pitch_redesign.md). 기존 안착 함수와 보조 시점 검사 함수의 이름이 충돌했다. 진행 로그 20건을 제외하고 v2에서 동일 조건으로 재검증한다.
+
+- 2026-12-21 · [9y-j y-check v1](reports/phase09_pitch_redesign.md). 129개 정지 장면 재생. 확인 61개 × 15종의 교란에서 객체 단위 재확인 0/915, 동일 증거 61/61. 명령 0회.

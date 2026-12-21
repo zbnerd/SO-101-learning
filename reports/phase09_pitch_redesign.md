@@ -85,3 +85,9 @@ F와 G는 파지 전 운반·안착·복귀·진입 실패가 발생한 경우 �
 [개발 v1](https://www.kaggle.com/code/geekdele/so101-pitch-y-dev/versions/1)은 실행 오류로 제외했다. 보조 카메라 증거를 확인하는 메서드가 기존 안착 판정 `confirm()`과 이름이 같아 안착 호출에서 인자 7개 누락 오류가 발생했다. 20개의 진행 로그는 제출한 91개 시험의 완전한 원장이 아니므로 성능 집계에 넣지 않았다. [개발 v2](https://www.kaggle.com/code/geekdele/so101-pitch-y-dev/versions/2)의 [변경 명세](../results/phase09-redesign-v1/development-v2.json)에 [첫 명세](../results/phase09-redesign-v1/development.json)의 해시를 남겼다. 보조 확인 함수와 두 호출부만 이름을 바꿨다. 기존 FSM의 안착 확인은 상속하며 [회귀 검사](../tests/test_phase09_yworld.py)는 인자 없는 확인이 부모 구현에 도달하는지 검사한다. 두 버전의 배치, 사전 기준과 음성 대조가 같고 함수 이름을 역치환한 소스가 기존 소스와 일치해야 생성할 수 있다.
 
 개발본 생성 후에 `python research/phase09_pitch_yclearcpu.py "$TMP/y-dev"`를 한 번 실행하면 47개 별도 거리 대조가 마지막 셀로 연결된다. 실행 종료 후 요약과 그래프는 `python research/phase09_pitch_ybounds.py`로 생성한다. 개발 결과와 [사전 검증한 장면의 재생 시험](../results/phase09-redesign-v1/challenge.json)은 분리했다.
+
+### 9y-j 센서 재생과 객체 상태 교란
+
+[비공개 y-check v1](https://www.kaggle.com/code/geekdele/so101-pitch-y-check/versions/1)은 y-probe v1의 센서 파일 129개만 읽었다. [검사 코드](../research/phase09_pitch_ycheck.py)는 입력 파일 해시를 비교한 뒤 각 장면의 첫 3프레임 상단·정면 Depth, 빈 기준 영상과 보정값에서 분류·마스크·추적을 다시 계산한다. 객체 수, ID별 마스크, 분류, 신뢰도, 연속성, 정면 확인, 위치와 크기, 상태, 세 번째 프레임의 미분류 픽셀 수를 비교했다. 마스크는 완전 일치, 수치 허용차는 절댓값 10⁻⁷이다. [129개 전부 복원](../results/phase09-redesign-v1/y-check/restored.csv)했다. 정답 영상은 읽지 않았다.
+
+세 번째 프레임에서 대상 하나와 목적지 후보 하나가 객체 증거 조건을 만족한 61개에서 후속 입력을 각각 따로 바꿨다. [976건의 단일 요소 대조](../results/phase09-redesign-v1/y-check/challenges.csv)에서 같은 증거를 반복한 61건은 모두 확인 상태를 유지했다. 교란 15종 × 61건은 그 순간과 정상 입력 한 번이 돌아온 시점에서 전부 보류했다. ID 교환, 250 ms 지연, 프레임 누락·역순, 6 mm 이동, 미확인 점유, 목적지 오인, 대상 중복, 낮은 신뢰도, 정면 증거 소실, 가림, 미지 형상, 미등록 물체와 위치 교환을 포함한다. 고립 픽셀과 미확인 점유는 검출 이후의 미분류 개수를 1 또는 32로 바꾼 진단이다. 미관측 영역에 완전히 숨겨져 **어떠한 센서 흔적도 남기지 않는** 물체의 탐지는 입증하지 않았다. 정상 측정 이력에 대조 입력을 합성했으며 새 물리 시연이나 915개의 독립 장면으로 해석하지 않는다. 출발 명령은 0회다. 장면 신뢰도를 보수적으로 유지하는 장점과 한 번의 이상 이후 보류가 지속되는 비용이 함께 드러난다.

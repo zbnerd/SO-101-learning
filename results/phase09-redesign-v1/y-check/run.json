@@ -1,0 +1,32 @@
+{
+  "id": "geekdele/so101-pitch-y-check",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-pitch-y-probe/1"
+  ],
+  "private": true,
+  "gpu": false,
+  "source": "4ec23d437184a415114be0b8f8a88155d04e447bca69176c268d2d3de2049e60",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote": [
+    "challenges.csv",
+    "restored.csv",
+    "runtime.json"
+  ],
+  "sha256": {
+    "challenges.csv": "94e9aa600cb6eb9bcc6937e622dc8337704f13b20799c9c53fcc13abd53f0970",
+    "restored.csv": "70fddb49fecb58c82fd5c677df70c47395b8eeefc15560be7c261ee876d6412f",
+    "runtime.json": "eef669f6e313df187f2e9cc50a0e89634d8e389eb4d7fe0a35bef94e7a5381b4"
+  }
+}
