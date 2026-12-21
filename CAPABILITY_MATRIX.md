@@ -322,3 +322,7 @@
 |목적지 자동 라벨과 상단 분할|부분 검증|[검토 원장](results/phase10-rpl-v1/consensus/panels.csv) 64개. 독립 정답과 GPU 학습 대기|
 |BC·Goal-BC·ACT·Diffusion 생성|부분 검증|[CPU 입력 검사](results/phase10-rpl-v1/action-check/actions.json) 완료. 실제 운반과 안전 검증 대기|
 |비율 비교 및 A~H 대응 통계|구현 완료, 미검증|[비교 코드](research/phase10_full_protocol.py) 단위 검사. 모델 선정과 신규 평가 전|
+
+### Phase 10.2 · Full-Real v2
+
+[저장 중단과 실물·합성 자료](reports/phase10_resume.md)를 갱신했다. v2 학생은 부분 검증, Step 16,200의 재개 파일 검사는 독립 검증 완료다. 두 GPU의 FP32 재시도는 모의 신호로만 부분 검증했다. 실제 운반 실행 권한은 부여하지 않는다.

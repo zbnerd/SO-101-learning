@@ -12,6 +12,9 @@ V1="7534a779364ce383973f1622b1bbc1c17b20dec7"
 
 
 def module_text(job,name):
+    if job in ("full-real","full-check","actions-real","action-check") and name=="phase10_full_train":
+        parent="62d1c3947d7b121b2c6f7917c0af25bc23f34b79"
+        return subprocess.check_output(["git","show",parent+":research/"+name+".py"],cwd=R,text=True)
     # Rebuilding the two archived drafts must reproduce their exact checkpoint signatures.
     if job in ("seg","routes","check") and name in ("phase10_rpl_train","phase10_rpl_vision"):
         return subprocess.check_output(["git","show",V1+":research/"+name+".py"],cwd=R,text=True)

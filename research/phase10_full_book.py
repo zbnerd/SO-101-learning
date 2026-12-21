@@ -1,8 +1,9 @@
 """Construct isolated CPU and manual two-T4 jobs. No submission or session management."""
+from hashlib import sha256
 from pathlib import Path
 import sys
 from phase10_rpl_live import CACHE,SPLIT,SETUP,MODULES
-from phase10_rpl_draft import R,OUT,create,load,save,digest,VISION_INPUTS,YOLO
+from phase10_rpl_draft import R,OUT,create,load,save,digest,VISION_INPUTS,YOLO,module_text
 
 INPUTS=CACHE+["geekdele/so101-phase01-pca/1"]
 BASE=["phase10_rpl_real","phase10_full_cache"]
@@ -58,7 +59,7 @@ def full(folder,gpu=True):
     if gpu:
         proof=load(OUT/"full-check/verified.json")
         assert proof["verified"] and not proof["optimizer_steps"]
-        assert all(digest(R/(m+".py"))==proof["sources"][m] for m in FULL_MODULES)
+        assert all(sha256(module_text("full-real",m).encode()).hexdigest()==proof["sources"][m] for m in FULL_MODULES)
     create(folder,"full-real" if gpu else "full-check",cfg,
            FULL_MODULES+([] if gpu else ["phase10_full_check"]),
            TEACHER_INPUTS+["geekdele/so101-rpl-census/1"],YOLO,gpu=gpu,setup=SETUP,
@@ -102,7 +103,7 @@ def actions(folder):
     receipt=load(OUT/"action-check/actions.json")
     assert receipt["verified"] and receipt["mode"]=="scratch" and not receipt["optimizer_steps"]
     cfg=action_config()
-    assert all(receipt["sources"][m]==digest(R/(m+".py")) for m in ACTIONS)
+    assert all(receipt["sources"][m]==sha256(module_text("actions-real",m).encode()).hexdigest() for m in ACTIONS)
     assert all(r["windows"]==c["windows"] for r,c in zip(receipt["metrics"],cfg["command_bank"]["counts"],strict=True))
     create(folder,"actions-real",cfg,ACTIONS+["phase10_action_train","phase10_action_progress"],
            ACTION_INPUTS,gpu=True,title="실물 명령 학습 · BC, 지시 조건부 BC, ACT, Diffusion")

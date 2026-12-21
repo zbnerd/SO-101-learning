@@ -15,6 +15,7 @@ from phase10_full_batches import index,plan,loader
 from phase10_full_teacher import top
 from phase10_rpl_train import atomic,dump,rng,recover
 import phase10_rpl_bin as api
+from phase10_resume_amp import guarded_step
 
 
 def latest(out,signature):
@@ -67,7 +68,11 @@ def run(cfg,device,rank):
     samples=[0,0]
     source=None
     saved=latest(OUT,signature)
+    manifest=json.loads(Path("recovery.json").read_text())
+    if not saved or signature!=manifest["receipt"]["signature"] or saved[0]["step"]<16200:
+        raise RuntimeError("Full-Real v2 resume required. Refusing to restart.")
     torch.manual_seed(seed+rank)
+    retries=0
     if saved:
         ck,source=saved
         step,validation=ck["step"],ck["validation_step"]
@@ -78,7 +83,16 @@ def run(cfg,device,rank):
         model.load_state_dict(ck["net"],strict=True)
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
-        scaler.load_state_dict(ck["scaler"])
+        precision=ck["scaler"].copy()
+        retries=ck.get("fp32_retries",0)
+        if "recovery_sources" not in ck:
+            if step!=16200:
+                raise ValueError("Unexpected parent cursor")
+            precision.update(scale=min(64.,precision["scale"]),_growth_tracker=0)
+        elif ck["recovery_sources"]!=manifest["sources"]:
+            raise ValueError("Recovery version mismatch")
+        scaler.load_state_dict(precision)
+        print("Resume",rank,step,validation,"scale",precision["scale"],flush=True)
         totals[:]=ck["totals"]
         valid[:]=ck["validation"]
         samples=ck["rank_samples"]
@@ -101,6 +115,12 @@ def run(cfg,device,rank):
     wait=compute=0.
     initial=samples[rank]
 
+    def report(event):
+        if rank==0:
+            with (OUT/"precision.jsonl").open("a") as f:
+                f.write(json.dumps(event,allow_nan=False)+"\n")
+            print(event,flush=True)
+
     def display(stage):
         if rank:
             return
@@ -110,7 +130,7 @@ def run(cfg,device,rank):
             val_steps=val_steps,epoch=1,train=n,val_n=val_n,images=sum(samples),
             episodes=tables[0][2][step-1] if step else 0,targets=tables[0][2][-1],saved=checkpoint,
             speed=(done-offset)/elapsed,remaining=n+val_n-done,rank_samples=samples,
-            metrics=stats,loss=float(record[0]),parts=record[1:].tolist(),
+            metrics=stats,scale=scaler.get_scale(),fp32_retries=retries,loss=float(record[0]),parts=record[1:].tolist(),
             mean=float(totals[0]/max(1,sum(samples))),lr=sched.get_last_lr()[0],
             validation=dict(images=int(valid[0]),loss=float(valid[1]/max(1,valid[0])),
                             hit50=float(valid[2]/max(1,valid[0])),mean_iou=float(valid[3]/max(1,valid[0])))))
@@ -125,11 +145,11 @@ def run(cfg,device,rank):
                        opt=opt.state_dict(),sched=sched.state_dict(),scaler=scaler.state_dict(),
                        rng=states,epoch=int(done),step=step,cursor=step,validation_step=validation,
                        totals=totals.tolist(),validation=valid.tolist(),rank_samples=samples,
-                       inventory=fingerprint,schedule=[steps,val_steps],complete=done)
+                       inventory=fingerprint,recovery_sources=manifest["sources"],fp32_retries=retries,schedule=[steps,val_steps],complete=done)
             if done:
                 assert sum(samples)==n and valid[0]==val_n and step==steps and validation==val_steps
                 exported=dict(net=model.state_dict(),config=cfg,step=step,epoch=1,
-                              validation=valid.tolist(),inventory=fingerprint)
+                              validation=valid.tolist(),inventory=fingerprint,recovery_sources=manifest["sources"])
                 for name in ("best.pt","final.pt"):
                     atomic(OUT/name,lambda f:torch.save(exported,f))
             atomic(sample,lambda f:torch.save(value,f))
@@ -170,23 +190,21 @@ def run(cfg,device,rank):
             assert count==len(range(a+rank,b,2))
             begin.record()
             if training:
-                opt.zero_grad(set_to_none=True)
-            with torch.set_grad_enabled(training),torch.autocast("cuda",enabled=training):
-                loss,parts,pred=api.forward(net,batch)
-            if not torch.isfinite(loss):
-                raise FloatingPointError("Non-finite loss")
-            if training:
-                scaler.scale(loss*(2*count/(b-a))).backward()
-                scaler.unscale_(opt)
-                torch.nn.utils.clip_grad_norm_(model.parameters(),10.,error_if_nonfinite=True)
-                scaler.step(opt)
-                scaler.update()
+                loss,parts,retried=guarded_step(net,batch,opt,scaler,2*count/(b-a),
+                                                idx+1,api.forward,report)
+                retries+=int(retried)
                 sched.step()
                 samples[0]+=(b-a+1)//2
                 samples[1]+=(b-a)//2
                 step=idx+1
                 result=torch.cat([loss.detach().view(1),parts.detach().flatten()]).float()*count
             else:
+                with torch.no_grad():
+                    loss,parts,pred=api.forward(net,batch)
+                invalid=(~torch.isfinite(loss)).int()
+                dist.all_reduce(invalid,op=dist.ReduceOp.MAX)
+                if invalid.item():
+                    raise FloatingPointError("Non-finite validation loss")
                 conf,mask,_=top(pred)
                 target=batch["masks"].bool()
                 iou=(mask&target).sum((1,2))/(mask|target).sum((1,2)).clamp_min(1)
@@ -211,7 +229,8 @@ def run(cfg,device,rank):
                 if expired(device):
                     snapshot()
                     return
-            if (idx+1)%cfg["save_steps"]==0 or (training and step==steps):
+            if ((idx+1)%cfg["save_steps"]==0 or (training and
+                    (step==steps or retried or (step<=16400 and step%25==0)))):
                 snapshot()
             tic=time.monotonic()
     snapshot(True)

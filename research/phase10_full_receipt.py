@@ -11,7 +11,7 @@ def identity(x):
 
 
 def inspect_run(cfg,root):
-    vision=cfg["job"]=="full-real"
+    vision=cfg["job"] in ("full-real","full-continue")
     p=json.loads((root/"progress.json").read_text())
     if not p["completed"] or digest(root/"progress.json")!=cfg["progress"]:
         raise ValueError("Different or incomplete saved version")
@@ -51,6 +51,8 @@ def inspect_run(cfg,root):
         if name==p["path"]:
             if not ck["complete"] or cursor!=schedule or ck["rank_samples"]!=p["rank_samples"]:
                 raise ValueError("Inconsistent final checkpoint")
+            if cfg.get("recovery") and ck.get("recovery_sources")!=cfg["recovery"]:
+                raise ValueError("Wrong resume code")
             for file,prefix in exports.items():
                 export=snapshot(root/file)
                 net={k[len(prefix):]:v for k,v in ck["net"].items() if k.startswith(prefix)}
@@ -58,6 +60,8 @@ def inspect_run(cfg,root):
                         or export["epoch"]!=1 or not net or net.keys()!=export["net"].keys()
                         or any(not torch.equal(export["net"][key],v) for key,v in net.items())):
                     raise ValueError("Final weights do not match "+file)
+                if cfg.get("recovery") and export.get("recovery_sources")!=cfg["recovery"]:
+                    raise ValueError("Wrong export code")
                 if not vision and (export["kind"]+"-final.pt"!=file or
                         any(not torch.equal(ck["net"][k],export["stats"][k]) for k in ("diff_mean","diff_sd"))):
                     raise ValueError("Action metadata mismatch")
@@ -73,7 +77,7 @@ def inspect_run(cfg,root):
 if __name__=="__main__":
     torch.set_num_threads(2)
     settings=json.loads(Path("rpl.json").read_text())
-    folder="rpl_"+settings["job"].replace("-","_")
+    folder="rpl_actions_real" if settings["job"]=="actions-real" else "rpl_full_real"
     progress,=Path("/kaggle/input").rglob(folder+"/progress.json")
     result=inspect_run(settings,progress.parent)
     Path("/kaggle/working/full_receipt.json").write_text(json.dumps(result,indent=2))

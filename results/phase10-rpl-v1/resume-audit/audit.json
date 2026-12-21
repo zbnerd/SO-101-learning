@@ -1,0 +1,29 @@
+{
+  "signature": "a73e66d38f27ed58db357686979968c5ddaac2204e71bee7acdd4ffe38985ad4",
+  "slots": [
+    {
+      "file": "resume-0.pt",
+      "step": 16000,
+      "sha256": "2abbf9dc60b2f67afcf3cbf125927084374d2d41d0beb7b99ec28da2b68a8e7c",
+      "scale": 16384.0,
+      "states": 290,
+      "rng_ranks": 2,
+      "size": 34648380,
+      "lr": 0.00044750195033357046
+    },
+    {
+      "file": "resume-1.pt",
+      "step": 16200,
+      "sha256": "0399f42a061a57036c4591fb12dcf3eafb95f32fb63daeea640a7b9faa97d4ac",
+      "scale": 16384.0,
+      "states": 290,
+      "rng_ranks": 2,
+      "size": 34648380,
+      "lr": 0.0004462335093148329
+    }
+  ],
+  "blocks": 289,
+  "torch": "2.11.0+cpu",
+  "verified": true,
+  "optimizer_steps": 0
+}

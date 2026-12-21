@@ -636,3 +636,7 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 [Phase 10 실물 전수 실험](reports/phase10_full.md)에서 비공개 CPU v1 다섯 건을 확인했다. census 289블록과 4,440,167 유효 RGB, consensus 64개 상단 검토 장면과 손목 192관측, command-bank 1,921,919 Train 창, full-check 42장과 action-check 4개 정책의 순전파 검사다. [원본과 버전](reports/phase10_full_index.md)에 기록한 두 GPU v1은 --no-run이다. 사용자의 저장 출력 확인 전에는 학습 건수에 포함하지 않는다.
 
 신규 합성 mix-bank의 CPU 제출은 약 2·4·8분 대기 후에도 SaveKernel HTTP 429로 등록되지 않았다. [상태 기록](results/phase10-rpl-v1/full-scale/readiness.json)에 2,240개 배정만 남겼다. Run All 대기 중인 두 실물 GPU 실험이나 시뮬레이션 실패로 합산하지 않는다.
+
+### 2026-12-21 · Full-Real v2와 비공개 CPU 후속 3건
+
+[원본과 복구 기록](reports/phase10_resume_index.md)에서 실물 라벨 289블록과 두 체크포인트를 확인했다. 1,186,545개 적격 Train 영상 중 259,200개 저장, Validation 0개다. gradient norm 오류로 중단됐다. resume-audit v1 확인, review-parent v1 336장 추출, mix-bank v1 신규 합성 4,960장 생성이 완료됐다. full-continue v1은 --no-run으로 등록했다.

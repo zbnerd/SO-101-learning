@@ -1,0 +1,5 @@
+view,unique,not_eligible,missing,low_score,ambiguous,disagree,track_break,unconfirmed_task,unreviewed_wrist,pseudo,reviewed_presence,reviewed_absence,withheld,eligible
+train_overhead,1928642,0,14979,107782,307,24078,16714,578237,0,1186545,0,0,0,1186545
+train_wrist,1966898,0,1759294,206955,22,364,134,57,72,0,0,0,0,0
+validation_overhead,242880,0,1025,11196,63,3835,2019,66069,0,158673,0,0,33166,125507
+validation_wrist,249094,0,221815,27211,3,46,13,6,0,0,0,0,0,0

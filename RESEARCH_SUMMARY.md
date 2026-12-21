@@ -236,3 +236,7 @@
 ### Phase 10 · 실물 전체 Train 준비
 
 [전수 조사](reports/phase10_full.md)에서 Train과 Validation의 고유 RGB 4,387,514장, Train 행동 1,921,919창을 확보했다. [비공개 학습본 두 개](reports/phase10_full_index.md)를 실행 대기로 등록했다. 기존 파일럿 E와 전수 학습을 구분하며 학습·혼합·폐루프 성적은 새 출력 확인 후 기록한다.
+
+### Phase 10.2 · Full-Real v2
+
+[Step 16,200 보존과 복구](reports/phase10_resume.md)를 확인했다. 학생 학습 완료는 대기 중이다. 실물 검수 표본 336장과 혼합 비율 비교용 정적 합성 4,960장을 별도 보존했다.

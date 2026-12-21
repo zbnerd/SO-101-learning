@@ -1,0 +1,45 @@
+{
+  "summary": [
+    {
+      "split": "train",
+      "dr": 0,
+      "positive": 2000,
+      "negative": 0,
+      "eligible": 2000,
+      "rgb_unique": 2000,
+      "brightness_median": 148.7178955078125
+    },
+    {
+      "split": "train",
+      "dr": 1,
+      "positive": 2000,
+      "negative": 0,
+      "eligible": 2000,
+      "rgb_unique": 2000,
+      "brightness_median": 101.74462890625
+    },
+    {
+      "split": "validation",
+      "dr": 0,
+      "positive": 240,
+      "negative": 240,
+      "eligible": 240,
+      "rgb_unique": 240,
+      "brightness_median": 148.70479329427081
+    },
+    {
+      "split": "validation",
+      "dr": 1,
+      "positive": 240,
+      "negative": 240,
+      "eligible": 240,
+      "rgb_unique": 240,
+      "brightness_median": 102.52754720052083
+    }
+  ],
+  "images": 4960,
+  "scenes": 2240,
+  "commands": 0,
+  "bytes": 115116968,
+  "manifest": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3"
+}

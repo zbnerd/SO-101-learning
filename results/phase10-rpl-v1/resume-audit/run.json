@@ -1,0 +1,16 @@
+{
+  "id": "geekdele/so101-rpl-resume-audit",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-rpl-full-real/2"
+  ],
+  "models": [],
+  "source": "ed6bde5c921a6f04d71e95d29b8c37ddd3fdeb27c74d1073da2bba4ea55600fc",
+  "count": 1,
+  "inventory": "56dc2bb29de0ff6fe7ffda8572cf9ca140c84cf2bd30a3f9f9eb9a81423eb511",
+  "collected": {
+    "audit.json": "f4686df0cc10aac5b3e234da51cfea3b183fcc2b5f25bbb5a14c43fab5a6ce17"
+  }
+}

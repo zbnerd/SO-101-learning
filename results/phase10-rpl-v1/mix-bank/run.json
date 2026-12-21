@@ -1,0 +1,26 @@
+{
+  "id": "geekdele/so101-rpl-mix-bank",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "9849bb70a95813cdd81a79572150ed5174e953d626dd45c5aa174f3945b709b7",
+  "count": 146,
+  "inventory": "602c7184b90fd64923da4ab41c107b0e1a78aa5f5a32eaa2efb5a0206c0cd927",
+  "collected": {
+    "bank_info.json": "261c8ede6ca01af28c75f0128281dc05894c9df6d7181620081ff91fe709c44f"
+  }
+}

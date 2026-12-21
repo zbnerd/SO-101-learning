@@ -355,3 +355,7 @@ flowchart LR
 ### Phase 10 · 실물 캐시 재사용
 
 [실행 순서와 복구](reports/phase10_full.md)를 따른다. 6개 v2 Output과 Phase 1 분할 → census → consensus 및 command-bank → full-check와 action-check → Full-Real 및 Actions-Real 수동 학습 → 버전·목록·원장 검사 순이다. 검증을 마친 행동도 TAMP와 기존 안전 감독기를 거치기 전에는 제안만 가능하다.
+
+### Phase 10.2 · Full-Real v2 중단 이후
+
+v2 → resume-audit → [Full-Continue](reports/phase10_resume.md) 순서로 재개한다. 복구본은 원본 데이터 서명과 새 코드의 해시를 분리하고 v2 입력을 유지한다. 검증·커서 확인 후 Step 16,201 또는 더 최근 정상 저장본의 다음 스텝에서 시작한다.

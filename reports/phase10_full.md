@@ -118,3 +118,7 @@ python research/phase10_rpl_notebook.py "$TEMPLATE" "$WORK/mix-bank" mix-bank
 ```
 
 이 작업은 훈련용 센서·정답 쌍을 만들며 후속 혼합 학습은 실물 모델 검증 이후에만 진행한다. 실물 GPU 저장 버전과 안전 검증이 없어 혼합 학습, DR 미세조정, 통합 및 신규 폐루프 성능은 미측정이다.
+
+## 후속 저장본과 복구
+
+위 제출·대기 기록 이후 [Full-Real v2 중단 분석과 복구 기록](phase10_resume.md)을 추가했다. 합성 자료와 실물 검수 표본 생성이 완료됐다. 실물 학생은 v2에서 Step 16,200까지 보존했으며 [이어 학습](https://www.kaggle.com/code/geekdele/so101-rpl-full-continue/edit)을 사용한다.

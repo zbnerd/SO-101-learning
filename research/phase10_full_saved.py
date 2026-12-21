@@ -17,7 +17,11 @@ def identity(value):
 def config(job):
     with TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        {"full-real":full,"actions-real":actions}[job](folder)
+        if job=="full-continue":
+            from phase10_resume_book import continuation
+            continuation(folder)
+        else:
+            {"full-real":full,"actions-real":actions}[job](folder)
         meta,cells=source(folder)
     receipt=load(OUT/job/"run.json")
     if (sha256(json.dumps(cells).encode()).hexdigest()!=receipt["source"]
@@ -30,9 +34,15 @@ def config(job):
 
 def verify(job,root):
     cfg=config(job)
-    vision=job=="full-real"
+    vision=job in ("full-real","full-continue")
     folder="rpl_full_real" if vision else "rpl_actions_real"
     files={s.removeprefix(folder+"/") for s in (root/"files.txt").read_text().splitlines()}
+    # CLI CSV lists basenames, while other formats include the nested labels directory.
+    files={"labels/"+s if s.startswith("pseudo-") else s for s in files}
+    if job=="full-continue":
+        if "recovery.json" not in files or load(root/"recovery.json")!=cfg:
+            raise ValueError("Recovery manifest or training code differs")
+        cfg=cfg["original"]
     if not {"progress.json","history.jsonl","resume-0.pt","resume-1.pt"}<=files:
         raise ValueError("Incomplete remote file list")
     p=load(root/"progress.json")
@@ -82,7 +92,7 @@ def curves(job,root,prefix):
     from phase09_pitch_plots import plt,save
     import csv
     receipt=verify(job,root)
-    vision=job=="full-real"
+    vision=job in ("full-real","full-continue")
     hist=[json.loads(x) for x in (root/"history.jsonl").read_text().splitlines() if x.strip()]
     keys=["bin"] if vision else hist[-1]["models"]
     fig,axes=plt.subplots(len(keys),2,figsize=(11,3*len(keys)),squeeze=False,layout="constrained")
@@ -119,22 +129,25 @@ def receipt_draft(job,root,version,folder):
     if not isinstance(version,int) or version<=1:
         raise ValueError("Need saved GPU output")
     info=verify(job,root)
-    cfg=dict(job=job,version=version,signature=info["signature"],config=identity(config(job)),
+    program=config(job)
+    training=program["original"] if job=="full-continue" else program
+    cfg=dict(job=job,version=version,signature=info["signature"],config=identity(training),
+             recovery=program["sources"] if job=="full-continue" else None,
              progress=digest(root/"progress.json"))
     create(folder,job+"-receipt-v"+str(version),cfg,["phase10_rpl_receipt","phase10_full_receipt"],
            [f"geekdele/so101-rpl-{job}/{version}"],title="저장본 검증 · 재개 상태 및 추론용 가중치 비교")
 
 
-def review_draft(root,version,folder):
+def review_draft(root,version,folder,job="full-real"):
     """Only for a saved version after the first verified user run. CPU, private."""
     from phase10_full_book import BASE,INPUTS,settings,create
     if not isinstance(version,int) or version<=1:
         raise ValueError("Need a saved version with Output")
-    checked=verify("full-real",root)
+    checked=verify(job,root)
     cfg=dict(settings(),teacher_job=identity(config("full-real")),seed=803,per_group=48,
              run=checked["signature"])
     create(folder,"full-review",cfg,BASE+["phase10_full_teacher","phase10_full_review"],
-           INPUTS+[f"geekdele/so101-rpl-full-real/{version}"],
+           INPUTS+[f"geekdele/so101-rpl-{job}/{version}"],
            title="실물 Train 시연 · 블라인드 검수용 표본과 검수 양식")
 
 

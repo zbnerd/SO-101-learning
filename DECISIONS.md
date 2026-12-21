@@ -597,3 +597,7 @@ Transformer를 시각·시계열 모듈로 제안할 수 있지만 어느 방법
 
 - **조건부 채택**. [census](results/phase10-rpl-v1/census/census.json)의 615.56초 전수 조사와 [consensus](results/phase10-rpl-v1/consensus/quality.json)의 85.01초 검증으로 상단 1개 클래스의 실물 약한 라벨 실험을 허용한다. E 단독 59/62에서 E·D 합의 57/59로 채택분의 근사 윤곽 적중은 약 1.4%p 올랐고 적중 수는 2개 줄었다. 손목 연속성 0/192와 독립 정답 부족으로 손목 YOLO 및 실행 승인은 보류한다. 전수 라벨 분포·독립 검수·위험 오승인 결과로 재검토한다.
 - **추가 검증 필요**. [command-bank](results/phase10-rpl-v1/command-bank/commands.json)에서 3종의 초기화·인코더·전체 전이 로드 9조건이 호환됐다. 과거 전체 가중치는 Test에 노출되어 신규 실물 분할 비교에서는 무작위 초기화 4종을 사용한다. 운반 후보 304,287창의 성공은 미확인이다. GPU 비용은 [시나리오](results/phase10-rpl-v1/full-scale/estimates.csv)이며 학습 성능과 기존 FSM 교체는 [평가 절차](reports/phase10_full.md)를 거쳐 판단한다.
+
+### 2026-12-21 · Phase 10.2 Full-Real v2 재개
+
+[근거](reports/phase10_resume.md)와 [검사 결과](results/phase10-rpl-v1/resume-audit/audit.json)에 따라 Step 16,200을 **조건부 채택**한다. 16,000·16,200의 파라미터와 AdamW 상태는 모두 유한하다. 화면의 Step 16,325와 마지막 저장 차이는 125스텝이다. 재개 시 기존 LR을 유지하고 AMP 스케일 16,384를 초기값 64로 낮춘다. 배치를 버리거나 경사 이상을 무시하지 않는다. 양쪽 GPU에서 실패를 동기화하고 동일 배치 FP32 재시도를 한 차례만 허용한다. 기존 133.9장/초 대비 비용과 안정성은 재개 후 평가한다. 라벨 확정, 학습 성능 및 기본 제어기 변경은 추가 검증 필요다.
