@@ -1,0 +1,19 @@
+{
+  "id": "geekdele/so101-rpl-check",
+  "version": 3,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-masks/3"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "38553162f4d755d6edd984191fce3bdf1ecf0b39344720fbf1e1756261c76b39",
+  "count": 1,
+  "inventory": "0ef404df8b9a7e20640a3017a3d7e3e2dbb386c34b97d8af9a90c3305040aab7",
+  "collected": {
+    "verified.json": "9ad892eedc6600ba3be7fb91f6ce3676d71a018bb75a39cc669a9a6344e401ce"
+  }
+}

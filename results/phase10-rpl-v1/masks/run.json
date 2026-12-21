@@ -1,0 +1,27 @@
+{
+  "id": "geekdele/so101-rpl-masks",
+  "version": 3,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "94a1756c43c2ec07cb11dd6616961f161776ae588940b5293e560373a515e999",
+  "count": 1442,
+  "inventory": "865c206522f8beab9736c530371452e2fd26392cf3efd12ac73eff81a8af92f1",
+  "collected": {
+    "masks.csv": "ed048ac09827f7212a41d38e952845ba8d9e83d62f6eeb01cb7b1cadbfb0baca",
+    "masks_info.json": "72715abf3f9f2a3dd95d35c28552b1aeb0f8ac6ff15b2e7551fdccbf644bdc17"
+  }
+}

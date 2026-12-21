@@ -1,0 +1,37 @@
+{
+  "id": "geekdele/so101-rpl-episodes",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "2d4d1f1cb908e33520a20c703275ad1d1b8e4d046e5c33b6921928c475dd5b1d",
+  "count": 112,
+  "inventory": "d29caee1ed75cb95987cd6ac2170d2cf2d705fa5807425dc61a19d805fea7aa9",
+  "collected": {
+    "replay.zip": "0e3b84dc23e65bd5da8cf4b2d9fb3b838de2e82bbeec9e12e7db6ea667e86787",
+    "stages.csv": "20fbae57ddb7742878659aef8f33e31be66fe347bf0e2dfc36f3f066c2576097",
+    "views.csv": "382f9426ad11557a6fa1b36dbdcfbe0a8f0517c99adcc2d8fa7b33de2034a140",
+    "angles.csv": "0ddabd381976a65c0047b3283ee4dbfa8dee706c36369053b5bd6eaf600033a6",
+    "poses.csv": "6eb4aa9de5807644ce4986d29e35fe54f5037ff9e959a2a535d43d0aeb4d554f",
+    "receipts.csv": "86e4bee13e12bad10bebb1746c38e8d7fcfd132a1a19515d8d7ea8eecb290a1e",
+    "choices.csv": "64c05c2194fe643866ec4d41e091b14a302a094a3b92553e2d56de6df94c49ae",
+    "events.csv": "3d1d6b517d2165684772444279f80b19512601ae32ac0200427149d7f2bbc781",
+    "looks.csv": "55e3e3cfdc6c6d5572554ed5da9f9752daee6e8819683e4fb28a02e85b62002a",
+    "runtime.json": "26d8654594cc9706309edd1191a6e65465862384c78cb54418488252141205b3",
+    "trials.csv": "cc8dee23d56782a9045015f06b72f7e125ccd5fba2b1c1a9a68e100b4ebc98ec",
+    "requests.csv": "ef85b13db4a97ce1ffdbb6ac03f6f6e893e430f9d97b8d61690d4ef935b1a62f"
+  }
+}

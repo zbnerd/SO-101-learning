@@ -1,0 +1,13 @@
+{
+  "id": "geekdele/so101-rpl-routes",
+  "version": 1,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-rpl-paths/2"
+  ],
+  "models": [],
+  "source": "625aab04db41f8b2ff888191d8ecc3c2ff255780156b8a31037bd44c757be285"
+}

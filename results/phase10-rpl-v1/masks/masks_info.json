@@ -1,0 +1,1 @@
+{"classes": ["block", "round_bin", "square_bin", "arm", "gripper", "obstacle"], "views": 720, "mujoco": "3.3.7", "shape": [192, 256], "size": 152469600, "verified": true}

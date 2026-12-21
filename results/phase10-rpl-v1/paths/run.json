@@ -1,0 +1,20 @@
+{
+  "id": "geekdele/so101-rpl-paths",
+  "version": 2,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-rpl-episodes/1",
+    "geekdele/so101-rpl-bridge/1"
+  ],
+  "models": [],
+  "source": "b97b73175c58b3d5372c603eb3911e4672278b84c6dfbf7eaf064f0a52b82b66",
+  "count": 3,
+  "inventory": "002d89edb22511cbb1b1adc9b07f2abeafbee1c78162d5de974474117e8a0daf",
+  "collected": {
+    "paths.json": "847a260978b5818a58ae82b6a57705a28223611b364318d8e963f5fb9bfeb92c",
+    "paths.csv": "7511df3ca439764ea3560506f1e82be475151ae2dd02e9ddb6b465a271d1ca5c"
+  }
+}

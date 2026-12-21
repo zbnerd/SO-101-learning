@@ -291,3 +291,14 @@
 |9x 단일 큐브 통합|독립 검증 완료|[1,080회](reports/phase09_pitch_fusion.md). J 완료 50/120, 기본 A 49/120. 신규 통 위치에서는 0/30.|
 |9y 객체별 확인·추적·관측과 TAMP|독립 검증 완료|[정적 단일 큐브 120배치](reports/phase09_pitch_redesign.md)에서 B~G 각각 53개 완료. 관측 후 후보 승인 0/150. 두 위치를 함께 바꾸면 0/30. 물체 이동 후 재식별은 미검증.|
 |9y 기록과 재생|통합 검증 완료|[원장 대조](results/phase09-redesign-v1/verification.json) 및 [Ubuntu 수치 재생](reports/phase09_yviewer.md) 840/840. 원본 RGB와 깊이는 비공개 저장본에서 별도 연결.|
+
+## Phase 10 · Robot Policy Learning
+
+|기능|상태|범위와 한계|
+|---|---|---|
+|9y 기준선|독립 검증 완료|[840회](reports/phase09_close.md). G 53/120, 양쪽 랜덤 0/30|
+|10.1 정책 분리|부분 검증|[재계획 60쌍](results/phase10-rpl-v1/prior_pairs.csv). 새 안전 경로 존재 미확인|
+|10.2 목적지 인식|부분 검증|[144뷰](results/phase10-rpl-v1/depth_summary.csv)와 [48장면](results/phase10-rpl-v1/fusion_summary.csv) 대조. DL 성능 미측정|
+|10.3 경로 생성|부분 검증|[6종 CPU 검사](results/phase10-rpl-v1/paths/paths.json). 학습·생성 후보 물리 실행 미검증|
+|10.4 시연 원장|부분 검증|[80건](results/phase10-rpl-v1/paths/paths.csv). 40개 Strict, 넓은 통 이동 성공 시연 부족|
+|10.5~10.14 신규 규약|미구현|[설계와 데이터 요구사항](reports/phase10_rpl.md). 기존 예비 연구와 구분|

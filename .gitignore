@@ -560,3 +560,11 @@ MUJOCO_LOG.TXT
 !/results/phase09-redesign-v1/**/*.csv
 !/results/phase09-redesign-v1/**/*.json
 !/figures/phase09/redesign/*/replay.zip
+
+# Phase 10 Robot Policy Learning. Private images, ground truth and weights stay on Kaggle.
+!/results/phase10-rpl-v1/
+/results/phase10-rpl-v1/**
+!/results/phase10-rpl-v1/**/
+!/results/phase10-rpl-v1/**/*.json
+!/results/phase10-rpl-v1/**/*.csv
+!/figures/phase10/rpl/*/replay.zip

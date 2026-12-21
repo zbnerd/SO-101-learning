@@ -1,0 +1,123 @@
+{
+  "base": "7fb659dace9dbe69e7fddcde5eac68f0c1582510",
+  "freeze": "635248f8c39e2a1d0f263c8060a7f5795ccdc55bd53ee8a68a4452c92d5addb7",
+  "jobs": {
+    "bridge": [
+      {
+        "group": "bridge",
+        "seed": 4221000,
+        "scene": "ad09ee497dec0368af5eda2a095e3af1d4d5ba36807a040743582e59f018578f",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4222000,
+        "scene": "b50fbacce5c172b0ae3e07368de7a7e19a84d2eedacd8a19fa9d2b035ce79c42",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4223000,
+        "scene": "da94ebca256bad0ad91dceed8b9c2142772fb6ea5ee92356abc89e21cd6250c5",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4224000,
+        "scene": "93f013446fd4500a543cf4aed7bc78e821889c809c07e71f3596b3374646d74d",
+        "split": "validation"
+      },
+      {
+        "group": "bridge",
+        "seed": 4221001,
+        "scene": "1fef8cea2f9cad66fb045bcf346a068def019a9fec4f2bd3e39546d01ca725b7",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4222001,
+        "scene": "a3fd9a93ad9a9c19b419ff6eb77a047e99bcab35dc319040507c68eae9409d88",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4223001,
+        "scene": "33723ff42be4d828ffcaaed2e6fc734662243b2c08eefa3b5a4771a7c91ae163",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4224001,
+        "scene": "399d20763a92e6f7cab9151502be6faad6ae2059cf3e87e0dbc7367143773aea",
+        "split": "validation"
+      },
+      {
+        "group": "bridge",
+        "seed": 4221002,
+        "scene": "b08e1bb9a379759f433eb8abc2a00ab520c85d730699ee8eb48ab7a51d5c9623",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4222002,
+        "scene": "4bdcabcb5653a637ec8b2bf23c7c6a2e966ed916b1b8199e9e4b5003187ba9da",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4223002,
+        "scene": "acf81abb7ee12e584583fb438d738a448a76f77b28c3710f8d21def08628e669",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4224002,
+        "scene": "2d81d380075a3f00d954063f38e937f639c7e4e2fb59f16f29352b01988e7889",
+        "split": "validation"
+      },
+      {
+        "group": "bridge",
+        "seed": 4221003,
+        "scene": "de24954f6c9840660263f8dfed095322f6563bc52969c9260f43ab51a1564965",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4222003,
+        "scene": "adf660a3bcbeddb88a705e96f09c720eb492abcae647220ac9e58c7dd38c1dd6",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4223003,
+        "scene": "f44e391b4ce56e7c18fc57a3f60a29956f3fa7d5f3a8c006fbd6ce9352a36ae0",
+        "split": "train"
+      },
+      {
+        "group": "bridge",
+        "seed": 4224003,
+        "scene": "76a08f74ebf0b686eacb6f32bfc1c9180317ea0fe89592ec393cf88df59a469e",
+        "split": "validation"
+      }
+    ]
+  },
+  "labels": [
+    "A",
+    "G"
+  ],
+  "eligibility": {
+    "A": {
+      "pass": true
+    },
+    "G": {
+      "pass": true
+    }
+  },
+  "hz": [
+    600,
+    30
+  ],
+  "limit": 30,
+  "purpose": "paired demonstrations",
+  "version": 1
+}

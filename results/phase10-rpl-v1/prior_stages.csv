@@ -1,0 +1,5 @@
+group,n,zero,first_bin,select_ok,plan,hold,complete
+narrow,30,0,30,30,30,30,30
+cube,30,9,30,22,21,20,20
+bin,30,27,21,18,3,3,3
+both,30,29,18,6,0,0,0

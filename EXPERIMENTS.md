@@ -610,3 +610,9 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 
 - 2026-12-21 · [9y-k 독립 120 × 7](reports/phase09_pitch_redesign.md). 9x 종료 결과를 후보 선정에 쓰지 않고 동결한 별도 균형군이다. y-final-a/b/c v1에서 각각 40개 장면, 280회 시행했다. A 완료 45, B~G 각각 53. G 위치군별 30·20·3·0. G의 최종 장면 거부 22개, 회전 시작 거부 20개, TAMP 보류 22개였다. [추가 관측](results/phase09-redesign-v1/route_response.json) 45건 중 확인 25건, 재계획 승인 0건.
 - 2026-12-21 · [y-audit v1](results/phase09-redesign-v1/y-audit/run.json). 별도 명령 없이 물리 6,285,920개, 제어 상태 315,136개가 들어 있는 840회 원장을 검사했다. 30 Hz 축약본과 제어 주기 말 600 Hz 센서·명령 대조 840/840 일치. [시행별 진단](results/phase09-redesign-v1/scene_evidence.csv)에서 장면 거부 149회 중 미분류 픽셀 관측 0회였다. [출력 목록과 버전](reports/phase09_pitch_index.md)
+
+## 2026-12-21 · phase10-rpl-v1
+
+[9y 840회 사후 분석](reports/phase09_close.md)과 [10.1~10.4 CPU 실험](reports/phase10_rpl.md)을 분리했다. 신규 정적 240장면 720뷰의 센서와 교사 파일 1,440개를 확인했다. 검증 144뷰에서 통 검출 139, 별도 clear 102였다. 세 시점 중앙값은 공통 46장면의 통 XY RMSE를 8.48에서 7.66 mm로 줄였다. 별도 신규 동역학 40장면 80건의 완료 42건 중 Strict 40건을 경로 시연으로 썼다. 통의 넓은 변화와 동시 변화 각 6장면은 A·G 모두 완료 0이었다.
+
+masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 원인과 복구는 [실행 기록](reports/phase10_rpl.md)에 보존했다. 물리 원장은 재실행하지 않았다. [입력과 출력 목록](reports/phase10_rpl_index.md)의 seg 및 routes v1은 사용자 실행 전 코드만 있다. CPU 최적화 0회, 전체 자동 테스트 545개 통과, MuJoCo Viewer 종료 자세 80개 대조 완료.

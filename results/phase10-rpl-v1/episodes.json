@@ -1,0 +1,171 @@
+{
+  "base": "7fb659dace9dbe69e7fddcde5eac68f0c1582510",
+  "freeze": "635248f8c39e2a1d0f263c8060a7f5795ccdc55bd53ee8a68a4452c92d5addb7",
+  "jobs": {
+    "episodes": [
+      {
+        "group": "narrow",
+        "seed": 4201000,
+        "scene": "a999c286ac4d8685efa53508ad6756b3ace3b01a819f2f19076735efd18e2228",
+        "split": "train"
+      },
+      {
+        "group": "cube",
+        "seed": 4202000,
+        "scene": "a5f11dfad3e8815b7b37025094eba0229709752d02d8ab7755ab0f22eeaf058e",
+        "split": "train"
+      },
+      {
+        "group": "bin",
+        "seed": 4203000,
+        "scene": "cda05e1da286b4315b1ad299532e0367766c6c774dac7b152cc582a9c1f08f37",
+        "split": "train"
+      },
+      {
+        "group": "both",
+        "seed": 4204000,
+        "scene": "8f18f3cf3edea36e97e89d887d56961240cdfe63b4f66c591f115ff051b5c7d1",
+        "split": "train"
+      },
+      {
+        "group": "narrow",
+        "seed": 4201001,
+        "scene": "f95c58055bd02dac4e1180233ac2ac682a2653769f84221c31757c29708b90c3",
+        "split": "train"
+      },
+      {
+        "group": "cube",
+        "seed": 4202001,
+        "scene": "b3c354dbd28bab114bf0d1583fc71fecf0c1bc282610b24419d63a12bdd25e39",
+        "split": "train"
+      },
+      {
+        "group": "bin",
+        "seed": 4203001,
+        "scene": "a80fce7a0d41b474b0019ff69a42627cf110def3fccf5af601e921b07c5d416b",
+        "split": "train"
+      },
+      {
+        "group": "both",
+        "seed": 4204001,
+        "scene": "0d362f3be2db1c648a6ef489f908faac7cea5513f9775b6f76b1e416e5a99f26",
+        "split": "train"
+      },
+      {
+        "group": "narrow",
+        "seed": 4201002,
+        "scene": "8f8ebcb0d647800358bdcc5ba90e234e2603ab220d6f5cd312e16a8b21ca1b57",
+        "split": "train"
+      },
+      {
+        "group": "cube",
+        "seed": 4202002,
+        "scene": "4db9bfd8f7f9d0bb3338e0b00cd6c1630019625fe33d90c7150ce4ba904f14f1",
+        "split": "train"
+      },
+      {
+        "group": "bin",
+        "seed": 4203002,
+        "scene": "3755211fbcd9c5dd9348f2d982e8d9f897290fff9c003aec1f9089c5eaa19e3c",
+        "split": "train"
+      },
+      {
+        "group": "both",
+        "seed": 4204002,
+        "scene": "3b068b0471414e55d1450adfe34ec3d17968cafddb84c81235816caf637fb74d",
+        "split": "train"
+      },
+      {
+        "group": "narrow",
+        "seed": 4201003,
+        "scene": "91d7c7a3a092c79ac50f5fb49ca326bb5eaa7899c73823bb3120f10eac9060e9",
+        "split": "train"
+      },
+      {
+        "group": "cube",
+        "seed": 4202003,
+        "scene": "606deabd7a71023c804f9c8ac148dbffb8b9ebb71bbfc37dfb7fd0f1d1352aa7",
+        "split": "train"
+      },
+      {
+        "group": "bin",
+        "seed": 4203003,
+        "scene": "1b52c67965be1d3b2c52f05287dcd1305e3ed24ebe70b35882287ee6923ac1a9",
+        "split": "train"
+      },
+      {
+        "group": "both",
+        "seed": 4204003,
+        "scene": "24f17ec2fa19706fbb84bf5a121c0c5b29e6b101980375986b4ed0c48576bbc6",
+        "split": "train"
+      },
+      {
+        "group": "narrow",
+        "seed": 4201004,
+        "scene": "95273cf6516599652fd839734beb04378b3fb477ef61f401460f32afc5d38f71",
+        "split": "validation"
+      },
+      {
+        "group": "cube",
+        "seed": 4202004,
+        "scene": "32a1a4f9b6d66cae5bc15bd0bb83add6b1d2c5c24ee0f2cc251dcfe47c6ff6ee",
+        "split": "validation"
+      },
+      {
+        "group": "bin",
+        "seed": 4203004,
+        "scene": "0b0bc207fb835b71f70822ac041918e9ccf3a614666612873280ff2d7ee63569",
+        "split": "validation"
+      },
+      {
+        "group": "both",
+        "seed": 4204004,
+        "scene": "2743e997c66e8736f4e270cac3ad83e576e819b4748afc36eeb2421f07ba99f2",
+        "split": "validation"
+      },
+      {
+        "group": "narrow",
+        "seed": 4201005,
+        "scene": "8258135c9ac7548ab83af719d1bae990da23e5aaf33a365e06ec0bb944444293",
+        "split": "validation"
+      },
+      {
+        "group": "cube",
+        "seed": 4202005,
+        "scene": "235b0b206707f72e9abd752e3e574d755603badb468878afca35ba205a6e933a",
+        "split": "validation"
+      },
+      {
+        "group": "bin",
+        "seed": 4203005,
+        "scene": "685e6e0e110e8cf38d96c0c85a4f9de525351e1af21d6590541495486b282273",
+        "split": "validation"
+      },
+      {
+        "group": "both",
+        "seed": 4204005,
+        "scene": "113657ecfb51a6fe9dcc37b7c79f7fcde7639b0bd1efe2f933d8f94e59391ac9",
+        "split": "validation"
+      }
+    ]
+  },
+  "labels": [
+    "A",
+    "G"
+  ],
+  "eligibility": {
+    "A": {
+      "pass": true
+    },
+    "G": {
+      "pass": true
+    }
+  },
+  "hz": [
+    600,
+    30
+  ],
+  "limit": 30,
+  "purpose": "paired demonstrations",
+  "version": 1
+}

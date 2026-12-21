@@ -1,0 +1,35 @@
+{
+  "id": "geekdele/so101-rpl-bridge",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "000fa2fc19de7e3ff4cc0a7d64207c56131632a0613a2b54ed3372d5700030bc",
+  "count": 78,
+  "inventory": "c5dc04b187001c45d1fba6bc9ca50a5f3bb6b6c2fb6c8f92f36b9503cede6a17",
+  "collected": {
+    "replay.zip": "ea3a9192d4f7ab66d0268b842f91d3edfdf48db91ea6eda78ac61d8fb8b41c0d",
+    "stages.csv": "6c26f5a7a8d9dcad9be9c7f39d3ac53a52fe17b1c6c18b0d92686e0108f15efa",
+    "views.csv": "7ea5ba09aaaddddb302ed08feca900e31b9a380c1a6e86cf1713218bfb92af9e",
+    "poses.csv": "f83ec002eb840bd3f13c07937ed42a68025cedb2246bde6995ea2d6e29396965",
+    "receipts.csv": "4a375cb6d588eef3373643a1ab9daba52584419fde1c8d65290042c3c3aec94b",
+    "choices.csv": "5216132dffed663b3278cc055b4389bb813467b3dfcdfdfab96cbd2c14d9699d",
+    "events.csv": "e4eb62383b740d650b71441fcceda339e7d10efb381df92a803e0474e1db2ddf",
+    "runtime.json": "4f0c4fcd7eda77d9243fa86fccd871db6d6e4bebdf93957d9e0707cdace41dee",
+    "trials.csv": "7c5b17d1be4716695d6664def81b189f5d61774043c0b2fba8a59afe47c7d92b",
+    "requests.csv": "1b0399f62757a57cf7ad889aab678238a9a579834cae59787e5fa68927330fc4"
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "cards": [
+    {
+      "kind": "bc",
+      "parameters": 268310,
+      "tasks": 1081,
+      "task_index": 0,
+      "exact": true,
+      "step": 9793,
+      "keys": [
+        "cursor",
+        "curve",
+        "decoded_issues",
+        "episodes",
+        "epoch",
+        "frames",
+        "history",
+        "model",
+        "optimizer",
+        "rank_samples",
+        "rng",
+        "saved_at",
+        "scaler",
+        "scheduler",
+        "spec",
+        "stats",
+        "step",
+        "sum_loss"
+      ],
+      "heads": {
+        "state.0.weight": [
+          64,
+          54
+        ],
+        "state.0.bias": [
+          64
+        ],
+        "encoder.0.weight": [
+          16,
+          3,
+          3,
+          3
+        ],
+        "encoder.1.weight": [
+          16
+        ],
+        "encoder.1.bias": [
+          16
+        ],
+        "encoder.3.layers.0.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "encoder.3.layers.1.weight": [
+          16
+        ],
+        "encoder.3.layers.1.bias": [
+          16
+        ],
+        "encoder.3.layers.3.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "encoder.3.layers.4.weight": [
+          16
+        ],
+        "encoder.3.layers.4.bias": [
+          16
+        ],
+        "encoder.4.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "encoder.5.weight": [
+          32
+        ],
+        "encoder.5.bias": [
+          32
+        ],
+        "encoder.7.layers.0.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "encoder.7.layers.1.weight": [
+          32
+        ],
+        "encoder.7.layers.1.bias": [
+          32
+        ],
+        "encoder.7.layers.3.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "encoder.7.layers.4.weight": [
+          32
+        ],
+        "encoder.7.layers.4.bias": [
+          32
+        ],
+        "encoder.8.weight": [
+          64,
+          32,
+          3,
+          3
+        ],
+        "encoder.9.weight": [
+          64
+        ],
+        "encoder.9.bias": [
+          64
+        ],
+        "encoder.11.layers.0.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "encoder.11.layers.1.weight": [
+          64
+        ],
+        "encoder.11.layers.1.bias": [
+          64
+        ],
+        "encoder.11.layers.3.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "encoder.11.layers.4.weight": [
+          64
+        ],
+        "encoder.11.layers.4.bias": [
+          64
+        ],
+        "encoder.14.weight": [
+          64,
+          768
+        ],
+        "encoder.14.bias": [
+          64
+        ],
+        "head.0.weight": [
+          128,
+          192
+        ],
+        "head.0.bias": [
+          128
+        ],
+        "head.2.weight": [
+          6,
+          128
+        ],
+        "head.2.bias": [
+          6
+        ],
+        "task.weight": [
+          1081,
+          64
+        ]
+      }
+    },
+    {
+      "kind": "act",
+      "parameters": 363734,
+      "tasks": 1081,
+      "task_index": 0,
+      "exact": true,
+      "step": 9793,
+      "keys": [
+        "cursor",
+        "curve",
+        "decoded_issues",
+        "episodes",
+        "epoch",
+        "frames",
+        "history",
+        "model",
+        "optimizer",
+        "rank_samples",
+        "rng",
+        "saved_at",
+        "scaler",
+        "scheduler",
+        "spec",
+        "stats",
+        "step",
+        "sum_loss"
+      ],
+      "heads": {
+        "queries": [
+          1,
+          8,
+          64
+        ],
+        "pos": [
+          1,
+          2,
+          12,
+          64
+        ],
+        "state.weight": [
+          64,
+          54
+        ],
+        "state.bias": [
+          64
+        ],
+        "vision.0.weight": [
+          16,
+          3,
+          3,
+          3
+        ],
+        "vision.1.weight": [
+          16
+        ],
+        "vision.1.bias": [
+          16
+        ],
+        "vision.3.layers.0.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "vision.3.layers.1.weight": [
+          16
+        ],
+        "vision.3.layers.1.bias": [
+          16
+        ],
+        "vision.3.layers.3.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "vision.3.layers.4.weight": [
+          16
+        ],
+        "vision.3.layers.4.bias": [
+          16
+        ],
+        "vision.4.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "vision.5.weight": [
+          32
+        ],
+        "vision.5.bias": [
+          32
+        ],
+        "vision.7.layers.0.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "vision.7.layers.1.weight": [
+          32
+        ],
+        "vision.7.layers.1.bias": [
+          32
+        ],
+        "vision.7.layers.3.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "vision.7.layers.4.weight": [
+          32
+        ],
+        "vision.7.layers.4.bias": [
+          32
+        ],
+        "vision.8.weight": [
+          64,
+          32,
+          3,
+          3
+        ],
+        "vision.9.weight": [
+          64
+        ],
+        "vision.9.bias": [
+          64
+        ],
+        "vision.11.layers.0.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "vision.11.layers.1.weight": [
+          64
+        ],
+        "vision.11.layers.1.bias": [
+          64
+        ],
+        "vision.11.layers.3.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "vision.11.layers.4.weight": [
+          64
+        ],
+        "vision.11.layers.4.bias": [
+          64
+        ],
+        "context.layers.0.self_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "context.layers.0.self_attn.in_proj_bias": [
+          192
+        ],
+        "context.layers.0.self_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "context.layers.0.self_attn.out_proj.bias": [
+          64
+        ],
+        "context.layers.0.linear1.weight": [
+          128,
+          64
+        ],
+        "context.layers.0.linear1.bias": [
+          128
+        ],
+        "context.layers.0.linear2.weight": [
+          64,
+          128
+        ],
+        "context.layers.0.linear2.bias": [
+          64
+        ],
+        "context.layers.0.norm1.weight": [
+          64
+        ],
+        "context.layers.0.norm1.bias": [
+          64
+        ],
+        "context.layers.0.norm2.weight": [
+          64
+        ],
+        "context.layers.0.norm2.bias": [
+          64
+        ],
+        "context.layers.1.self_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "context.layers.1.self_attn.in_proj_bias": [
+          192
+        ],
+        "context.layers.1.self_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "context.layers.1.self_attn.out_proj.bias": [
+          64
+        ],
+        "context.layers.1.linear1.weight": [
+          128,
+          64
+        ],
+        "context.layers.1.linear1.bias": [
+          128
+        ],
+        "context.layers.1.linear2.weight": [
+          64,
+          128
+        ],
+        "context.layers.1.linear2.bias": [
+          64
+        ],
+        "context.layers.1.norm1.weight": [
+          64
+        ],
+        "context.layers.1.norm1.bias": [
+          64
+        ],
+        "context.layers.1.norm2.weight": [
+          64
+        ],
+        "context.layers.1.norm2.bias": [
+          64
+        ],
+        "context.norm.weight": [
+          64
+        ],
+        "context.norm.bias": [
+          64
+        ],
+        "decoder.layers.0.self_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "decoder.layers.0.self_attn.in_proj_bias": [
+          192
+        ],
+        "decoder.layers.0.self_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "decoder.layers.0.self_attn.out_proj.bias": [
+          64
+        ],
+        "decoder.layers.0.multihead_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "decoder.layers.0.multihead_attn.in_proj_bias": [
+          192
+        ],
+        "decoder.layers.0.multihead_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "decoder.layers.0.multihead_attn.out_proj.bias": [
+          64
+        ],
+        "decoder.layers.0.linear1.weight": [
+          128,
+          64
+        ],
+        "decoder.layers.0.linear1.bias": [
+          128
+        ],
+        "decoder.layers.0.linear2.weight": [
+          64,
+          128
+        ],
+        "decoder.layers.0.linear2.bias": [
+          64
+        ],
+        "decoder.layers.0.norm1.weight": [
+          64
+        ],
+        "decoder.layers.0.norm1.bias": [
+          64
+        ],
+        "decoder.layers.0.norm2.weight": [
+          64
+        ],
+        "decoder.layers.0.norm2.bias": [
+          64
+        ],
+        "decoder.layers.0.norm3.weight": [
+          64
+        ],
+        "decoder.layers.0.norm3.bias": [
+          64
+        ],
+        "decoder.layers.1.self_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "decoder.layers.1.self_attn.in_proj_bias": [
+          192
+        ],
+        "decoder.layers.1.self_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "decoder.layers.1.self_attn.out_proj.bias": [
+          64
+        ],
+        "decoder.layers.1.multihead_attn.in_proj_weight": [
+          192,
+          64
+        ],
+        "decoder.layers.1.multihead_attn.in_proj_bias": [
+          192
+        ],
+        "decoder.layers.1.multihead_attn.out_proj.weight": [
+          64,
+          64
+        ],
+        "decoder.layers.1.multihead_attn.out_proj.bias": [
+          64
+        ],
+        "decoder.layers.1.linear1.weight": [
+          128,
+          64
+        ],
+        "decoder.layers.1.linear1.bias": [
+          128
+        ],
+        "decoder.layers.1.linear2.weight": [
+          64,
+          128
+        ],
+        "decoder.layers.1.linear2.bias": [
+          64
+        ],
+        "decoder.layers.1.norm1.weight": [
+          64
+        ],
+        "decoder.layers.1.norm1.bias": [
+          64
+        ],
+        "decoder.layers.1.norm2.weight": [
+          64
+        ],
+        "decoder.layers.1.norm2.bias": [
+          64
+        ],
+        "decoder.layers.1.norm3.weight": [
+          64
+        ],
+        "decoder.layers.1.norm3.bias": [
+          64
+        ],
+        "decoder.norm.weight": [
+          64
+        ],
+        "decoder.norm.bias": [
+          64
+        ],
+        "out.weight": [
+          6,
+          64
+        ],
+        "out.bias": [
+          6
+        ],
+        "task.weight": [
+          1081,
+          64
+        ]
+      }
+    },
+    {
+      "kind": "diffusion",
+      "parameters": 455254,
+      "tasks": 1081,
+      "task_index": 0,
+      "exact": true,
+      "step": 9793,
+      "keys": [
+        "cursor",
+        "curve",
+        "decoded_issues",
+        "epoch",
+        "model",
+        "optimizer",
+        "origin",
+        "rank_samples",
+        "rng",
+        "runtime",
+        "scaler",
+        "spec",
+        "stats",
+        "step",
+        "sum_loss"
+      ],
+      "heads": {
+        "ab": [
+          33
+        ],
+        "state.0.weight": [
+          64,
+          54
+        ],
+        "state.0.bias": [
+          64
+        ],
+        "encoder.0.weight": [
+          16,
+          3,
+          3,
+          3
+        ],
+        "encoder.1.weight": [
+          16
+        ],
+        "encoder.1.bias": [
+          16
+        ],
+        "encoder.3.layers.0.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "encoder.3.layers.1.weight": [
+          16
+        ],
+        "encoder.3.layers.1.bias": [
+          16
+        ],
+        "encoder.3.layers.3.weight": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "encoder.3.layers.4.weight": [
+          16
+        ],
+        "encoder.3.layers.4.bias": [
+          16
+        ],
+        "encoder.4.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "encoder.5.weight": [
+          32
+        ],
+        "encoder.5.bias": [
+          32
+        ],
+        "encoder.7.layers.0.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "encoder.7.layers.1.weight": [
+          32
+        ],
+        "encoder.7.layers.1.bias": [
+          32
+        ],
+        "encoder.7.layers.3.weight": [
+          32,
+          32,
+          3,
+          3
+        ],
+        "encoder.7.layers.4.weight": [
+          32
+        ],
+        "encoder.7.layers.4.bias": [
+          32
+        ],
+        "encoder.8.weight": [
+          64,
+          32,
+          3,
+          3
+        ],
+        "encoder.9.weight": [
+          64
+        ],
+        "encoder.9.bias": [
+          64
+        ],
+        "encoder.11.layers.0.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "encoder.11.layers.1.weight": [
+          64
+        ],
+        "encoder.11.layers.1.bias": [
+          64
+        ],
+        "encoder.11.layers.3.weight": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "encoder.11.layers.4.weight": [
+          64
+        ],
+        "encoder.11.layers.4.bias": [
+          64
+        ],
+        "encoder.14.weight": [
+          64,
+          768
+        ],
+        "encoder.14.bias": [
+          64
+        ],
+        "context.weight": [
+          128,
+          192
+        ],
+        "context.bias": [
+          128
+        ],
+        "time.0.weight": [
+          33,
+          128
+        ],
+        "time.2.weight": [
+          128,
+          128
+        ],
+        "time.2.bias": [
+          128
+        ],
+        "input.weight": [
+          64,
+          6,
+          3
+        ],
+        "input.bias": [
+          64
+        ],
+        "blocks.0.affine.weight": [
+          128,
+          128
+        ],
+        "blocks.0.affine.bias": [
+          128
+        ],
+        "blocks.0.conv.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.0.conv.bias": [
+          64
+        ],
+        "blocks.0.norm.weight": [
+          64
+        ],
+        "blocks.0.norm.bias": [
+          64
+        ],
+        "blocks.0.out.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.0.out.bias": [
+          64
+        ],
+        "blocks.1.affine.weight": [
+          128,
+          128
+        ],
+        "blocks.1.affine.bias": [
+          128
+        ],
+        "blocks.1.conv.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.1.conv.bias": [
+          64
+        ],
+        "blocks.1.norm.weight": [
+          64
+        ],
+        "blocks.1.norm.bias": [
+          64
+        ],
+        "blocks.1.out.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.1.out.bias": [
+          64
+        ],
+        "blocks.2.affine.weight": [
+          128,
+          128
+        ],
+        "blocks.2.affine.bias": [
+          128
+        ],
+        "blocks.2.conv.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.2.conv.bias": [
+          64
+        ],
+        "blocks.2.norm.weight": [
+          64
+        ],
+        "blocks.2.norm.bias": [
+          64
+        ],
+        "blocks.2.out.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.2.out.bias": [
+          64
+        ],
+        "blocks.3.affine.weight": [
+          128,
+          128
+        ],
+        "blocks.3.affine.bias": [
+          128
+        ],
+        "blocks.3.conv.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.3.conv.bias": [
+          64
+        ],
+        "blocks.3.norm.weight": [
+          64
+        ],
+        "blocks.3.norm.bias": [
+          64
+        ],
+        "blocks.3.out.weight": [
+          64,
+          64,
+          3
+        ],
+        "blocks.3.out.bias": [
+          64
+        ],
+        "out.weight": [
+          6,
+          64,
+          1
+        ],
+        "out.bias": [
+          6
+        ],
+        "task.weight": [
+          1081,
+          64
+        ]
+      }
+    }
+  ],
+  "blocks": 289,
+  "frames": 2465943,
+  "episodes": 4367,
+  "previews": [
+    {
+      "block": 0,
+      "offset": 0,
+      "path": "review/0-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 0,
+      "offset": 32,
+      "path": "review/0-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 0,
+      "offset": 63,
+      "path": "review/0-63.png",
+      "reviewed": false
+    },
+    {
+      "block": 48,
+      "offset": 0,
+      "path": "review/48-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 48,
+      "offset": 32,
+      "path": "review/48-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 48,
+      "offset": 63,
+      "path": "review/48-63.png",
+      "reviewed": false
+    },
+    {
+      "block": 96,
+      "offset": 0,
+      "path": "review/96-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 96,
+      "offset": 32,
+      "path": "review/96-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 96,
+      "offset": 63,
+      "path": "review/96-63.png",
+      "reviewed": false
+    },
+    {
+      "block": 145,
+      "offset": 0,
+      "path": "review/145-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 145,
+      "offset": 32,
+      "path": "review/145-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 145,
+      "offset": 63,
+      "path": "review/145-63.png",
+      "reviewed": false
+    },
+    {
+      "block": 193,
+      "offset": 0,
+      "path": "review/193-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 193,
+      "offset": 32,
+      "path": "review/193-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 193,
+      "offset": 63,
+      "path": "review/193-63.png",
+      "reviewed": false
+    },
+    {
+      "block": 241,
+      "offset": 0,
+      "path": "review/241-0.png",
+      "reviewed": false
+    },
+    {
+      "block": 241,
+      "offset": 32,
+      "path": "review/241-32.png",
+      "reviewed": false
+    },
+    {
+      "block": 241,
+      "offset": 63,
+      "path": "review/241-63.png",
+      "reviewed": false
+    }
+  ],
+  "torch": "2.11.0+cpu",
+  "verified": true
+}

@@ -1,0 +1,10 @@
+track,phase,result,sim_s,request,frames,offset
+bridge_4224000_G,route,request,0.0,swept_volume,,
+bridge_4224000_G,confirmation,confirmed,0.0,swept_volume,10,
+bridge_4224000_G,route,unverified,0.0,,,6
+bridge_4221003_G,route,request,0.0,swept_volume,,
+bridge_4221003_G,confirmation,confirmed,0.0,swept_volume,10,
+bridge_4221003_G,route,unverified,0.0,,,6
+bridge_4222001_G,route,request,0.0,swept_volume,,
+bridge_4222001_G,confirmation,confirmed,0.0,swept_volume,10,
+bridge_4222001_G,route,unverified,0.0,,,6

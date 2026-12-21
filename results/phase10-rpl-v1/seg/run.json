@@ -1,0 +1,14 @@
+{
+  "id": "geekdele/so101-rpl-seg",
+  "version": 1,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-masks/3"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "1050eee6fe4702f7b0709f95d2046f79f09ffae36d7ad2b609239f6dcfa5e79e"
+}

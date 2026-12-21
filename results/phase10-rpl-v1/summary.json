@@ -1,0 +1,44 @@
+{
+  "demonstrations": {
+    "profile": {
+      "11": 20,
+      "00": 18,
+      "01": 2
+    },
+    "physics": 771740,
+    "storage": 660569892,
+    "completed": 42,
+    "strict": 40,
+    "failures": {
+      "approach_initial_interference": 1,
+      "approach_tamp_unverified": 6,
+      "bin_uncertain": 2,
+      "blind_zone": 3,
+      "target_not_observed": 6,
+      "target_scene": 9,
+      "bin_occluded": 3,
+      "approach_ik": 1,
+      "plan_budget": 3,
+      "no_free_patch": 2,
+      "lower_link": 1,
+      "lower_ik": 1
+    },
+    "expert_scenes": {
+      "train": 15,
+      "validation": 7
+    }
+  },
+  "depth": {
+    "detected": 139,
+    "clear": 102,
+    "both": 102,
+    "status": {
+      "clear": 102,
+      "occluded": 19,
+      "uncertain": 23
+    },
+    "mean_ms": 27.095780090284116,
+    "median_ms": 26.07469750000746,
+    "p95_ms": 31.21110089997501
+  }
+}

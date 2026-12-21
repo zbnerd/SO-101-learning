@@ -224,3 +224,7 @@
 - 9x [단일 큐브 120배치](reports/phase09_pitch_fusion.md)의 기본 A 49건, 자동 C와 통합 I~L 각각 50건 완료. 전체 계획은 회복과 손실이 공존해 기본 제어기 유지.
 
 - [9y 인식 및 능동 관측](reports/phase09_pitch_redesign.md) 독립 검증과 기록 대조 840/840 완료. A는 45/120, 기존 9x 통합안 B와 신규 통합안 G는 각각 같은 53/120을 완료했다. B 대비 G에서 추가 완료 0건, 대상 확인 손실 1건이다. G의 양쪽 랜덤 30개 중 장면 승인 12개, 회전 전 안전 검사 12개, 전체 계획 6개에서 중단됐다. [기본 제어기 유지](DECISIONS.md). [산출물과 버전](reports/phase09_pitch_index.md)
+
+## 2026-12-21 · Phase 9 종료 및 Robot Policy Learning
+
+[9y](reports/phase09_close.md) G의 목적지 이동 조건에서 60개 중 24개가 대상까지 확인됐고 이 중 21개가 전체 경로 검사에서 멈췄다. [Phase 10](reports/phase10_rpl.md)은 전용 인스턴스 분할과 신규 관절 경로 생성에 집중한다. Kaggle CPU로 720뷰와 80개 시도, Strict 40개 시연을 확보했다. [GPU 저장본 두 개와 결과 색인](reports/phase10_rpl_index.md)은 수동 실행용이다. 신규 모델의 성능과 독립군 완료율은 아직 없다.

@@ -1,0 +1,118 @@
+{
+  "base": "7fb659dace9dbe69e7fddcde5eac68f0c1582510",
+  "usage": "diagnosis and regression only",
+  "totals": {
+    "A": 45,
+    "B": 53,
+    "G": 53
+  },
+  "stages": [
+    {
+      "group": "narrow",
+      "n": 30,
+      "zero": 0,
+      "first_bin": 30,
+      "select_ok": 30,
+      "plan": 30,
+      "hold": 30,
+      "complete": 30
+    },
+    {
+      "group": "cube",
+      "n": 30,
+      "zero": 9,
+      "first_bin": 30,
+      "select_ok": 22,
+      "plan": 21,
+      "hold": 20,
+      "complete": 20
+    },
+    {
+      "group": "bin",
+      "n": 30,
+      "zero": 27,
+      "first_bin": 21,
+      "select_ok": 18,
+      "plan": 3,
+      "hold": 3,
+      "complete": 3
+    },
+    {
+      "group": "both",
+      "n": 30,
+      "zero": 29,
+      "first_bin": 18,
+      "select_ok": 6,
+      "plan": 0,
+      "hold": 0,
+      "complete": 0
+    }
+  ],
+  "detectors": {
+    "F": {
+      "with_cube": 26,
+      "overlap": 97,
+      "localized_cube": 1,
+      "aligned_above_scenes": 0,
+      "aligned_above_classes": {},
+      "hit": 0
+    },
+    "Ft": {
+      "with_cube": 40,
+      "overlap": 108,
+      "localized_cube": 40,
+      "aligned_above_scenes": 37,
+      "aligned_above_classes": {
+        "4": 37
+      },
+      "hit": 0
+    },
+    "G": {
+      "with_cube": 26,
+      "overlap": 26,
+      "localized_cube": 26,
+      "aligned_above_scenes": 26,
+      "aligned_above_classes": {
+        "1": 26
+      },
+      "hit": 26
+    }
+  },
+  "confirmed": 24,
+  "rejected": 21,
+  "causes": {
+    "place_link": 4,
+    "carry_envelope": 14,
+    "home_edge": 3
+  },
+  "retried": 60,
+  "same": {
+    "yaw": 60,
+    "roll": 60,
+    "width": 60,
+    "score": 60,
+    "reason": 54,
+    "both_roll_present": 60,
+    "new_selection": 0
+  },
+  "sha256": {
+    "results/phase09-redesign-v1/y-final-a/choices.csv": "02eaf82f8ece53a4e278bf0be9e63a2576f9dc47ce26781d3ec0b27ecb4d4142",
+    "results/phase09-redesign-v1/y-final-a/trials.csv": "fbaa9034ab23403939fdd62eff8392acef7d6f05d9359b25c4fa71e8e67608e7",
+    "results/phase09-redesign-v1/y-final-a/requests.csv": "7a00523deb85961193896cc3e3e6180a549ab08610382b112b01425e5718bd3f",
+    "results/phase09-redesign-v1/y-final-b/choices.csv": "14862e34c36e54d4310f53f32445013e1b6d15537f7324ac6314399081749618",
+    "results/phase09-redesign-v1/y-final-b/trials.csv": "fbf50019c413f0b602f11d10d5f8fc5064b02c70060c42e823153a14b8802c49",
+    "results/phase09-redesign-v1/y-final-b/requests.csv": "b2f9454ec4753182d44725c48830546908319c9a89588ef29c20e3e27bc80686",
+    "results/phase09-redesign-v1/y-final-c/choices.csv": "46048999fb9d9e22bc0af79a003436a18a9d735c92a489504c23f042b077e929",
+    "results/phase09-redesign-v1/y-final-c/trials.csv": "5dfda04dc1ac2ce92f919e77100aa754b38349664f47487bb9989824d0b8e8cf",
+    "results/phase09-redesign-v1/y-final-c/requests.csv": "88a3a922ee8f3fd6e718dbb47e0c6e242d414eb66504beb026f27a2ce6587cd4",
+    "results/phase09-redesign-v1/freeze.json": "635248f8c39e2a1d0f263c8060a7f5795ccdc55bd53ee8a68a4452c92d5addb7",
+    "results/phase09-redesign-v1/y-probe/detect.csv": "8ab18b5d88e413db58bbec9434c576d265877fa762aa029f4775c2ee1270e72d",
+    "research/phase09_carry_bin.py": "8801e54eab6e6078d1f163cea1827ebad35a2111c140c1e0155483d1ad3ff5cb",
+    "research/phase09_carry_plan.py": "82b307f6a9fd3d89cdeedc123b5fa74f79ed22351b1369c9599d248a995da60a",
+    "research/phase09_gates_chain.py": "f484b3886c50dacfb98ee92f8c874fc13722bd24ae1bd206c83aa99c4db12e7d",
+    "research/phase09_pitch_search.py": "f771509c82cfe89b645cdabc9e56bf1fd86d02320898ae30bf5b8add05cbf9e5",
+    "research/phase09_pitch_ycontrol.py": "f67608116d31893abc0156d316d96e9f92d57ccdbba84bfcd25c5eda960deee1",
+    "research/phase09_pitch_yworld.py": "3eddcbb3438538b4096be1ebe678bec18c7d3d3ac8d172de77db5997cb2be1c4",
+    "research/phase09_sight_motion.py": "cd02f90c95c078b51102aeb3bfb553da3d85a8be9c822ae4aa225958c2159047"
+  }
+}

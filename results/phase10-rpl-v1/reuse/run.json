@@ -1,0 +1,23 @@
+{
+  "id": "geekdele/so101-rpl-reuse",
+  "version": 2,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "66eacc6a1d93d2aeedea9cb3757f3fb7e768a836900fbc61531e1d0b15437f67",
+  "count": 19,
+  "inventory": "b21be7579987b6b668aa3f33ceb5c6d8ae7eb34f989ca3758a8d2f7341d3c96e",
+  "collected": {
+    "reuse.json": "9254b9155df744aac1e324f6f5b54434ddc8d15e40c18289b62b74d056c6dc7e"
+  }
+}

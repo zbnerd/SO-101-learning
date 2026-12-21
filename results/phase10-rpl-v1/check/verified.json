@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "pairs": 720,
+  "files": 1440,
+  "index": "ed048ac09827f7212a41d38e952845ba8d9e83d62f6eeb01cb7b1cadbfb0baca",
+  "train": 576,
+  "validation": 144,
+  "bytes": 152469600,
+  "nparams": 2843778,
+  "torch": "2.11.0+cpu",
+  "wheel": "8.3.228",
+  "loss_io": [
+    0.591901421546936,
+    2.388768434524536,
+    3.8089375495910645,
+    0.8831367492675781
+  ],
+  "optimizer_steps": 0,
+  "seconds": 14.445395421
+}

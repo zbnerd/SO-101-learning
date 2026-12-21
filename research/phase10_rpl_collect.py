@@ -1,0 +1,63 @@
+"""Match Kaggle versions against prepared sources and audit every reduced playback."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+from shutil import copyfile
+from unittest.mock import patch
+from zipfile import ZipFile
+import json
+import sys
+import numpy as np
+import phase09_pitch_collect as old
+from phase10_rpl_notebook import FIG, OUT, digest, save, load
+
+JOBS={"fusion":1,"depth":1,"episodes":1,"masks":3,"check":3,"reuse":2,"seg":1,"bridge":1,"paths":2,"routes":1}
+
+
+def collect(folder,job):
+    v=JOBS[job]
+    ref=job+str(v)
+    meta,cells=old.source(folder/(job if v==1 else f"{job}-v{v}"))
+    live,saved=old.source(folder/(ref+"src"))
+    assert cells==saved and meta["id"]==live["id"]=="geekdele/so101-rpl-"+job
+    gpu=job in ("routes","seg")
+    for x in (meta,live):
+        assert x["is_private"] and x["enable_gpu"]==gpu and not x["enable_internet"] and not x["enable_tpu"]
+        if gpu:
+            assert x["machine_shape"]=="NvidiaTeslaT4"
+    assert sorted(i.split("/")[1] for i in meta["kernel_sources"])==sorted(i.split("/")[1] for i in live["kernel_sources"])
+    assert sorted(meta.get("model_sources",[]))==sorted(live.get("model_sources",[]))
+    path=OUT/job
+    path.mkdir(exist_ok=True)
+    info=dict(id=meta["id"],version=v,private=True,gpu=gpu,inputs=meta["kernel_sources"],
+              models=meta.get("model_sources",[]),source=sha256(json.dumps(cells).encode()).hexdigest())
+    if not gpu:
+        raw=folder/(ref+"out")
+        files=set((raw/"files.txt").read_text().splitlines())
+        info.update(count=len(files),inventory=digest(raw/"files.txt"),collected={})
+        if job in ("episodes","bridge"):
+            rows=old.read(raw/"trials.csv")
+            with patch.object(old,"allocation",lambda job:OUT/(job+".json")):
+                old.check(rows,old.read(raw/"receipts.csv"),files,job)
+            assert load(raw/"runtime.json")["allocation"]==digest(OUT/(job+".json"))
+            with ZipFile(raw/"replay.zip") as z:
+                assert z.testzip() is None and len(z.namelist())==len(rows)
+                for r in rows:
+                    with np.load(BytesIO(z.read(r["track"]+".npz"))) as d:
+                        old.verify(r,d)
+            (FIG/job).mkdir(parents=True,exist_ok=True)
+            copyfile(raw/"replay.zip",FIG/job/"replay.zip")
+            info["collected"]["replay.zip"]=digest(raw/"replay.zip")
+        for p in [*raw.iterdir(),raw/"rpl_masks/masks_info.json"]:
+            if p.relative_to(raw).as_posix() not in files or p.name.startswith("progress") or p.suffix not in (".csv",".json"):
+                continue
+            info["collected"][p.name]=digest(p)
+            copyfile(p,path/p.name)
+        assert info["collected"]
+    save(path/"run.json",info)
+    print(job,v,info.get("count","manual GPU"))
+
+
+if __name__=="__main__":
+    for name in sys.argv[2:] or JOBS:
+        collect(Path(sys.argv[1]),name)
