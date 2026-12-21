@@ -25,7 +25,9 @@ NEW=NAMES|dict(I="Views + auto + T5",J="I + shape",K="J + recheck",L="K + hierar
 def bank(fusion=False):
     tracks={}
     detections=defaultdict(list)
-    table=DATA/"review/detections.csv"
+    audit=FUSION/"x-audit" if fusion else DATA/"review"
+    distances={r["track"]:r for r in read(audit/"audit.csv")} if (audit/"audit.csv").exists() else {}
+    table=audit/"detections.csv"
     if table.exists():
         for item in read(table):
             if item["matched"]=="1":
@@ -51,7 +53,8 @@ def bank(fusion=False):
                 name=row["track"]
                 with np.load(BytesIO(archive.read(name+".npz"))) as d:
                     verify(row,d)
-                    tracks[k]=dict(d,meta=row,job=folder.name,matches=detections[name],**{m:v[name] for m,v in metadata.items()})
+                    tracks[k]=dict(d,meta=row,job=folder.name,matches=detections[name],audit_min=distances.get(name),
+                                   **{m:v[name] for m,v in metadata.items()})
     return tracks
 
 
@@ -63,7 +66,8 @@ def example(tracks):
         win=r["complete"]=="1"
         gained=win and a.get("complete")=="0"
         i=tracks.get((g,s,"I"),{}).get("meta",{})
-        return (win and m=="J" and i.get("complete")=="0",
+        return (win and m=="J" and i.get("complete")=="0" and r["split"]=="test",
+                win and m=="J" and i.get("complete")=="0",
                 gained and m in "IJKL" and g=="both",gained and m in "IJKL",gained and m=="H" and a.get("select_ok")=="0" and g=="both",
                 gained and m=="H" and a.get("select_ok")=="0",gained and g=="both",
                 gained and m=="C",gained,win and m=="C",win)
@@ -80,7 +84,7 @@ class Player(Comparison):
 
     def select(self,*args):
         super().select(*args)
-        self.rank=next((int(x["rank"]) for x in self.data["choices"] if x["selected"]=="1"),0)
+        self.rank=next((n for n,x in enumerate(self.data["choices"]) if x["selected"]=="1"),0)
         extents=[x for x in self.data["stages"] if x["stage"]=="extent"]
         self.extent=next((x for x in extents if x["forecast"]=="0"),extents[0] if extents else None)
         self.camera_note=""
@@ -88,7 +92,7 @@ class Player(Comparison):
 
     @property
     def demo(self):
-        return "1234567890-,QUDDCCOTIWFGLVPHX"+"X`"*len(self.tracks)
+        return "1234567890-,QUD;DCCOTIWFGLVPHX"+"X`"*len(self.tracks)
 
     def key(self,k):
         if self.fusion and k in ("9","0","-",","):
@@ -101,6 +105,9 @@ class Player(Comparison):
             self.cloud=not self.cloud
         elif k=="D":
             self.debug=not self.debug
+        elif k==";" and self.debug and self.data["audit_min"]:
+            self.elapsed=float(self.data["audit_min"]["at_s"])
+            self.paused=True
         elif k=="Q":
             self.rank=(self.rank+1)%max(1,len(self.data["choices"]))
         elif k=="M":
@@ -133,7 +140,9 @@ class Player(Comparison):
             left+=f'\n{x["stage"]} +{float(x["delta"]):.4f} rad   {x["profile"]}   margin {float(x["path_limit"]):.3f} rad'
         if self.data["choices"]:
             x=self.data["choices"][self.rank]
-            left+=f'\nT5 #{self.rank}   {x["reason"]}   selected {x["selected"]}'
+            left+=f'\nT5 #{x["rank"]}   {x["reason"]}   selected {x["selected"]}'
+            if x.get("margin_mm"):
+                left+=f'    predicted margin {float(x["margin_mm"]):.2f} mm'
         if self.extent:
             a=self.extent
             left+=f'\nBin XY half (mm)  old {float(a["old_x"])*1000:.1f}  new {float(a["new_x"])*1000:.1f} x {float(a["new_y"])*1000:.1f}  sigma {float(a["sigma"])*1000:.1f}'
@@ -143,6 +152,9 @@ class Player(Comparison):
             left+=f'\nLast check   {rejected[-1]["stage"]}   {rejected[-1]["result"]}'
         if self.debug:
             left+="\nGT xyz m   "+" ".join(f"{x:.4f}" for x in self.data["cube"][f,:3])
+            a=self.data["audit_min"]
+            if a:
+                left+=f'\n[;] nearest bin at {float(a["at_s"]):.2f}s    {a["link"]}    {float(a["bin_mm"]):.2f} mm (30 Hz)'
         return [(None,0,left,""),out[1],(None,2,
             ("9 I   0 J   - K   , L     amber old / cyan new   purple GT (D)\n" if self.fusion else "")+
             "1-8 A-H   M baseline   O perception   Z next   A/S seed   B group   Y/N outcome\n"
@@ -161,9 +173,15 @@ class Display(Cameras):
         for t in np.linspace(0,.045,12):
             self.mark(scene,kind.mjGEOM_SPHERE,tcp+t*self.d.body("gripper").xmat.reshape(3,3)[:,2],
                       [.0019]*3,[.25,.95,.55,.95])
+        rank=int(p.data["choices"][p.rank]["rank"]) if p.data["choices"] else None
         for x in p.data["poses"]:
-            if int(x["rank"])==p.rank:
+            if int(x["rank"])==rank:
                 self.mark(scene,kind.mjGEOM_SPHERE,[float(x[k]) for k in "xyz"],[.0016]*3,[.7,.32,.95,.85])
+        seen=[x for x in p.data["views"] if x.get("x") and x.get("y") and float(x["sim_s"])<=p.elapsed+1.e-5]
+        if seen:
+            view=seen[-1]
+            xy=[float(view[k]) for k in "xy"]
+            self.mark(scene,kind.mjGEOM_CYLINDER,[*xy,.054],[max(.001,float(view["uncertainty_mm"] or 0)/1000),.003,.001],[.94,.67,.06,.96])
         if p.extent:
             a=p.extent
             xy=np.array([float(a[k]) for k in ("bin_x","bin_y")])
@@ -221,12 +239,13 @@ class Display(Cameras):
         self.points=xyz[(xyz[:,:,2]>.002)&(z<1)][::10][:600]
         p.camera_note="Re-rendered initial pose"
         self.frame(p.data,p.index)
-        items=p.data["matches"]
+        # Overlap matching used truth masks after execution. Keep those scores in debug mode only.
+        items=p.data["matches"] if p.debug else []
         if items:
             item=items[p.packet%len(items)]
             self.predicted=[dict(position=np.array([float(item[k]) for k in "xyz"]),
                                  dimensions=[float(item["d"+k]) for k in "xyz"])]
-            p.camera_note+=f' | detection #{item["id"]} {item["name"]} {float(item["confidence"]):.2f} at {int(item["tick"])/600:.2f}s'
+            p.camera_note+=f' | audit #{item["id"]} {item["name"]} {float(item["confidence"]):.2f} at {int(item["tick"])/600:.2f}s'
 
     def prepare(self,p,ctx):
         self.shown=p.track_key

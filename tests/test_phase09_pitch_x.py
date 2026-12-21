@@ -11,7 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"research"))
 from phase09_pitch_xbounds import support, trusted, reliable, regular
 from phase09_pitch_xcpu import OUT, PITCH, sources, read, load, check_disjoint, probes
-from phase09_pitch_collect import check
+from phase09_pitch_collect import check, audit_proof, digest
+from phase09_pitch_evidence import support_check, draws
 
 
 def destination(**kw):
@@ -21,6 +22,50 @@ def destination(**kw):
 
 
 class Support(unittest.TestCase):
+    def test_paired_scene_resampling(self):
+        strata={str(n):[float(n)]*15 for n in range(8)}
+        np.testing.assert_array_equal(draws(strata),[3.5,3.5])
+        strata["0"].pop()
+        with self.assertRaises(AssertionError):
+            draws(strata)
+
+    def test_nominal_safety_distance_is_not_subtracted_twice(self):
+        rows=[dict(track="r",dest_yaw=0.,shape="square_bin",dest_x=.002,dest_y=0.,complete="0")]
+        step=dict(stage="extent",refined="1",track="r",forecast="0",bin_x=0.,bin_y=0.,
+                  old_x=.15,old_y=.15,new_x=.118,new_y=.11,sigma=.004)
+        result,=support_check(rows,[step,step])
+        self.assertAlmostEqual(result["new_residual_mm"],0.)
+        result,=support_check(rows,[dict(step,new_x=.117)])
+        self.assertAlmostEqual(result["new_residual_mm"],-1.)
+
+    def test_private_output_manifest(self):
+        for root,job,folder in [(PITCH,"review","pitch"),(OUT,"x-audit","fusion")]:
+            for path in root.glob("*/run.json"):
+                info=load(path)
+                self.assertTrue(info["private"])
+                self.assertFalse(info["gpu"])
+                for name,expected in info["sha256"].items():
+                    self.assertIn(name,info["remote"])
+                    p=path.parent/name
+                    if name=="replay.zip":
+                        p=ROOT/"figures"/"phase09"/folder/path.parent.name/name
+                    self.assertEqual(digest(p),expected,p)
+            if (root/job/"run.json").exists():
+                audit_proof(root,root/job)
+
+    def test_multibody_dispatch_never_enabled(self):
+        seen=set()
+        for job in ("x-shapes","x-multi"):
+            if not (OUT/job/"run.json").exists():
+                continue
+            rows=read(OUT/job/"planning.csv")
+            self.assertTrue(all(r["issued"]=="0" for r in rows))
+            self.assertEqual(len({(r["scene"],r["method"]) for r in rows}),1320)
+            scenes={r["scene"] for r in rows}
+            self.assertEqual(len(scenes),110)
+            self.assertFalse(seen.intersection(scenes))
+            seen.update(scenes)
+
     def test_both_registered_boundaries_and_uncertainty(self):
         for name in ("round_bin","square_bin"):
             b=destination(name=name)

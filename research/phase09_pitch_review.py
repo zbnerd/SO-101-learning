@@ -1,13 +1,16 @@
-"""9v/w post-test only. Verify remote receipts, score withheld masks and diagnose common failures.
+"""9v/w and 9x post-test. Verify remote receipts and score withheld masks.
 No diagnostic state or geometry is ever injected into the official test jobs.
 """
 import csv
 from copy import copy
 from hashlib import sha256
+from io import BytesIO
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
+from zipfile import ZipFile
 import numpy as np
 import torch
 
@@ -40,6 +43,31 @@ def archive(root,r):
     assert meta["physics"]==len(data["sensor/physics.npz"]["ctrl"])==int(r["samples"])
     assert meta["frames"]==len(data["sensor/control.npz"]["q"])==int(r["states"])
     return data
+
+
+def playback(data,zipfile,track):
+    """Reduced public FP32 traces must match the private double precision data after casting."""
+    ctl=data["sensor/control.npz"]
+    physics=data["sensor/physics.npz"]
+    with np.load(BytesIO(zipfile.read(track+".npz")),allow_pickle=False) as reduced:
+        for field,key in (("q","q"),("velocity","v"),("command","command")):
+            assert np.array_equal(reduced[field],ctl[key].astype(np.float32)),(track,field)
+        assert np.array_equal(reduced["state"],ctl["fsm"]),track
+        last=np.minimum(np.arange(0,len(physics["ctrl"]),20)+20,len(physics["ctrl"]))-1
+        assert np.array_equal(physics["ctrl"][last],ctl["command"]),track
+        if len(last):
+            forces=np.column_stack((physics["pad"],physics["load"]))[last]
+            assert np.array_equal(forces.astype(np.float32),reduced["sensor"]),track
+    return dict(replay_checked=1,commands=len(last),physics=len(physics["ctrl"]))
+
+
+def host():
+    # This reports the audit worker host only. It need not match the machine used for a trial.
+    model=next((line.split(":",1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
+                if line.startswith("model name")),None)
+    limit=Path("/sys/fs/cgroup/cpu.max")
+    return dict(cpu_model=model,affinity=len(os.sched_getaffinity(0)),
+                cpu_max=limit.read_text().strip() if limit.exists() else None,workers=3)
 
 
 def annotate(data,track):
@@ -198,6 +226,7 @@ def transfer(p,data,row):
 
 def worker(i):
     torch.set_num_threads(1)
+    diagnostic=rollout.JOB=="review"
     rollout.ledger.ROOT=Path("/kaggle/temp/diagnostic")
     inputs={json.loads(f.with_name("runtime.json").read_text())["job"]:f.parent
             for f in h.INPUT.rglob("receipts.csv") if (f.parent/"blocks").is_dir()}
@@ -208,8 +237,11 @@ def worker(i):
         for job,items in rollout.DATA["jobs"].items():
             folder=inputs[job]
             assert filehash(folder/"trials.csv")==rollout.DATA["original"][job]
+            assert filehash(folder/"receipts.csv")==rollout.DATA["receipts"][job]
+            assert json.loads((folder/"runtime.json").read_text())["allocation"]==rollout.DATA["freeze"]
             bills={x["track"]:x for x in read(folder/"receipts.csv")}
             rows=read(folder/"trials.csv")
+            replay=ZipFile(folder/"replay.zip")
             for item in items[i::3]:
                 seed=item["seed"]
                 group=[x for x in rows if int(x["seed"])==seed]
@@ -218,7 +250,7 @@ def worker(i):
                 scene=layout(item)
                 t.configure(seed,False)
                 t.place(scene.props(cam.scene.prop))
-                if lost:
+                if diagnostic and lost:
                     grid.extend(solve_grid(p,scene,seed))
                 compared=set()
                 for x in group:
@@ -227,6 +259,7 @@ def worker(i):
                     ctl=data["sensor/control.npz"]
                     steps=data["sensor/physics.npz"]
                     stats=clearance(t,data,x["shape"])
+                    stats.update(playback(data,replay,track))
                     obs.extend(annotate(data,track))
                     stats.update(track=track,verified=1,common=int(lost),sigma_min=ctl["sv"].min(),
                                  packets=bills[track]["packets"],bytes=bills[track]["size"])
@@ -240,22 +273,25 @@ def worker(i):
                     if len(steps["ctrl"]):
                         stats.update(physics_wall_s=steps["wall"][-1],pad_mean=steps["pad"].mean())
                     logs.append(stats)
-                    if lost and int(x["hold"]) and x["transfer"]!="1":
+                    if diagnostic and lost and int(x["hold"]) and x["transfer"]!="1":
                         key=sha256(ctl["q"].tobytes()).hexdigest()
                         if key not in compared:
                             paths.extend(transfer(p,data,x))
                             compared.add(key)
                 # A time counterfactual only changes a run that reached the ceiling.
                 for x in group:
-                    if lost and x["reason"]=="horizon":
+                    if diagnostic and lost and x["reason"]=="horizon":
                         with patch.object(compare,"LIMIT",1350):
                             res=rollout.run(args,dict(item,split="diagnostic"),x["policy"])
                         row=res[0][0]
                         assert row["initial"]==x["initial"]
                         extended.append(dict(row,limit=45,block=res[-1][0]["path"]))
                 print("DONE",seed,flush=True)
+            replay.close()
         if not i:
-            (h.OUT/"runtime.json").write_text(json.dumps(dict(mujoco=t.mj.__version__,dispatch="horizon only",hz=30)))
+            info=dict(mujoco=t.mj.__version__,dispatch="horizon only" if diagnostic else False,hz=30,
+                      job=rollout.JOB,allocation=rollout.DATA["freeze"],host=host())
+            (h.OUT/"runtime.json").write_text(json.dumps(info))
     return logs,obs,grid,paths,extended
 
 

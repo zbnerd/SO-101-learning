@@ -11,18 +11,21 @@ def create(base,folder,job):
         sources=["geekdele/so101-gates-"+k+"/1" for k in ("pixels","holdout")]
         sources.append("geekdele/so101-pitch-development/1")
         extra.append(OLD/"seeds.csv")
-    elif job=="review":
+    elif job in ("review","x-audit"):
         mods=" ".join([*FILES,"gates_axes","pitch_roll"])
-        ledger=load(OUT/"freeze.json")
-        ledger["original"]={k:digest(OUT/k/"trials.csv") for k in ledger["jobs"]}
+        root=OUT if job=="review" else ROOT/"results/phase09-fusion-v1"
+        ledger=load(root/"freeze.json")
+        ledger["original"]={k:digest(root/k/"trials.csv") for k in ledger["jobs"]}
+        ledger["receipts"]={k:digest(root/k/"receipts.csv") for k in ledger["jobs"]}
+        ledger["freeze"]=digest(root/"freeze.json")
         sources=["geekdele/so101-pitch-"+k+"/1" for k in ledger["jobs"]]
-        config=folder.parent/"diagnostic"/"allocation.json"
+        config=folder.parent/("diagnostic-"+job)/"allocation.json"
         save(config,ledger)
         extra.append(config)
     else:
         raise ValueError(job)
     paths=[R/("phase09_"+s+".py") for s in mods.split()]
-    source=R/("phase09_pitch_"+job+".py")
+    source=R/("phase09_pitch_"+("review" if job=="x-audit" else job)+".py")
     conf=folder.parent/"records.json"
     save(conf,dict(commit=BASE,environment=load(OLD/"records.json")["environment"],
                    source={p.name:digest(p) for p in [*paths,source]}))

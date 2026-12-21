@@ -41,6 +41,35 @@ def check(rows,receipts,files,job):
     assert not expected and not by_track and len(set(initial.values()))==len(initial)
 
 
+def audit_proof(root,raw):
+    """Match every remote verification to a unique, previously collected attempt."""
+    plan=load(root/"freeze.json")
+    rows={r["track"]:r for name in plan["jobs"] for r in read(root/name/"trials.csv")}
+    bills={r["track"]:r for name in plan["jobs"] for r in read(root/name/"receipts.csv")}
+    assert len(rows)==len(bills)==120*len(plan["labels"])
+    verified=read(raw/"audit.csv")
+    assert len(verified)==len(rows)
+    restored={x["seed"] for x in rows.values() if int(x["complete"])}
+    for checkrow in verified:
+        key=checkrow["track"]
+        x=rows.pop(key)
+        b=bills[key]
+        assert int(checkrow["common"])==(x["seed"] not in restored)
+        assert checkrow["verified"]==checkrow["replay_checked"]=="1"
+        assert checkrow["bytes"]==b["size"] and checkrow["packets"]==b["packets"]
+        assert checkrow["physics"]==x["steps"] and int(checkrow["commands"])+1==int(b["states"])
+        assert np.isfinite(float(checkrow["bin_mm"]))
+    assert not rows
+    assert {x["track"] for x in read(raw/"detections.csv")}<=set(bills)
+    if root==OUT:
+        missed={x["seed"] for part in plan["jobs"].values() for x in part}-set(map(int,restored))
+        expected={(k,mode) for k in missed for mode in ("zero","starts","angles","symmetry")}
+        for x in read(raw/"endpoints.csv"):
+            expected.remove((int(x["seed"]),x["mode"]))
+            assert not int(x["dispatch"])
+        assert not expected
+
+
 def collect(folder,job,version=1):
     raw=folder/(job+"out")
     meta,cells=source(folder/job)
@@ -52,6 +81,10 @@ def collect(folder,job,version=1):
     files=set((raw/"files.txt").read_text().splitlines())
     assert "runtime.json" in files
     target=allocation(job).parent/job
+    if job in ("review","x-audit"):
+        env=load(raw/"runtime.json")
+        assert env["job"]==job and env["allocation"]==digest(allocation(job))
+        audit_proof(target.parent,raw)
     chart=FIG.parent/"fusion" if job.startswith("x-") else FIG
     play=chart/job/"replay.zip"
     if job.startswith("x-"):
