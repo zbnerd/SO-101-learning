@@ -54,6 +54,18 @@ class Recordings(unittest.TestCase):
         self.root = Path(folder.name)/"data"
         self.fig = Path(folder.name)/"fig"
 
+    def test_diagnostic_bracket_needs_exact_pose(self):
+        base=dict(scene="s",seed=17,candidate="yaw",gate="blind_zone",inspected_q="[0,1]")
+        write(self.root/"y-probe/blind.csv",[base])
+        dest=self.root/"y-dev/clearance_posthoc.csv"
+        write(dest,[dict(base,dispatch=0,minimum_mm=11)])
+        tables=replay.probe_tables(self.root)
+        self.assertEqual(tables["blind"]["s"][0]["posthoc"]["minimum_mm"], "11")
+        for changed in ({"dispatch":1},{"seed":18},{"inspected_q":"[0,0]"},{"candidate":"yaw2"}):
+            write(dest,[dict(base,dispatch=0,minimum_mm=11)|changed])
+            with self.assertRaises(ValueError):
+                replay.probe_tables(self.root)
+
     def test_disjoint_and_matching(self):
         sample(self.root, self.fig)
         with self.assertRaises(ValueError):

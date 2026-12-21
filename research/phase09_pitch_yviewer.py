@@ -31,7 +31,16 @@ def grouped(folder, name, by="track"):
 
 
 def probe_tables(root):
-    return {name: grouped(root/"y-probe", name, "scene") for name in ("blind", "detect")}
+    tables = {name: grouped(root/"y-probe", name, "scene") for name in ("blind", "detect")}
+    for scene, rows in grouped(root/"y-dev", "clearance_posthoc", "scene").items():
+        for r in rows:
+            match = [o for o in tables["blind"].get(scene, ()) if o["seed"] == r["seed"]
+                     and o["candidate"] == r["candidate"] and o["gate"] == r["gate"]
+                     and o.get("inspected_q") == r["inspected_q"]]
+            if len(match) != 1 or r["dispatch"] != "0":
+                raise ValueError("Post-hoc clearance has no unique rejected pose")
+            match[0]["posthoc"] = r
+    return tables
 
 
 def attach(probes, row):
@@ -165,8 +174,12 @@ class Player(pitch.Player):
                    f'   cells +{x["added"]} / -{x["lost"]}   proposed {x["proposed"]}')
             if self.debug:
                 top = next((a for a in d["blind"] if a["candidate"] == "top"), {})
-                yield (f'GT  gap {fmt(x, "actual_mm")} mm   arm occlusion '
+                yield (f'GT raw gap {fmt(x, "actual_mm")} mm   arm occlusion '
                        f'cube {fmt(top, "cube_self_occ")}  bin {fmt(top, "bin_self_occ")}')
+                if x.get("posthoc"):
+                    pose = x["posthoc"]
+                    yield (f'Pose only   {pose["status"]}   [{fmt(pose,"minimum_mm",3)}, '
+                           f'{fmt(pose,"upper_mm",3)}] mm   contact {fmt(pose,"contact_mm")} mm')
         if d["detect"]:
             x = d["detect"][self.detector]
             yield f'[0] HOME detector {x["method"]}   objects {x.get("count") or "--"}   {fmt(x, "ms")} ms'
@@ -176,7 +189,7 @@ class Player(pitch.Player):
             yield "GT cube XYZ m   " + " ".join(f"{v:.4f}" for v in d["cube"][self.index, :3])
             if d["audit_min"]:
                 a = d["audit_min"]
-                yield f'[;] bin at {a["link"]}  {fmt(a, "bin_mm")} mm at {fmt(a, "at_s")}s'
+                yield f'[;] raw bin distance at {a["link"]}  {fmt(a, "bin_mm")} mm at {fmt(a, "at_s")}s'
 
     def overlay(self):
         original = pitch.Comparison.overlay(self)
