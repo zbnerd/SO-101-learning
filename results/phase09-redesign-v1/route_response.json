@@ -1,0 +1,30 @@
+{
+  "requests": 45,
+  "seeds": 23,
+  "confirmed": 25,
+  "repeated": 25,
+  "selected": 0,
+  "before": {
+    "place_link": 30,
+    "carry_envelope": 96,
+    "home_edge": 24
+  },
+  "after": {
+    "place_link": 42,
+    "carry_envelope": 96,
+    "home_edge": 12
+  },
+  "tied": [
+    "both_4144027_E",
+    "both_4144027_G"
+  ],
+  "losses": [
+    "both_4144027_A",
+    "both_4144027_E",
+    "both_4144027_G",
+    "bin_4143026_A",
+    "narrow_4141026_A",
+    "narrow_4141004_A",
+    "cube_4142017_A"
+  ]
+}

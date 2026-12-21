@@ -288,5 +288,6 @@
 |9v·9w 단일 큐브 자동 피치와 관측|독립 검증 완료|[새 120배치와 960회](reports/phase09_pitch.md). 자동과 고정 각 46개, E 48개 완료. 무작위 목적지 일반화 한계.|
 |9x 장애물 형상 대조|독립 검증 완료|[110개 별도 장면](reports/phase09_pitch_fusion.md)의 기하 계획과 여유 검사. 재배치 실증 범위에서 제외.|
 |9y 기존 거부 귀속|부분 검증|[세부 관측이 있는 23개](reports/phase09_ygates.md)에서 미분류 한 픽셀 단독 원인 0개. 다른 장면의 원인 비율은 미확인.|
-
 |9x 단일 큐브 통합|독립 검증 완료|[1,080회](reports/phase09_pitch_fusion.md). J 완료 50/120, 기본 A 49/120. 신규 통 위치에서는 0/30.|
+|9y 객체별 확인·추적·관측과 TAMP|독립 검증 완료|[정적 단일 큐브 120배치](reports/phase09_pitch_redesign.md)에서 B~G 각각 53개 완료. 관측 후 후보 승인 0/150. 두 위치를 함께 바꾸면 0/30. 물체 이동 후 재식별은 미검증.|
+|9y 기록과 재생|통합 검증 완료|[원장 대조](results/phase09-redesign-v1/verification.json) 및 [Ubuntu 수치 재생](reports/phase09_yviewer.md) 840/840. 원본 RGB와 깊이는 비공개 저장본에서 별도 연결.|

@@ -38,6 +38,11 @@ ROLES.update(challenge="객체 단위 대조 사전 명세", challenges="객체 
              clearance_summary="재관측 거부 검증 요약", initial_margin="회전 전 여유",
              paired_effects="동일 배치 변화와 신뢰구간", support_check="보정 외곽 여유",precheck="후보 선택 대조",
              verification="원장 대조 집계", detector_summary="물체 검출과 추적 지표", review="재관측과 계획 회복")
+ROLES.update(route_response="경로 재확인과 재계획 결과", route_candidates="재계획 전후 후보별 결과",
+             changes="동일 시드의 확인 및 완료 변화", replanning="경로 재관측의 효과",
+             scene_evidence="장면 거부 시행별 가림과 미분류 픽셀 관측 수",
+             phase09_pitch_ytrace="탐색 재시도와 장면 거부 분석", test_phase09_ytrace="기록 귀속 및 동점 대조",
+             phase09_yviewer="인식 및 재관측 뷰어 조작법", phase09_pitch_redesign="9y 독립 결과 및 진단")
 
 
 def main():
@@ -76,11 +81,16 @@ def main():
           ".venv/bin/python research/phase09_pitch_viewer.py --fusion --check",
           ".venv/bin/python research/phase09_pitch_evidence.py",
           ".venv/bin/python research/phase09_pitch_ycpu.py \"$BASE\" \"$TMP/y-probe\" y-probe",
+          '.venv/bin/python research/phase09_pitch_ycpu.py "$BASE" "$TMP/y-check" y-check',
           ".venv/bin/python research/phase09_pitch_yplots.py",
           '.venv/bin/python research/phase09_pitch_ycpu.py "$BASE" "$TMP/y-dev" y-dev',
           '.venv/bin/python research/phase09_pitch_yclearcpu.py "$TMP/y-dev"',
           ".venv/bin/python research/phase09_pitch_ybounds.py",
+          'for job in y-final-a y-final-b y-final-c y-audit; do',
+          '    .venv/bin/python research/phase09_pitch_ycpu.py "$BASE" "$TMP/$job" "$job"',
+          'done',
           ".venv/bin/python research/phase09_pitch_ystats.py",
+          ".venv/bin/python research/phase09_pitch_ytrace.py",
           ".venv/bin/python research/phase09_pitch_yviewer.py --check","```","",
           "원격 검증에는 [회수 코드](../research/phase09_pitch_collect.py)가 원본 생성 폴더, 저장 버전에서 회수한 같은 이름+src 폴더, 파일 목록 files.txt와 지표를 넣은 같은 이름+out 폴더를 요구한다. zip은 30 Hz 궤적과 상태만 담는다. 비공개 원장의 센서와 마스크는 별도로 마운트한 `--blocks` 아래에서만 읽는다."])
     group=None
@@ -91,6 +101,8 @@ def main():
             group=chapter
             lines.extend(["","## "+chapter,"","|용도|파일 경로 및 GitHub 링크|","|---|---|"])
         role=ROLES.get(p.stem,chapter)
+        if p.name=="interaction.csv" and "phase09-redesign-v1" in p.parts:
+            role="비적용 · 9y에는 기존 2×2 조합이 없어 빈 표"
         lines.append(f"|{role}|[`{ROOT/name}`]({REPO+name})|")
     (ROOT/INDEX).write_text("\n".join(lines)+"\n")
 

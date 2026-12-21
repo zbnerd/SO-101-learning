@@ -607,3 +607,6 @@ Ubuntu에서 30 Hz 저장 궤적 1,184개의 마지막 큐브·통 위치를 MuJ
 - 2026-12-21 · [9y-j y-check v1](reports/phase09_pitch_redesign.md). 129개 정지 장면 재생. 확인 61개 × 15종의 교란에서 객체 단위 재확인 0/915, 동일 증거 61/61. 명령 0회.
 
 - 2026-12-21 · [9y-dev v2 91회](reports/phase09_pitch_redesign.md). 제어기별 새 배치 3/8, 회귀 1/5 완료, 위험 사건 0건. 시작 거부 43건 중 22건에서 8 mm 초과. 7개 제어기와 신규 120배치 동결.
+
+- 2026-12-21 · [9y-k 독립 120 × 7](reports/phase09_pitch_redesign.md). 9x 종료 결과를 후보 선정에 쓰지 않고 동결한 별도 균형군이다. y-final-a/b/c v1에서 각각 40개 장면, 280회 시행했다. A 완료 45, B~G 각각 53. G 위치군별 30·20·3·0. G의 최종 장면 거부 22개, 회전 시작 거부 20개, TAMP 보류 22개였다. [추가 관측](results/phase09-redesign-v1/route_response.json) 45건 중 확인 25건, 재계획 승인 0건.
+- 2026-12-21 · [y-audit v1](results/phase09-redesign-v1/y-audit/run.json). 별도 명령 없이 물리 6,285,920개, 제어 상태 315,136개가 들어 있는 840회 원장을 검사했다. 30 Hz 축약본과 제어 주기 말 600 Hz 센서·명령 대조 840/840 일치. [시행별 진단](results/phase09-redesign-v1/scene_evidence.csv)에서 장면 거부 149회 중 미분류 픽셀 관측 0회였다. [출력 목록과 버전](reports/phase09_pitch_index.md)

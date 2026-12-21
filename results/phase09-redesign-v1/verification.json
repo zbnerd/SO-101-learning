@@ -1,0 +1,119 @@
+{
+  "size": 6410893566,
+  "samples": 6285920,
+  "states": 315136,
+  "packets": 7443,
+  "exact": 3220,
+  "comparisons": 3220,
+  "n": 840,
+  "verified": 840,
+  "common_failures": 67,
+  "minimum_bin_mm": -23.021245454198173,
+  "raw_distance": {
+    "negative": 56,
+    "zero": 461,
+    "scenes": 8,
+    "negative_with_command": 0,
+    "negative_after_start": 0,
+    "links": {
+      "shoulder": 56
+    },
+    "stops": {
+      "bin_uncertain": 6,
+      "blind_zone": 36,
+      "bin_occluded": 2,
+      "target_scene": 12
+    }
+  },
+  "A": {
+    "packets": 342,
+    "overlap": 339,
+    "class_ok": 321,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 258,
+      "uncertain": 42,
+      "occluded": 39
+    },
+    "rmse_mm": 2.197811872220411,
+    "mean_iou": 0.984814469030929
+  },
+  "B": {
+    "packets": 417,
+    "overlap": 414,
+    "class_ok": 393,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 297,
+      "uncertain": 48,
+      "occluded": 69
+    },
+    "rmse_mm": 2.3194675416786015,
+    "mean_iou": 0.9852250031730996
+  },
+  "C": {
+    "packets": 434,
+    "overlap": 431,
+    "class_ok": 409,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 304,
+      "uncertain": 49,
+      "occluded": 78
+    },
+    "rmse_mm": 2.3536041177275795,
+    "mean_iou": 0.9856060203988959
+  },
+  "D": {
+    "packets": 436,
+    "overlap": 433,
+    "class_ok": 411,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 306,
+      "uncertain": 49,
+      "occluded": 78
+    },
+    "rmse_mm": 2.349357096897591,
+    "mean_iou": 0.9856725052931272
+  },
+  "E": {
+    "packets": 438,
+    "overlap": 435,
+    "class_ok": 413,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 301,
+      "uncertain": 49,
+      "occluded": 85
+    },
+    "rmse_mm": 2.3842584133060454,
+    "mean_iou": 0.9857383788320094
+  },
+  "F": {
+    "packets": 545,
+    "overlap": 542,
+    "class_ok": 520,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 408,
+      "uncertain": 56,
+      "occluded": 78
+    },
+    "rmse_mm": 2.1815741605759227,
+    "mean_iou": 0.9864049375963201
+  },
+  "G": {
+    "packets": 608,
+    "overlap": 605,
+    "class_ok": 583,
+    "visible_without_match": 0,
+    "status": {
+      "visible": 462,
+      "uncertain": 58,
+      "occluded": 85
+    },
+    "rmse_mm": 2.143159590063281,
+    "mean_iou": 0.9871332283658388
+  }
+}
