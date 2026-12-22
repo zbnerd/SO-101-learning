@@ -347,3 +347,4 @@
 |[정적 합성 통 검출 합의](reports/phase10_repeat.md)|독립 검증 완료|신규 120쌍에서 119건 적중, 부재 오경보 0건. 제어 및 실물은 미검증|
 |[Train 통 제거와 음성 선별](reports/phase10_repeat.md)|부분 검증|[Mix-Negative v2](reports/phase10_whole.md) 6조건 확인. 높은 점수 순 교체 시 오경보 0·28·68건으로 불안정해 기각|
 |[실물 전체 적격 분량 혼합](reports/phase10_whole.md)|부분 검증|289블록, 두 순위의 학습·검증 첫 배치 및 끝 배치 8건 통과. GPU 학습 결과 미확인|
+|[Whole-Mix 중단 복구](reports/phase10_whole.md)|부분 검증|두 슬롯의 CPU 상태 복원 통과. 45,400스텝 이후 GPU 재개와 최종 검증은 미확인|

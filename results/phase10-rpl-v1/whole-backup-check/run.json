@@ -1,0 +1,19 @@
+{
+  "id": "geekdele/so101-rpl-whole-backup-check",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "datasets": [
+    "geekdele/so101-rpl-whole-backup-45400/1"
+  ],
+  "source": "9c2a6e1bd385fd123f73637cb383d67e0a543b120a34a3f5aac4971bd0720c64",
+  "collected": {
+    "backup.json": "9446ca79233b01fe82cc28a04dfc572505d279e36a9283cb3b91e26ad6ede535"
+  }
+}

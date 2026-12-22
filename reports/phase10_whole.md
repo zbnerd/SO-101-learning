@@ -1,10 +1,34 @@
 # Phase 10.2 · 전체 적격 실물과 MuJoCo 혼합 학습
 
-[Whole-Mix 실행](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/edit) · [등록본 v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1) · [경로와 링크](phase10_whole_index.md) · [판정](../DECISIONS.md)
+[45,400스텝 재개](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/edit) · [등록본 v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1) · [경로와 링크](phase10_whole_index.md) · [판정](../DECISIONS.md)
 
-## 2026-12-22 현재 상태
+## 2026-12-22 최초 등록 시점
 
 [Mix-Negative v2](https://www.kaggle.com/code/geekdele/so101-rpl-mix-negative/versions/2) 6개 조건과 세 CPU 대조를 완료했다. Whole-Mix는 비공개 T4 두 장용 코드와 입력을 등록했다. 사용자 실행 전 단계로 신규 전체 학습 성능은 미측정이다. 기존 Full, Mix-Screen, Mix-Repeat, Mix-Negative의 출력과 제어기에는 변경이 없다. 실물 Test, 확인용 120쌍, 로봇 명령은 제외했다.
+
+## 세션 중단과 45,400스텝 복구
+
+원래 노트북 [v2](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/2)와 [v3](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/3)는 각각 COMPLETE로 표시됐지만 조회 시 저장된 출력 목록이 비어 있었다. 두 버전의 코드 해시는 등록본과 일치했다. 사용자가 다운로드한 두 파일의 압축 무결성과 해시를 검사하고 [비공개 백업 v1](https://www.kaggle.com/datasets/geekdele/so101-rpl-whole-backup-45400/versions/1)에 보존했다. 세션이 종료된 이유와 출력이 비어 있던 이유는 확인되지 않았다.
+
+[Kaggle CPU 검사 v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-backup-check/versions/1)에서 원본 해시를 대조한 뒤 동일한 YOLO 구조와 AdamW 및 스케줄러에 각 저장 상태를 불러왔다. 모델과 옵티마이저 텐서의 유한성, 진행 위치, 두 순위 난수 상태 형식과 AMP 스케일을 확인했다. [검사 원본](../results/phase10-rpl-v1/whole-backup-check/backup.json)의 최적화 및 로봇 명령은 0회다.
+
+|파일|저장 스텝|GPU당 학습량|누적 평균 손실|학습률|AMP 스케일|
+|---|---:|---:|---:|---:|---:|
+|resume-1.pt|45,200|1,446,400|1.48780|0.00018241|64|
+|resume-0.pt|45,400|1,452,800|1.48719|0.00018051|64|
+
+두 파일은 각각 34,648,700바이트다. 최종 화면의 저장 표시 41,600보다 최신 파일이 3,800스텝 앞서 있었다. 최신본에 실물 726,400장과 합성 2,179,200회, 학습 스텝의 61.22%가 기록됐다. 검증 포함 처리량은 59.64%다. 남은 실물 460,145장과 합성 1,380,435회 및 검증 125,507장을 화면의 258.5장/초로 처리한다면 약 127분이다. 실제 처리 속도와 초기 준비 시간에 따라 달라진다. FP32 재시도 횟수는 4회다. 초기 상세 이력과 개별 재시도 로그는 확보하지 못해 복원한 누적값과 재개 이후 측정값을 구분한다.
+
+[Whole Resume v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/1)은 비공개 T4 두 장용으로 실행 없이 등록했다. 백업과 기존 입력을 연결했다. 원래 20개 모듈 및 학습 설정 서명을 그대로 유지한다. 재개 전 두 파일을 검증하고 작업 폴더에 없는 파일만 복사한다. 백업을 찾지 못하거나 정상적으로 읽을 수 있는 최신 저장본이 45,400스텝보다 앞서면 중단한다. 같은 세션의 더 최근 정상 저장본은 유지한다. 첫 재개 시 45,401스텝부터 28,760스텝 및 검증 3,923스텝이 남는다. GPU 재개 성공 여부와 최종 성능은 사용자 실행 로그와 저장본에서 검증한다.
+
+재현하려면 기존 비공개 백업을 유지하고 아래 명령으로 노트북 소스를 생성한다. 첫 단계의 검증 결과를 보관한 뒤 두 번째 단계를 구성한다. 이미 생성된 GPU 노트북은 중복 제출하지 않는다.
+
+```bash
+python research/phase10_whole_restart.py whole-backup-check "$WORK/whole-backup-check"
+python research/phase10_whole_restart.py whole-resume "$WORK/whole-resume"
+```
+
+[CPU 검사 코드](../research/phase10_whole_backup.py) · [복구 코드](../research/phase10_whole_restart.py) · [회귀 테스트](../tests/test_phase10_whole_restart.py).
 
 ## 실행과 저장
 
@@ -38,7 +62,7 @@ Kaggle에서 T4 두 장으로 Run All을 누른다. 한 화면에 처리량, 남
 
 [학습기](../research/phase10_whole_train.py)는 일반 사전학습 YOLO11n-seg을 한 클래스 목적지 통에 적용한다. GPU당 RGB 배치 32×3×96×128은 실물 8장과 합성 24장이다. float로 바꾸고 255로 나눠 384×512로 보간한다. 검출 헤드와 마스크 원형을 통해 상자·분류·마스크·DFL 손실을 최적화한다. AdamW 초기 학습률 0.0005, 감쇠 0.0001, 코사인 스케줄 최종 학습률 0.000025, 기울기 노름 상한 10을 사용한다. AMP 실패 시 두 순위의 버퍼와 난수 상태를 복원하고 같은 배치를 FP32로 한 번 재시도한다. 재실패하면 중단한다. 전역 배치 64는 기존 16에서 늘렸다. 실물 16장당 한 번 갱신해 Full과 같은 업데이트 횟수를 유지한다. 배치 구성, 영상 수와 증강 효과가 함께 바뀌므로 단일 요소 비교에 사용하지 않는다.
 
-[Whole-Check v1](../results/phase10-rpl-v1/whole-check/whole_check.json)은 실제 Kaggle 마운트를 사용해 두 순위에서 학습 첫 배치 32·32장과 마지막 4·4장, 검증 첫 16·16장과 마지막 2·1장의 마스크·상자·순전파 손실을 검사했다. 최적화 0스텝이다. 전체 GPU 학습 속도와 실제 중단 복원은 미검증이다. 기존 [실물 종료 지표](../results/phase10-rpl-v1/full-continue-v2/progress.json)의 127.29장/초를 가정하면 학습·검증 4,871,687장에 약 10시간 38분이 든다. 9시간 안에 처리하려면 준비 비용을 제외하고도 평균 약 150.4장/초가 필요하다. 이전 단일 모델의 저장 크기에서 핵심 체크포인트와 내보내기 파일은 약 93MB로 예상한다. 증강 영상은 따로 저장하지 않는다.
+[Whole-Check v1](../results/phase10-rpl-v1/whole-check/whole_check.json)은 실제 Kaggle 마운트를 사용해 두 순위에서 학습 첫 배치 32·32장과 마지막 4·4장, 검증 첫 16·16장과 마지막 2·1장의 마스크·상자·순전파 손실을 검사했다. 최적화 0스텝이다. 최초 등록 시점에는 GPU 처리량을 측정하기 전이었다. 기존 [실물 종료 지표](../results/phase10-rpl-v1/full-continue-v2/progress.json)의 127.29장/초를 가정하면 학습·검증 4,871,687장에 약 10시간 38분이 든다. 9시간 안에 처리하려면 준비 비용을 제외하고도 평균 약 150.4장/초가 필요하다. 이전 단일 모델의 저장 크기에서 핵심 체크포인트와 내보내기 파일은 약 93MB로 예상한다. 증강 영상은 따로 저장하지 않는다.
 
 ## 통이 없는 장면을 학습하면 오경보가 줄어드는가
 
@@ -91,4 +115,4 @@ python research/phase10_whole_book.py whole-mix "$WORK/whole-mix"
 python -m unittest discover -s tests -v
 ```
 
-[노트북 생성](../research/phase10_whole_book.py) · [입력 검사](../research/phase10_whole_check.py) · [진행 표시](../research/phase10_whole_progress.py) · [자동 테스트](../tests/test_phase10_whole.py). 프로젝트 의존성과 ROS 경로를 연결한 환경에서 기존 포함 596개가 통과했다. 전체 양성 혼합은 규모 확대 실험에 조건부 채택했다. 성능 채택에는 새로운 저장본의 실물 윤곽, 무작위화 합성, 부재, 처리 시간 대조가 필요하다. 시뮬레이션 폐루프, 실물 안전성 및 전이 성공은 검증되지 않았다.
+[노트북 생성](../research/phase10_whole_book.py) · [입력 검사](../research/phase10_whole_check.py) · [진행 표시](../research/phase10_whole_progress.py) · [자동 테스트](../tests/test_phase10_whole.py). 프로젝트 의존성과 ROS 경로를 연결한 환경에서 최초 596개와 재개 검증 3개, 총 599개 테스트가 통과했다. 전체 양성 혼합은 규모 확대 실험에 조건부 채택했다. 성능 채택에는 새로운 저장본의 실물 윤곽, 무작위화 합성, 부재, 처리 시간 대조가 필요하다. 시뮬레이션 폐루프, 실물 안전성 및 전이 성공은 검증되지 않았다.

@@ -1,0 +1,56 @@
+{
+  "verified": true,
+  "slots": [
+    {
+      "file": "resume-1.pt",
+      "step": 45200,
+      "sha256": "0401d4bd849972b1d0d45df34e274ed961c61c5ecaadb01008d1a8ce6f2b7246",
+      "bytes": 34648700,
+      "rank_samples": [
+        1446400,
+        1446400
+      ],
+      "lr": 0.00018240577716357737,
+      "scale": 64.0,
+      "mean_loss": 1.4877962808812086,
+      "retries": 4,
+      "optimizer_states": 290,
+      "rng_ranks": 2
+    },
+    {
+      "file": "resume-0.pt",
+      "step": 45400,
+      "sha256": "f62d3fa9abdee929e9b91f1c120c9e1e21a3b71cf3270bbfdd75121353861806",
+      "bytes": 34648700,
+      "rank_samples": [
+        1452800,
+        1452800
+      ],
+      "lr": 0.000180514339526023,
+      "scale": 64.0,
+      "mean_loss": 1.4871946088923758,
+      "retries": 4,
+      "optimizer_states": 290,
+      "rng_ranks": 2
+    }
+  ],
+  "signature": "907571d08aedad066a2fb2ea8033f6b363f771984837d0815406254c29856764",
+  "torch": "2.11.0+cpu",
+  "optimizer_steps": 0,
+  "commands": 0,
+  "config": {
+    "files": {
+      "resume-0.pt": "f62d3fa9abdee929e9b91f1c120c9e1e21a3b71cf3270bbfdd75121353861806",
+      "resume-1.pt": "0401d4bd849972b1d0d45df34e274ed961c61c5ecaadb01008d1a8ce6f2b7246"
+    },
+    "signature": "907571d08aedad066a2fb2ea8033f6b363f771984837d0815406254c29856764",
+    "dataset": "geekdele/so101-rpl-whole-backup-45400",
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_receipt": "0d4ff0a04924a64eeb94a06ad08212386ebd2d75e3479f0f389958f8cd2aa894",
+      "phase10_whole_backup": "18d447048c3c6ee6a125711b58a8013fafd76c568a374d178f3019ae91418a34"
+    }
+  }
+}

@@ -1,12 +1,16 @@
 # Phase 10.2 전체 혼합 및 통 부재 학습 산출물
 
-[상세 보고서](phase10_whole.md) · [GPU 실행](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/edit)
+[상세 보고서](phase10_whole.md) · [GPU 재개](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/edit)
 
 ## Kaggle 비공개 보관
 
 |용도|실행본|출력 경로|
 |---|---|---|
-|사용자 실행용 코드 등록. 출력 예정|[whole-mix v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1)|`/kaggle/working/rpl_whole_mix/{final.pt,best.pt,resume-0.pt,resume-1.pt,train.log,history.jsonl,progress.json,precision.jsonl(재시도 시)}`|
+|최신 재개본 · 사용자 실행용|[whole-resume v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/1)|`/kaggle/working/rpl_whole_mix/` · 백업 검사표 및 기존 학습 출력 예정|
+|저장본 CPU 검증|[whole-backup-check v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-backup-check/versions/1)|`/kaggle/working/backup.json`|
+|비공개 입력 v1|[whole-backup-45400](https://www.kaggle.com/datasets/geekdele/so101-rpl-whole-backup-45400/versions/1)|`resume-0.pt`, `resume-1.pt` · 입력에서 두 파일의 SHA-256 확인|
+|기존 저장 시도|[whole-mix v2](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/2) · [v3](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/3)|조회 당시 원격 출력 0개|
+|기존 최초 등록본|[whole-mix v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1)|`/kaggle/working/rpl_whole_mix/{final.pt,best.pt,resume-0.pt,resume-1.pt,train.log,history.jsonl,progress.json,precision.jsonl(재시도 시)}`|
 |실물과 합성 혼합 입력 검사 완료|[whole-check v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-check/versions/1)|`/kaggle/working/whole_check.json`|
 |사용자 실행 및 저장 확인|[mix-negative v2](https://www.kaggle.com/code/geekdele/so101-rpl-mix-negative/versions/2)|`/kaggle/working/rpl_negative_{random,hard}_s{803,804,805}/{final.pt,best.pt,resume-0.pt,resume-1.pt,train.log,progress.json}`|
 |무작위 교체 저장본과 예측 검사|[negative-random v1](https://www.kaggle.com/code/geekdele/so101-rpl-negative-random/versions/1)|`/kaggle/working/mix_receipt.json, timing.json, screen_pairs.csv`|
@@ -70,3 +74,9 @@
 |두 순위 입력 검증|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-check/whole_check.json`|[whole_check.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-check/whole_check.json)|
 |실행 버전과 구성 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-mix/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-mix/run.json)|
 |회귀 테스트|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_whole.py`|[test_phase10_whole.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_whole.py)|
+|CPU 상태 복원 검사|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_backup.py`|[phase10_whole_backup.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_backup.py)|
+|두 비공개 노트북 구성|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_restart.py`|[phase10_whole_restart.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_restart.py)|
+|백업 및 재개 회귀 검사|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_whole_restart.py`|[test_phase10_whole_restart.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_whole_restart.py)|
+|CPU 복원 검사 결과|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-backup-check/backup.json`|[backup.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-backup-check/backup.json)|
+|CPU 입력과 소스 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-backup-check/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-backup-check/run.json)|
+|수동 재개용 소스 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume/run.json)|

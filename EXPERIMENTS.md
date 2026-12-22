@@ -660,3 +660,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ## 2026-12-22 · Phase 10.2 · 음성 교체와 전체 규모 입력 검증
 
 [Mix-Negative v2와 CPU 3건](reports/phase10_whole.md)에서 사용자 학습 6조건 750스텝과 24개 저장본을 확인했다. [대응표](results/phase10-rpl-v1/mix-negative-v2/paired.csv)와 [805 통계 대조](results/phase10-rpl-v1/mix-negative-v2/buffers.csv)를 보존했다. [Whole-Check v1](results/phase10-rpl-v1/whole-check/whole_check.json)은 289블록 및 첫·끝 배치 8건을 검사했다. 최적화 0회다. Whole-Mix v1은 T4 두 장용 비공개 수동 실행본이다. [전체 경로](reports/phase10_whole_index.md).
+
+## 2026-12-22 · 10.2 Whole-Mix 복구
+
+[비공개 CPU 검사 및 재개 등록](reports/phase10_whole.md)에서 두 체크포인트의 해시와 복원을 검증했다. 최신본에 실물 726,400장, 합성 2,179,200회와 평균 손실 1.48719가 남았다. 실물 검증은 시작 전이다. 화면 정지와 실제 학습 중단 시점은 다를 수 있다. 세션 종료 원인은 미확인이다. [산출물](reports/phase10_whole_index.md).
