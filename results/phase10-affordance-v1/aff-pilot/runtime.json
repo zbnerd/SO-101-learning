@@ -1,0 +1,153 @@
+{
+  "template": "87cc583cbb8b43e0e7280f77783a9717ee26bbee5ef3ad51056f363144fdbb58",
+  "options": "58dec02fcae7a288fc7c11ad6c3e6d4d16a8dc4ca79794c7342803213c12e60d",
+  "requests": [
+    0,
+    3,
+    4,
+    5
+  ],
+  "ppo": [
+    {
+      "seed": 3402000,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402001,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402002,
+      "action": 3,
+      "hit": 0
+    },
+    {
+      "seed": 3402003,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402004,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402005,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402006,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402007,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402008,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402009,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402010,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402011,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402012,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402013,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402014,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402015,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402016,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402017,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402018,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402019,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402020,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402021,
+      "action": 3,
+      "hit": 1
+    },
+    {
+      "seed": 3402022,
+      "action": 5,
+      "hit": 0
+    },
+    {
+      "seed": 3402023,
+      "action": 5,
+      "hit": 1
+    }
+  ],
+  "sources": {
+    "phase10_aff_metrics": "9c0fd34f856321a8a7e45c78368f1289d9cb6cefd2072660c255afd242dbc02b",
+    "phase10_aff_pilot": "201978dade4b11c89d7d09ada361323c80fe6289752570e56af9c5296a6dc301"
+  },
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "verified": true,
+  "warnings": [
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "weights": {
+    "extra.joblib": "6adc26b6347067ba344c364f087c36b77b6f6856e571f15d5654b4ca2237ae3a",
+    "so101_view_d1rd2eqt/view_models.joblib": "833111889cc121cdff2345065c96c653b61231fa746254d3658488316370e899"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "geekdele/so101-rpl-aff-live",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-rpl-aff-fit/1"
+  ],
+  "outputs": [
+    "live.csv",
+    "progress0.csv",
+    "progress1.csv",
+    "progress2.csv",
+    "runtime.json"
+  ],
+  "source": "480d30c34efee15853b2c7c8fd8b9d7ad9970a1df4ea115a74550fa68871b4aa",
+  "sha256": {
+    "runtime.json": "e0658017f78578363adfe66deff56363a837fa7348cf54196ff1ed7d703e67bc",
+    "live.csv": "0a7ea398fbde25bed009786718bc31ca476122c5f5d758b7d04d8b387200792a"
+  }
+}

@@ -1,0 +1,13 @@
+case,scenes,requests,count,wrong,reasons
+absent,2,18,0,0,"{""bin_not_seen"": 18}"
+appearance,2,18,18,0,"{""ok"": 18}"
+carry,2,18,12,0,"{""ok"": 12, ""target_scene"": 6}"
+edge,2,18,0,0,"{""target_scene"": 18}"
+extrinsic,2,18,0,0,"{""calibration"": 18}"
+missing,2,18,0,0,"{""bin_uncertain"": 18}"
+noise,2,18,0,0,"{""bin_conflict"": 2, ""bin_unobserved"": 16}"
+obstacle,2,18,0,0,"{""target_ready"": 13, ""target_scene"": 5}"
+occupied,2,18,0,0,"{""bin_occupied"": 18}"
+partial,2,18,0,0,"{""bin_blocked_view"": 18}"
+self_hide,2,18,0,0,"{""bin_occluded"": 9, ""bin_uncertain"": 9}"
+unknown,2,18,0,0,"{""target_scene"": 18}"

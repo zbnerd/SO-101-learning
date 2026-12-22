@@ -568,3 +568,10 @@ MUJOCO_LOG.TXT
 !/results/phase10-rpl-v1/**/*.json
 !/results/phase10-rpl-v1/**/*.csv
 !/figures/phase10/rpl/*/replay.zip
+
+# Phase 10.4–6. Keep calibrated images, model states and raw branch records private.
+!/results/phase10-affordance-v1/
+/results/phase10-affordance-v1/**
+!/results/phase10-affordance-v1/**/
+!/results/phase10-affordance-v1/**/*.json
+!/results/phase10-affordance-v1/**/*.csv

@@ -1,0 +1,85 @@
+{
+  "base": "901557aac9373fff2aed27098e5a9e1117febf10",
+  "weight": "eea0f44613c96167124bae075d49687485529c8868e776700eb5fe7a9bea998d",
+  "method": "logistic",
+  "modules": {
+    "phase09_real_models": "c43d0a4ad88e5bc73a27619b26dabcd6a77f12bf7b10636fe8179d3d280207f2",
+    "phase10_aff_decide": "033e5a5f7dcc677a8e3539a408f17c138bf5d90645e363c474b9116ad5676592",
+    "phase10_aff_metrics": "9c0fd34f856321a8a7e45c78368f1289d9cb6cefd2072660c255afd242dbc02b",
+    "phase10_aff_train": "3d5308b5ae9e0c281d9d16619ae8ae5f9ee0e790222494ff6528fd9adde8b76a"
+  },
+  "live": "2c970bd75209cb4a580a4462b8a277cd42823c5abe9e2055df36c3a63d951f81",
+  "sources": {
+    "phase10_aff_capture.py": "cbf9130349e00c7ffe91a10dcd440af711113ab1d6e947d1db32e67636eb9bb3",
+    "phase10_aff_views.py": "d16ee1d434ffe19371f9042498421e65783fcca4f0ec853652da56312bbbcc80"
+  },
+  "model_input": "geekdele/so101-rpl-aff-fit/1",
+  "jobs": {
+    "aff-live": [
+      {
+        "seed": 4611000,
+        "group": "narrow",
+        "split": "development",
+        "case": "base",
+        "scene": "43a126e7ba3e368163f55994655526e48fb591ebe5dbc0ce8be9c7f5c9082963",
+        "original": "43a126e7ba3e368163f55994655526e48fb591ebe5dbc0ce8be9c7f5c9082963"
+      },
+      {
+        "seed": 4612000,
+        "group": "cube",
+        "split": "development",
+        "case": "base",
+        "scene": "bfcd739b85b9c0d973b2076688ff7493360b7f1ffde13a40930beabbccecf7f4",
+        "original": "bfcd739b85b9c0d973b2076688ff7493360b7f1ffde13a40930beabbccecf7f4"
+      },
+      {
+        "seed": 4613000,
+        "group": "bin",
+        "split": "development",
+        "case": "base",
+        "scene": "fdf499b210b83cf9e9f64a464c2209948e53334a586c4e1838af38df368e1033",
+        "original": "fdf499b210b83cf9e9f64a464c2209948e53334a586c4e1838af38df368e1033"
+      },
+      {
+        "seed": 4614000,
+        "group": "both",
+        "split": "development",
+        "case": "base",
+        "scene": "fb279cf9af55dc1b77f52f2b180799538a79cf610d10fac076bc71683f9b0186",
+        "original": "fb279cf9af55dc1b77f52f2b180799538a79cf610d10fac076bc71683f9b0186"
+      },
+      {
+        "seed": 4611001,
+        "group": "narrow",
+        "split": "development",
+        "case": "base",
+        "scene": "92709fcce7802e6da1af8211d4c75e9611728fedc25ae05ea10833727eabb67b",
+        "original": "92709fcce7802e6da1af8211d4c75e9611728fedc25ae05ea10833727eabb67b"
+      },
+      {
+        "seed": 4612001,
+        "group": "cube",
+        "split": "development",
+        "case": "base",
+        "scene": "cda9d00c6063d47ce69254d4f4fcabc7f592f5494dfbf340203f57f8333e450e",
+        "original": "cda9d00c6063d47ce69254d4f4fcabc7f592f5494dfbf340203f57f8333e450e"
+      },
+      {
+        "seed": 4613001,
+        "group": "bin",
+        "split": "development",
+        "case": "base",
+        "scene": "85fe5ac8391ed611497f0ed65c115a4d75ecfb0d9d32c67407ca011641160c7f",
+        "original": "85fe5ac8391ed611497f0ed65c115a4d75ecfb0d9d32c67407ca011641160c7f"
+      },
+      {
+        "seed": 4614001,
+        "group": "both",
+        "split": "development",
+        "case": "base",
+        "scene": "f2a13bb2d641d399596c0511cedacc1c0cd53a02e19be93d932d0677c9fc50be",
+        "original": "f2a13bb2d641d399596c0511cedacc1c0cd53a02e19be93d932d0677c9fc50be"
+      }
+    ]
+  }
+}

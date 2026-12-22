@@ -301,7 +301,7 @@
 |10.2 목적지 인식|부분 검증|[144뷰](results/phase10-rpl-v1/depth_summary.csv)와 [48장면](results/phase10-rpl-v1/fusion_summary.csv) 대조. DL 성능 미측정|
 |10.3 경로 생성|부분 검증|[6종 CPU 검사](results/phase10-rpl-v1/paths/paths.json). 학습·생성 후보 물리 실행 미검증|
 |10.4 시연 원장|부분 검증|[80건](results/phase10-rpl-v1/paths/paths.csv). 40개 Strict, 넓은 통 이동 성공 시연 부족|
-|10.5~10.14 신규 규약|미구현|[설계와 데이터 요구사항](reports/phase10_rpl.md). 기존 예비 연구와 구분|
+|10.7~10.14 신규 규약|미구현|[설계와 데이터 요구사항](reports/phase10_rpl.md). 기존 예비 연구와 구분|
 
 ## Phase 10 · Sim-to-Real 이전 가능성
 
@@ -352,3 +352,10 @@
 |[전체 혼합 통 분할](reports/phase10_whole_results.md)|부분 검증|실물 검토 62/64, 합성 기본 232/240, 무작위화 240/240, 부재 오경보 0·1건. 제어 미연결|
 |[동결 분할기와 FSM·T5 연결](reports/phase10_loop.md)|통합 검증 완료|120개 대응 시드의 폐루프 480회에서 C 35회, D 38회 완료. 각 기준 대비 14회·12회 감소해 기본 적용 기각|
 |[CPU 목적지 추론과 제어 주기](results/phase10-loop-v1/analysis/timing.csv)|부분 검증|요청 시 동기 추론 885회, 33.3 ms 이내 0회. 30 Hz 배포·실물 지연 미검증|
+
+### 2026-12-22 · Phase 10 관측 및 목적지 정책 중간 검증
+
+|기능|상태|검증 범위|
+|---|---|---|
+|10.4 추가 수집·10.5 행동 예측·10.6 다음 관측|부분 검증|[500장면과 별도 난조건 24개](reports/phase10_affordance.md). Validation 동시 확인 9y G 56/100, 이력 정책 65/100. 관측 선택까지 검증|
+|10.2 ICROS 5×5|부분 검증|[배정 및 검증 절차](reports/phase10_k5_repro.md). 첫 블록 120/360회 무결성 확인. 효과 판정은 전체 결과 수집 이후|

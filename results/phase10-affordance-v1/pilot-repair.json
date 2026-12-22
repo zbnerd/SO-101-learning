@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "excluded": true,
+  "reason": "KeyError warnings after scoring",
+  "fix": "read metrics.meta.warnings",
+  "corrected": 2,
+  "identical": {
+    "forecast.csv": "571315d5ad1cbd3db94181e6e968dc45c17894dd4efa27cf6515a9a50d59efff",
+    "quality.csv": "5ffa566bd61042ea1bd47d9fad7df03eed84c1c326ee140c6467350b32955cd6",
+    "selection.csv": "8bcf8b1dbc41f44eb1b152484a5df8c34476aae444f08ecf5f2867e15a39bd68"
+  }
+}

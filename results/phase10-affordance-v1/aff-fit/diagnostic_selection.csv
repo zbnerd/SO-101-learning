@@ -1,0 +1,9 @@
+model,label,scenes,gain,loss,upper,gap,top1,top2,top3
+logistic,destination,24,0,0,10,0,10,10,10
+trees,destination,24,0,0,10,0,10,10,10
+mlp,destination,24,0,0,10,0,10,10,10
+encoder_mlp,destination,24,0,0,10,0,10,10,10
+logistic,success,24,0,2,4,2,2,4,4
+trees,success,24,0,2,4,2,2,4,4
+mlp,success,24,0,0,4,0,4,4,4
+encoder_mlp,success,24,0,2,4,2,2,2,4

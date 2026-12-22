@@ -1,0 +1,52 @@
+{
+  "id": "geekdele/so101-rpl-aff-probe",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress"
+  ],
+  "outputs": [
+    "actions.csv",
+    "baseline.csv",
+    "branches/4611000/receipt.json",
+    "branches/4611000/record.npz",
+    "branches/4611001/receipt.json",
+    "branches/4611001/record.npz",
+    "branches/4612000/receipt.json",
+    "branches/4612000/record.npz",
+    "branches/4612001/receipt.json",
+    "branches/4612001/record.npz",
+    "branches/4613000/receipt.json",
+    "branches/4613000/record.npz",
+    "branches/4613001/receipt.json",
+    "branches/4613001/record.npz",
+    "branches/4614000/receipt.json",
+    "branches/4614000/record.npz",
+    "branches/4614001/receipt.json",
+    "branches/4614001/record.npz",
+    "previews.csv",
+    "progress0.csv",
+    "progress1.csv",
+    "progress2.csv",
+    "receipts.csv",
+    "runtime.json"
+  ],
+  "source": "8a4c44ee38badfdd70b332d39e38e9df94aeafb77b1ee1c6411d6dfe56b89910",
+  "sha256": {
+    "runtime.json": "5f7d0da4cc844adee9052496ac43b3dda7a4bb2ae60dd436905f7b05081ea4b4",
+    "receipts.csv": "177115a81f571487689513009cbdece254ff59346379e7718cd2d94de31d3153",
+    "actions.csv": "47fa8873bca927d25b35e001a5ada5b3ba0a5f38ee150f003973db07c79eae85",
+    "previews.csv": "de5c5292486af02c86412f009e5e4a5251ed0281e855aef36b469382f7c86301",
+    "baseline.csv": "1336c582c1c458dda5848c55cd07a5b09185a743f8f5c238395d9a2ee9870b62"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "geekdele/so101-rpl-aff-pilot",
+  "private": true,
+  "version": 2,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [],
+  "outputs": [
+    "extra.joblib",
+    "forecast.csv",
+    "quality.csv",
+    "runtime.json",
+    "selection.csv",
+    "so101_view_d1rd2eqt/decisions.csv",
+    "so101_view_d1rd2eqt/metrics.json",
+    "so101_view_d1rd2eqt/view_models.joblib"
+  ],
+  "source": "f73273bc20c2cdffc0adc794135e2ac1089d2e6310b3613554933e4a50eca7c4",
+  "sha256": {
+    "runtime.json": "4e297d2c8fecff997f7dbd1586f2d5514c8eed032fdaee4b7c878b1a6ed150f9",
+    "forecast.csv": "571315d5ad1cbd3db94181e6e968dc45c17894dd4efa27cf6515a9a50d59efff",
+    "quality.csv": "5ffa566bd61042ea1bd47d9fad7df03eed84c1c326ee140c6467350b32955cd6",
+    "selection.csv": "8bcf8b1dbc41f44eb1b152484a5df8c34476aae444f08ecf5f2867e15a39bd68"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "geekdele/so101-rpl-aff-fit",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-rpl-aff-data-a/1",
+    "geekdele/so101-rpl-aff-data-b/1",
+    "geekdele/so101-rpl-aff-data-c/1",
+    "geekdele/so101-rpl-aff-hard/1",
+    "geekdele/so101-bc-act-4367-offline/2"
+  ],
+  "outputs": [
+    "affordance.joblib",
+    "affordance.json",
+    "diagnostic_forecast.csv",
+    "diagnostic_policies.csv",
+    "diagnostic_quality.csv",
+    "diagnostic_selection.csv",
+    "diagnostic_steps.csv",
+    "runtime.json",
+    "validation_forecast.csv",
+    "validation_policies.csv",
+    "validation_quality.csv",
+    "validation_selection.csv",
+    "validation_steps.csv"
+  ],
+  "source": "8b074a62a602176fe3f4d0b46f9c5bdc694e3d6d6fcf88b480b39166680e16cb",
+  "sha256": {
+    "runtime.json": "71cfb9afc8ffa040cb714962bb0063e33125829fad098361c6a5f86185adf482",
+    "diagnostic_forecast.csv": "effe1a1471ba87722b04ae378a595c800a1ee23b4c2fe22cb149fe9ae5ded19f",
+    "diagnostic_policies.csv": "1bdc0a3d71a65989d5364ce5f810cfe55f903ecb8a38c4b3d314bd0909939d18",
+    "diagnostic_quality.csv": "9e6c5bb92a53f4bb6092ea5c382b836760a49e07e72c4f69414b76ff1615fc07",
+    "diagnostic_selection.csv": "d356980bbfa039d8e9f4fa9fcd5855ac36b959cd52e3fadde5db58a86aa0c9cb",
+    "diagnostic_steps.csv": "0d52aa98847cafee57e3288e915e962fb2fa37697c91f46eb14c0330dbcb918e",
+    "validation_forecast.csv": "495c37cd03c614a4e3a58acd03d8a364549b97acc317eac3fe72b31f336e09d8",
+    "validation_policies.csv": "11f54a0fd69d6b3e7a8f321a360b44ff4b49462ccacfb3d39a664feb32d49e60",
+    "validation_quality.csv": "4337f33b9156bfbd4293161ae085c41fd652362d4288bbbe67321500fecef0ff",
+    "validation_selection.csv": "95534efa8a5b79312a701cbf04168c7285b581199306f979ba0e6915c3e64ea5",
+    "validation_steps.csv": "930b35ad7d1dca0722a6638f3dfa2568b49cd536211c7c823b38683c47fc9c2b"
+  }
+}

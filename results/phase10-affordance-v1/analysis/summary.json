@@ -1,0 +1,51 @@
+{
+  "validation": {
+    "n": 100,
+    "different": 38,
+    "upper4": 66,
+    "upper9": 67,
+    "live_matches": null,
+    "live_success": null,
+    "baseline": {
+      "ok": 56,
+      "target_scene": 26,
+      "blind_zone": 16,
+      "target_not_observed": 2
+    },
+    "rates": {
+      "A": 56,
+      "rule4": 56,
+      "B": 61,
+      "C": 56,
+      "D": 63,
+      "rule_repeat": 65,
+      "repeat": 66,
+      "E": 65
+    },
+    "moving": 0,
+    "physics": 0,
+    "previews": {
+      "adapt_turn": {
+        "clear": 74,
+        "blind_zone": 26
+      },
+      "minus_turn": {
+        "clear": 69,
+        "blind_zone": 26,
+        "blind_sweep": 5
+      },
+      "plus_turn": {
+        "clear": 64,
+        "blind_zone": 26,
+        "blind_sweep": 10
+      },
+      "shoulder": {
+        "clear": 74,
+        "blind_zone": 26
+      }
+    },
+    "policy_veto": {},
+    "wrong": 0,
+    "dispatch": 0
+  }
+}

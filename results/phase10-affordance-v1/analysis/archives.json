@@ -1,0 +1,72 @@
+{
+  "phase10-observation-v1/options": {
+    "n": 788,
+    "sha256": "58dec02fcae7a288fc7c11ad6c3e6d4d16a8dc4ca79794c7342803213c12e60d",
+    "counts": {
+      "train": 432,
+      "valid": 136,
+      "test": 220
+    },
+    "turn": {
+      "train": {
+        "blind_sweep": 8,
+        "blind_zone": 22,
+        "ok": 2
+      },
+      "valid": {
+        "blind_zone": 12,
+        "ok": 2,
+        "target_scene": 1,
+        "target_not_observed": 1
+      }
+    }
+  },
+  "phase10-rpl-v1/paths/paths": {
+    "n": 80,
+    "sha256": "7511df3ca439764ea3560506f1e82be475151ae2dd02e9ddb6b465a271d1ca5c",
+    "counts": {
+      "physical_success": 42,
+      "planning_rejection": 10,
+      "not_executed": 20,
+      "safety_stop": 3,
+      "budget": 3,
+      "physical_incomplete": 2
+    }
+  },
+  "phase09-redesign-v1/route_candidates": {
+    "n": 420,
+    "sha256": "3f3bc6c102d0dde6b042487d1b37b17af54f78dfcdd9bee0850cadd32683dc46",
+    "counts": {
+      "place_link": 90,
+      "carry_envelope": 282,
+      "home_edge": 48
+    }
+  },
+  "phase10-loop-v1/analysis/cases": {
+    "n": 480,
+    "sha256": "67c8d1cc6e3eff05ece83d1e32fcc47f569b087ab238fbb818733b142e3efd81",
+    "counts": {
+      "": 151,
+      "approach_initial_interference": 13,
+      "approach_tamp_unverified": 42,
+      "destination_lost": 8,
+      "target_scene": 91,
+      "bin_occluded": 55,
+      "blind_zone": 38,
+      "bin_uncertain": 19,
+      "bin_rgb_missing": 4,
+      "lower_link": 3,
+      "uncertain_view": 21,
+      "approach_ik": 8,
+      "state_timeout": 1,
+      "plan_budget": 8,
+      "view_obstacle": 6,
+      "bin_conflict": 2,
+      "no_free_patch": 2,
+      "blind_sweep": 2,
+      "target_unconfirmed": 2,
+      "plan_envelope": 2,
+      "approach_path": 2
+    }
+  }
+}

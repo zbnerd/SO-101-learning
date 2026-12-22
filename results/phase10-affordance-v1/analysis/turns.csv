@@ -1,0 +1,9 @@
+split,action,n,steps,issued,blind_zone,blind_sweep,identified,wrong
+train,adapt_turn,90,3840,6,81,3,0,0
+train,minus_turn,90,4700,5,81,4,3,0
+train,plus_turn,90,5640,6,81,3,5,0
+train,shoulder,90,4860,9,81,0,0,0
+validation,adapt_turn,24,640,1,23,0,1,0
+validation,minus_turn,24,0,0,23,1,0,0
+validation,plus_turn,24,940,1,23,0,0,0
+validation,shoulder,24,540,1,23,0,0,0
