@@ -74,3 +74,62 @@ class ZoneTests(unittest.TestCase):
         before=Counter(r['gate'] for r in data if r['split']=='archive' and r['mode']=='original')
         self.assertEqual(before,dict(blind_zone=416,blind_sweep=11,clear=29))
         self.assertTrue(all(float(r['least_mm'])>=0 for r in data if r['least_mm']))
+
+
+class SpatialModelTests(unittest.TestCase):
+    def test_tensor_contracts(self):
+        import torch
+        import phase10_zone_net as net
+        n=torch.zeros(3,17,31)
+        n[:,:,11]=1
+        e=torch.ones(3,17,17,11)
+        p=torch.zeros(3,128,3)
+        x=torch.zeros(3,30)
+        with torch.random.fork_rng(devices=[]),torch.no_grad():
+            for name in net.METHODS:
+                model=net.Score(name).eval()
+                pred=model(n,e,p,x,torch.zeros(3,6),x)
+                self.assertEqual(pred.shape,(3,4))
+                self.assertTrue(torch.isfinite(pred).all())
+            for name in net.PROPOSALS[4:]:
+                model=net.Proposal(name).eval()
+                a=model.draw(x,n,e,p,4,torch.Generator().manual_seed(803))
+                self.assertEqual(a.shape,(3,4,5))
+                self.assertTrue(torch.isfinite(a).all())
+
+    def test_missing_observation_not_negative(self):
+        import torch
+        from phase10_zone_net import masked_loss
+        y=torch.tensor([[0.,-1.,2.,1.],[1.,1.,3.,0.]])
+        scores=torch.zeros(2,4)
+        ref=masked_loss(scores,y)
+        scores[0,1]=101.
+        self.assertEqual(ref.item(),masked_loss(scores,y).item())
+        scores[1,1]=101.
+        self.assertNotEqual(ref.item(),masked_loss(scores,y).item())
+
+    def test_alternatives_and_veto(self):
+        from phase10_zone_search import budgeted,contingent
+        c=[dict(seconds=.4,delta=[a]*5,prediction=[p,.8,30.,.1])
+           for a,p in [(0.,.03),(0.,.99),(.03,.7),(.06,np.nan)]]
+        self.assertEqual([j for _,j,_ in budgeted(c,True,4)],[2,0])
+        seen=[]
+        def check(action):
+            seen.append(action)
+            return 'occluded' if action==0 else 'overload'
+        records=list(contingent([0,1,2],[.8,.6,.2],[1,1,1],check))
+        self.assertEqual(seen,[0,1])
+        self.assertEqual(records[1]['parent'],0)
+
+    def test_waypoint_head(self):
+        import torch
+        from phase10_zone_route import Knots
+        n=torch.zeros(3,17,31)
+        n[:,:,11]=1
+        e=torch.ones(3,17,17,11)
+        p=torch.zeros(3,128,3)
+        with torch.random.fork_rng(devices=[]),torch.no_grad():
+            for name in ('bc','act','diffusion','graph_diffusion','residual'):
+                y=Knots(name).eval()(torch.zeros(3,30),torch.zeros(3,5),(n,e,p))
+                self.assertTrue(torch.isfinite(y).all())
+                self.assertEqual(tuple(y.shape),(3,15))

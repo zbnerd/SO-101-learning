@@ -82,6 +82,16 @@ def plan(job):
         items=[row(g,4811000+1000*i+j,'pilot') for j in range(4) for i,g in enumerate(JOBS)]
         checked=exclude(items)
         items+=audit()
+    elif job=='zo-proof':
+        # Same fixture law, fresh development samples. No selection by 10.6 outcomes.
+        items=[row(g,4841000+1000*i+j,'validation') for j in range(4) for i,g in enumerate(JOBS)]
+        items+=hard_cases(4851000,5,'diagnostic')
+        safety=[row('narrow',4861000+j,'diagnostic') for j in range(14)]
+        checked=exclude(items+safety)
+        save(dest,dict(base=BASE,excluded_files=checked,jobs={job:items},safety_first=4861000,
+                       labels=['A','C'],hz=[600,30],limit=30,margin_mm=8,
+                       safety=safety,scope='development only',negative_stop=True))
+        return load(dest)
     elif job=='zo-bank':
         assert (OUT/'zo-probe/run.json').exists()
         items=[row(g,4821000+1000*i+j+i%2,'train' if j<125 else 'validation')
@@ -104,10 +114,14 @@ def build(base,work,job):
     program='phase10_zone_roll'
     inputs=[]
     extras=['aff_views','aff_capture','aff_turn','zone_map']
+    if job=='zo-proof':
+        program='phase10_zone_loop'
+        extras=['aff_views','zone_map','zone_graph','zone_control']
     if job=='zo-bank':
         program='phase10_zone_bank'
         extras+=['zone_roll','zone_graph','zone_views']
-    files=[R/('phase09_'+s+'.py') for s in CORE+['pitch_yblind','pitch_yclear']]
+    files=[R/('phase09_'+s+'.py') for s in CORE+([] if program=='phase10_zone_loop' else
+                                              ['pitch_yblind','pitch_yclear'])]
     files+=[R/('phase10_'+s+'.py') for s in extras]
     checks={f.name:digest(f) for f in files+[alloc,R/(program+'.py')]}
     save(config,dict(commit=BASE,source=checks,environment=load(OLD/'records.json')['environment']))
