@@ -1,0 +1,1 @@
+{"job": "loop-proof", "allocation": "03cbeee49bfb2d2fc0d18d20c15e2e4d2a61cf42178195526975c6d4039aa931", "commands": 0, "proof": "262719ef593ebfdb94fb1386515c36d096ce6ac5eaf90872599c79f2147196a3", "mujoco": "3.3.7", "host": {"cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz", "affinity": 4, "cpu_max": "400000 100000", "workers": 3}}

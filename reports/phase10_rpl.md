@@ -145,3 +145,7 @@
 [Whole-Mix](phase10_whole.md)에서 시드 반복 대조를 거친 실물 25% 조건을 전체 적격 상단 Train으로 확대한다. 실물 영상 검수와 합성 통 부재 대조를 함께 사용한다. 음성 교체 실험 6개는 저장 검증을 마쳤고 전체 혼합은 GPU 실행본 등록 단계다. [산출물 색인](phase10_whole_index.md).
 
 [Whole Resume v2 종료 및 비교](phase10_whole_results.md)에서 전체 적격 실물 혼합 학습과 저장 검증을 완료했다. 추가 검증은 낮은 점수의 소형 통과 부재 오경보를 함께 포함한다. 모델이 추정한 마스크만으로 실행을 승인하지 않는다.
+
+### 10.2 후속 · Whole-Mix와 FSM/TAMP의 실시간 연결
+
+[개발 및 안전 확인](../results/phase10-loop-v1/loop-dev/trials.csv) 후 [별도 독립 평가](../results/phase10-loop-v1/freeze.json)를 동결한다. 초기 정지 분할과 조작 전 과정의 성과를 구별한다. 9y G는 B, 여기에 목적지 분할을 연결한 조건은 D다. 기존 고전 FSM과 해당 분할을 더한 조건은 각각 A와 C다. 후속 학습과 10.14 평가 배치는 보류한다.

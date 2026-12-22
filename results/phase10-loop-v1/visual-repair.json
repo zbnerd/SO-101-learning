@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "original": "c2649e6a0e00fe460296c1773b77b5444970f96665769cc1a08200fd12277cc2",
+  "freeze": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b",
+  "corrected": "64898430758f82200d6bc4299c736f438622781928306a55469e715665b9555d",
+  "excluded": 1,
+  "dispatch": false,
+  "error": "frame_truth returns visible mask, unobstructed mask, hidden fraction"
+}

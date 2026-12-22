@@ -1,0 +1,1 @@
+{"job": "loop-visual", "weight": "c3f10193154c96d10bf299b3a8608bf53437190fea557d28efec80402f6b6082", "allocation": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b", "commands": 0, "torch": "2.11.0+cpu", "mujoco": "3.3.7"}

@@ -1,0 +1,35 @@
+{
+  "id": "geekdele/so101-rpl-loop-proof",
+  "version": 1,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-rpl-loop-dev/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "private": true,
+  "gpu": false,
+  "source": "31ee23b2e78ae72388443331b80e2735aa55fa2c44ec775eb99a0670702eedc5",
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "remote": [
+    "audit.csv",
+    "instances.csv",
+    "masks.csv",
+    "runtime.json"
+  ],
+  "sha256": {
+    "audit.csv": "1eab243d99388007cc136d5dff9250d8cdb1a946208f6fb9af802c52ad22134d",
+    "instances.csv": "fd5abe234221bee8a92d599034e48b47eaf837264408eb6c7e7a26984bb557b9",
+    "masks.csv": "9d09a940008972e40b0bdc8276fb222ad2304c1ad7d495d103e971da44ef3ecb",
+    "runtime.json": "c44a415d97158be8184f917d413f978b4e6fd325d5fc4c65c11dd3f9bc14b1b1"
+  }
+}
