@@ -583,3 +583,10 @@ MUJOCO_LOG.TXT
 !/results/phase10-k5-v1/**/*.json
 !/results/phase10-k5-v1/**/*.csv
 !/figures/phase10/k5/*/replay.zip
+
+# 10.7/8. Raw imagery, restored physics and parameters remain private.
+!/results/phase10-spatial-v1/
+/results/phase10-spatial-v1/**
+!/results/phase10-spatial-v1/**/
+!/results/phase10-spatial-v1/**/*.json
+!/results/phase10-spatial-v1/**/*.csv
