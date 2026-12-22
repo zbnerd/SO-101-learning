@@ -131,3 +131,5 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -c "import site,unitte
 ```
 
 WORK는 저장소 밖의 개인 작업 경로로 지정한다. 위 명령은 노트북과 통계 재생성 및 테스트에 한정한다. [행동 저장본 검사 생성 함수](../research/phase10_full_saved.py)는 receipt_draft("actions-guard", OUT/"actions-guard-v2", 2, folder)로 재구성한다. 첫 테스트에서 OpenCV 경로 누락으로 16개 모듈을 불러오지 못했다. 기존 테스트 라이브러리 경로를 포함한 뒤 기존 579개와 신규 6개를 통과했다. GPU 학습은 사용자만 실행한다.
+
+시드 804·805 저장 및 검증 결과와 새 무작위화 인식 대조는 [혼합 반복 보고서](phase10_repeat.md)에 기록했다.

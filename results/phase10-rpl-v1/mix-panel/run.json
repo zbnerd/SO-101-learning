@@ -1,0 +1,27 @@
+{
+  "id": "geekdele/so101-rpl-mix-panel",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "models": [],
+  "source": "de4c7fd98df5d259e218e164e4f1c758a2863892a6d7bc1b4c1fcef02912432a",
+  "count": 482,
+  "inventory": "5fd05523ad1301f78ef724e1de886726fd9c202ac99451cb3716df33eef965a7",
+  "collected": {
+    "panel.csv": "b8496b6eabf83c8b715ac9f55e572323615ecc8f78ad06321f1db5dfb7152c49",
+    "panel_info.json": "aec18fdf2a47125a4524955a5f15f625e6a1109b29b6efa0527abca82d5d35dd"
+  }
+}

@@ -361,3 +361,5 @@ flowchart LR
 v2 → resume-audit → [Full-Continue](reports/phase10_resume.md) 순서로 재개한다. 복구본은 원본 데이터 서명과 새 코드의 해시를 분리하고 v2 입력을 유지한다. 검증·커서 확인 후 Step 16,201 또는 더 최근 정상 저장본의 다음 스텝에서 시작한다.
 
 [Phase 10.2~10.4 실행 순서](reports/phase10_finish.md)는 Full-Continue v2 저장 검증, 독립된 Actions-Guard 실물 행동 학습, Mix-Screen 혼합 비교다. Full의 부재 오경보 때문에 해당 분할 출력을 실행 승인에 연결하지 않는다. 기존 센서와 독립 안전 검증을 유지한다.
+
+[10.2 검출 합의 시험](reports/phase10_repeat.md)은 정지한 상단 RGB에 대한 분할 단계에 한정한다. 모델별 최대 신뢰도 세 값만 선택기에 전달한다. 선택된 마스크를 평가용 정답과 대조한다. 미검출·합의 부족을 안전한 빈 공간으로 변환하지 않는다. 기존 FSM과 실행 승인 경로는 그대로 유지한다.

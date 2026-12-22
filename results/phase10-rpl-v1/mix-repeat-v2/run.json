@@ -1,0 +1,38 @@
+{
+  "id": "geekdele/so101-rpl-mix-repeat",
+  "version": 2,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-mix-select/1",
+    "geekdele/so101-rpl-mix-bank/1",
+    "geekdele/so101-rpl-full-continue/2"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "1ce9cd0c1478965c82af6ab427a86a481dc35b0576f30b5f7234f61ff7f19b4a",
+  "source_equal_to_v1": true,
+  "count": 97,
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "collected": {
+    "rpl_screen_common_025_1_s804/progress.json": "eb79e22515a451755c1dc1f495a63f184021ee6e0c844f7639cf74d10e2659ba",
+    "rpl_screen_common_025_1_s805/progress.json": "6429973fd71ddfb00106a2241526803c0274eb0b6d282aaebd642322c0cff44f",
+    "rpl_screen_common_050_0_s804/progress.json": "383604e402516f5175dc36ebf48b1697b2fde3d292af8bb2189e8095fe75ae7c",
+    "rpl_screen_common_050_0_s805/progress.json": "3f831ef04632b32511cd1148636e3bdb57d368ae6855b60a7887fe9d5dd3e266",
+    "rpl_screen_common_050_1_s804/progress.json": "c4a960c4430b1e539d7d5cc90b3beb72dac38648b47f2139108526f5e1399576",
+    "rpl_screen_common_050_1_s805/progress.json": "0a6993a704437b093fff91814994802195410fa9ce20c13b4808f813baf88a16",
+    "rpl_screen_common_075_1_s804/progress.json": "082e9964510fb6c81d8b386fe3c22446846ea3ee19beacc7e1994b6543416984",
+    "rpl_screen_common_075_1_s805/progress.json": "c616616ea9b036b86d652f158505b683ee75492c78f44f74b3235eac90738972",
+    "rpl_screen_common_090_1_s804/progress.json": "6f197af9f98b7b84fb07138c7ffa650f6790be5ae11d70e5e4767d11c308894f",
+    "rpl_screen_common_090_1_s805/progress.json": "832bf83b5c6bf2c7195ec40ab23bf9c8c9da4ba61fa95d3c4a1d9ad18571b4b6",
+    "rpl_screen_full_025_1_s804/progress.json": "d64db2ce76c16107c316af9b9f6362e02b8ac5f8c5862d571af053de1d22ba32",
+    "rpl_screen_full_025_1_s805/progress.json": "4b56f69ddc4ca12fc8546c435e3322878a677629c36e8c3f7447fe867660ceee",
+    "rpl_screen_full_050_1_s804/progress.json": "f1dea9ab72b432bbb1842ea001cd9edc324fdc1d56c9445936c804cefe28abee",
+    "rpl_screen_full_050_1_s805/progress.json": "4e43510ba4c6b49efbe423b117324a0501c2def553c4143ae9c2bc6c307d8ff7",
+    "rpl_screen_full_075_1_s804/progress.json": "457c444cdceb6aa003896f6f565286cc03658dbd2518a3ea164e75144fca3438",
+    "rpl_screen_full_075_1_s805/progress.json": "f40b5b87b5b4ba91c7242ded7a84d7b264ae4f31c2a9936e64e3afe90f5dd1ac",
+    "files.txt": "c90ddd75bd08aff85e0773a2da982f3998763e2833cf78eee6d56dc0677ae3ba"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "geekdele/so101-rpl-mix-absent",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase09-scene-check",
+    "geekdele/so101-phase09-scale-gpu",
+    "geekdele/so101-phase09-expert-validation",
+    "geekdele/so101-phase07-act-gpu",
+    "geekdele/so101-phase09-diffusion-epochs",
+    "geekdele/so101-phase09-bc-hybrid",
+    "geekdele/so101-phase09-region-test",
+    "geekdele/so101-phase09-stable-reach",
+    "geekdele/so101-phase09-adapt-progress",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [],
+  "source": "b276e2527d7400f3d0f39ef2eaac8ccc6ab28ed2736d2eaf877c6afd5585f559",
+  "count": 65,
+  "inventory": "7bc810839537cd99f240f7553e844b0dd496a7c1778f72fee299544b7d652d37",
+  "collected": {
+    "absent_info.json": "4e739b23cf27ece0a395ffa4f29e9b83f9dd0ee49798179b4c8c3580fc743c07"
+  }
+}

@@ -32,6 +32,9 @@ def repeats():
 
 def configure(cfg):
     plan=repeats() if cfg.get("repeat") else trials()
+    if "absent" in cfg:
+        import phase10_mix_negative as negative
+        plan=negative.trials()
     if not any(all(cfg[k]==v for k,v in spec.items()) for spec in plan):
         raise ValueError("Unknown ratio, rendering or parent")
     CFG.clear()
@@ -107,6 +110,9 @@ def data(expected):
     sim=load_bank(index,set(validation)|set(synthetic.values()))
     real=[(rgb[j],masks[j]) for j in train]
     examples=[sim[synthetic[i]] if d else sample(*real[i]) for d,i in draw]
+    if "absent" in CFG:
+        import phase10_mix_negative as negative
+        negative.replace(examples,draw,pairs,CFG,ROOT)
     return examples,[sim[k] for k in validation]+val
 
 

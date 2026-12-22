@@ -1,0 +1,106 @@
+{
+  "verified": true,
+  "optimizer_steps": 0,
+  "commands": 0,
+  "train": 2000,
+  "alerts": 41,
+  "plans": [
+    {
+      "seed": 803,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "random",
+      "kind": "negative_random_s803",
+      "negatives": 150,
+      "alerts": 2,
+      "max_per_rank_batch": 4
+    },
+    {
+      "seed": 803,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "hard",
+      "kind": "negative_hard_s803",
+      "negatives": 150,
+      "alerts": 6,
+      "max_per_rank_batch": 4
+    },
+    {
+      "seed": 804,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "random",
+      "kind": "negative_random_s804",
+      "negatives": 150,
+      "alerts": 6,
+      "max_per_rank_batch": 4
+    },
+    {
+      "seed": 804,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "hard",
+      "kind": "negative_hard_s804",
+      "negatives": 150,
+      "alerts": 16,
+      "max_per_rank_batch": 4
+    },
+    {
+      "seed": 805,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "random",
+      "kind": "negative_random_s805",
+      "negatives": 150,
+      "alerts": 6,
+      "max_per_rank_batch": 3
+    },
+    {
+      "seed": 805,
+      "ratio": 25,
+      "dr": 1,
+      "init": "common",
+      "mode": "hard",
+      "kind": "negative_hard_s805",
+      "negatives": 150,
+      "alerts": 13,
+      "max_per_rank_batch": 3
+    }
+  ],
+  "config": {
+    "seed": 803,
+    "index": "8bbc25be8ffd6e6cd8e180f75a2cb6955821d3b4a4296a6856dd006850ebfdbf",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "full": "a78669d7149427a4fd9e39f38c72b656c466a65e6165722d214cbee9640400af",
+    "lr": 0.0005,
+    "epochs": 1,
+    "batch": 16,
+    "train": 2000,
+    "validation": 1175,
+    "loss": [
+      "box",
+      "mask",
+      "cls",
+      "dfl"
+    ],
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_full_protocol": "bc2391145e579f46582b060c879888a6ebe3946cab8e4fef1d2ae4e3085d8028",
+      "phase10_mix_data": "bce2310b99bfb612e31b7e83a981d6d00dfb189214ac50f22d49f3094030b7b2",
+      "phase10_mix_negative": "6170b0c7e3df6179edbcdf32067c9d7ec9446690adb5e0d20b78bb4e00852f0d",
+      "phase10_mix_mine": "a7ba8c32a14b5e5b8ddf5592fdd583f1bb15f2e96eea5dc85fa803aefab0e589"
+    },
+    "absent": "f3f41e6c20697b1744a955351d938029123921076d543b0fc3d86ca1133ecbd9",
+    "miner": "0c654140c55f8a3efdf743caa955f5264e1e170e6dbbcd2982e079ccb3c4c39e",
+    "recovered": "c6f1674043bf760aff750d89edc03ae81eda6491d016c37e02c51f0f1b593c30",
+    "scores": "c6f1674043bf760aff750d89edc03ae81eda6491d016c37e02c51f0f1b593c30"
+  },
+  "torch": "2.11.0+cpu"
+}

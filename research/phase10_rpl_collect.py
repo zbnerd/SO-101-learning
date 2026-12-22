@@ -13,7 +13,8 @@ from phase10_rpl_notebook import FIG, OUT, digest, save, load
 
 JOBS={"fusion":1,"depth":1,"episodes":1,"masks":3,"check":3,"reuse":2,"seg":1,"bridge":1,"paths":2,"routes":1,"real-views":3,"real-labels":1,"transfer-check":2,"sim2real":1,"cross":2,"domain":2,"field-check":1,"coverage":1,"field-v2":1,"receipt-v2":1,"consensus":1,"census":1,"full-real":1,"command-bank":1,"full-check":1,"action-check":1,"actions-real":1,"mix-bank":1,"resume-audit":1,"full-continue":1,"review-parent":1,
       "actions-guard":1,"full-continue-receipt-v2":1,"full-shift":1,"mix-select":1,"mix-inputs":1,"mix-screen":1,"full-twins":2,
-      "actions-guard-receipt-v2":1,"mix-screen-audit":1,"actions-horizon":1,"mix-repeat":1}
+      "actions-guard-receipt-v2":1,"mix-screen-audit":1,"actions-horizon":1,"mix-repeat":1,
+      "repeat-804":1,"repeat-805":1,"mix-absent":1,"mix-mine":1,"mix-negative":1,"mix-panel":1,"mix-vote":1,"mix-neg-check":1}
 
 
 def collect(folder,job):
@@ -22,7 +23,7 @@ def collect(folder,job):
     meta,cells=old.source(folder/(job if v==1 else f"{job}-v{v}"))
     live,saved=old.source(folder/(ref+"src"))
     assert cells==saved and meta["id"]==live["id"]=="geekdele/so101-rpl-"+job
-    gpu=job in ("routes","seg","sim2real","full-real","actions-real","full-continue","actions-guard","mix-screen","mix-repeat")
+    gpu=job in ("routes","seg","sim2real","full-real","actions-real","full-continue","actions-guard","mix-screen","mix-repeat","mix-negative")
     for x in (meta,live):
         assert x["is_private"] and x["enable_gpu"]==gpu and not x["enable_internet"] and not x["enable_tpu"]
         if gpu:
@@ -35,8 +36,9 @@ def collect(folder,job):
               models=meta.get("model_sources",[]),source=sha256(json.dumps(cells).encode()).hexdigest())
     if not gpu:
         raw=folder/(ref+"out")
-        files=set((raw/"files.txt").read_text().splitlines())
-        info.update(count=len(files),inventory=digest(raw/"files.txt"),collected={})
+        listing=(raw/"files.txt").read_text().splitlines()
+        files=set(listing)
+        info.update(count=len(listing),inventory=digest(raw/"files.txt"),collected={})
         if job in ("episodes","bridge"):
             rows=old.read(raw/"trials.csv")
             with patch.object(old,"allocation",lambda job:OUT/(job+".json")):

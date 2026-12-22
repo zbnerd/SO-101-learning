@@ -1,0 +1,10 @@
+{
+  "train": 2000,
+  "validation": 0,
+  "commands": 0,
+  "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+  "manifest": "f3f41e6c20697b1744a955351d938029123921076d543b0fc3d86ca1133ecbd9",
+  "unique": 2000,
+  "shards": 63,
+  "bytes": 59971746
+}

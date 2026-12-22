@@ -57,6 +57,22 @@ def cpu(base, folder, job):
     elif job=="masks":
         path=allocation(job,4211000,60,12)
         script="phase10_rpl_masks"
+    elif job=="mix-panel":
+        path=OUT/"mix-panel.json"
+        if not path.exists():
+            items=fresh(4361000,30)
+            prior=[r for file in OUT.glob("*.json") if "jobs" in load(file)
+                   for rows in load(file)["jobs"].values() for r in rows]
+            for key in ("seed","scene"):
+                assert not {x[key] for x in items}&{x[key] for x in prior}
+            save(path,dict(base=BASE,jobs={job:items},purpose="static confirmation only",confidence=.25,iou=.5,
+                           vote="at least 2 detections then top confidence, ties in ascending seed order",
+                           seeds=[803,804,805],condition="screen_common_025_1",control="E",
+                           comparison="paired hits and absent alarms, no model selection",version=1))
+        script="phase10_mix_panel"
+    elif job=="mix-absent":
+        path=OUT/"mix-bank.json"
+        script="phase10_mix_absent"
     elif job=="mix-bank":
         path=OUT/"mix-bank.json"
         if not path.exists():
@@ -109,6 +125,11 @@ def cpu(base, folder, job):
     inputs=["geekdele/so101-rpl-masks/3"] if job in ("depth","fusion") else []
     if job=="domain":
         inputs.append("geekdele/so101-rpl-real-views/3")
+    if job=="mix-panel":
+        files.append(R/"phase10_mix_bank.py")
+    if job=="mix-absent":
+        files.extend([R/"phase10_mix_bank.py",OUT/"mix-bank/bank_info.json"])
+        inputs.append("geekdele/so101-rpl-mix-bank/1")
     notebook(base,folder,job,script,files,inputs)
     rename(folder,job)
     m=folder/"kernel-metadata.json"
@@ -119,6 +140,10 @@ def cpu(base, folder, job):
     slug="so101-rpl-"+job
     meta.update(id="geekdele/"+slug,title="SO101 RPL "+job.title(),code_file=slug+".ipynb")
     book["cells"][0]["source"]="# Phase 10.4 · "+job+"\n새 학습·검증 장면의 독립 기록. 시뮬레이터 정답은 교사와 사후 채점에만 사용한다."
+    if job=="mix-panel":
+        book["cells"][0]["source"]="# Phase 10.2 · 통 검출 확인\n새 무작위화 120쌍을 정적 인식 비교 전용으로 격리한다."
+    if job=="mix-absent":
+        book["cells"][0]["source"]="# Phase 10.2 · Train 음성 대조\n기존 무작위화 Train 2,000개 장면에서 통만 제외한다. 검증과 Test는 학습에 쓰지 않는다."
     if job=="cross":
         book["cells"][0]["source"]="# Phase 10.2 · 실물 → MuJoCo\n목적지 유무 120쌍. 학습과 모델 선택에서 제외한 정적 시험이다."
     save(m,meta)

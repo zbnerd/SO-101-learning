@@ -1,0 +1,29 @@
+{
+  "config": {
+    "weights": {
+      "E": "577e5e158109f0d42ddde587aec94ed59e8a72cb8995623b727cf5abb3ba3096",
+      "screen_common_025_1": "0c654140c55f8a3efdf743caa955f5264e1e170e6dbbcd2982e079ccb3c4c39e",
+      "screen_common_025_1_s804": "b5f133fe3d58f2ca4072102c2ffdb28efb999327879583d570013c05a42e3a16",
+      "screen_common_025_1_s805": "8ae34c419c1a4b4a5fff595408a0130d2e82f41a003ec3f0cd9f920b8153ee86"
+    },
+    "panel": "b8496b6eabf83c8b715ac9f55e572323615ecc8f78ad06321f1db5dfb7152c49",
+    "freeze": "487e16fa8ee9490060552572e6be20bf5971fc02e884a66968b85e2eb199c96d",
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+      "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3",
+      "phase10_mix_vote": "651f7b3245589762bea5f71daa884940a8c0b27817b82f4adc7666d20337416d"
+    }
+  },
+  "seconds": {
+    "E": 17.745711123000035,
+    "screen_common_025_1": 19.393057193999994,
+    "screen_common_025_1_s804": 19.293712039000013,
+    "screen_common_025_1_s805": 18.684792167000012
+  },
+  "torch": "2.11.0+cpu",
+  "commands": 0,
+  "optimizer_steps": 0
+}

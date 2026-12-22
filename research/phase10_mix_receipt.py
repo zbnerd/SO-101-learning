@@ -50,7 +50,13 @@ def main():
     torch.set_num_threads(2)
     torch.manual_seed(803)
     folders={p.parent.name[4:]:p.parent for p in shift.field.ROOT.rglob("rpl_screen_*/progress.json")}
-    assert folders.keys()==cfg["progress"].keys() and len(folders)==26
+    if "repeat_seed" in cfg:
+        assert len(folders)==16 and cfg["repeat_seed"] in (804,805)
+        folders={k:v for k,v in folders.items() if k.endswith("_s"+str(cfg["repeat_seed"]))}
+        assert len(folders)==8
+    else:
+        assert len(folders)==26
+    assert folders.keys()==cfg["progress"].keys()
     receipts={tag:check(root,tag,cfg["progress"][tag]) for tag,root in sorted(folders.items())}
     out=shift.field.OUT
     summary=dict(verified=True,version=cfg["version"],models=receipts,torch=str(torch.__version__),
@@ -59,6 +65,9 @@ def main():
     cases=shift.cases(cfg)
     real=[x for x in cases if x[1]=="real"]
     assert len(cases)==1024 and len(real)==64 and set(cfg["paired"])<=folders.keys()
+    if "repeat_seed" in cfg:
+        cases=[x for x in cases if x[1]!="stock"]
+        assert len(cases)==544
     rows=[]
     timings={}
     net=shift.model().eval()

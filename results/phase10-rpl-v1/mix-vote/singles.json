@@ -1,0 +1,18 @@
+{
+  "E": {
+    "hit": 115,
+    "false_alarm": 0
+  },
+  "screen_common_025_1": {
+    "hit": 117,
+    "false_alarm": 2
+  },
+  "screen_common_025_1_s804": {
+    "hit": 120,
+    "false_alarm": 1
+  },
+  "screen_common_025_1_s805": {
+    "hit": 119,
+    "false_alarm": 5
+  }
+}
