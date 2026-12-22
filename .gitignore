@@ -575,3 +575,11 @@ MUJOCO_LOG.TXT
 !/results/phase10-affordance-v1/**/
 !/results/phase10-affordance-v1/**/*.json
 !/results/phase10-affordance-v1/**/*.csv
+
+# Phase 10.2 ICROS K5. Only audit tables, charts and compact joint replay.
+!/results/phase10-k5-v1/
+/results/phase10-k5-v1/**
+!/results/phase10-k5-v1/**/
+!/results/phase10-k5-v1/**/*.json
+!/results/phase10-k5-v1/**/*.csv
+!/figures/phase10/k5/*/replay.zip
