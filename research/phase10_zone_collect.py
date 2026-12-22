@@ -27,7 +27,7 @@ def check(work,job,files):
         groups[r['seed']].append(r)
         if int(r['issued']):
             assert r['gate']=='clear' and r['supervisor']=='dry_pass' and int(r['steps'])>0
-            assert r['split'] not in ('posthoc','archive')
+            assert r['split'] not in ('posthoc','archive','diagnostic')
             assert f"turn-{r['seed']}-{r['action']}.npz" in files
         else:
             assert not r['success']
@@ -38,7 +38,7 @@ def check(work,job,files):
         assert r['scene']==ids[s]['scene'] and r['split']==ids[s]['split']
         assert all('zone/'+s+'/'+k in files for k in ('teacher.npz','sensor.npz','checkpoint.json'))
         assert sum(int(q['issued']) for q in groups[s])==int(r['issued'])
-        n=4 if r['split'] in ('archive','posthoc') else 8
+        n=4 if r['split'] in ('archive','posthoc','diagnostic') else 8
         assert sum(q['mode']=='original' for q in groups[s])==n
     if job=='zo-probe':
         ref={(r['seed'],r['action']):r['preview'] for r in rows(PRIOR/'aff-turn/turns.csv')}

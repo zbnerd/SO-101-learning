@@ -82,7 +82,10 @@ def masked_loss(pred,y):
     loss=loss+F.binary_cross_entropy_with_logits(pred[:,3],y[:,3])
     if hit.any():
         loss=loss+F.binary_cross_entropy_with_logits(pred[hit,1],y[hit,1])
-    return loss+F.smooth_l1_loss(pred[:,2],y[:,2])
+    timed=y[:,2]>=0
+    if timed.any():
+        loss=loss+F.smooth_l1_loss(pred[timed,2],y[timed,2])
+    return loss
 
 
 class Proposal(nn.Module):

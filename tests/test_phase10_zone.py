@@ -133,3 +133,29 @@ class SpatialModelTests(unittest.TestCase):
                 y=Knots(name).eval()(torch.zeros(3,30),torch.zeros(3,5),(n,e,p))
                 self.assertTrue(torch.isfinite(y).all())
                 self.assertEqual(tuple(y.shape),(3,15))
+
+    def test_regional_bank_has_no_heldout_or_missing_actions(self):
+        import csv
+        ref=json.loads((ROOT/'zo-bank.json').read_text())['jobs']['zo-bank']
+        assert {r['split'] for r in ref}=={'train','validation','diagnostic'}
+        self.assertEqual(len({x['scene'] for x in ref}),648)
+        with (ROOT/'zo-bank/choices.csv').open() as f:
+            raw=[x for x in csv.DictReader(f) if x['mode']=='original']
+        self.assertEqual(Counter(r['split'] for r in raw),dict(train=4000,validation=800,diagnostic=192))
+        self.assertEqual(sum(not x['preview_ms'] for x in raw),8)
+        self.assertEqual(sum(x['issued']=='1' for x in raw),928)
+        for x in raw:
+            if x['issued']=='0':
+                self.assertEqual(x['success'],'')
+            else:
+                self.assertEqual(x['supervisor'],'dry_pass')
+                self.assertEqual(x['gate'],'clear')
+
+    def test_missing_timing_is_not_zero_cost(self):
+        from phase10_zone_net import masked_loss
+        import torch
+        y=torch.tensor([[0.,-1.,-1.,0.]])
+        p=torch.zeros_like(y)
+        before=masked_loss(p,y)
+        p[0,2]=300.
+        self.assertEqual(before.item(),masked_loss(p,y).item())

@@ -94,7 +94,7 @@ def pack(cfg):
         folder=root/'zone'/seed
         for k in ('sensor','teacher'):
             assert digest(folder/(k+'.npz'))==r[k]
-        assert len(options[seed])==8 and len(side[seed])==4
+        assert len(options[seed])==(4 if r['split']=='diagnostic' else 8) and len(side[seed])==4
         split.append(r['split'])
         seeds.append(int(seed))
         with np.load(folder/'sensor.npz',allow_pickle=False) as a:
@@ -114,7 +114,7 @@ def pack(cfg):
                 assert np.allclose(u[-1],json.loads(row['q_end']))
                 outcome=int(row['success']) if row['issued']=='1' and row['success'] else -1
                 action=np.r_[delta,len(u)/30].astype('f')
-                y=[int(row['eligible']),outcome,np.log1p(float(row['preview_ms'])),int(row['gate']=='blind_sweep')]
+                y=[int(row['eligible']),outcome,np.log1p(float(row['preview_ms'])) if row['preview_ms'] else -1,int(row['gate']=='blind_sweep')]
                 data.append((nodes,edges(nodes),action,y))
                 idx.append(i)
                 names.append(name)
@@ -288,7 +288,8 @@ def learn(cfg,d,root,scenes):
                 valid_obs=target[:,1]>=0
                 metrics=[('path',target[:,0],prob[:,0]),('sweep',target[:,3],prob[:,3]),
                          ('observed',target[valid_obs,1],prob[valid_obs,1])]
-                cost=np.abs(pred[:,2].expm1().numpy()-np.expm1(target[:,2])).mean()
+                timed=target[:,2]>=0
+                cost=np.abs(pred[timed,2].expm1().numpy()-np.expm1(target[timed,2])).mean() if timed.any() else None
             ms=(perf_counter()-tic)*1000
             for name,y,p in metrics:
                 if len(y):

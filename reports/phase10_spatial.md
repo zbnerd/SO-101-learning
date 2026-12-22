@@ -51,3 +51,27 @@
 - [제어 연동](../research/phase10_zone_control.py)과 [실행기](../research/phase10_zone_loop.py)는 예전 9y G가 정지 상태에서 출발 또는 이동 검사에 실패했을 때만 개입한다. 기존 최소 간격, 측정 여유, 속도·가속도·jerk, 서보, 토큰, 접촉, T5, 안착·복귀, 시간 제한을 유지한다. 구간 상한은 등록 물체만 존재하는 센서 모델의 실험이다. 실기에서 미등록 물체를 배제할 수 있다는 근거로 사용하지 않는다. [개발 배정](../results/phase10-spatial-v1/zo-proof.json)과 신규 독립 배정은 별개다.
 - [GPU 복제 실험](../research/phase10_zone_dual.py)은 작은 5축 제안기 4종에 2개 시드와 30 epoch를 적용하는 수동 후보로, CPU 실험의 추가 확인용이다. [패키징](../research/phase10_zone_book.py) 단계에서 입력과 체크포인트 해시를 확인한다. 필요 시 T4 두 장으로 실행하며, 자동 GPU 실행은 허용하지 않는다.
 - [Viewer](../research/phase10_zone_viewer.py)는 Ubuntu에서 `.venv/bin/python research/phase10_zone_viewer.py --check`로 검사한다. 원본·융합·구간은 1·2·3, A/S 장면, M 추가 통과, J 후보, X 정답, O 지도, N 그래프, T/W/F 시점이다. 조작 명령을 보내지 않는다. zo-probe는 초기 자세와 제안 끝점만 보관한다. 이후 zo-bank 검증 표본은 요약 지도를 별도로 내보낸다.
+
+## 2026-12-23 신규 수집 완료
+
+[비공개 zo-bank v1](https://www.kaggle.com/code/geekdele/so101-rpl-zo-bank/versions/1)에서 [배정](../results/phase10-spatial-v1/zo-bank.json) 648장면을 1,932.1초에 처리했다. [원격 목록](../results/phase10-spatial-v1/zo-bank/run.json) 2,880개와 소스 일치를 확인했다. 장면별 sensor.npz와 teacher.npz의 합계는 1,924,031,602바이트다. LOOK 기록, 로그와 CSV 용량은 이 합계에 포함하지 않았다. 카메라와 상태 원본, 복구용 checkpoint.json과 turn 파일은 Kaggle 출력에만 둔다.
+
+| 분할 | 장면 | 기존 출발 거부 | 구간 경계로 1개 이상 사전 통과 | 실제 LOOK 실행 | 그중 동시 확인 |
+|---|---:|---:|---:|---:|---:|
+| Train | 500 | 113 | 45 | 768 | 368 |
+| Validation | 100 | 20 | 8 | 160 | 77 |
+| 별도 근거리 진단 | 48 | 48 | 10 | 0 | 해당 없음 |
+
+[기준 및 추가 후보](../results/phase10-spatial-v1/zo-bank/choices.csv)는 Train과 Validation 각 8개, 진단군은 고정 4개다. 928회 실제 LOOK은 기존 경계에서 안전 검사를 통과한 일부에 한정했다. 진단군에서는 이동을 실행하지 않았다. 추가 [정지 카메라 4개](../results/phase10-spatial-v1/zo-bank/stations.csv)의 동시 확인은 Train 147/2,000, Validation 27/400, 근거리 0/192다. 목표나 통을 잘못 확인한 실행은 0건이지만 제한된 분포다.
+
+[검증 경로](../results/phase10-spatial-v1/analysis/zo-bank_gate.csv)에서 기존 577/800, 단순 다중 시점 577/800, 구간 상한 642/800이 통과했다. 새로 열린 65개와 기존 통과 손실 0개를 확인했다. 구간 상한이 실제 통의 방향별 지지값을 초과한 최소량은 4.93mm였다. 이는 형상 추정 오차에 관한 값이다. 링크와의 최소 안전 간격은 별도로 8mm 초과를 요구한다. [출발 거부와 이동 중 거부](../results/phase10-spatial-v1/analysis/zo-bank_cases.csv)는 서로 다른 사건이다. 검증에서 이동 중 거부는 63→62건이고, 각 방식의 이동 검사 진입 수가 다르다.
+
+### 2026-12-23 트러블 기록 · 수집 원장의 누락과 미실행 분리
+
+1. 수집 후 검사에서 행동 수 단언이 실패했다. 진단 48장면도 장면당 8개라고 가정했다.
+2. [수집 분기](../research/phase10_zone_roll.py), 실제 행 개수와 측정 시간 누락 건을 대조했다. 재수집, 행 삭제, 분할별 검증을 검토했다.
+3. 수집 규약대로 진단에는 고정 행동 4개만 있었으므로 분할별 검사를 택했다. 별도로 높이 거부 8건은 사전 검사 시간이 관측되지 않았다.
+4. [검사기](../research/phase10_zone_collect.py)와 [학습 입력](../research/phase10_zone_fit.py)의 분할 수를 맞췄다. [비용 손실](../research/phase10_zone_net.py)에서 측정하지 않은 시간은 제외한다.
+5. 동일한 Kaggle 저장본에 다시 적용하고 [회귀 검사](../tests/test_phase10_zone.py)를 추가했다.
+6. 원장 검증 0/1→1/1, 기준 후보 4,992개와 928회 실행을 검산했다. 누락된 비용에 임의의 예측을 넣어도 해당 손실이 바뀌지 않는다.
+7. 미실행 행동의 결과는 여전히 미상이다. 비용, 승인, 관측 성공은 서로 다른 표본에서 관측되므로 각 지표의 분모를 따로 기록한다.
