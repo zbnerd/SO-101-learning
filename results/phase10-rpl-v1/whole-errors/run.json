@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-rpl-whole-errors",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-whole-resume/2",
+    "geekdele/so101-rpl-real-labels/1",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "ec22b75ed9ed40f5f15183a211e48a08d5c912fb4f98d47e5a1a8ec7e062c907",
+  "count": 2,
+  "inventory": "1a1cbd2857f64cdf340d43afce41a630a4c7adac8fa988fa71138ef38914c797",
+  "collected": {
+    "diagnostic.csv": "40960e7c5648898a32450cb8d97327b3568102390f54f708bd8fcf09df7c376b",
+    "diagnostic.json": "e548ccd925d8393e25746efaedb1cd174bbddb4004f27888ca5ac25dafa40c79"
+  }
+}

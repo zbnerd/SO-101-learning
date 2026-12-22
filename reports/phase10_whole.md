@@ -1,6 +1,6 @@
 # Phase 10.2 · 전체 적격 실물과 MuJoCo 혼합 학습
 
-[45,400스텝 재개](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/edit) · [등록본 v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1) · [경로와 링크](phase10_whole_index.md) · [판정](../DECISIONS.md)
+[최종 검증 결과](phase10_whole_results.md) · [45,400스텝 재개 후 저장본](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/2) · [등록본 v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/1) · [경로와 링크](phase10_whole_index.md) · [판정](../DECISIONS.md)
 
 ## 2026-12-22 최초 등록 시점
 

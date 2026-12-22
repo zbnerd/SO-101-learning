@@ -1,12 +1,15 @@
 # Phase 10.2 전체 혼합 및 통 부재 학습 산출물
 
-[상세 보고서](phase10_whole.md) · [GPU 재개](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/edit)
+[상세 보고서](phase10_whole.md) · [학습 종료와 대조 결과](phase10_whole_results.md)
 
 ## Kaggle 비공개 보관
 
 |용도|실행본|출력 경로|
 |---|---|---|
-|최신 재개본 · 사용자 실행용|[whole-resume v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/1)|`/kaggle/working/rpl_whole_mix/` · 백업 검사표 및 기존 학습 출력 예정|
+|학습·검증 완료|[Whole Resume v2](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/2)|`/kaggle/working/rpl_whole_mix/{final.pt,best.pt,resume-0.pt,resume-1.pt,backup.json,history.jsonl,precision.jsonl,progress.json,train.log}`|
+|CPU 저장본 검사와 1,024장 평가|[Whole Verify v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-verify/versions/1)|`/kaggle/working/{whole_receipt.json,whole.csv,whole.json}`|
+|실패 9개 배치 진단|[Whole Errors v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-errors/versions/1)|`/kaggle/working/{diagnostic.csv,diagnostic.json}`|
+|재개본 · 등록 이력|[whole-resume v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-resume/versions/1)|`/kaggle/working/rpl_whole_mix/` · 백업 검사표 및 기존 학습 출력 예정|
 |저장본 CPU 검증|[whole-backup-check v1](https://www.kaggle.com/code/geekdele/so101-rpl-whole-backup-check/versions/1)|`/kaggle/working/backup.json`|
 |비공개 입력 v1|[whole-backup-45400](https://www.kaggle.com/datasets/geekdele/so101-rpl-whole-backup-45400/versions/1)|`resume-0.pt`, `resume-1.pt` · 입력에서 두 파일의 SHA-256 확인|
 |기존 저장 시도|[whole-mix v2](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/2) · [v3](https://www.kaggle.com/code/geekdele/so101-rpl-whole-mix/versions/3)|조회 당시 원격 출력 0개|
@@ -80,3 +83,28 @@
 |CPU 복원 검사 결과|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-backup-check/backup.json`|[backup.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-backup-check/backup.json)|
 |CPU 입력과 소스 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-backup-check/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-backup-check/run.json)|
 |수동 재개용 소스 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume/run.json)|
+|재개 구간과 검증 손실|`/home/rokey/SO101-Robot-Learning/figures/phase10/rpl/whole_curve.png`|[whole_curve.png](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/rpl/whole_curve.png)|
+|적중 및 오경보 그래프|`/home/rokey/SO101-Robot-Learning/figures/phase10/rpl/whole_scores.png`|[whole_scores.png](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/rpl/whole_scores.png)|
+|최종 혼합 결과 보고서|`/home/rokey/SO101-Robot-Learning/reports/phase10_whole_results.md`|[phase10_whole_results.md](https://github.com/zbnerd/SO-101-learning/blob/main/reports/phase10_whole_results.md)|
+|저신뢰 후보 진단|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_diagnose.py`|[phase10_whole_diagnose.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_diagnose.py)|
+|저장 가중치와 검증 마스크 검사|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_eval.py`|[phase10_whole_eval.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_eval.py)|
+|대응 분석 및 차트|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_report.py`|[phase10_whole_report.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_report.py)|
+|사용자 저장본 수집과 CPU 구성|`/home/rokey/SO101-Robot-Learning/research/phase10_whole_saved.py`|[phase10_whole_saved.py](https://github.com/zbnerd/SO-101-learning/blob/main/research/phase10_whole_saved.py)|
+|저점수 검출 진단 36장|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-errors/diagnostic.csv`|[diagnostic.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-errors/diagnostic.csv)|
+|저점수 검출 진단 36장|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-errors/diagnostic.json`|[diagnostic.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-errors/diagnostic.json)|
+|비공개 실행 구성과 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-errors/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-errors/run.json)|
+|면적 편향 대조|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/areas.csv`|[areas.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/areas.csv)|
+|모델별 적중 및 95% 구간|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/comparison.csv`|[comparison.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/comparison.csv)|
+|오류 배치 진단|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/errors.csv`|[errors.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/errors.csv)|
+|재개 이후 저장 이력|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/history.jsonl`|[history.jsonl](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/history.jsonl)|
+|대응 표본 전환 및 검정|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/paired.csv`|[paired.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/paired.csv)|
+|재개 후 FP32 재시도|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/precision.jsonl`|[precision.jsonl](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/precision.jsonl)|
+|학습 종료 지표|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/progress.json`|[progress.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/progress.json)|
+|비공개 실행 구성과 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/run.json)|
+|사후 면적별 비교|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/size.csv`|[size.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/size.csv)|
+|요약과 비용|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-resume-v2/summary.json`|[summary.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-resume-v2/summary.json)|
+|비공개 실행 구성과 해시|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-verify/run.json`|[run.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-verify/run.json)|
+|1,024장 검증|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-verify/whole.csv`|[whole.csv](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-verify/whole.csv)|
+|1,024장 검증|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-verify/whole.json`|[whole.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-verify/whole.json)|
+|모델 재개 및 내보내기 결과 대조|`/home/rokey/SO101-Robot-Learning/results/phase10-rpl-v1/whole-verify/whole_receipt.json`|[whole_receipt.json](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-rpl-v1/whole-verify/whole_receipt.json)|
+|저장 및 평가 회귀 검사|`/home/rokey/SO101-Robot-Learning/tests/test_phase10_whole_saved.py`|[test_phase10_whole_saved.py](https://github.com/zbnerd/SO-101-learning/blob/main/tests/test_phase10_whole_saved.py)|

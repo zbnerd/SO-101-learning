@@ -1,0 +1,5 @@
+model,domain,detected,alarms,median_pred,median_truth,median_absent,over_twice
+Full,stock,233,240,1414,604,1418.0,225
+Whole,stock,232,0,613.5,605.0,,0
+Full,randomized,216,210,1448.0,567.0,1409.5,190
+Whole,randomized,240,1,584.5,561.5,596,0

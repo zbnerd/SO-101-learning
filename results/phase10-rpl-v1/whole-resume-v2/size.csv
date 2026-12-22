@@ -1,0 +1,5 @@
+domain,area_px,n,hit,post_hoc
+stock,<=500,37,29,True
+stock,>500,203,203,True
+randomized,<=500,70,70,True
+randomized,>500,170,170,True

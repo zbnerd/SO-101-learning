@@ -1,0 +1,31 @@
+{
+  "id": "geekdele/so101-rpl-whole-resume",
+  "version": 2,
+  "source": "e0859a271d0ee51922e43e2cfd5a92ae023180ab0e6f8be6034358337d6e1987",
+  "private": true,
+  "gpu": true,
+  "resumed_ranks": [
+    0,
+    1
+  ],
+  "step": 45400,
+  "t4_mentions": 2,
+  "files": [
+    "__notebook_source__.ipynb",
+    "backup.json",
+    "best.pt",
+    "final.pt",
+    "history.jsonl",
+    "precision.jsonl",
+    "progress.json",
+    "resume-0.pt",
+    "resume-1.pt",
+    "train.log"
+  ],
+  "train_log": "8ca11c895df1440072e340a55e3fc7b8e15a1463f452c40834c65b6031ae69ed",
+  "collected": {
+    "progress.json": "20e3eb0815db6c41bb0fd8a09840ed515dabdd8b3d3d8b88028f7235a6f0f11f",
+    "history.jsonl": "317d1ce31eeb510aadef8f3fab59530cd877b3be8c213ca2eb23ee755b5bbdb6",
+    "precision.jsonl": "09360987193d8095a04dd305c794ddeb894fe06f22ae3ab5c2698b5bb2630b55"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "slots": [
+    {
+      "name": "resume-0.pt",
+      "step": 74160,
+      "validation_step": 3800,
+      "optimizer_states": 290,
+      "ranks": 2,
+      "complete": false
+    },
+    {
+      "name": "resume-1.pt",
+      "step": 74160,
+      "validation_step": 3923,
+      "optimizer_states": 290,
+      "ranks": 2,
+      "complete": true
+    }
+  ],
+  "sha256": {
+    "best.pt": "c3f10193154c96d10bf299b3a8608bf53437190fea557d28efec80402f6b6082",
+    "final.pt": "c3f10193154c96d10bf299b3a8608bf53437190fea557d28efec80402f6b6082",
+    "resume-0.pt": "1acb54a5dbe0be281336bf657094ff475e6edf42f023161956b83ff6b1ff9125",
+    "resume-1.pt": "2ec6cdea0012fc0663be0d3a2de45a377e15b5cfb9bbba3b3c25693678c64bec"
+  },
+  "sizes": {
+    "best.pt": 11633949,
+    "final.pt": 11633949,
+    "resume-0.pt": 34648764,
+    "resume-1.pt": 34648764
+  },
+  "commands": 0,
+  "optimizer_steps": 0,
+  "torch": "2.11.0+cpu",
+  "config": {
+    "version": 2,
+    "metrics": {
+      "progress.json": "20e3eb0815db6c41bb0fd8a09840ed515dabdd8b3d3d8b88028f7235a6f0f11f",
+      "history.jsonl": "317d1ce31eeb510aadef8f3fab59530cd877b3be8c213ca2eb23ee755b5bbdb6",
+      "precision.jsonl": "09360987193d8095a04dd305c794ddeb894fe06f22ae3ab5c2698b5bb2630b55"
+    },
+    "signature": "907571d08aedad066a2fb2ea8033f6b363f771984837d0815406254c29856764",
+    "review": "0f2cc96acae93e6b79522a68723f59b3d8acc3d1458ca8ee07500de3c2718387",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+      "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3",
+      "phase10_full_shift": "a2c8364ee896b7b0d805074f05f71bad667aa3a1dc59f9593474ecb79e109ae9",
+      "phase10_rpl_receipt": "0d4ff0a04924a64eeb94a06ad08212386ebd2d75e3479f0f389958f8cd2aa894",
+      "phase10_whole_eval": "50df41f6f756479f6d9fc24dd1c9fe5c3fe07c7076c277422aabf9362005213e"
+    }
+  }
+}

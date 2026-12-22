@@ -1,0 +1,333 @@
+{
+  "training_steps": 74160,
+  "rank_samples": [
+    2373092,
+    2373088
+  ],
+  "real": 1186545,
+  "sim_draws": 3559635,
+  "weak_hits": 125505,
+  "resumed_fp32_steps": [
+    54385,
+    63241,
+    72957
+  ],
+  "retries": 7,
+  "records": 167,
+  "cpu_batch_ms_per_image": {
+    "Full": 81.98465719140624,
+    "E": 79.06101633203122,
+    "Screen": 80.5312484570313,
+    "Whole": 70.35349081933595
+  },
+  "summary": [
+    {
+      "domain": "real",
+      "group": "all",
+      "metric": "hit",
+      "model": "Full",
+      "n": 64,
+      "count": 63,
+      "rate": 0.984375,
+      "low95": 0.9166589839990573,
+      "high95": 0.9972364580766624
+    },
+    {
+      "domain": "real",
+      "group": "all",
+      "metric": "hit",
+      "model": "E",
+      "n": 64,
+      "count": 61,
+      "rate": 0.953125,
+      "low95": 0.8710034625990631,
+      "high95": 0.983930983213707
+    },
+    {
+      "domain": "real",
+      "group": "all",
+      "metric": "hit",
+      "model": "Screen",
+      "n": 64,
+      "count": 59,
+      "rate": 0.921875,
+      "low95": 0.8298046264583709,
+      "high95": 0.9661688230914496
+    },
+    {
+      "domain": "real",
+      "group": "all",
+      "metric": "hit",
+      "model": "Whole",
+      "n": 64,
+      "count": 62,
+      "rate": 0.96875,
+      "low95": 0.8930270822904169,
+      "high95": 0.9913878616538281
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "hit",
+      "model": "Full",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "hit",
+      "model": "E",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "hit",
+      "model": "Screen",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "hit",
+      "model": "Whole",
+      "n": 240,
+      "count": 232,
+      "rate": 0.9666666666666667,
+      "low95": 0.9356151389791189,
+      "high95": 0.9830145357420931
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Full",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "E",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Screen",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Whole",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Full",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "E",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Screen",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "stock",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Whole",
+      "n": 240,
+      "count": 232,
+      "rate": 0.9666666666666667,
+      "low95": 0.9356151389791189,
+      "high95": 0.9830145357420931
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "hit",
+      "model": "Full",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "hit",
+      "model": "E",
+      "n": 240,
+      "count": 225,
+      "rate": 0.9375,
+      "low95": 0.8994534372476064,
+      "high95": 0.9617618828035297
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "hit",
+      "model": "Screen",
+      "n": 240,
+      "count": 233,
+      "rate": 0.9708333333333333,
+      "low95": 0.9410304560608658,
+      "high95": 0.9858012693274998
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "hit",
+      "model": "Whole",
+      "n": 240,
+      "count": 240,
+      "rate": 1.0,
+      "low95": 0.9842460800584412,
+      "high95": 1.0
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Full",
+      "n": 240,
+      "count": 210,
+      "rate": 0.875,
+      "low95": 0.8271639346103987,
+      "high95": 0.9110206254334321
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "E",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Screen",
+      "n": 240,
+      "count": 4,
+      "rate": 0.016666666666666666,
+      "low95": 0.006499940721831639,
+      "high95": 0.04206218188834188
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "false_alarm",
+      "model": "Whole",
+      "n": 240,
+      "count": 1,
+      "rate": 0.004166666666666667,
+      "low95": 0.0007358980250827037,
+      "high95": 0.02322007258362979
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Full",
+      "n": 240,
+      "count": 0,
+      "rate": 0.0,
+      "low95": 0.0,
+      "high95": 0.015753919941558815
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "E",
+      "n": 240,
+      "count": 225,
+      "rate": 0.9375,
+      "low95": 0.8994534372476064,
+      "high95": 0.9617618828035297
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Screen",
+      "n": 240,
+      "count": 229,
+      "rate": 0.9541666666666667,
+      "low95": 0.9198060053174897,
+      "high95": 0.9742175174022611
+    },
+    {
+      "domain": "randomized",
+      "group": "all",
+      "metric": "both_correct",
+      "model": "Whole",
+      "n": 240,
+      "count": 239,
+      "rate": 0.9958333333333333,
+      "low95": 0.9767799274163702,
+      "high95": 0.9992641019749173
+    }
+  ]
+}

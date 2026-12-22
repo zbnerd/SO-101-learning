@@ -664,3 +664,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ## 2026-12-22 · 10.2 Whole-Mix 복구
 
 [비공개 CPU 검사 및 재개 등록](reports/phase10_whole.md)에서 두 체크포인트의 해시와 복원을 검증했다. 최신본에 실물 726,400장, 합성 2,179,200회와 평균 손실 1.48719가 남았다. 실물 검증은 시작 전이다. 화면 정지와 실제 학습 중단 시점은 다를 수 있다. 세션 종료 원인은 미확인이다. [산출물](reports/phase10_whole_index.md).
+
+## 2026-12-22 · 10.2 Whole Resume v2 완료 및 CPU 대조
+
+두 GPU가 45,400스텝에서 이어서 74,160스텝과 검증 3,923스텝을 마쳤다. [최종 지표](results/phase10-rpl-v1/whole-resume-v2/progress.json)의 평균 손실 1.40691, 검증 손실 1.78401 및 약한 라벨 평균 IoU 0.94892를 확인했다. [Whole-Verify](results/phase10-rpl-v1/whole-verify/whole_receipt.json)에서 네 파일과 검증 영상 1,024장을 검사하고 [Whole-Errors](results/phase10-rpl-v1/whole-errors/diagnostic.csv)에서 합성 오류 9개 시드 36장을 진단했다. [보고서와 범위](reports/phase10_whole_results.md).
