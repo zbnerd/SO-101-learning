@@ -1,0 +1,108 @@
+policy,group,n,stage,fsm,code,count
+A,all,120,approach path,PLAN_APPROACH,approach_initial_interference,8
+A,all,120,target,SELECT_TARGET,target_scene,19
+A,all,120,perception,OBSERVE,bin_uncertain,14
+A,all,120,perception,OBSERVE,bin_occluded,14
+A,all,120,descent,VERIFY_FREE_SPACE,lower_link,2
+A,all,120,approach IK,APPROACH,approach_ik,4
+A,all,120,planning budget,PLAN_TRANSPORT,plan_budget,4
+A,all,120,target,REOBSERVE,view_obstacle,3
+A,all,120,VERIFY_FREE_SPACE,VERIFY_FREE_SPACE,no_free_patch,1
+A,all,120,target,SELECT_TARGET,target_unconfirmed,1
+A,all,120,approach path,PLAN_APPROACH,approach_path,1
+B,all,120,lookahead,PLAN_APPROACH,approach_tamp_unverified,22
+B,all,120,target,SELECT_TARGET,target_scene,28
+B,all,120,perception,OBSERVE,blind_zone,16
+B,all,120,watchdog,PLAN_APPROACH,state_timeout,1
+B,all,120,perception,OBSERVE,blind_sweep,1
+B,all,120,target,SELECT_TARGET,target_unconfirmed,1
+B,all,120,PLAN_TRANSPORT,PLAN_TRANSPORT,plan_envelope,1
+C,all,120,approach path,PLAN_APPROACH,approach_initial_interference,5
+C,all,120,perception,OBSERVE,bin_occluded,34
+C,all,120,perception,OBSERVE,bin_rgb_missing,4
+C,all,120,target,SELECT_TARGET,target_scene,19
+C,all,120,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,4
+C,all,120,descent,VERIFY_FREE_SPACE,lower_link,1
+C,all,120,perception,OBSERVE,bin_uncertain,5
+C,all,120,approach IK,APPROACH,approach_ik,4
+C,all,120,planning budget,PLAN_TRANSPORT,plan_budget,4
+C,all,120,target,REOBSERVE,view_obstacle,3
+C,all,120,VERIFY_FREE_SPACE,VERIFY_FREE_SPACE,no_free_patch,1
+C,all,120,approach path,PLAN_APPROACH,approach_path,1
+D,all,120,lookahead,PLAN_APPROACH,approach_tamp_unverified,20
+D,all,120,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,4
+D,all,120,perception,OBSERVE,blind_zone,22
+D,all,120,target,SELECT_TARGET,target_scene,25
+D,all,120,perception,OBSERVE,bin_occluded,7
+D,all,120,perception,OBSERVE,bin_conflict,2
+D,all,120,perception,OBSERVE,blind_sweep,1
+D,all,120,PLAN_TRANSPORT,PLAN_TRANSPORT,plan_envelope,1
+A,narrow,30,target,SELECT_TARGET,target_unconfirmed,1
+B,narrow,30,target,SELECT_TARGET,target_unconfirmed,1
+C,narrow,30,perception,OBSERVE,bin_occluded,6
+C,narrow,30,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,1
+C,narrow,30,target,SELECT_TARGET,target_scene,1
+D,narrow,30,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,3
+D,narrow,30,perception,OBSERVE,bin_occluded,3
+D,narrow,30,perception,OBSERVE,bin_conflict,2
+A,cube,30,target,SELECT_TARGET,target_scene,9
+A,cube,30,approach IK,APPROACH,approach_ik,2
+A,cube,30,target,REOBSERVE,view_obstacle,3
+A,cube,30,planning budget,PLAN_TRANSPORT,plan_budget,1
+B,cube,30,target,SELECT_TARGET,target_scene,9
+B,cube,30,watchdog,PLAN_APPROACH,state_timeout,1
+B,cube,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,3
+B,cube,30,PLAN_TRANSPORT,PLAN_TRANSPORT,plan_envelope,1
+C,cube,30,target,SELECT_TARGET,target_scene,10
+C,cube,30,approach IK,APPROACH,approach_ik,2
+C,cube,30,target,REOBSERVE,view_obstacle,3
+C,cube,30,perception,OBSERVE,bin_occluded,4
+C,cube,30,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,1
+C,cube,30,planning budget,PLAN_TRANSPORT,plan_budget,1
+D,cube,30,target,SELECT_TARGET,target_scene,10
+D,cube,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,3
+D,cube,30,perception,OBSERVE,bin_occluded,4
+D,cube,30,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,1
+D,cube,30,PLAN_TRANSPORT,PLAN_TRANSPORT,plan_envelope,1
+A,bin,30,approach path,PLAN_APPROACH,approach_initial_interference,7
+A,bin,30,perception,OBSERVE,bin_uncertain,9
+A,bin,30,descent,VERIFY_FREE_SPACE,lower_link,2
+A,bin,30,perception,OBSERVE,bin_occluded,4
+A,bin,30,target,SELECT_TARGET,target_scene,2
+A,bin,30,planning budget,PLAN_TRANSPORT,plan_budget,3
+B,bin,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,14
+B,bin,30,perception,OBSERVE,blind_zone,9
+B,bin,30,target,SELECT_TARGET,target_scene,4
+C,bin,30,approach path,PLAN_APPROACH,approach_initial_interference,5
+C,bin,30,perception,OBSERVE,bin_rgb_missing,3
+C,bin,30,perception,OBSERVE,bin_occluded,8
+C,bin,30,VERIFY_DESTINATION,VERIFY_DESTINATION,destination_lost,2
+C,bin,30,descent,VERIFY_FREE_SPACE,lower_link,1
+C,bin,30,perception,OBSERVE,bin_uncertain,3
+C,bin,30,target,SELECT_TARGET,target_scene,3
+C,bin,30,planning budget,PLAN_TRANSPORT,plan_budget,3
+D,bin,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,12
+D,bin,30,perception,OBSERVE,blind_zone,11
+D,bin,30,target,SELECT_TARGET,target_scene,4
+A,both,30,target,SELECT_TARGET,target_scene,8
+A,both,30,perception,OBSERVE,bin_occluded,10
+A,both,30,approach IK,APPROACH,approach_ik,2
+A,both,30,VERIFY_FREE_SPACE,VERIFY_FREE_SPACE,no_free_patch,1
+A,both,30,perception,OBSERVE,bin_uncertain,5
+A,both,30,approach path,PLAN_APPROACH,approach_initial_interference,1
+A,both,30,approach path,PLAN_APPROACH,approach_path,1
+B,both,30,target,SELECT_TARGET,target_scene,15
+B,both,30,perception,OBSERVE,blind_zone,7
+B,both,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,5
+B,both,30,perception,OBSERVE,blind_sweep,1
+C,both,30,perception,OBSERVE,bin_occluded,16
+C,both,30,target,SELECT_TARGET,target_scene,5
+C,both,30,approach IK,APPROACH,approach_ik,2
+C,both,30,VERIFY_FREE_SPACE,VERIFY_FREE_SPACE,no_free_patch,1
+C,both,30,perception,OBSERVE,bin_uncertain,2
+C,both,30,perception,OBSERVE,bin_rgb_missing,1
+C,both,30,approach path,PLAN_APPROACH,approach_path,1
+D,both,30,perception,OBSERVE,blind_zone,11
+D,both,30,target,SELECT_TARGET,target_scene,11
+D,both,30,lookahead,PLAN_APPROACH,approach_tamp_unverified,5
+D,both,30,perception,OBSERVE,blind_sweep,1

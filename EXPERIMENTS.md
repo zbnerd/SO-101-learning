@@ -668,3 +668,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ## 2026-12-22 · 10.2 Whole Resume v2 완료 및 CPU 대조
 
 두 GPU가 45,400스텝에서 이어서 74,160스텝과 검증 3,923스텝을 마쳤다. [최종 지표](results/phase10-rpl-v1/whole-resume-v2/progress.json)의 평균 손실 1.40691, 검증 손실 1.78401 및 약한 라벨 평균 IoU 0.94892를 확인했다. [Whole-Verify](results/phase10-rpl-v1/whole-verify/whole_receipt.json)에서 네 파일과 검증 영상 1,024장을 검사하고 [Whole-Errors](results/phase10-rpl-v1/whole-errors/diagnostic.csv)에서 합성 오류 9개 시드 36장을 진단했다. [보고서와 범위](reports/phase10_whole_results.md).
+
+## 2026-12-22 · 10.2 Whole-Mix 폐루프 4조건
+
+[phase10-loop-v1](reports/phase10_loop.md) · 비공개 Kaggle CPU에서 개발 32회 및 위험 대조 28회 후 독립 120×4회를 수행했다. [위치별 집계](results/phase10-loop-v1/analysis/rates.csv)의 A/B/C/D 완료는 49/50/35/38, Strict는 46/50/33/38회다. 물리 3,116,840스텝, 정지 대조는 별도 480장이다. 외관 대조 v1의 반환값 처리 오류와 사후 원장 감사 v1의 0스텝 하중 필드 오류는 해당 분석에만 수정했다. 본실험 세 작업은 모두 v1이다. [출력과 재현 정보](reports/phase10_loop_index.md)를 참조한다.

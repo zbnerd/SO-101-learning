@@ -1,0 +1,309 @@
+track,policy,seed,group,stage,terminal,category,first_mask,first_geometry,accepted_xyz_mm,any_wrong_shape,target_frames,cube_hit,orphan_max,target_status,view_guard,look_margin_mm,first_candidate_rejection,candidate_rejections,ik_calls,admitted,raw_bin_mm,lower_at_raw_min,contacts_at_raw_min,peak_pad_n,peak_load_n,seconds
+bin_4523001_A,A,4523001,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,1.0018558329290674,0,3,1,0,visible,,,,,3,3,57.638606206322756,,,0.0,,0.0
+bin_4523001_B,B,4523001,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0018558329290674,0,13,1,0,visible,,,carry_envelope,carry_envelope,2412,2100,57.638606206322756,,,0.0,,0.0
+bin_4523001_C,C,4523001,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,0.9993116616090526,0,3,1,0,visible,,,,,3,3,57.638606206322756,,,0.0,,0.0
+bin_4523001_D,D,4523001,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.9993116616090526,0,13,1,0,visible,,,carry_envelope,carry_envelope,2412,2100,57.638606206322756,,,0.0,,0.0
+narrow_4521007_D,D,4521007,narrow,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,1.0103517903940555,0,3,1,0,visible,,,,,2320,2136,108.4600580752712,,,3.2723898265406284,0.0,10.233353800000032
+both_4524007_A,A,4524007,both,SELECT_TARGET,target_scene,target,,clear,1.6599235350184733,0,3,1,0,visible,,,,,0,0,36.226254666032474,,,0.0,,0.0
+both_4524007_B,B,4524007,both,SELECT_TARGET,target_scene,target,,clear,1.6599235350184733,0,7,1,0,visible,,,,,0,0,36.226254666032474,,,0.0,,0.0
+both_4524007_C,C,4524007,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,36.226254666032474,,,0.0,,0.0
+both_4524007_D,D,4524007,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,3.869304140577824,,,0,0,36.226254666032474,,,0.0,,0.0
+bin_4523012_A,A,4523012,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,0.0,40.74421681504542,0,0.0,,0.0
+bin_4523012_B,B,4523012,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-15.368079551781474,,,0,0,0.0,40.74421681504542,0,0.0,,0.0
+bin_4523012_C,C,4523012,bin,OBSERVE,bin_rgb_missing,perception,no_detection,rgb_missing,,,0,,,,,,,,0,0,0.0,40.74421681504542,0,0.0,,0.0
+bin_4523012_D,D,4523012,bin,OBSERVE,blind_zone,perception,no_detection,rgb_missing,,,0,,,,blind_zone,-15.368079551781474,,,0,0,0.0,40.74421681504542,0,0.0,,0.0
+cube_4522013_A,A,4522013,cube,SELECT_TARGET,target_scene,target,,clear,1.023352969556405,0,3,1,0,occluded,,,,,0,0,117.21467543523573,,,0.0,,0.0
+cube_4522013_B,B,4522013,cube,SELECT_TARGET,target_scene,target,,clear,1.023352969556405,0,7,1,0,occluded,,,,,0,0,117.21467543523573,,,0.0,,0.0
+cube_4522013_C,C,4522013,cube,SELECT_TARGET,target_scene,target,hit,clear,1.023352969556405,0,3,1,0,occluded,,,,,0,0,117.21467543523573,,,0.0,,0.0
+cube_4522013_D,D,4522013,cube,SELECT_TARGET,target_scene,target,hit,clear,1.023352969556405,0,4,1,0,occluded,,,,,0,0,117.21467543523573,,,0.0,,0.0
+narrow_4521018_C,C,4521018,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,108.24446661820004,,,0.0,,0.0
+narrow_4521018_D,D,4521018,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,118.92689186724279,0,0.0,0.0,1.86667040000004
+both_4524018_A,A,4524018,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,11.194238506481788,,,0.0,,0.0
+both_4524018_B,B,4524018,both,SELECT_TARGET,target_scene,target,,occluded,0.2751084502966324,0,7,1,0,visible,,,,,0,0,11.194238506481788,,,0.0,,0.0
+both_4524018_C,C,4524018,both,OBSERVE,bin_occluded,perception,below_threshold,occluded,,,0,,,,,,,,0,0,11.194238506481788,,,0.0,,0.0
+both_4524018_D,D,4524018,both,OBSERVE,blind_zone,perception,below_threshold,occluded,,,0,,,,blind_zone,-25.600000000000005,,,0,0,11.194238506481788,,,0.0,,0.0
+bin_4523019_A,A,4523019,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,1.0118206589654914,0,3,1,0,visible,,,,,3,3,54.475329113167575,,,0.0,,0.0
+bin_4523019_B,B,4523019,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0118206589654914,0,13,1,0,visible,,,carry_envelope,carry_envelope,2468,2100,54.475329113167575,,,0.0,,0.0
+bin_4523019_C,C,4523019,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,54.475329113167575,,,0.0,,0.0
+bin_4523019_D,D,4523019,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,occluded,1.0291917693646662,0,3,1,0,visible,,,carry_envelope,carry_envelope,1234,1050,54.475329113167575,,,0.0,,0.0
+narrow_4521025_C,C,4521025,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,115.30503374898824,,,0.0,,0.0
+narrow_4521025_D,D,4521025,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,182.89169875535393,0,0.0,0.0,1.86667040000004
+both_4524025_A,A,4524025,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,32.87209731947319,,,0.0,,0.0
+both_4524025_B,B,4524025,both,SELECT_TARGET,target_scene,target,,occluded,1.0519660546371048,0,7,1,0,uncertain|visible,,,,,0,0,32.87209731947319,,,0.0,,0.0
+both_4524025_C,C,4524025,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,32.87209731947319,,,0.0,,0.0
+both_4524025_D,D,4524025,both,SELECT_TARGET,target_scene,target,hit,occluded,1.0519660546371048,0,3,1,0,visible,,,,,0,0,32.87209731947319,,,0.0,,0.0
+both_4524001_A,A,4524001,both,SELECT_TARGET,target_scene,target,,clear,1.0220052087226557,0,3,1,0,visible,,,,,0,0,51.78178454538207,,,0.0,,0.0
+both_4524001_B,B,4524001,both,SELECT_TARGET,target_scene,target,,clear,1.0220052087226557,0,7,1,0,visible,,,,,0,0,51.78178454538207,,,0.0,,0.0
+both_4524001_C,C,4524001,both,SELECT_TARGET,target_scene,target,hit,clear,1.0271860391738437,0,3,1,0,visible,,,,,0,0,51.78178454538207,,,0.0,,0.0
+both_4524001_D,D,4524001,both,SELECT_TARGET,target_scene,target,hit,clear,1.0271860391738437,0,7,1,0,visible,,,,,0,0,51.78178454538207,,,0.0,,0.0
+bin_4523006_A,A,4523006,bin,VERIFY_FREE_SPACE,lower_link,descent,,clear,0.472846902670282,0,3,1,0,visible,,,,,245,243,0.0,67.07224075148906,0,3.320439270671062,0.0,15.16669700000162
+bin_4523006_B,B,4523006,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.472846902670282,0,13,1,0,visible,,,place_link,place_link,5732,5124,64.22375154637668,,,0.0,,0.0
+bin_4523006_C,C,4523006,bin,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,0.472846902670282,0,3,1,0,visible,,,,,157,157,0.0,67.07224075148906,0,3.2703279012387956,0.0,10.266687200000042
+bin_4523006_D,D,4523006,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.472846902670282,0,13,1,0,visible,,,place_link,place_link,5732,5124,64.22375154637668,,,0.0,,0.0
+cube_4522007_A,A,4522007,cube,SELECT_TARGET,target_scene,target,,clear,1.009905124202406,0,3,1,0,occluded,,,,,0,0,126.39071124360851,,,0.0,,0.0
+cube_4522007_B,B,4522007,cube,SELECT_TARGET,target_scene,target,,clear,1.009905124202406,0,7,1,0,occluded,,,,,0,0,126.39071124360851,,,0.0,,0.0
+cube_4522007_C,C,4522007,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0628832480704116,0,3,1,0,occluded,,,,,0,0,126.39071124360851,,,0.0,,0.0
+cube_4522007_D,D,4522007,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0628832480704116,0,6,1,0,occluded,,,,,0,0,126.39071124360851,,,0.0,,0.0
+both_4524012_A,A,4524012,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,34.406278970644365,,,0.0,,0.0
+both_4524012_B,B,4524012,both,OBSERVE,blind_zone,perception,,occluded,,,0,,,,blind_zone,-3.294752491827445,,,0,0,34.406278970644365,,,0.0,,0.0
+both_4524012_C,C,4524012,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,34.406278970644365,,,0.0,,0.0
+both_4524012_D,D,4524012,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-3.294752491827445,,,0,0,34.406278970644365,,,0.0,,0.0
+bin_4523013_A,A,4523013,bin,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,0.0,15.196968161634075,0,0.0,,0.0
+bin_4523013_B,B,4523013,bin,SELECT_TARGET,target_scene,target,,occluded,1.0121828729508833,0,7,1,0,visible,,,,,0,0,0.0,15.196968161634075,0,0.0,,0.0
+bin_4523013_C,C,4523013,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,0.0,15.196968161634075,0,0.0,,0.0
+bin_4523013_D,D,4523013,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-8.129521669684323,,,0,0,0.0,15.196968161634075,0,0.0,,0.0
+cube_4522018_A,A,4522018,cube,SELECT_TARGET,target_scene,target,,clear,0.5427618824575848,0,3,0,0,occluded,,,,,0,0,103.85425192755879,,,0.0,,0.0
+cube_4522018_B,B,4522018,cube,SELECT_TARGET,target_scene,target,,clear,0.5427618824575848,0,3,0,0,occluded,,,,,0,0,103.85425192755879,,,0.0,,0.0
+cube_4522018_C,C,4522018,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5427618824575848,0,3,0,0,occluded,,,,,0,0,103.85425192755879,,,0.0,,0.0
+cube_4522018_D,D,4522018,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5427618824575848,0,3,0,0,occluded,,,,,0,0,103.85425192755879,,,0.0,,0.0
+both_4524019_A,A,4524019,both,SELECT_TARGET,target_scene,target,,clear,1.009193051234655,0,3,1,0,visible,,,,,0,0,43.64581877641465,,,0.0,,0.0
+both_4524019_B,B,4524019,both,SELECT_TARGET,target_scene,target,,clear,1.009193051234655,0,7,1,0,visible,,,,,0,0,43.64581877641465,,,0.0,,0.0
+both_4524019_C,C,4524019,both,SELECT_TARGET,target_scene,target,hit,clear,1.0084695594929316,0,3,1,0,visible,,,,,0,0,43.64581877641465,,,0.0,,0.0
+both_4524019_D,D,4524019,both,SELECT_TARGET,target_scene,target,hit,clear,1.0084695594929316,0,7,1,0,visible,,,,,0,0,43.64581877641465,,,0.0,,0.0
+cube_4522025_A,A,4522025,cube,SELECT_TARGET,target_scene,target,,clear,1.0219978034951716,0,3,0,0,occluded,,,,,0,0,112.89395448024987,,,0.0,,0.0
+cube_4522025_B,B,4522025,cube,SELECT_TARGET,target_scene,target,,clear,1.0219978034951716,0,3,0,0,occluded,,,,,0,0,112.89395448024987,,,0.0,,0.0
+cube_4522025_C,C,4522025,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0131379778306622,0,3,0,0,occluded,,,,,0,0,112.89395448024987,,,0.0,,0.0
+cube_4522025_D,D,4522025,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0131379778306622,0,3,0,0,occluded,,,,,0,0,112.89395448024987,,,0.0,,0.0
+bin_4523000_A,A,4523000,bin,VERIFY_FREE_SPACE,lower_link,descent,,clear,0.4633846789247389,0,3,1,0,visible,,,,,245,243,0.0,99.10123776075955,0,3.3772198609658983,0.0,14.833363000001512
+bin_4523000_B,B,4523000,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.4633846789247389,0,9,1,0,uncertain|visible,,,place_link,place_link,2866,2562,85.45642424151123,,,0.0,,0.0
+bin_4523000_C,C,4523000,bin,VERIFY_FREE_SPACE,lower_link,descent,hit,clear,0.47560243181521655,0,3,1,0,visible,,,,,245,243,0.0,99.10123776075955,0,3.37722019621384,0.0,14.833363000001512
+bin_4523000_D,D,4523000,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.47560243181521655,0,9,1,0,uncertain|visible,,,place_link,place_link,2866,2562,85.45642424151123,,,0.0,,0.0
+cube_4522001_A,A,4522001,cube,SELECT_TARGET,target_scene,target,,clear,1.018788664828841,0,3,1,0,occluded,,,,,0,0,116.37216882872131,,,0.0,,0.0
+cube_4522001_B,B,4522001,cube,SELECT_TARGET,target_scene,target,,clear,1.018788664828841,0,7,1,0,occluded|uncertain,,,,,0,0,116.37216882872131,,,0.0,,0.0
+cube_4522001_C,C,4522001,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0192003073469322,0,3,1,0,occluded,,,,,0,0,116.37216882872131,,,0.0,,0.0
+cube_4522001_D,D,4522001,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0192003073469322,0,4,1,0,occluded|uncertain,,,,,0,0,116.37216882872131,,,0.0,,0.0
+bin_4523007_A,A,4523007,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-23.599999999999998,0.0,4,0.0,,0.0
+bin_4523007_B,B,4523007,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-23.599999999999998,0.0,4,0.0,,0.0
+bin_4523007_C,C,4523007,bin,OBSERVE,bin_uncertain,perception,hit,uncertain,,,0,,,,,,,,0,0,-23.599999999999998,0.0,4,0.0,,0.0
+bin_4523007_D,D,4523007,bin,OBSERVE,blind_zone,perception,hit,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-23.599999999999998,0.0,4,0.0,,0.0
+cube_4522012_A,A,4522012,cube,APPROACH,approach_ik,approach IK,,clear,0.5234352407110134,0,3,1,0,visible,,,,,29,28,0.0,122.99315101577184,0,0.0,0.0,2.1000042000000527
+cube_4522012_C,C,4522012,cube,APPROACH,approach_ik,approach IK,hit,clear,0.5359219685786616,0,3,1,0,visible,,,,,29,28,0.0,122.99315101577184,0,0.0,0.0,2.1000042000000527
+both_4524013_A,A,4524013,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,-7.205488070118585,0.0,3,0.0,,0.0
+both_4524013_B,B,4524013,both,SELECT_TARGET,target_scene,target,,occluded,1.0168295566926329,0,4,1,1,visible,,,,,0,0,-7.205488070118585,0.0,3,0.0,,0.0
+both_4524013_C,C,4524013,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-7.205488070118585,0.0,3,0.0,,0.0
+both_4524013_D,D,4524013,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-7.205488070118585,0.0,3,0.0,,0.0
+bin_4523018_A,A,4523018,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,0.33377962740642836,0,3,1,0,visible,,,,,3,3,36.176542215193145,,,0.0,,0.0
+bin_4523018_B,B,4523018,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.33377962740642836,0,9,1,0,visible,,,carry_envelope,carry_envelope,1306,1050,36.176542215193145,,,0.0,,0.0
+bin_4523018_C,C,4523018,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,0.33377962740642836,0,3,1,0,visible,,,,,3,3,36.176542215193145,,,0.0,,0.0
+bin_4523018_D,D,4523018,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.33377962740642836,0,9,1,0,visible,,,carry_envelope,carry_envelope,1306,1050,36.176542215193145,,,0.0,,0.0
+both_4524024_A,A,4524024,both,APPROACH,approach_ik,approach IK,,clear,0.407484884028305,0,3,1,0,visible,,,,,23,22,0.0,78.74746883206124,0,0.0,0.0,2.066670800000051
+both_4524024_B,B,4524024,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.407484884028305,0,13,1,0,visible,,,place_link,place_link,7266,7038,65.67732857753255,,,0.0,,0.0
+both_4524024_C,C,4524024,both,APPROACH,approach_ik,approach IK,hit,clear,0.410822084772191,0,3,1,0,visible,,,,,23,22,0.0,78.74746883206124,0,0.0,0.0,2.066670800000051
+both_4524024_D,D,4524024,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.410822084772191,0,13,1,0,visible,,,place_link,place_link,7266,7038,65.67732857753255,,,0.0,,0.0
+bin_4523025_A,A,4523025,bin,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,-3.8703916694263345,0.0,4,0.0,,0.0
+bin_4523025_B,B,4523025,bin,SELECT_TARGET,target_scene,target,,occluded,1.0114480733305147,0,7,1,0,visible,,,,,0,0,-3.8703916694263345,0.0,4,0.0,,0.0
+bin_4523025_C,C,4523025,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-3.8703916694263345,0.0,4,0.0,,0.0
+bin_4523025_D,D,4523025,bin,SELECT_TARGET,target_scene,target,hit,occluded,1.0114999908218798,0,3,1,0,visible,,,,,0,0,-3.8703916694263345,0.0,4,0.0,,0.0
+both_4524002_A,A,4524002,both,SELECT_TARGET,target_scene,target,,clear,0.4851093722143042,0,3,0,2,,,,,,0,0,48.71010566132617,,,0.0,,0.0
+both_4524002_B,B,4524002,both,SELECT_TARGET,target_scene,target,,clear,0.4851093722143042,0,3,0,2,,,,,,0,0,48.71010566132617,,,0.0,,0.0
+both_4524002_C,C,4524002,both,SELECT_TARGET,target_scene,target,hit,clear,0.4612121710024261,0,3,0,2,,,,,,0,0,48.71010566132617,,,0.0,,0.0
+both_4524002_D,D,4524002,both,SELECT_TARGET,target_scene,target,hit,clear,0.4612121710024261,0,3,0,2,,,,,,0,0,48.71010566132617,,,0.0,,0.0
+bin_4523003_A,A,4523003,bin,SELECT_TARGET,target_scene,target,,clear,1.3708442824769287,0,3,1,0,visible,,,,,0,0,22.646667993765984,,,0.0,,0.0
+bin_4523003_B,B,4523003,bin,SELECT_TARGET,target_scene,target,,clear,1.3708442824769287,0,11,1,0,visible,,,,,0,0,22.646667993765984,,,0.0,,0.0
+bin_4523003_C,C,4523003,bin,SELECT_TARGET,target_scene,target,hit,clear,1.1684370068549255,0,3,1,0,visible,,,,,0,0,22.646667993765984,,,0.0,,0.0
+bin_4523003_D,D,4523003,bin,SELECT_TARGET,target_scene,target,hit,clear,1.1684370068549255,0,11,1,0,visible,,,,,0,0,22.646667993765984,,,0.0,,0.0
+cube_4522008_A,A,4522008,cube,APPROACH,approach_ik,approach IK,,clear,0.4989048775242,0,3,1,0,visible,,,,,19,18,103.96178431107536,,,0.0,0.0,2.1666710000000564
+cube_4522008_B,B,4522008,cube,PLAN_APPROACH,state_timeout,watchdog,,clear,0.4989048775242,0,3,1,0,visible,,,,,3303,3101,103.96178431107536,,,0.0,,0.0
+cube_4522008_C,C,4522008,cube,APPROACH,approach_ik,approach IK,hit,clear,0.4989048775242,0,3,1,0,visible,,,,,19,18,103.96178431107536,,,0.0,0.0,2.1666710000000564
+both_4524009_A,A,4524009,both,SELECT_TARGET,target_scene,target,,clear,1.0069068692302001,0,3,1,0,visible,,,,,0,0,0.0,116.97875338401234,0,0.0,,0.0
+both_4524009_B,B,4524009,both,SELECT_TARGET,target_scene,target,,clear,1.0069068692302001,0,3,1,0,visible,,,,,0,0,0.0,116.97875338401234,0,0.0,,0.0
+both_4524009_C,C,4524009,both,SELECT_TARGET,target_scene,target,hit,clear,1.0069068692302001,0,3,1,0,visible,,,,,0,0,0.0,116.97875338401234,0,0.0,,0.0
+both_4524009_D,D,4524009,both,SELECT_TARGET,target_scene,target,hit,clear,1.0069068692302001,0,3,1,0,visible,,,,,0,0,0.0,116.97875338401234,0,0.0,,0.0
+bin_4523014_A,A,4523014,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-1.2027654816154265,0.0,4,0.0,,0.0
+bin_4523014_B,B,4523014,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-1.2027654816154265,0.0,4,0.0,,0.0
+bin_4523014_C,C,4523014,bin,OBSERVE,bin_rgb_missing,perception,no_detection,rgb_missing,,,0,,,,,,,,0,0,-1.2027654816154265,0.0,4,0.0,,0.0
+bin_4523014_D,D,4523014,bin,OBSERVE,blind_zone,perception,no_detection,rgb_missing,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-1.2027654816154265,0.0,4,0.0,,0.0
+cube_4522015_C,C,4522015,cube,SELECT_TARGET,target_scene,target,hit,clear,1.6738114689757262,0,6,1,0,uncertain|visible,,,,,0,0,114.75258758288665,,,0.0,,0.0
+cube_4522015_D,D,4522015,cube,SELECT_TARGET,target_scene,target,hit,clear,1.6738114689757262,0,6,1,0,uncertain|visible,,,,,0,0,114.75258758288665,,,0.0,,0.0
+both_4524020_A,A,4524020,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,30.009626010536813,,,0.0,,0.0
+both_4524020_B,B,4524020,both,OBSERVE,blind_zone,perception,,occluded,,,0,,,,blind_zone,-19.168670986859855,,,0,0,30.009626010536813,,,0.0,,0.0
+both_4524020_C,C,4524020,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,30.009626010536813,,,0.0,,0.0
+both_4524020_D,D,4524020,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-19.168670986859855,,,0,0,30.009626010536813,,,0.0,,0.0
+bin_4523021_A,A,4523021,bin,PLAN_TRANSPORT,plan_budget,planning budget,,clear,1.0050192215746638,0,9,1,0,uncertain|visible,,,,,163,160,0.0,60.6446551517053,0,3.3494728297917526,0.0,10.300020600000053
+bin_4523021_B,B,4523021,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0050192215746638,0,19,1,0,uncertain|visible,,,carry_envelope,carry_envelope,2364,2100,51.35390204972864,,,0.0,,0.0
+bin_4523021_C,C,4523021,bin,PLAN_TRANSPORT,plan_budget,planning budget,hit,clear,1.0074565496618493,0,9,1,0,uncertain|visible,,,,,163,160,0.0,60.6446551517053,0,3.3494728297917526,0.0,10.300020600000053
+bin_4523021_D,D,4523021,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0074565496618493,0,19,1,0,uncertain|visible,,,carry_envelope,carry_envelope,2364,2100,51.35390204972864,,,0.0,,0.0
+cube_4522026_A,A,4522026,cube,REOBSERVE,view_obstacle,target,,clear,0.49450327857003196,0,9,1,0,uncertain|visible,,,,,33,33,22.38704083089659,,,0.0,0.0,3.13333960000011
+cube_4522026_B,B,4522026,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.49450327857003196,0,10,1,0,uncertain|visible,,,carry_envelope,carry_envelope,1158,1050,100.13833109659602,,,0.0,,0.0
+cube_4522026_C,C,4522026,cube,REOBSERVE,view_obstacle,target,hit,clear,0.5213377982338133,0,9,1,0,uncertain|visible,,,,,33,33,22.38704083089659,,,0.0,0.0,3.13333960000011
+cube_4522026_D,D,4522026,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.5213377982338133,0,10,1,0,uncertain|visible,,,carry_envelope,carry_envelope,1158,1050,100.13833109659602,,,0.0,,0.0
+both_4524027_A,A,4524027,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,9.456973833170025,,,0.0,,0.0
+both_4524027_B,B,4524027,both,SELECT_TARGET,target_scene,target,,occluded,1.0102252323234355,0,7,1,0,occluded,,,,,0,0,9.456973833170025,,,0.0,,0.0
+both_4524027_C,C,4524027,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,9.456973833170025,,,0.0,,0.0
+both_4524027_D,D,4524027,both,SELECT_TARGET,target_scene,target,hit,occluded,1.0104765317960793,0,6,1,0,occluded,,,,,0,0,9.456973833170025,,,0.0,,0.0
+cube_4522002_C,C,4522002,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,104.56938334784112,,,0.0,,0.0
+cube_4522002_D,D,4522002,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,104.70511562320291,0,0.0,0.0,1.86667040000004
+narrow_4521003_C,C,4521003,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,119.93153517138745,,,0.0,,0.0
+narrow_4521003_D,D,4521003,narrow,OBSERVE,bin_conflict,perception,hit,occluded,,,0,,,,clear,52.61509192669114,,,0,0,0.0,121.53370931767499,0,0.0,0.0,0.9000017999999932
+both_4524003_A,A,4524003,both,SELECT_TARGET,target_scene,target,,clear,1.0177975619477617,0,3,1,0,visible,,,,,0,0,40.303117021419666,,,0.0,,0.0
+both_4524003_B,B,4524003,both,SELECT_TARGET,target_scene,target,,clear,1.0177975619477617,0,4,1,0,visible,,,,,0,0,40.303117021419666,,,0.0,,0.0
+both_4524003_C,C,4524003,both,SELECT_TARGET,target_scene,target,hit,clear,1.0179013171348876,0,3,1,0,visible,,,,,0,0,40.303117021419666,,,0.0,,0.0
+both_4524003_D,D,4524003,both,SELECT_TARGET,target_scene,target,hit,clear,1.0179013171348876,0,4,1,0,visible,,,,,0,0,40.303117021419666,,,0.0,,0.0
+bin_4523008_A,A,4523008,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-11.288703030964122,0.0,2,0.0,,0.0
+bin_4523008_B,B,4523008,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-11.288703030964122,0.0,2,0.0,,0.0
+bin_4523008_C,C,4523008,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-11.288703030964122,0.0,2,0.0,,0.0
+bin_4523008_D,D,4523008,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-11.288703030964122,0.0,2,0.0,,0.0
+cube_4522009_A,A,4522009,cube,SELECT_TARGET,target_scene,target,,clear,1.025358412371251,0,3,1,0,occluded,,,,,0,0,117.7171612908462,,,0.0,,0.0
+cube_4522009_B,B,4522009,cube,SELECT_TARGET,target_scene,target,,clear,1.025358412371251,0,7,1,0,occluded,,,,,0,0,117.7171612908462,,,0.0,,0.0
+cube_4522009_C,C,4522009,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0261820415557596,0,3,1,0,occluded,,,,,0,0,117.7171612908462,,,0.0,,0.0
+cube_4522009_D,D,4522009,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0261820415557596,0,7,1,0,occluded,,,,,0,0,117.7171612908462,,,0.0,,0.0
+both_4524014_A,A,4524014,both,VERIFY_FREE_SPACE,no_free_patch,VERIFY_FREE_SPACE,,clear,0.5280177678046063,0,3,1,0,visible,,,,,161,159,0.0,87.20273355275303,0,3.238190216282173,0.0,15.800031600001823
+both_4524014_B,B,4524014,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.5280177678046063,0,4,1,0,uncertain|visible,,,place_link,place_link,2802,2562,71.934510188397,,,0.0,,0.0
+both_4524014_C,C,4524014,both,VERIFY_FREE_SPACE,no_free_patch,VERIFY_FREE_SPACE,hit,clear,0.5280177678046063,0,3,1,0,visible,,,,,161,159,0.0,87.20273355275303,0,3.238189808753818,0.0,15.800031600001823
+both_4524014_D,D,4524014,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.5280177678046063,0,4,1,0,uncertain|visible,,,place_link,place_link,2802,2562,71.934510188397,,,0.0,,0.0
+bin_4523015_A,A,4523015,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,1.022470106416941,0,3,1,0,visible,,,,,3,3,37.0393186037943,,,0.0,,0.0
+bin_4523015_B,B,4523015,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.022470106416941,0,9,1,0,visible,,,carry_envelope,carry_envelope,1182,1050,37.0393186037943,,,0.0,,0.0
+bin_4523015_C,C,4523015,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,1.0227847905139769,0,3,1,0,visible,,,,,3,3,37.0393186037943,,,0.0,,0.0
+bin_4523015_D,D,4523015,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0227847905139769,0,3,1,0,visible,,,carry_envelope,carry_envelope,1182,1050,37.0393186037943,,,0.0,,0.0
+cube_4522020_A,A,4522020,cube,REOBSERVE,view_obstacle,target,,clear,0.419696026781397,0,3,1,0,visible,,,,,33,33,0.0,108.14854935668285,0,0.0,0.0,3.733340800000143
+cube_4522020_B,B,4522020,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.419696026781397,0,13,1,0,visible,,,carry_envelope,carry_envelope,2316,2100,102.17611854919042,,,0.0,,0.0
+cube_4522020_C,C,4522020,cube,REOBSERVE,view_obstacle,target,hit,clear,0.4355673757779139,0,3,1,0,visible,,,,,33,33,0.0,108.14854935668285,0,0.0,0.0,3.733340800000143
+cube_4522020_D,D,4522020,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.4355673757779139,0,13,1,0,visible,,,carry_envelope,carry_envelope,2316,2100,102.17611854919042,,,0.0,,0.0
+both_4524021_A,A,4524021,both,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,3.9714487412987807,,,0.0,,0.0
+both_4524021_B,B,4524021,both,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-23.36375287801555,,,0,0,3.9714487412987807,,,0.0,,0.0
+both_4524021_C,C,4524021,both,OBSERVE,bin_uncertain,perception,hit,uncertain,,,0,,,,,,,,0,0,3.9714487412987807,,,0.0,,0.0
+both_4524021_D,D,4524021,both,OBSERVE,blind_zone,perception,hit,uncertain,,,0,,,,blind_zone,-23.36375287801555,,,0,0,3.9714487412987807,,,0.0,,0.0
+bin_4523026_A,A,4523026,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,9.75772529476608,,,0.0,,0.0
+bin_4523026_B,B,4523026,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,9.75772529476608,,,0.0,,0.0
+bin_4523026_C,C,4523026,bin,OBSERVE,bin_uncertain,perception,hit,uncertain,,,0,,,,,,,,0,0,9.75772529476608,,,0.0,,0.0
+bin_4523026_D,D,4523026,bin,OBSERVE,blind_zone,perception,hit,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,9.75772529476608,,,0.0,,0.0
+cube_4522027_A,A,4522027,cube,SELECT_TARGET,target_scene,target,,clear,1.0066165041819581,0,3,0,0,occluded,,,,,0,0,106.84902624120917,,,0.0,,0.0
+cube_4522027_B,B,4522027,cube,SELECT_TARGET,target_scene,target,,clear,1.0066165041819581,0,3,0,0,occluded,,,,,0,0,106.84902624120917,,,0.0,,0.0
+cube_4522027_C,C,4522027,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0075277239542502,0,3,0,0,occluded,,,,,0,0,106.84902624120917,,,0.0,,0.0
+cube_4522027_D,D,4522027,cube,SELECT_TARGET,target_scene,target,hit,clear,1.0075277239542502,0,3,0,0,occluded,,,,,0,0,106.84902624120917,,,0.0,,0.0
+cube_4522003_C,C,4522003,cube,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,1.0154334039487392,0,3,1,0,visible,,,,,157,157,0.0,115.92295364244055,0,3.265444645517888,0.0,10.733354800000193
+cube_4522003_D,D,4522003,cube,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,1.0154334039487392,0,3,1,0,visible,,,,,2280,2136,0.0,120.76700025895711,0,3.272711295352999,0.0,10.333354000000064
+both_4524008_A,A,4524008,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,56.97239102694328,,,0.0,,0.0
+both_4524008_B,B,4524008,both,SELECT_TARGET,target_scene,target,,occluded,0.2023686289269456,0,7,1,2,visible,,,,,0,0,56.97239102694328,,,0.0,,0.0
+both_4524008_C,C,4524008,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,56.97239102694328,,,0.0,,0.0
+both_4524008_D,D,4524008,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-7.116909939782638,,,0,0,56.97239102694328,,,0.0,,0.0
+bin_4523009_A,A,4523009,bin,PLAN_TRANSPORT,plan_budget,planning budget,,clear,0.9998401353296757,0,3,1,0,visible,,,,,163,160,0.0,83.08417631025466,0,3.274378070767077,0.0,10.266687200000042
+bin_4523009_B,B,4523009,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.9998401353296757,0,13,1,0,visible,,,place_link,place_link,5700,5124,83.0629178414657,,,0.0,,0.0
+bin_4523009_C,C,4523009,bin,PLAN_TRANSPORT,plan_budget,planning budget,hit,clear,1.0000508052972668,0,3,1,0,visible,,,,,163,160,0.0,83.08417631025466,0,3.274378070767077,0.0,10.266687200000042
+bin_4523009_D,D,4523009,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0000508052972668,0,13,1,0,visible,,,place_link,place_link,5700,5124,83.0629178414657,,,0.0,,0.0
+both_4524015_A,A,4524015,both,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-1.612470605418534,0.0,2,0.0,,0.0
+both_4524015_B,B,4524015,both,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-15.747409123256602,,,0,0,-1.612470605418534,0.0,2,0.0,,0.0
+both_4524015_C,C,4524015,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-1.612470605418534,0.0,2,0.0,,0.0
+both_4524015_D,D,4524015,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-15.747409123256602,,,0,0,-1.612470605418534,0.0,2,0.0,,0.0
+bin_4523020_A,A,4523020,bin,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,37.589437270380714,,,0.0,,0.0
+bin_4523020_B,B,4523020,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,occluded,0.22507244141217553,0,9,1,0,visible,,,carry_envelope,carry_envelope,1182,1050,37.589437270380714,,,0.0,,0.0
+bin_4523020_C,C,4523020,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,37.589437270380714,,,0.0,,0.0
+bin_4523020_D,D,4523020,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,occluded,0.3771036027369567,0,12,1,0,uncertain|visible,blind_zone,-14.813367544569997,carry_envelope,carry_envelope,1186,1050,37.589437270380714,,,0.0,,0.0
+both_4524026_A,A,4524026,both,PLAN_APPROACH,approach_initial_interference,approach path,,clear,0.41176040134995673,0,3,1,0,visible,,,,,3,3,48.99749624151148,,,0.0,,0.0
+both_4524026_B,B,4524026,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.41176040134995673,0,9,1,0,visible,,,carry_envelope,carry_envelope,1761,1654,48.99749624151148,,,0.0,,0.0
+both_4524026_C,C,4524026,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,48.99749624151148,,,0.0,,0.0
+both_4524026_D,D,4524026,both,SELECT_TARGET,target_scene,target,hit,occluded,0.5381815895144472,0,3,1,0,visible,clear,15.718983147817132,,,0,0,0.0,62.05490401012715,0,0.0,0.0,0.9000017999999932
+bin_4523027_A,A,4523027,bin,PLAN_TRANSPORT,plan_budget,planning budget,,clear,1.5726825417325514,0,3,1,0,visible,,,,,163,160,0.0,87.43086046885318,0,3.311502252293436,0.0,10.266687200000042
+bin_4523027_B,B,4523027,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.5726825417325514,0,13,1,0,visible,,,carry_envelope,carry_envelope,2372,2100,80.36587758439997,,,0.0,,0.0
+bin_4523027_C,C,4523027,bin,PLAN_TRANSPORT,plan_budget,planning budget,hit,clear,1.5726825417325514,0,3,1,0,visible,,,,,163,160,0.0,87.43086046885318,0,3.311502252293436,0.0,10.266687200000042
+bin_4523027_D,D,4523027,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.5726825417325514,0,13,1,0,visible,,,carry_envelope,carry_envelope,2372,2100,80.36587758439997,,,0.0,,0.0
+both_4524004_A,A,4524004,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,39.54528529287668,,,0.0,,0.0
+both_4524004_B,B,4524004,both,OBSERVE,blind_sweep,perception,,occluded,,,0,,,,blind_sweep,7.989183728887725,,,0,0,39.54528529287668,,,0.0,,0.0
+both_4524004_C,C,4524004,both,OBSERVE,bin_occluded,perception,no_detection,occluded,,,0,,,,,,,,0,0,39.54528529287668,,,0.0,,0.0
+both_4524004_D,D,4524004,both,OBSERVE,blind_sweep,perception,no_detection,occluded,,,0,,,,blind_sweep,7.989183728887725,,,0,0,39.54528529287668,,,0.0,,0.0
+bin_4523005_A,A,4523005,bin,SELECT_TARGET,target_scene,target,,clear,1.0149518699463418,0,3,1,0,visible,,,,,0,0,13.121141993953401,,,0.0,,0.0
+bin_4523005_B,B,4523005,bin,SELECT_TARGET,target_scene,target,,clear,1.0149518699463418,0,7,1,0,visible,,,,,0,0,13.121141993953401,,,0.0,,0.0
+bin_4523005_C,C,4523005,bin,SELECT_TARGET,target_scene,target,hit,clear,1.0151164282990575,0,3,1,0,visible,,,,,0,0,13.121141993953401,,,0.0,,0.0
+bin_4523005_D,D,4523005,bin,SELECT_TARGET,target_scene,target,hit,clear,1.0151164282990575,0,7,1,0,visible,,,,,0,0,13.121141993953401,,,0.0,,0.0
+cube_4522010_A,A,4522010,cube,SELECT_TARGET,target_scene,target,,clear,0.5855012278508839,0,3,0,0,occluded,,,,,0,0,102.0403837549254,,,0.0,,0.0
+cube_4522010_B,B,4522010,cube,SELECT_TARGET,target_scene,target,,clear,0.5855012278508839,0,3,0,0,occluded,,,,,0,0,102.0403837549254,,,0.0,,0.0
+cube_4522010_C,C,4522010,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5855012278508839,0,3,0,0,occluded,,,,,0,0,102.0403837549254,,,0.0,,0.0
+cube_4522010_D,D,4522010,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5855012278508839,0,3,0,0,occluded,,,,,0,0,102.0403837549254,,,0.0,,0.0
+narrow_4521011_A,A,4521011,narrow,SELECT_TARGET,target_unconfirmed,target,,clear,1.0334100627984963,0,3,1,0,uncertain|visible,,,,,0,0,107.59377007813067,,,0.0,,0.0
+narrow_4521011_B,B,4521011,narrow,SELECT_TARGET,target_unconfirmed,target,,clear,1.0334100627984963,0,3,1,0,uncertain|visible,,,,,0,0,107.59377007813067,,,0.0,,0.0
+narrow_4521011_C,C,4521011,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,107.59377007813067,,,0.0,,0.0
+narrow_4521011_D,D,4521011,narrow,OBSERVE,bin_conflict,perception,hit,occluded,,,0,,,,clear,52.61509192669114,,,0,0,0.0,126.051364566524,0,0.0,0.0,0.9000017999999932
+both_4524011_A,A,4524011,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,0.0,38.78237200669109,0,0.0,,0.0
+both_4524011_B,B,4524011,both,SELECT_TARGET,target_scene,target,,occluded,1.1343158296486544,0,3,0,2,,clear,10.828364379106365,,,0,0,0.0,38.78237200669109,0,0.0,0.0,1.0666687999999958
+both_4524011_C,C,4524011,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,0.0,38.78237200669109,0,0.0,,0.0
+both_4524011_D,D,4524011,both,SELECT_TARGET,target_scene,target,hit,occluded,1.1333974942113756,0,3,0,2,,clear,10.828364379106365,,,0,0,0.0,38.78237200669109,0,0.0,0.0,1.0666687999999958
+bin_4523016_A,A,4523016,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-3.267100842987709,0.0,4,0.0,,0.0
+bin_4523016_B,B,4523016,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-3.267100842987709,0.0,4,0.0,,0.0
+bin_4523016_C,C,4523016,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-3.267100842987709,0.0,4,0.0,,0.0
+bin_4523016_D,D,4523016,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-3.267100842987709,0.0,4,0.0,,0.0
+cube_4522017_A,A,4522017,cube,REOBSERVE,view_obstacle,target,,clear,1.0079428023116628,0,9,1,0,uncertain|visible,,,,,34,34,0.0,114.92072479477991,0,0.0,0.0,3.13333960000011
+cube_4522017_B,B,4522017,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0079428023116628,0,10,1,0,uncertain|visible,,,carry_envelope,carry_envelope,1158,1050,115.03317204122844,,,0.0,,0.0
+cube_4522017_C,C,4522017,cube,REOBSERVE,view_obstacle,target,hit,clear,1.0072105651159284,0,9,1,0,uncertain|visible,,,,,34,34,0.0,114.92072479477991,0,0.0,0.0,3.13333960000011
+cube_4522017_D,D,4522017,cube,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0072105651159284,0,10,1,0,uncertain|visible,,,carry_envelope,carry_envelope,1158,1050,115.03317204122844,,,0.0,,0.0
+narrow_4521022_C,C,4521022,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,112.47464687768772,,,0.0,,0.0
+narrow_4521022_D,D,4521022,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,122.52901897023786,0,0.0,0.0,1.86667040000004
+both_4524022_A,A,4524022,both,SELECT_TARGET,target_scene,target,,clear,0.28582098973707804,0,3,1,0,occluded,,,,,0,0,20.63950517802909,,,0.0,,0.0
+both_4524022_B,B,4524022,both,SELECT_TARGET,target_scene,target,,clear,0.28582098973707804,0,7,1,0,occluded,,,,,0,0,20.63950517802909,,,0.0,,0.0
+both_4524022_C,C,4524022,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,20.63950517802909,,,0.0,,0.0
+both_4524022_D,D,4524022,both,SELECT_TARGET,target_scene,target,hit,occluded,0.2652939005632534,0,3,1,0,visible,clear|clear,8.131248904341911,,,0,0,0.0,27.929777377291085,0,0.0,0.0,2.1666710000000564
+bin_4523023_A,A,4523023,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,1.0064158175079314,0,9,1,0,uncertain|visible,,,,,3,3,40.96195682451249,,,0.0,,0.0
+bin_4523023_B,B,4523023,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0064158175079314,0,19,1,0,uncertain|visible,,,carry_envelope,carry_envelope,2372,2100,40.96195682451249,,,0.0,,0.0
+bin_4523023_C,C,4523023,bin,SELECT_TARGET,target_scene,target,hit,clear,1.0132649243184488,0,6,1,0,uncertain|visible,,,,,0,0,40.96195682451249,,,0.0,,0.0
+bin_4523023_D,D,4523023,bin,SELECT_TARGET,target_scene,target,hit,clear,1.0132649243184488,0,6,1,0,uncertain|visible,,,,,0,0,40.96195682451249,,,0.0,,0.0
+both_4524029_A,A,4524029,both,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-22.581984815159114,0.0,1,0.0,,0.0
+both_4524029_B,B,4524029,both,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-22.581984815159114,0.0,1,0.0,,0.0
+both_4524029_C,C,4524029,both,OBSERVE,bin_uncertain,perception,hit,uncertain,,,0,,,,,,,,0,0,-22.581984815159114,0.0,1,0.0,,0.0
+both_4524029_D,D,4524029,both,OBSERVE,blind_zone,perception,hit,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-22.581984815159114,0.0,1,0.0,,0.0
+cube_4522004_C,C,4522004,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,103.792864737041,,,0.0,,0.0
+cube_4522004_D,D,4522004,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,115.08922796951313,0,0.0,0.0,1.86667040000004
+narrow_4521005_C,C,4521005,narrow,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,1.0105043038645263,0,3,1,0,visible,,,,,157,157,0.0,122.12944759343749,0,3.4374375636470282,0.0,10.233353800000032
+narrow_4521005_D,D,4521005,narrow,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,1.0105043038645263,0,3,1,0,visible,,,,,2320,2136,0.0,122.12944759343749,0,3.4374375636470282,0.0,10.233353800000032
+both_4524005_A,A,4524005,both,APPROACH,approach_ik,approach IK,,clear,1.0141620081069027,0,3,1,0,visible,,,,,18,17,0.0,139.98429379084303,0,0.0,0.0,2.1666710000000564
+both_4524005_B,B,4524005,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0141620081069027,0,13,1,0,visible,,,carry_envelope,carry_envelope,4548,4276,0.0,139.98429379084303,0,0.0,,0.0
+both_4524005_C,C,4524005,both,APPROACH,approach_ik,approach IK,hit,clear,1.0141620081069027,0,3,1,0,visible,,,,,18,17,0.0,139.98429379084303,0,0.0,0.0,2.1666710000000564
+both_4524005_D,D,4524005,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0141620081069027,0,3,1,0,visible,,,carry_envelope,carry_envelope,2274,2138,0.0,139.98429379084303,0,0.0,,0.0
+bin_4523010_A,A,4523010,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-11.738262403563725,0.0,1,0.0,,0.0
+bin_4523010_B,B,4523010,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-11.738262403563725,0.0,1,0.0,,0.0
+bin_4523010_C,C,4523010,bin,OBSERVE,bin_uncertain,perception,hit,uncertain,,,0,,,,,,,,0,0,-11.738262403563725,0.0,1,0.0,,0.0
+bin_4523010_D,D,4523010,bin,OBSERVE,blind_zone,perception,hit,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-11.738262403563725,0.0,1,0.0,,0.0
+cube_4522011_C,C,4522011,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,115.45018230899072,,,0.0,,0.0
+cube_4522011_D,D,4522011,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,131.0126205856763,0,0.0,0.0,1.86667040000004
+both_4524016_A,A,4524016,both,SELECT_TARGET,target_scene,target,,clear,0.39259816314974094,0,3,1,0,visible,,,,,0,0,20.650436296836965,,,0.0,,0.0
+both_4524016_B,B,4524016,both,SELECT_TARGET,target_scene,target,,clear,0.39259816314974094,0,3,1,0,visible,,,,,0,0,20.650436296836965,,,0.0,,0.0
+both_4524016_C,C,4524016,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,20.650436296836965,,,0.0,,0.0
+both_4524016_D,D,4524016,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,occluded,0.180589914223272,0,3,1,0,visible,,,carry_envelope,carry_envelope,1173,1050,20.650436296836965,,,0.0,,0.0
+bin_4523017_A,A,4523017,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-0.9706867018128108,0.0,2,0.0,,0.0
+bin_4523017_B,B,4523017,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-23.359116745019158,,,0,0,-0.9706867018128108,0.0,2,0.0,,0.0
+bin_4523017_C,C,4523017,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-0.9706867018128108,0.0,2,0.0,,0.0
+bin_4523017_D,D,4523017,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-23.359116745019158,,,0,0,-0.9706867018128108,0.0,2,0.0,,0.0
+narrow_4521023_C,C,4521023,narrow,SELECT_TARGET,target_scene,target,hit,clear,1.0039614012138502,0,9,1,0,uncertain|visible,,,,,0,0,117.02776467243706,,,0.0,,0.0
+both_4524023_A,A,4524023,both,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-10.417104690457315,0.0,1,0.0,,0.0
+both_4524023_B,B,4524023,both,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-10.417104690457315,0.0,1,0.0,,0.0
+both_4524023_C,C,4524023,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,-10.417104690457315,0.0,1,0.0,,0.0
+both_4524023_D,D,4524023,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-10.417104690457315,0.0,1,0.0,,0.0
+bin_4523028_A,A,4523028,bin,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-4.953469955118515,0.0,3,0.0,,0.0
+bin_4523028_B,B,4523028,bin,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-4.953469955118515,0.0,3,0.0,,0.0
+bin_4523028_C,C,4523028,bin,OBSERVE,bin_rgb_missing,perception,no_detection,rgb_missing,,,0,,,,,,,,0,0,-4.953469955118515,0.0,3,0.0,,0.0
+bin_4523028_D,D,4523028,bin,OBSERVE,blind_zone,perception,no_detection,rgb_missing,,,0,,,,blind_zone,-25.600000000000005,,,0,0,-4.953469955118515,0.0,3,0.0,,0.0
+cube_4522029_A,A,4522029,cube,PLAN_TRANSPORT,plan_budget,planning budget,,clear,1.0030120538046752,0,3,1,0,visible,,,,,163,160,0.0,114.67095101454257,0,3.2002312886359516,0.0,10.566687800000139
+cube_4522029_B,B,4522029,cube,PLAN_TRANSPORT,plan_envelope,PLAN_TRANSPORT,,clear,1.0030120538046752,0,3,1,0,visible,,,,,2226,2139,0.0,114.67095101454257,0,3.2002312886359516,0.0,10.566687800000139
+cube_4522029_C,C,4522029,cube,PLAN_TRANSPORT,plan_budget,planning budget,hit,clear,0.9993019193076814,0,3,1,0,visible,,,,,163,160,0.0,114.67095101454257,0,3.2002312886359516,0.0,10.566687800000139
+cube_4522029_D,D,4522029,cube,PLAN_TRANSPORT,plan_envelope,PLAN_TRANSPORT,hit,clear,0.9993019193076814,0,3,1,0,visible,,,,,2226,2139,0.0,114.67095101454257,0,3.2002312886359516,0.0,10.566687800000139
+bin_4523004_A,A,4523004,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,0.2934939849288243,0,3,1,0,visible,,,,,3,3,36.2040897688336,,,0.0,,0.0
+bin_4523004_B,B,4523004,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.2934939849288243,0,9,1,0,visible,,,carry_envelope,carry_envelope,1182,1050,36.2040897688336,,,0.0,,0.0
+bin_4523004_C,C,4523004,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,0.2840248428618543,0,3,1,0,visible,,,,,3,3,36.2040897688336,,,0.0,,0.0
+bin_4523004_D,D,4523004,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.2840248428618543,0,9,1,0,visible,,,carry_envelope,carry_envelope,1182,1050,36.2040897688336,,,0.0,,0.0
+both_4524010_A,A,4524010,both,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,7.823348552670086,,,0.0,,0.0
+both_4524010_B,B,4524010,both,SELECT_TARGET,target_scene,target,,occluded,0.17665809721074732,0,15,1,0,visible,,,,,0,0,7.823348552670086,,,0.0,,0.0
+both_4524010_C,C,4524010,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,7.823348552670086,,,0.0,,0.0
+both_4524010_D,D,4524010,both,SELECT_TARGET,target_scene,target,hit,occluded,0.19386375436191497,0,9,1,0,visible,,,,,0,0,7.823348552670086,,,0.0,,0.0
+bin_4523011_A,A,4523011,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,1.0166341777693884,0,3,1,0,visible,,,,,3,3,48.6714474338474,,,0.0,,0.0
+bin_4523011_B,B,4523011,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,1.0166341777693884,0,13,1,0,visible,,,carry_envelope,carry_envelope,2372,2100,48.6714474338474,,,0.0,,0.0
+bin_4523011_C,C,4523011,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,1.0166341777693884,0,3,1,0,visible,,,,,3,3,48.6714474338474,,,0.0,,0.0
+bin_4523011_D,D,4523011,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,1.0166341777693884,0,3,1,0,visible,,,carry_envelope,carry_envelope,1186,1050,48.6714474338474,,,0.0,,0.0
+cube_4522016_C,C,4522016,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,103.48260594428108,,,0.0,,0.0
+cube_4522016_D,D,4522016,cube,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,clear|clear,52.61509192669114,,,0,0,0.0,129.64052102985764,0,0.0,0.0,1.86667040000004
+narrow_4521017_C,C,4521017,narrow,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,105.00012522128377,,,0.0,,0.0
+narrow_4521017_D,D,4521017,narrow,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,occluded,1.0270594110173792,0,3,1,0,visible,,,,,2344,2136,0.0,111.55064524675593,0,3.116825509635225,0.0,10.233353800000032
+both_4524017_A,A,4524017,both,OBSERVE,bin_uncertain,perception,,uncertain,,,0,,,,,,,,0,0,-1.8650699567631936,0.0,4,0.0,,0.0
+both_4524017_B,B,4524017,both,OBSERVE,blind_zone,perception,,uncertain,,,0,,,,blind_zone,-15.712522082959188,,,0,0,-1.8650699567631936,0.0,4,0.0,,0.0
+both_4524017_C,C,4524017,both,OBSERVE,bin_rgb_missing,perception,no_detection,rgb_missing,,,0,,,,,,,,0,0,-1.8650699567631936,0.0,4,0.0,,0.0
+both_4524017_D,D,4524017,both,OBSERVE,blind_zone,perception,no_detection,rgb_missing,,,0,,,,blind_zone,-15.712522082959188,,,0,0,-1.8650699567631936,0.0,4,0.0,,0.0
+bin_4523022_C,C,4523022,bin,VERIFY_DESTINATION,destination_lost,VERIFY_DESTINATION,hit,clear,0.5002822399284702,0,3,1,0,visible,,,,,157,157,0.0,108.01878037010047,0,3.226952125155658,0.0,10.300020600000053
+cube_4522023_A,A,4522023,cube,SELECT_TARGET,target_scene,target,,clear,1.0250572332315262,0,3,1,0,occluded,,,,,0,0,104.79242885371649,,,0.0,,0.0
+cube_4522023_B,B,4522023,cube,SELECT_TARGET,target_scene,target,,clear,1.0250572332315262,0,7,1,0,occluded,,,,,0,0,104.79242885371649,,,0.0,,0.0
+cube_4522023_C,C,4522023,cube,SELECT_TARGET,target_scene,target,hit,clear,1.022311919646169,0,3,1,0,occluded,,,,,0,0,104.79242885371649,,,0.0,,0.0
+cube_4522023_D,D,4522023,cube,SELECT_TARGET,target_scene,target,hit,clear,1.022311919646169,0,7,1,0,occluded,,,,,0,0,104.79242885371649,,,0.0,,0.0
+both_4524028_A,A,4524028,both,PLAN_APPROACH,approach_path,approach path,,clear,0.4249910236119299,0,3,1,0,visible,,,,,3,3,63.922845622873616,,,0.0,,0.0
+both_4524028_B,B,4524028,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.4249910236119299,0,13,1,0,visible,,,place_link,carry_envelope|place_link,3828,3612,63.922845622873616,,,0.0,,0.0
+both_4524028_C,C,4524028,both,PLAN_APPROACH,approach_path,approach path,hit,clear,0.4092207727570181,0,3,1,0,visible,,,,,3,3,63.922845622873616,,,0.0,,0.0
+both_4524028_D,D,4524028,both,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.4092207727570181,0,13,1,0,visible,,,place_link,carry_envelope|place_link,3828,3612,63.922845622873616,,,0.0,,0.0
+bin_4523029_A,A,4523029,bin,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,0,10.04958147537323,,,0.0,,0.0
+bin_4523029_B,B,4523029,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,occluded,1.0149353470606979,0,5,1,0,uncertain|visible,,,carry_envelope,carry_envelope,1190,1050,10.04958147537323,,,0.0,,0.0
+bin_4523029_C,C,4523029,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,0,10.04958147537323,,,0.0,,0.0
+bin_4523029_D,D,4523029,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-19.019259534492463,,,0,0,10.04958147537323,,,0.0,,0.0

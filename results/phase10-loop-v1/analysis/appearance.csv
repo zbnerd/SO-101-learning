@@ -1,0 +1,15 @@
+domain,group,visibility,n,detected,hits,mean_iou,false_alarm,depth_clear,combined_clear,absent_clear
+stock,all,all,120,114,114,0.8617933756039069,0,92,77,0
+stock,all,unobstructed,86,86,86,0.9177466636639763,0,86,72,0
+stock,all,occluded,34,28,28,0.72026447051079,0,6,5,0
+stock,narrow,all,30,30,30,0.9184839997957214,0,30,24,0
+stock,cube,all,30,30,30,0.9186319052612735,0,30,26,0
+stock,bin,all,30,27,27,0.7981276389339786,0,17,16,0
+stock,both,all,30,27,27,0.8119299584246538,0,15,11,0
+visual_dr,all,all,120,120,120,0.9309077291976063,0,92,92,0
+visual_dr,all,unobstructed,85,85,85,0.9407417334618179,0,85,85,0
+visual_dr,all,occluded,35,35,35,0.9070251474130921,0,7,7,0
+visual_dr,narrow,all,30,30,30,0.940274972907567,0,30,30,0
+visual_dr,cube,all,30,30,30,0.9414383444547944,0,30,30,0
+visual_dr,bin,all,30,30,30,0.9195096047450032,0,17,17,0
+visual_dr,both,all,30,30,30,0.9224079946830606,0,15,15,0

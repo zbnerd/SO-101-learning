@@ -1,0 +1,21 @@
+track,policy,seed,group,stage,terminal,category,first_mask,first_geometry,accepted_xyz_mm,any_wrong_shape,target_frames,cube_hit,orphan_max,target_status,view_guard,look_margin_mm,first_candidate_rejection,candidate_rejections,ik_calls,admitted,raw_bin_mm,lower_at_raw_min,contacts_at_raw_min,peak_pad_n,peak_load_n,seconds
+both_4514000_A,A,4514000,both,SELECT_TARGET,target_scene,target,,clear,0.3563956561829907,0,3,1,0,occluded,,,,,0,,31.205126639325563,,,0.0,,0.0
+both_4514000_B,B,4514000,both,SELECT_TARGET,target_scene,target,,clear,0.3563956561829907,0,7,1,0,occluded,,,,,0,,31.205126639325563,,,0.0,,0.0
+both_4514000_C,C,4514000,both,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,,31.205126639325563,,,0.0,,0.0
+both_4514000_D,D,4514000,both,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,4.303013077332881,,,0,,31.205126639325563,,,0.0,,0.0
+bin_4513001_A,A,4513001,bin,OBSERVE,bin_occluded,perception,,occluded,,,0,,,,,,,,0,,7.9756772022033635,,,0.0,,0.0
+bin_4513001_B,B,4513001,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,occluded,1.0071380470825646,0,13,1,0,visible,,,carry_envelope,carry_envelope,2372,,7.9756772022033635,,,0.0,,0.0
+bin_4513001_C,C,4513001,bin,OBSERVE,bin_occluded,perception,hit,occluded,,,0,,,,,,,,0,,7.9756772022033635,,,0.0,,0.0
+bin_4513001_D,D,4513001,bin,OBSERVE,blind_zone,perception,hit,occluded,,,0,,,,blind_zone,-22.81990850031399,,,0,,7.9756772022033635,,,0.0,,0.0
+cube_4512000_A,A,4512000,cube,SELECT_TARGET,target_scene,target,,clear,0.5261675548962275,0,3,0,0,occluded,,,,,0,,105.65082676857213,,,0.0,,0.0
+cube_4512000_B,B,4512000,cube,SELECT_TARGET,target_scene,target,,clear,0.5261675548962275,0,3,0,0,occluded,,,,,0,,105.65082676857213,,,0.0,,0.0
+cube_4512000_C,C,4512000,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5261675548962275,0,3,0,0,occluded,,,,,0,,105.65082676857213,,,0.0,,0.0
+cube_4512000_D,D,4512000,cube,SELECT_TARGET,target_scene,target,hit,clear,0.5261675548962275,0,3,0,0,occluded,,,,,0,,105.65082676857213,,,0.0,,0.0
+both_4514001_A,A,4514001,both,SELECT_TARGET,target_scene,target,,clear,1.044279596830631,0,3,1,0,occluded,,,,,0,,17.006262721051236,,,0.0,,0.0
+both_4514001_B,B,4514001,both,SELECT_TARGET,target_scene,target,,clear,1.044279596830631,0,7,1,0,occluded,,,,,0,,17.006262721051236,,,0.0,,0.0
+both_4514001_C,C,4514001,both,SELECT_TARGET,target_scene,target,hit,clear,1.044279596830631,0,3,1,0,occluded,,,,,0,,17.006262721051236,,,0.0,,0.0
+both_4514001_D,D,4514001,both,SELECT_TARGET,target_scene,target,hit,clear,1.044279596830631,0,7,1,0,occluded,,,,,0,,17.006262721051236,,,0.0,,0.0
+bin_4513000_A,A,4513000,bin,PLAN_APPROACH,approach_initial_interference,approach path,,clear,0.433367651074826,0,3,1,0,visible,,,,,3,,54.46700261973046,,,0.0,,0.0
+bin_4513000_B,B,4513000,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,,clear,0.433367651074826,0,13,1,0,visible,,,carry_envelope,carry_envelope,2692,,54.46700261973046,,,0.0,,0.0
+bin_4513000_C,C,4513000,bin,PLAN_APPROACH,approach_initial_interference,approach path,hit,clear,0.433367651074826,0,3,1,0,visible,,,,,3,,54.46700261973046,,,0.0,,0.0
+bin_4513000_D,D,4513000,bin,PLAN_APPROACH,approach_tamp_unverified,lookahead,hit,clear,0.433367651074826,0,13,1,0,visible,,,carry_envelope,carry_envelope,2692,,54.46700261973046,,,0.0,,0.0

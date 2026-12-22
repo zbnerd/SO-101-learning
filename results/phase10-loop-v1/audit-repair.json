@@ -1,0 +1,11 @@
+{
+  "job": "loop-audit",
+  "excluded_version": 1,
+  "version": 2,
+  "error": "KeyError load in no-step record",
+  "result": "missing measurement remains null",
+  "dispatch": false,
+  "original": "065b9fe14322971d53b0bd4c7e80b479bd7c045e247f15f1496646e97dfb2292",
+  "corrected": "032495a331522c75b869fca62ceae5850ffe0b0cd0af28f9e7b24e19db029d0f",
+  "freeze": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b"
+}

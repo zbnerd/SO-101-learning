@@ -1,0 +1,10 @@
+{
+  "base": "3b4f5fb60e75893d3b28b2488c6a4f3778386ab0",
+  "allocation": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b",
+  "development": 8,
+  "independent": 120,
+  "datasets": 87,
+  "files": 1791,
+  "seed_collisions": 0,
+  "scene_collisions": 0
+}

@@ -112,6 +112,8 @@ def build(base, folder, job):
     if job in ("loop-proof", "loop-audit"):
         script = "phase10_loop_audit"
         extra = [R/"phase09_gates_axes.py", R/"phase09_pitch_review.py"]
+        if job == "loop-audit":
+            extra.append(R/"phase09_pitch_yclear.py")
         inputs = ["geekdele/so101-rpl-"+key+"/1" for key in spec["jobs"]]
         proof = config.with_name("proof.json")
         save(proof, {k:load(OUT/k/"run.json")["sha256"] for k in spec["jobs"]})

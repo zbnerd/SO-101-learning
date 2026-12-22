@@ -1,0 +1,10 @@
+track,seed,policy,planned,choices,why,search_s,primary,retry,recovered,causes,completed
+narrow_4511000_B,4511000,B,1,6,,17.455528068999968,,0,0,,1
+narrow_4511000_D,4511000,D,1,6,,21.168669104999992,,0,0,,1
+bin_4513001_B,4513001,B,0,12,approach_tamp_unverified,26.815174986000102,carry_envelope,1,0,carry_envelope,0
+narrow_4511001_B,4511001,B,1,6,uncertain_view,20.613959684000008,,0,0,,1
+narrow_4511001_D,4511001,D,1,6,uncertain_view,21.048970482000072,,0,0,,1
+bin_4513000_B,4513000,B,0,12,approach_tamp_unverified,35.987063089,carry_envelope,1,0,carry_envelope,0
+bin_4513000_D,4513000,D,0,12,approach_tamp_unverified,35.51998510599998,carry_envelope,1,0,carry_envelope,0
+cube_4512001_B,4512001,B,1,6,,15.63493686999999,,0,0,,1
+cube_4512001_D,4512001,D,1,6,,17.768464795,,0,0,,1

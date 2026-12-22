@@ -1,5 +1,6 @@
 """Kaggle post-hoc analysis of sealed holdout recordings. No controller or plant action."""
 from base64 import b64encode
+from copy import copy
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
@@ -94,6 +95,31 @@ def archive(root, bill, trial):
     return data
 
 
+def diagnostics(t, data, row, closest):
+    """A raw zero is not evidence of contact. Bound this pair at this sample only."""
+    from phase09_pitch_yclear import body_support, interval
+    plans = (json.loads(line) for line in data.get("plans.jsonl", b"").splitlines())
+    ik = [x["data"] for x in plans if x["kind"] == "ik"]
+    assert len(ik) == int(row["calls"])
+    approved = sum(bool(x["admitted"]) for x in ik)
+    physics = data["sensor/physics.npz"]
+    out = dict(ik_queries=len(ik), ik_admitted=approved,
+               load_peak=float(np.max(physics["load"])) if len(physics["ctrl"]) else None)
+    # The 30 Hz minimum is the raw MuJoCo measurement. Do not claim the
+    # diagnostic interval bounds the entire trajectory or any other pair.
+    if closest["bin_mm"] <= 0:
+        d = copy(t.d)
+        i = int(np.argmin(abs(data["sensor/control.npz"]["time"] - closest["at_s"])))
+        d.qpos[:] = data["truth/replay.npz"]["qpos"][i]
+        t.mj.mj_fwdPosition(t.m, d)
+        a, b = closest["geom"], closest["other"]
+        lo, hi, steps = interval(body_support(t,d,a), body_support(t,d,b),
+                                 d.geom_xpos[a]-d.geom_xpos[b])
+        out.update(pair_lower_mm=1000*lo, pair_upper_mm=1000*hi, bound_steps=steps,
+                   pair_contacts=sum({c.geom1,c.geom2} == {a,b} for c in d.contact))
+    return out
+
+
 def worker(i):
     torch.set_num_threads(1)
     cv2.setNumThreads(1)
@@ -128,6 +154,8 @@ def worker(i):
                         data = archive(root, bill, row)
                         result = review.playback(data, replay, track)
                         clearance = review.clearance(t,data,scene.shape)
+                        if JOB == "loop-audit":
+                            result.update(diagnostics(t, data, row, clearance))
                         matched, overlays = annotate(data,track,[s for s in observed if s["track"]==track],DATA["weight"])
                         objects.extend(matched)
                         masks.extend(overlays)

@@ -350,3 +350,5 @@
 |[Whole-Mix 중단 복구](reports/phase10_whole.md)|부분 검증|두 슬롯의 CPU 상태 복원 통과. 45,400스텝 이후 GPU 재개와 최종 검증은 미확인|
 |[Whole Resume v2 저장 검증](reports/phase10_whole_results.md)|독립 검증 완료|재개 45,400 → 74,160. 검증 125,507장과 가중치 4개 확인|
 |[전체 혼합 통 분할](reports/phase10_whole_results.md)|부분 검증|실물 검토 62/64, 합성 기본 232/240, 무작위화 240/240, 부재 오경보 0·1건. 제어 미연결|
+|[동결 분할기와 FSM·T5 연결](reports/phase10_loop.md)|통합 검증 완료|120개 대응 시드의 폐루프 480회에서 C 35회, D 38회 완료. 각 기준 대비 14회·12회 감소해 기본 적용 기각|
+|[CPU 목적지 추론과 제어 주기](results/phase10-loop-v1/analysis/timing.csv)|부분 검증|요청 시 동기 추론 885회, 33.3 ms 이내 0회. 30 Hz 배포·실물 지연 미검증|

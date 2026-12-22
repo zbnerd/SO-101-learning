@@ -1,0 +1,1 @@
+{"job": "loop-audit", "allocation": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b", "commands": 0, "proof": "36805afa30f3ea58f9e32d6783f59be8d25433de27359a068d1a677d9882214e", "mujoco": "3.3.7", "host": {"cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz", "affinity": 4, "cpu_max": "400000 100000", "workers": 3}}

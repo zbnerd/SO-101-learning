@@ -1,0 +1,26 @@
+{
+  "verified": true,
+  "freeze": "61037fdcd920c0f94fec8f7f6e6bb99fa553c53596afe517a2e1992b3f4e677b",
+  "version_inventory_sha256": {
+    "loop-a": "6d188507ae913ce267fc4343cccd2e6995d5f8f86e9cf5d832712e771c5c1e0d",
+    "loop-b": "b129cf3ab3fb7ab10bc2cf4495ec1d46aa063f5a30534fb9fc30080dd6484066",
+    "loop-c": "1306ff08f877501f43402b67824502c13e8da33fa66e3196dec8818e0a6a8ce0",
+    "loop-audit": "a9a1b73f0bcc596051d6f627aac2213d1b34f3cc6271de4447e9f5416202e5a6",
+    "loop-visual": "ca3d33eaa0961358a1eb585a203a461fe50d158f676d9e46a56f274d0d2447af"
+  },
+  "receipts": 480,
+  "distinct_tracks": 480,
+  "matched_initials": 120,
+  "scorer_v2": "c5862b089e92b44622f8b618c50431d87a849f8fbd795cf1214e112bbb31b641",
+  "exclusion_check": "301aef0dc2856b534314c9761b96dd2b4b29c78327b91cc734d313e6b07527e3",
+  "attempts": 480,
+  "initial": 120,
+  "physics": 3116840,
+  "packets": 3882,
+  "states": 156322,
+  "yolo": 885,
+  "bytes": 3316251195,
+  "rgb_checks": 2603,
+  "exact": 2603,
+  "audited": 480
+}

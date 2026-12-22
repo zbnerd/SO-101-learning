@@ -1,0 +1,29 @@
+policy,group,n,stage,fsm,code,count
+A,all,8,target,SELECT_TARGET,target_scene,3
+A,all,8,perception,OBSERVE,bin_occluded,1
+A,all,8,approach path,PLAN_APPROACH,approach_initial_interference,1
+B,all,8,target,SELECT_TARGET,target_scene,3
+B,all,8,lookahead,PLAN_APPROACH,approach_tamp_unverified,2
+C,all,8,perception,OBSERVE,bin_occluded,2
+C,all,8,target,SELECT_TARGET,target_scene,2
+C,all,8,approach path,PLAN_APPROACH,approach_initial_interference,1
+D,all,8,perception,OBSERVE,blind_zone,2
+D,all,8,target,SELECT_TARGET,target_scene,2
+D,all,8,lookahead,PLAN_APPROACH,approach_tamp_unverified,1
+A,cube,2,target,SELECT_TARGET,target_scene,1
+B,cube,2,target,SELECT_TARGET,target_scene,1
+C,cube,2,target,SELECT_TARGET,target_scene,1
+D,cube,2,target,SELECT_TARGET,target_scene,1
+A,bin,2,perception,OBSERVE,bin_occluded,1
+A,bin,2,approach path,PLAN_APPROACH,approach_initial_interference,1
+B,bin,2,lookahead,PLAN_APPROACH,approach_tamp_unverified,2
+C,bin,2,perception,OBSERVE,bin_occluded,1
+C,bin,2,approach path,PLAN_APPROACH,approach_initial_interference,1
+D,bin,2,perception,OBSERVE,blind_zone,1
+D,bin,2,lookahead,PLAN_APPROACH,approach_tamp_unverified,1
+A,both,2,target,SELECT_TARGET,target_scene,2
+B,both,2,target,SELECT_TARGET,target_scene,2
+C,both,2,perception,OBSERVE,bin_occluded,1
+C,both,2,target,SELECT_TARGET,target_scene,1
+D,both,2,perception,OBSERVE,blind_zone,1
+D,both,2,target,SELECT_TARGET,target_scene,1
