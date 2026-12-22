@@ -124,3 +124,40 @@ class K5(unittest.TestCase):
             (dst/folder/'payload.zst').write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 restore(FROZEN,'k5-a',src,dst)
+
+    @unittest.skipUnless((OUT/'summary.json').exists(),'three saved Kaggle blocks required')
+    def test_published_counts(self):
+        def tables(name):
+            path=Path(__file__).resolve().parents[1]/'reports'/name
+            data=[]
+            active=False
+            for line in path.read_text().splitlines():
+                if line.startswith('|---'):
+                    data.append([])
+                    active=True
+                elif active and line.startswith('|'):
+                    data[-1].append(line.split('|')[1:-1])
+                else:
+                    active=False
+            return data
+        def counts(row,keys):
+            return [row[k] for k in keys.split()]
+        def ci(r):
+            return f"[{100*float(r['low']):.1f}, {100*float(r['high']):.1f}]"
+        stages=read(OUT/'stages.csv')
+        t1,t2,t3=tables('phase10_k5_paper.md')
+        results=tables('phase10_k5.md')[0]
+        for text,row in zip(results,[r for r in stages if r['group']=='all'],strict=True):
+            self.assertEqual(text[1:],counts(row,'initial_clear select_ok plan gate hold reconfirmed transfer physical complete strict_complete'))
+        for text,row in zip(t1,read(OUT/'table1.csv'),strict=True):
+            groups=[x['complete'] for x in stages if x['group']!='all' and x['cohort']==OLD and x['method']==row['method']]
+            rate=f"{row['complete']}/120, {100*float(row['rate']):.1f}% "+ci(row)
+            self.assertEqual(text[1:],[row['initial_clear'],*groups,rate,row['strict_complete']])
+        for text,row in zip(t2,sorted(read(OUT/'table2.csv'),key=lambda r:r['group']=='all'),strict=True):
+            def result(field):
+                return row['Depth_'+field]+' / '+row['K5_'+field]
+            interval=f"[{float(row['low'])*100:+.2f}, {float(row['high'])*100:+.2f}]".replace('-','−')
+            self.assertEqual(text[1:],[row['n'],result('initial_clear'),result('complete'),
+                f"{float(row['K5_rate'])*100:.1f}%",result('strict_complete'),row['gain']+' / '+row['loss'],interval])
+        for text,row in zip(t3,read(OUT/'table3.csv'),strict=True):
+            self.assertEqual(text[1:],[row['n'],row['k3_clear']+' / '+row['k5_clear'],row['recovered'],row['remaining']])

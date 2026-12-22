@@ -1,0 +1,5 @@
+k3_terminal,n,k3_clear,k5_clear,recovered,remaining,residual
+bin_occluded,9,0,9,9,0,
+target_scene,2,2,2,2,0,
+destination_lost,3,3,3,2,1,destination_lost=1
+all,14,5,14,13,1,destination_lost=1
