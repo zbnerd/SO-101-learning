@@ -44,3 +44,33 @@ class ZoneTests(unittest.TestCase):
             for name in ('voxel','probabilistic','surface','history'):
                 self.assertFalse((grids[name]==0).any())
             self.assertTrue((grids['esdf']==0).all())
+
+    def test_balanced(self):
+        data=json.loads((ROOT/'zo-bank.json').read_text())['jobs']['zo-bank']
+        for label,n in [('train',500),('validation',100)]:
+            rows=[r for r in data if r['split']==label]
+            self.assertEqual(Counter(r['seed']%2 for r in rows),{0:n//2,1:n//2})
+            self.assertEqual(Counter(r['group'] for r in rows),dict.fromkeys(('narrow','cube','bin','both'),n//4))
+
+    def test_graph_input(self):
+        import phase10_zone_graph as scene
+        links=[([0.,0.,.05],[1.,0.,0.],[.03,.02,.04])]*6
+        cameras=[np.r_[0.,0.,.87,np.eye(3).ravel(),48.]]*3
+        nodes=scene.graph(links,np.zeros(25),[np.empty((0,3))],cameras,.3)
+        self.assertTrue((nodes[8:11,11]==0).all())
+        self.assertTrue(nodes[11,11]==1)
+        edges=scene.edges(nodes)
+        self.assertEqual(edges.shape,(17,17,11))
+        self.assertTrue((edges[16,:,-1]==0).all())
+        self.assertTrue(np.allclose(edges[:,:,:3],-edges.transpose(1,0,2)[:,:,:3]))
+
+    def test_reproduction(self):
+        import csv
+        with (ROOT/'zo-probe/choices.csv').open() as fp:
+            data=list(csv.DictReader(fp))
+        self.assertTrue(all(not r['success'] for r in data if r['issued']=='0'))
+        self.assertTrue(all(r['mode']=='original' and r['gate']=='clear' and r['split']=='pilot'
+                            for r in data if r['issued']=='1'))
+        before=Counter(r['gate'] for r in data if r['split']=='archive' and r['mode']=='original')
+        self.assertEqual(before,dict(blind_zone=416,blind_sweep=11,clear=29))
+        self.assertTrue(all(float(r['least_mm'])>=0 for r in data if r['least_mm']))

@@ -132,7 +132,7 @@ def branch(args,rec,scene,packet,u,name,parent):
                      scene,packet,label,parent)
 
 
-def evaluate(args,rec):
+def evaluate(args,rec,extension=None):
     tic=perf_counter()
     t,r,p,model=args
     seed=rec['seed']
@@ -161,6 +161,9 @@ def evaluate(args,rec):
                 moved+=result['issued']
             rows.append(result)
             poses.append(None if point is None else point[0])
+    extra=[]
+    if extension:
+        extra=extension(args,seed,why,arrays)
     assert np.array_equal(arrays['restore'],state(t))
     stats,teacher=grade(t,scene,arrays,bounds,rows,poses)
     common=dict(seed=seed,split=rec['split'],group=rec['group'],before=why)
@@ -178,18 +181,35 @@ def evaluate(args,rec):
               sensor=filehash(stage/'sensor.npz'),teacher=filehash(stage/'teacher.npz'),
               size=sum(f.stat().st_size for f in stage.glob('*.npz')),wall=perf_counter()-tic)
     record=([bill],[dict(common,**b) for b in rows],[dict(common,**b) for b in stats])
+    if extension:
+        from phase10_aff_capture import verdict
+        record+=([dict(common,**r,**verdict(r,scene,rec['case'])) for r in extra],)
     (stage/'checkpoint.json').write_bytes(wire(dict(data=record,spec=filehash(Path('allocation.json')))))
     stage.rename(out)
     return record
 
 
-def worker(index):
+RECOVERY = None
+
+
+def worker(index,extension=None):
+    global RECOVERY
+    roots=[p.parent for p in Path('/kaggle/input').rglob('zone') if p.is_dir() and
+           (p.parent/'runtime.json').exists() and
+           json.loads((p.parent/'runtime.json').read_bytes()).get('spec')==filehash(Path('allocation.json'))]
+    if roots:
+        RECOVERY,=roots
     torch.set_num_threads(1)
     ledger.ROOT=Path('/kaggle/temp/zone')
-    tables=[[],[],[]]
+    tables=[[],[],[]]+([[]] if extension else [])
     with rig() as args:
         for rec in tqdm(DATA['jobs'][JOB][index::3],disable=index!=0,mininterval=5):
             root=h.OUT/'zone'/str(rec['seed'])
+            # Optional recovery from one exact saved private block.
+            if not root.exists() and RECOVERY:
+                prior=RECOVERY/'zone'/root.name
+                if (prior/'checkpoint.json').exists():
+                    root=prior
             if root.exists():
                 receipt=json.loads((root/'checkpoint.json').read_bytes())
                 assert receipt['spec']==filehash(Path('allocation.json'))
@@ -197,7 +217,7 @@ def worker(index):
                 for key in ('sensor','teacher'):
                     assert filehash(root/(key+'.npz'))==record[0][0][key]
             else:
-                record=evaluate(args,rec)
+                record=evaluate(args,rec,extension)
             for rows,part in zip(tables,record):
                 rows.extend(part)
             h.write(f'progress{index}.csv',tables[0])

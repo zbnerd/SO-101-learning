@@ -21,7 +21,16 @@ def exclude(rows):
         if p.suffix not in ('.csv','.json','.jsonl') or p.is_dir():
             continue
         blob=p.read_bytes()
-        assert seeds.isdisjoint(re.findall(rb'(?<![a-zA-Z0-9.])48\d{5}(?![a-zA-Z0-9])',blob)),p
+        conflicts=seeds.intersection(re.findall(rb'(?<![a-zA-Z0-9.])48\d{5}(?![a-zA-Z0-9])',blob))
+        if conflicts:
+            assert p.suffix=='.csv',p
+            # File sizes in older evidence ledgers may also be seven-digit integers.
+            with p.open() as fp:
+                for cells in csv.DictReader(fp):
+                    for col,value in cells.items():
+                        if value and any(k.decode() in value for k in conflicts):
+                            assert col in ('bytes','size'), (p,col)
+            print('Checked byte counts',p,len(conflicts))
         assert scenes.isdisjoint(re.findall(rb'[0-9a-f]{64}',blob)),p
         count+=1
     return count
@@ -45,6 +54,26 @@ def audit():
     return rows
 
 
+def hard_cases(first,n,split):
+    # Enrich axial bins close to the base. No outcome, gate or independent data filter.
+    from phase09_sight_protocol import START,layout
+    from unittest.mock import patch
+    out=[]
+    for g in ('bin','both'):
+        for parity in (0,1):
+            found=0
+            for seed in range(first+1000*int(g=='both')+parity,first+1000*(1+int(g=='both')),2):
+                with patch.dict(START,{g:seed}):
+                    x,y,_=layout(g,seed).dest
+                if .177<=x<.223 and abs(y)<.075:
+                    out.append(row(g,seed,split))
+                    found+=1
+                    if found==n:
+                        break
+            assert found==n
+    return out
+
+
 def plan(job):
     dest=OUT/(job+'.json')
     if dest.exists():
@@ -53,6 +82,12 @@ def plan(job):
         items=[row(g,4811000+1000*i+j,'pilot') for j in range(4) for i,g in enumerate(JOBS)]
         checked=exclude(items)
         items+=audit()
+    elif job=='zo-bank':
+        assert (OUT/'zo-probe/run.json').exists()
+        items=[row(g,4821000+1000*i+j+i%2,'train' if j<125 else 'validation')
+               for j in range(150) for i,g in enumerate(JOBS)]
+        items+=hard_cases(4831000,12,'diagnostic')
+        checked=exclude(items)
     else:
         raise KeyError(job)
     save(dest,dict(base=BASE,excluded_files=checked,jobs={job:items},hz=[600,30],limit=30,
@@ -69,6 +104,9 @@ def build(base,work,job):
     program='phase10_zone_roll'
     inputs=[]
     extras=['aff_views','aff_capture','aff_turn','zone_map']
+    if job=='zo-bank':
+        program='phase10_zone_bank'
+        extras+=['zone_roll','zone_graph','zone_views']
     files=[R/('phase09_'+s+'.py') for s in CORE+['pitch_yblind','pitch_yclear']]
     files+=[R/('phase10_'+s+'.py') for s in extras]
     checks={f.name:digest(f) for f in files+[alloc,R/(program+'.py')]}
