@@ -1,0 +1,29 @@
+{
+  "id": "geekdele/so101-rpl-mix-negative",
+  "version": 2,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-mix-select/1",
+    "geekdele/so101-rpl-mix-bank/1",
+    "geekdele/so101-rpl-mix-absent/1",
+    "geekdele/so101-rpl-mix-neg-check/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "90d1bfba3be4f39d06f173b666824d75511f19a52e89b4005c1d19fb05a2da0e",
+  "source_equal_to_v1": true,
+  "count": 37,
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "collected": {
+    "rpl_negative_hard_s803/progress.json": "efb457a800f9d0bdde812e475b92540dde13fb05abc73aaf51cb141e842c56a4",
+    "rpl_negative_hard_s804/progress.json": "31716df8400d3ac1ad829df4a92590ce21c075a0dccc5dbd6b6ae674af184681",
+    "rpl_negative_hard_s805/progress.json": "6135678279527648253253eb294296a4be5492ad1b98fa16cff4bab6ac9c95c3",
+    "rpl_negative_random_s803/progress.json": "474fc6932aa11206a85e0f7addb9e2c702629ce96cce55f09fddbfb042a926d4",
+    "rpl_negative_random_s804/progress.json": "d5045091c86487de18708273b9f21ef2b728b234584200e104e8c6194d6277db",
+    "rpl_negative_random_s805/progress.json": "549c5ac531295e0ed4069f48b20c5a8416e40219e2ccab007fb9c1b814ed6857",
+    "files.txt": "1259c74ed7277644352de06164e80a6a7fc722eedefe808ca61c2712d3a80618"
+  }
+}

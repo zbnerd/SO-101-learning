@@ -1,0 +1,30 @@
+{
+  "bytes": 555509036,
+  "steps": 750,
+  "train_exposures": 12000,
+  "validation_exposures": 7050,
+  "physical_commands": 0,
+  "mean_counts": {
+    "positive": {
+      "hit": 236.66666666666666,
+      "alarms": 4.333333333333333,
+      "panel": 60.0,
+      "proxy": 208.33333333333334,
+      "stock": 240.0
+    },
+    "random": {
+      "hit": 215.33333333333334,
+      "alarms": 3.6666666666666665,
+      "panel": 55.666666666666664,
+      "proxy": 182.0,
+      "stock": 222.33333333333334
+    },
+    "hard": {
+      "hit": 226.0,
+      "alarms": 32.0,
+      "panel": 58.333333333333336,
+      "proxy": 206.33333333333334,
+      "stock": 229.0
+    }
+  }
+}

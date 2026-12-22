@@ -1,0 +1,116 @@
+{
+  "verified": true,
+  "version": 2,
+  "models": {
+    "negative_hard_s803": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "c9b4b5b630aa502fef9239faab16d8be854e423c4c105ae95f2530e4173f7b13",
+        "best.pt": "c9b4b5b630aa502fef9239faab16d8be854e423c4c105ae95f2530e4173f7b13",
+        "resume-0.pt": "81c44d07c31ec5d295433c8374b7ae55ba51bcea4903e59ccf6c5b3afe8d6c83",
+        "resume-1.pt": "7e75b39a53d44eace0ad0dffee7481d1a60f15e8dee4111f57d657bbcda0acd8"
+      },
+      "bytes": 92584946,
+      "t4_mentions": 2,
+      "ddp": true
+    },
+    "negative_hard_s804": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "882f4cda87f70e218a3634d12d4515b429542f8aef628274984e2c12d723c37a",
+        "best.pt": "882f4cda87f70e218a3634d12d4515b429542f8aef628274984e2c12d723c37a",
+        "resume-0.pt": "32037a1699bc3b40c3ac161d5d5c2f78ba5ea448700c15a95dbae339ef7ae929",
+        "resume-1.pt": "e51801921647b40f1241ada3f5c7bd461fc742393d3773d3df5cca19ea07c5ad"
+      },
+      "bytes": 92584690,
+      "t4_mentions": 2,
+      "ddp": true
+    },
+    "negative_hard_s805": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "9be89280274e09c7a9de22189a89c90477b4071e4ab4dc490d4ff3aea6fdaede",
+        "best.pt": "9be89280274e09c7a9de22189a89c90477b4071e4ab4dc490d4ff3aea6fdaede",
+        "resume-0.pt": "1f26268b2d431e16d67c6f4a2f6e596610780ddaeb0291959cafb08f74f877f7",
+        "resume-1.pt": "3f3db3d2bc331b1eb4c0aad4b712ac71df177517041c73dc1fb612ba0407e356"
+      },
+      "bytes": 92584690,
+      "t4_mentions": 2,
+      "ddp": true
+    }
+  },
+  "torch": "2.11.0+cpu",
+  "optimizer_steps": 0,
+  "commands": 0,
+  "config": {
+    "version": 2,
+    "negative_mode": "hard",
+    "progress": {
+      "negative_hard_s803": "efb457a800f9d0bdde812e475b92540dde13fb05abc73aaf51cb141e842c56a4",
+      "negative_hard_s804": "31716df8400d3ac1ad829df4a92590ce21c075a0dccc5dbd6b6ae674af184681",
+      "negative_hard_s805": "6135678279527648253253eb294296a4be5492ad1b98fa16cff4bab6ac9c95c3"
+    },
+    "paired": [
+      "negative_hard_s803",
+      "negative_hard_s804",
+      "negative_hard_s805"
+    ],
+    "review": "0f2cc96acae93e6b79522a68723f59b3d8acc3d1458ca8ee07500de3c2718387",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+      "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3",
+      "phase10_full_shift": "a2c8364ee896b7b0d805074f05f71bad667aa3a1dc59f9593474ecb79e109ae9",
+      "phase10_rpl_receipt": "0d4ff0a04924a64eeb94a06ad08212386ebd2d75e3479f0f389958f8cd2aa894",
+      "phase10_mix_receipt": "bbf0281b7e308527965e2a5d4db01b0050a5bae12f8a63b6c7be0bf390190294"
+    }
+  }
+}

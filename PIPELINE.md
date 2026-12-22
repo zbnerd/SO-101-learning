@@ -363,3 +363,7 @@ v2 → resume-audit → [Full-Continue](reports/phase10_resume.md) 순서로 재
 [Phase 10.2~10.4 실행 순서](reports/phase10_finish.md)는 Full-Continue v2 저장 검증, 독립된 Actions-Guard 실물 행동 학습, Mix-Screen 혼합 비교다. Full의 부재 오경보 때문에 해당 분할 출력을 실행 승인에 연결하지 않는다. 기존 센서와 독립 안전 검증을 유지한다.
 
 [10.2 검출 합의 시험](reports/phase10_repeat.md)은 정지한 상단 RGB에 대한 분할 단계에 한정한다. 모델별 최대 신뢰도 세 값만 선택기에 전달한다. 선택된 마스크를 평가용 정답과 대조한다. 미검출·합의 부족을 안전한 빈 공간으로 변환하지 않는다. 기존 FSM과 실행 승인 경로는 그대로 유지한다.
+
+### 10.2 전체 혼합 경로
+
+[검증된 캐시와 자동 라벨](reports/phase10_whole.md) → 고정 Train 중 상단 적격 2,084시연 → 실물 한 장에 MuJoCo Train 세 장을 결정적으로 배정 → 두 순위에서 합산 배치 64로 YOLO11n-seg 학습 → 적격 Validation 자동 라벨 125,507장 비교 → 출력 버전 검증 → 검토용 윤곽과 합성 통 유무 대조. 등록 단계의 출력은 제어기로 전달하지 않는다.

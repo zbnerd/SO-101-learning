@@ -345,4 +345,5 @@
 |6축 행동 생성|부분 검증|검증창 243,613개, 시퀀스 표본 1,748개. 운반 성공 미측정|
 |[혼합 후속 반복](reports/phase10_repeat.md)|독립 검증 완료|Mix-Repeat v2의 16개 조건과 저장본 64개를 검사했다. 시드별 검증 장면은 같다.|
 |[정적 합성 통 검출 합의](reports/phase10_repeat.md)|독립 검증 완료|신규 120쌍에서 119건 적중, 부재 오경보 0건. 제어 및 실물은 미검증|
-|[Train 통 제거와 음성 선별](reports/phase10_repeat.md)|부분 검증|부재 2,000건, 오경보 41건. 입력 검사 통과, Mix-Negative v1 수동 학습 대기|
+|[Train 통 제거와 음성 선별](reports/phase10_repeat.md)|부분 검증|[Mix-Negative v2](reports/phase10_whole.md) 6조건 확인. 높은 점수 순 교체 시 오경보 0·28·68건으로 불안정해 기각|
+|[실물 전체 적격 분량 혼합](reports/phase10_whole.md)|부분 검증|289블록, 두 순위의 학습·검증 첫 배치 및 끝 배치 8건 통과. GPU 학습 결과 미확인|

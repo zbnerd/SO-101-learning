@@ -49,8 +49,14 @@ def main():
     cfg=json.loads(Path("rpl.json").read_text())
     torch.set_num_threads(2)
     torch.manual_seed(803)
-    folders={p.parent.name[4:]:p.parent for p in shift.field.ROOT.rglob("rpl_screen_*/progress.json")}
-    if "repeat_seed" in cfg:
+    mode=cfg.get("negative_mode")
+    pattern="rpl_negative_*" if mode else "rpl_screen_*"
+    folders={p.parent.name[4:]:p.parent for p in shift.field.ROOT.rglob(pattern+"/progress.json")}
+    if mode:
+        assert mode in ("random","hard") and len(folders)==6
+        folders={k:v for k,v in folders.items() if k.startswith(f"negative_{mode}_")}
+        assert len(folders)==3 and set(cfg["paired"])==folders.keys()
+    elif "repeat_seed" in cfg:
         assert len(folders)==16 and cfg["repeat_seed"] in (804,805)
         folders={k:v for k,v in folders.items() if k.endswith("_s"+str(cfg["repeat_seed"]))}
         assert len(folders)==8
@@ -65,7 +71,7 @@ def main():
     cases=shift.cases(cfg)
     real=[x for x in cases if x[1]=="real"]
     assert len(cases)==1024 and len(real)==64 and set(cfg["paired"])<=folders.keys()
-    if "repeat_seed" in cfg:
+    if mode or "repeat_seed" in cfg:
         cases=[x for x in cases if x[1]!="stock"]
         assert len(cases)==544
     rows=[]

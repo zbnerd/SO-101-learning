@@ -1,0 +1,116 @@
+{
+  "verified": true,
+  "version": 2,
+  "models": {
+    "negative_random_s803": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "f32f220bec5f8594f511604995c8fd6ca73f539af64cfa1079cfab415b882413",
+        "best.pt": "f32f220bec5f8594f511604995c8fd6ca73f539af64cfa1079cfab415b882413",
+        "resume-0.pt": "692c844e4376d37f8e60ad615e5c167e65ddffa3d829d4fb96696d264757eb73",
+        "resume-1.pt": "5c11eec385050413e36a03f579d8a20be6eca98ddeef2f3ffdd5cc8dd43deb64"
+      },
+      "bytes": 92585074,
+      "t4_mentions": 2,
+      "ddp": true
+    },
+    "negative_random_s804": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "eceee11114c2b951940d7276a4a2f54fce16c739f27febe0810ddf18956a88da",
+        "best.pt": "eceee11114c2b951940d7276a4a2f54fce16c739f27febe0810ddf18956a88da",
+        "resume-0.pt": "8ab6e0eac16dc4fc3acde26875c4b9135a73cdcc4bf815f085caa62777852974",
+        "resume-1.pt": "9034d2b5b4f46c4e78fe22ad8aa177fde2d0aee42caec3f94df97be0c49a30e4"
+      },
+      "bytes": 92584818,
+      "t4_mentions": 2,
+      "ddp": true
+    },
+    "negative_random_s805": {
+      "slots": [
+        {
+          "file": "resume-0.pt",
+          "step": 120,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        },
+        {
+          "file": "resume-1.pt",
+          "step": 125,
+          "optimizer_states": 290,
+          "rng_ranks": 2,
+          "scaler": 64.0
+        }
+      ],
+      "sha256": {
+        "final.pt": "efab1a16bbff3a31466bebaceaa1a4528d953e66ee8e5b075b5a7f01b8133010",
+        "best.pt": "efab1a16bbff3a31466bebaceaa1a4528d953e66ee8e5b075b5a7f01b8133010",
+        "resume-0.pt": "2d1726975267344fb10c1323d1c10448282314a992b2c81e217c2f8ef1e64831",
+        "resume-1.pt": "439ca2c669fa2abf7005112705c36cc4d249d184aa4b816b8c51742c75904df2"
+      },
+      "bytes": 92584818,
+      "t4_mentions": 2,
+      "ddp": true
+    }
+  },
+  "torch": "2.11.0+cpu",
+  "optimizer_steps": 0,
+  "commands": 0,
+  "config": {
+    "version": 2,
+    "negative_mode": "random",
+    "progress": {
+      "negative_random_s803": "474fc6932aa11206a85e0f7addb9e2c702629ce96cce55f09fddbfb042a926d4",
+      "negative_random_s804": "d5045091c86487de18708273b9f21ef2b728b234584200e104e8c6194d6277db",
+      "negative_random_s805": "549c5ac531295e0ed4069f48b20c5a8416e40219e2ccab007fb9c1b814ed6857"
+    },
+    "paired": [
+      "negative_random_s803",
+      "negative_random_s804",
+      "negative_random_s805"
+    ],
+    "review": "0f2cc96acae93e6b79522a68723f59b3d8acc3d1458ca8ee07500de3c2718387",
+    "bank": "b704ac850f0afc4c8bbc66e1514c33d0632d3cf2e5879614ba2ba9df6cc112e3",
+    "sources": {
+      "phase05_yolo_check": "60eaced0eb3fffe757b6a243687a4947bdb1482255f7440d03a9ddc2fba89d0b",
+      "phase10_rpl_vision": "1f302cab55e8db54da368e53955e80b91924d3fc5d380238a47ad7323f11806f",
+      "phase10_rpl_bin": "b38e17f1e80caaceb8d2398fcc5a7152eab7435ca29149c17835783d3a929341",
+      "phase10_rpl_transfer": "62388236f9863e74974eb6d85deac5344357c7cb3deb1e743dd1c6269a3588bd",
+      "phase10_rpl_field": "e226c19ea87e34e339d936c0517dc4fc1831fe18c7e20ed7fc5ffc6a758460e3",
+      "phase10_full_shift": "a2c8364ee896b7b0d805074f05f71bad667aa3a1dc59f9593474ecb79e109ae9",
+      "phase10_rpl_receipt": "0d4ff0a04924a64eeb94a06ad08212386ebd2d75e3479f0f389958f8cd2aa894",
+      "phase10_mix_receipt": "bbf0281b7e308527965e2a5d4db01b0050a5bae12f8a63b6c7be0bf390190294"
+    }
+  }
+}

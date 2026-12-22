@@ -1,0 +1,23 @@
+{
+  "id": "geekdele/so101-rpl-negative-random",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-mix-negative/2",
+    "geekdele/so101-rpl-real-labels/1",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "3a42319859528622982ebcab5c68916c5d413afc8a9572b98b0ad13fb25861c8",
+  "count": 3,
+  "inventory": "1d5b93c863bb15212c01e4b348c7eba27ce131ddcf8beee952cf0ef688e5f275",
+  "collected": {
+    "timing.json": "c6a91e99f5c8a3cc91a879072d2bd6c62190c0f9962562568745e68f47711f9c",
+    "screen_pairs.csv": "49dcf1e8f9187f72e08d36790f78fd1a920651e9dc6e031df999d2d337089099",
+    "mix_receipt.json": "601d235d8e236c7f18f2d33e8bd471d536b16b87cb91cae35358e4df7238439f"
+  }
+}

@@ -656,3 +656,7 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 Mix-Absent에서 Train 전용 통 제거 2,000장을 만들었다. Mix-Mine v1은 2,000개 점수 기록 후 현재 출력 폴더의 점수표를 입력에서 조회해 실패했다. 실패 당시 점수표의 무결성을 고정해 별도 검사에 재사용했다.
 
 Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 손실 입력 검사를 완료했다. Train의 통 부재 오경보는 41/2,000이었다. Mix-Negative v1은 사용자 실행용으로 등록했다. 신규 학습 성능은 대기 중이다.
+
+## 2026-12-22 · Phase 10.2 · 음성 교체와 전체 규모 입력 검증
+
+[Mix-Negative v2와 CPU 3건](reports/phase10_whole.md)에서 사용자 학습 6조건 750스텝과 24개 저장본을 확인했다. [대응표](results/phase10-rpl-v1/mix-negative-v2/paired.csv)와 [805 통계 대조](results/phase10-rpl-v1/mix-negative-v2/buffers.csv)를 보존했다. [Whole-Check v1](results/phase10-rpl-v1/whole-check/whole_check.json)은 289블록 및 첫·끝 배치 8건을 검사했다. 최적화 0회다. Whole-Mix v1은 T4 두 장용 비공개 수동 실행본이다. [전체 경로](reports/phase10_whole_index.md).

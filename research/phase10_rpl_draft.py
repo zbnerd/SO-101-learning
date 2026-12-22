@@ -12,6 +12,8 @@ V1="7534a779364ce383973f1622b1bbc1c17b20dec7"
 
 
 def module_text(job,name):
+    if job in ("repeat-804","repeat-805") and name=="phase10_mix_receipt":
+        return subprocess.check_output(["git","show","a337291d4ea8bf7433cbb0c7f292601e4db9c5d9:research/"+name+".py"],cwd=R,text=True)
     if (job,name) in (("mix-screen-audit","phase10_mix_receipt"),("mix-repeat","phase10_mix_data")):
         return subprocess.check_output(["git","show","ca98e80508fc0420c57d041c2ce04076fe0761e1:research/"+name+".py"],cwd=R,text=True)
     if job in ("mix-inputs","mix-screen") and name=="phase10_mix_data":

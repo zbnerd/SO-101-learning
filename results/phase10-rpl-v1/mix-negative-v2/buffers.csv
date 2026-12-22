@@ -1,0 +1,9 @@
+mode,weight_step,bn_step,panel,hit,alarms
+random,120,120,42,236,0
+random,120,125,49,237,0
+random,125,120,58,228,0
+random,125,125,59,233,0
+hard,120,120,59,204,23
+hard,120,125,62,214,13
+hard,125,120,59,205,67
+hard,125,125,59,214,68

@@ -29,10 +29,11 @@ def collect(work,job):
             assert digest(work/"actions-guard-out/rpl_actions_real"/f)==digest(dest/f)
         verify(job,dest)
     else:
-        count={"mix-repeat":16,"mix-screen":26}[job]
+        count={"mix-repeat":16,"mix-screen":26,"mix-negative":6}[job]
         assert Counter(names)==Counter(["__notebook_source__.ipynb"]+
             ["best.pt","final.pt","resume-0.pt","resume-1.pt","progress.json","train.log"]*count)
-        files=[p.relative_to(dest).as_posix() for p in sorted(dest.glob("rpl_screen_*/progress.json"))]
+        pattern="rpl_negative_*" if job=="mix-negative" else "rpl_screen_*"
+        files=[p.relative_to(dest).as_posix() for p in sorted(dest.glob(pattern+"/progress.json"))]
         assert len(files)==count and all(digest(work/(job+"-out")/p)==digest(dest/p) for p in files)
         (dest/"files.txt").write_text("\n".join(names)+"\n")
         files.append("files.txt")

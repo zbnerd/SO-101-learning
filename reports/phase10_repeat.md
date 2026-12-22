@@ -88,3 +88,5 @@ python -m unittest discover -s tests -v
 ```
 
 [저장 검증](../research/phase10_repeat_book.py) · [반복 분석](../research/phase10_repeat_report.py) · [새 장면 대조](../research/phase10_vote_report.py) · [음성 선택](../research/phase10_mix_negative.py) · [노트북](../research/phase10_negative_book.py) · [회귀 시험](../tests/test_phase10_repeat.py). 전체 자동 테스트 591개가 통과했다. 기존 실물 Test에는 접근하지 않았고 실기 명령과 추가 GPU 실행은 없었다.
+
+후속 [Mix-Negative v2 결과와 Whole-Mix](phase10_whole.md)에서 부재 학습의 적중 손실과 오경보 변동, 전체 혼합 입력 검증을 확인할 수 있다.
