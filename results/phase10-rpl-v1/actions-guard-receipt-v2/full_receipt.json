@@ -1,0 +1,45 @@
+{
+  "job": "actions-guard",
+  "version": 2,
+  "slots": [
+    {
+      "name": "resume-0.pt",
+      "cursor": [
+        15015,
+        1900
+      ],
+      "optimizer_states": 242,
+      "samples": [
+        960960,
+        960959
+      ],
+      "scaler": 8192.0,
+      "ranks": 2
+    },
+    {
+      "name": "resume-1.pt",
+      "cursor": [
+        15015,
+        1904
+      ],
+      "optimizer_states": 242,
+      "samples": [
+        960960,
+        960959
+      ],
+      "scaler": 8192.0,
+      "ranks": 2
+    }
+  ],
+  "verified": true,
+  "optimizer_steps": 0,
+  "torch": "2.11.0+cpu",
+  "sha256": {
+    "resume-0.pt": "98aff069594c8969df6b47d7b0fa149337f63d91fb696f210db10da49577774d",
+    "resume-1.pt": "934ea1e0369197af34e4e2d4438a4258917db1e47db266e5705ee6f858f3e912",
+    "bc-final.pt": "7a1a4c1ff41eb5119d72433cd1737383027813f7b6eda71fc0ef344791ac2208",
+    "goal_bc-final.pt": "6921c11c4853fb4a3df7847818e9ba5e5a66c6cbfe5978e8843c3ffe84ea4d64",
+    "act-final.pt": "ab07ed6f7796a43310df7cc70eee2760c080ec14eca346ea38f3706ce1b5a6f6",
+    "diffusion-final.pt": "4b9173368dcb7ff407ebe974f1e66205f88f05f85c80e83059631ca6fe67c995"
+  }
+}

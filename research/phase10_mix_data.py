@@ -21,8 +21,18 @@ def trials():
                 yield dict(init=parent,ratio=ratio,dr=dr,kind=f"screen_{parent}_{ratio:03d}_{dr}")
 
 
+def repeats():
+    # Include the matched non-DR control and Full parent controls, with distinct output paths.
+    for seed in (804,805):
+        for r in trials():
+            ratios=(25,50,75,90) if r["init"]=="common" else (25,50,75)
+            if (r["dr"] and r["ratio"] in ratios) or r["kind"]=="screen_common_050_0":
+                yield dict(r,seed=seed,kind=f'{r["kind"]}_s{seed}')
+
+
 def configure(cfg):
-    if not any(all(cfg[k]==v for k,v in spec.items()) for spec in trials()):
+    plan=repeats() if cfg.get("repeat") else trials()
+    if not any(all(cfg[k]==v for k,v in spec.items()) for spec in plan):
         raise ValueError("Unknown ratio, rendering or parent")
     CFG.clear()
     CFG.update(cfg)

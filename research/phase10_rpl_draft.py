@@ -12,6 +12,8 @@ V1="7534a779364ce383973f1622b1bbc1c17b20dec7"
 
 
 def module_text(job,name):
+    if job in ("mix-inputs","mix-screen") and name=="phase10_mix_data":
+        return subprocess.check_output(["git","show","8415b51fef64e4fa5c1b723e7eac3ae95160ea31:research/"+name+".py"],cwd=R,text=True)
     if ((job=="full-continue-receipt-v2" and name=="phase10_full_receipt")
             or (job in ("full-real","full-check","actions-real","action-check","actions-guard",
                          "full-continue","sim2real","field") and name=="phase10_rpl_train")

@@ -644,3 +644,7 @@ masks v1·v2, check 선행 연결·디렉터리, reuse v1, paths v1의 실패 �
 ### 2026-12-22 · Phase 10.2~10.4
 
 [Full-Continue v2와 후속 검사](reports/phase10_finish.md)에서 실물 상단 목적지 마스크 Train 1,186,545장, Validation 125,507장, Test 0장으로 1 Epoch를 마쳤다. Full-Shift v1의 동결 모델 3개 × 1,024장에 이어 Full-Twins v1의 패키지 경로 오류를 수정하고 v2에서 480쌍을 채점했다. 438쌍 중 415쌍이 통을 제거해도 예측 IoU 0.50 이상이었다. Mix-Select와 Mix-Inputs에서 2,299장과 두 초기화 입력을 검사했다. 후속 GPU 학습은 별도다.
+
+### 2026-12-22 · 10.2·10.3 실물 행동 학습과 혼합 비율 선별
+
+[실험 기록](reports/phase10_screen.md) · [세부 원장](reports/phase10_screen_index.md). Actions-Guard v2의 실물 창 1,921,919개 학습과 243,613개 검증, Mix-Screen v2의 26조건 3,250스텝을 확인했다. Kaggle CPU에서 가중치와 검증창 기준선, 1,748창 시퀀스, 동일 영상 5,504회 비교를 완료했다. 각 조건의 실물·기본·무작위 점수와 양쪽 랜덤화 회귀를 별도 보존한다. 시드 804·805는 사용자 실행 대기다.

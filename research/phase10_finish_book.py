@@ -35,7 +35,8 @@ def select(folder):
 
 def screen(folder,gpu=False):
     from phase10_rpl_live import MODULES
-    from phase10_full_book import digest,R,save
+    from hashlib import sha256
+    from phase10_full_book import module_text,save
     receipt=load(OUT/"full-continue-receipt-v2/full_receipt.json")
     data=load(OUT/"mix-select/screen.json")
     assert (data["train"],data["validation"],data["test"],data["paired_scenes"])==(2084,215,0,2000)
@@ -52,7 +53,7 @@ def screen(folder,gpu=False):
     proof=load(OUT/"mix-inputs/inputs.json")
     assert proof["verified"] and not proof["optimizer_steps"]
     assert cfg=={k:v for k,v in proof["config"].items() if k!="sources"}
-    assert all(digest(R/(m+".py"))==proof["config"]["sources"][m] for m in modules)
+    assert all(sha256(module_text("mix-screen",m).encode()).hexdigest()==proof["config"]["sources"][m] for m in modules)
     modules+=["phase10_resume_amp","phase10_rpl_train","phase10_rpl_progress"]
     create(folder,"mix-screen",cfg,modules,inputs,YOLO,gpu=True,setup=SETUP,
            title="목적지 통 · 실물 비율과 시각 무작위화 26개 조건 비교")

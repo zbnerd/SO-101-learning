@@ -1,0 +1,25 @@
+{
+  "id": "geekdele/so101-rpl-actions-horizon",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1",
+    "geekdele/so101-rpl-census/1",
+    "geekdele/so101-rpl-command-bank/1",
+    "geekdele/so101-rpl-actions-guard/2"
+  ],
+  "models": [],
+  "source": "0faad9d185d68cc9438d07bb121d9dbd11bc91530c7d7a34e7705e9ecde4853f",
+  "count": 1,
+  "inventory": "68afd61ba44b29cb155872d7f0d38704c5f1c5938a250b3d6d4ca36b9bc531e6",
+  "collected": {
+    "horizon.json": "47aab8095be2fcd3d9130dbaa1d5b6dbe6f5dc5e6d02221ac1364bdcadc33d5e"
+  }
+}

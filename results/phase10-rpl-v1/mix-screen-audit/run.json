@@ -1,0 +1,23 @@
+{
+  "id": "geekdele/so101-rpl-mix-screen-audit",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-phase05-yolo-check/1",
+    "geekdele/so101-rpl-mix-screen/2",
+    "geekdele/so101-rpl-real-labels/1",
+    "geekdele/so101-rpl-mix-bank/1"
+  ],
+  "models": [
+    "ultralytics/yolo11-seg/PyTorch/default/1"
+  ],
+  "source": "be75470ad8fcae1539d1cd9723a933c0717ea07a7a283ceafc39a795ada2bc2d",
+  "count": 3,
+  "inventory": "1d5b93c863bb15212c01e4b348c7eba27ce131ddcf8beee952cf0ef688e5f275",
+  "collected": {
+    "timing.json": "bdb4e9f49d6fd6e0e5466e666dd7018b42a07748b83e58f56ebcb99cb013554c",
+    "screen_pairs.csv": "65fdd27633e463cfb4264438f8579d54acf03d1dd0a58214e95c864c1cd5f38f",
+    "mix_receipt.json": "acee5073b476aaf84d705023bf794c4b9567a1138fe3e28735bc170ec6ea93d8"
+  }
+}

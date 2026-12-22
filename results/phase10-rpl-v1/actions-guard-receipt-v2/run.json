@@ -1,0 +1,16 @@
+{
+  "id": "geekdele/so101-rpl-actions-guard-receipt-v2",
+  "version": 1,
+  "private": true,
+  "gpu": false,
+  "inputs": [
+    "geekdele/so101-rpl-actions-guard/2"
+  ],
+  "models": [],
+  "source": "127b6c3c90157dfb393d9bbc8f30c990439f433facb904e601c48530dffc86c0",
+  "count": 1,
+  "inventory": "1145897fb1f8eaa1837593b5b2af2afb3bb154a255981cee4886c8ffd29dc62d",
+  "collected": {
+    "full_receipt.json": "0e0d51a901ff436fc82b82129b3a05fcc18b458ea6b8ca78d57a08b76abecc53"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "screen_common_000_0": {
+    "n": 64,
+    "seconds": 5.432257184000036
+  },
+  "screen_common_000_1": {
+    "n": 64,
+    "seconds": 5.259271194000007
+  },
+  "screen_common_010_0": {
+    "n": 64,
+    "seconds": 5.268612625000003
+  },
+  "screen_common_010_1": {
+    "n": 64,
+    "seconds": 6.396900512999991
+  },
+  "screen_common_025_0": {
+    "n": 64,
+    "seconds": 4.934528931000045
+  },
+  "screen_common_025_1": {
+    "n": 1024,
+    "seconds": 82.46399842000005
+  },
+  "screen_common_050_0": {
+    "n": 64,
+    "seconds": 5.13750630200002
+  },
+  "screen_common_050_1": {
+    "n": 1024,
+    "seconds": 76.37072250699998
+  },
+  "screen_common_075_0": {
+    "n": 64,
+    "seconds": 4.841164754999966
+  },
+  "screen_common_075_1": {
+    "n": 1024,
+    "seconds": 79.480716427
+  },
+  "screen_common_090_0": {
+    "n": 64,
+    "seconds": 4.891654350000067
+  },
+  "screen_common_090_1": {
+    "n": 1024,
+    "seconds": 77.486876252
+  },
+  "screen_common_100_0": {
+    "n": 64,
+    "seconds": 4.911690566000061
+  },
+  "screen_full_000_0": {
+    "n": 64,
+    "seconds": 5.294036484999992
+  },
+  "screen_full_000_1": {
+    "n": 64,
+    "seconds": 6.2591363039999806
+  },
+  "screen_full_010_0": {
+    "n": 64,
+    "seconds": 4.972292140000036
+  },
+  "screen_full_010_1": {
+    "n": 64,
+    "seconds": 5.097610136000071
+  },
+  "screen_full_025_0": {
+    "n": 64,
+    "seconds": 4.93308234999995
+  },
+  "screen_full_025_1": {
+    "n": 64,
+    "seconds": 4.954034877000026
+  },
+  "screen_full_050_0": {
+    "n": 64,
+    "seconds": 4.880498775999968
+  },
+  "screen_full_050_1": {
+    "n": 64,
+    "seconds": 4.880050127000004
+  },
+  "screen_full_075_0": {
+    "n": 64,
+    "seconds": 4.746777616000031
+  },
+  "screen_full_075_1": {
+    "n": 64,
+    "seconds": 4.95067664499993
+  },
+  "screen_full_090_0": {
+    "n": 64,
+    "seconds": 4.802112467999905
+  },
+  "screen_full_090_1": {
+    "n": 64,
+    "seconds": 4.7051993569999695
+  },
+  "screen_full_100_0": {
+    "n": 64,
+    "seconds": 4.738516134999941
+  }
+}

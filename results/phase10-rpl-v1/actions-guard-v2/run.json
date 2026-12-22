@@ -1,0 +1,27 @@
+{
+  "id": "geekdele/so101-rpl-actions-guard",
+  "version": 2,
+  "private": true,
+  "gpu": true,
+  "inputs": [
+    "geekdele/so101-cache-cpu-4367-repair-01/2",
+    "geekdele/so101-cache-cpu-4367-part-02/2",
+    "geekdele/so101-cache-cpu-4367-part-03/2",
+    "geekdele/so101-cache-cpu-4367-part-04/2",
+    "geekdele/so101-cache-cpu-4367-part-05/2",
+    "geekdele/so101-cache-cpu-4367-part-06/2",
+    "geekdele/so101-phase01-pca/1",
+    "geekdele/so101-rpl-census/1",
+    "geekdele/so101-rpl-command-bank/1"
+  ],
+  "models": [],
+  "source": "5b9ac320f68da3a091abc4823a921ca383fe0b009e71358f66c7bc6735665368",
+  "source_equal_to_v1": true,
+  "count": 10,
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "collected": {
+    "progress.json": "fb78eeabcebd38985b4f18294a3134e24eeda0f5c8506b1e3ed01f6c7c7ccc73",
+    "history.jsonl": "233a08b653f5cccf8e6f1dfc8d7a1dc527234b52750499469ce6a477b1619957",
+    "files.txt": "4a44db6d37948e23ecb25be888775b437c8e2dc2abf037748f5cdf7187b74b78"
+  }
+}
