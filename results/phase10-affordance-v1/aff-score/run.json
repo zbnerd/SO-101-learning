@@ -1,0 +1,31 @@
+{
+  "id": "geekdele/so101-rpl-aff-score",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-rpl-aff-test-a/1",
+    "geekdele/so101-rpl-aff-test-b/1",
+    "geekdele/so101-rpl-aff-test-c/1",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-rpl-aff-fit/1"
+  ],
+  "outputs": [
+    "runtime.json",
+    "test_forecast.csv",
+    "test_policies.csv",
+    "test_quality.csv",
+    "test_selection.csv",
+    "test_steps.csv"
+  ],
+  "source": "21761d3f3a25eb1c493eeacc0aed56a3e01810cf3c06e18dd178909e08767961",
+  "sha256": {
+    "runtime.json": "515909c73461fad616d9ea6110af83deb453561fe3c3043bb256e0d2fbb0863b",
+    "test_forecast.csv": "0504d6bfc8336b4098af0765c893d67c72b98a20bd14f94831a3c24bab0cabdf",
+    "test_policies.csv": "d5fe15d1c64e82aea14c9d4534502a2b1eeb3a0724a245ecacc2f769b5527f69",
+    "test_quality.csv": "dde816db55bb5c2ea5a7801f27afd38e1d412d0954ee6a131c85d95f3eeb6907",
+    "test_selection.csv": "71b6fbd88b3e3ec3982d6de7f021131278e1dc58f486a7f81ead082df75e4697",
+    "test_steps.csv": "e345b01118b04bacbb949af6e26a6d4198282d14b99e58f35f3395e98479236b"
+  }
+}

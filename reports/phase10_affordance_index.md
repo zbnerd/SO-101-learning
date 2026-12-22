@@ -18,13 +18,15 @@
 |[aff-live v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-live/versions/1)|`live.csv` · `runtime.json`|
 |[aff-pilot v2](https://www.kaggle.com/code/geekdele/so101-rpl-aff-pilot/versions/2)|`extra.joblib` · `forecast.csv` · `quality.csv` · `runtime.json` · `selection.csv` · `so101_view_d1rd2eqt/decisions.csv` · `so101_view_d1rd2eqt/metrics.json` · `so101_view_d1rd2eqt/view_models.joblib`|
 |[aff-probe v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-probe/versions/1)|`actions.csv` · `baseline.csv` · `previews.csv` · `receipts.csv` · `runtime.json` · `branches/<seed>/record.npz` · `branches/<seed>/receipt.json`|
+|[aff-score v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-score/versions/1)|`runtime.json` · `test_forecast.csv` · `test_policies.csv` · `test_quality.csv` · `test_selection.csv` · `test_steps.csv`|
 |[aff-test-a v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-test-a/versions/1)|`actions.csv` · `baseline.csv` · `live.csv` · `previews.csv` · `receipts.csv` · `runtime.json` · `branches/<seed>/record.npz` · `branches/<seed>/receipt.json`|
 |[aff-test-b v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-test-b/versions/1)|`actions.csv` · `baseline.csv` · `live.csv` · `previews.csv` · `receipts.csv` · `runtime.json` · `branches/<seed>/record.npz` · `branches/<seed>/receipt.json`|
+|[aff-test-c v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-test-c/versions/1)|`actions.csv` · `baseline.csv` · `live.csv` · `previews.csv` · `receipts.csv` · `runtime.json` · `branches/<seed>/record.npz` · `branches/<seed>/receipt.json`|
 |[aff-turn v1](https://www.kaggle.com/code/geekdele/so101-rpl-aff-turn/versions/1)|`runtime.json` · `turns.csv` · `turn-<seed>-<action>.npz`|
 
 ## 로컬 경로와 GitHub
 
-이번 변경 114개 파일을 모았다. 링크는 main의 해당 파일로 열린다.
+이번 변경 139개 파일을 모았다. 링크는 main의 해당 파일로 열린다.
 
 ### 연구 관리
 
@@ -44,6 +46,9 @@
 
 |용도|파일|
 |---|---|
+|행동과 결과|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/test_actions.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/test_actions.png)|
+|모델 확률 신뢰도|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/test_curves.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/test_curves.png)|
+|신뢰구간과 득실|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/test_paired.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/test_paired.png)|
 |팔 이동과 관측 결과|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/turns.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/turns.png)|
 |행동과 결과|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/validation_actions.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/validation_actions.png)|
 |모델 확률 신뢰도|[`/home/rokey/SO101-Robot-Learning/figures/phase10/affordance/validation_curves.png`](https://github.com/zbnerd/SO-101-learning/blob/main/figures/phase10/affordance/validation_curves.png)|
@@ -165,6 +170,18 @@
 |실행본·원격 파일·해시|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-probe/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-probe/run.json)|
 |실행 환경 및 설정|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-probe/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-probe/runtime.json)|
 
+### results/phase10-affordance-v1/aff-score
+
+|용도|파일|
+|---|---|
+|실행본·원격 파일·해시|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/run.json)|
+|실행 환경 및 설정|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/runtime.json)|
+|행동별 확률·실측|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/test_forecast.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/test_forecast.csv)|
+|시점 선택·비용·보상|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/test_policies.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/test_policies.csv)|
+|ROC·AP·Brier·ECE|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/test_quality.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/test_quality.csv)|
+|Top-K와 사후 상한|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/test_selection.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/test_selection.csv)|
+|단계별 선택과 예측|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-score/test_steps.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-score/test_steps.csv)|
+
 ### results/phase10-affordance-v1/aff-test-a
 
 |용도|파일|
@@ -189,6 +206,18 @@
 |실행본·원격 파일·해시|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-b/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-b/run.json)|
 |실행 환경 및 설정|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-b/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-b/runtime.json)|
 
+### results/phase10-affordance-v1/aff-test-c
+
+|용도|파일|
+|---|---|
+|행동과 결과|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/actions.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/actions.csv)|
+|9y G 관측 경로|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/baseline.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/baseline.csv)|
+|순차 카메라 요청|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/live.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/live.csv)|
+|팔 동작 검사|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/previews.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/previews.csv)|
+|원격 원장 지문과 용량|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/receipts.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/receipts.csv)|
+|실행본·원격 파일·해시|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/run.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/run.json)|
+|실행 환경 및 설정|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/aff-test-c/runtime.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/aff-test-c/runtime.json)|
+
 ### results/phase10-affordance-v1/aff-turn
 
 |용도|파일|
@@ -210,7 +239,15 @@
 |과거 연구 자료 감사|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/archives.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/archives.json)|
 |수집 처리량과 크기|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/collection.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/collection.csv)|
 |난조건별 진단|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/hard.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/hard.csv)|
+|순차 카메라 요청|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/live.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/live.json)|
 |정책별 요약|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/summary.json`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/summary.json)|
+|기존 실패 사유별 전환|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_causes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_causes.csv)|
+|모델 확률 신뢰도|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_curves.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_curves.csv)|
+|장면 대응 검정|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_pairs.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_pairs.csv)|
+|위치별 성공률·비용|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_rates.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_rates.csv)|
+|단계별 보상 기여 평균|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_rewards.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_rewards.csv)|
+|장면별 결과|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_scenes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_scenes.csv)|
+|성공 손실과 신규 확인|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/test_switches.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/test_switches.csv)|
 |정지·팔 관측 상한|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/turn_scenes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/turn_scenes.csv)|
 |팔 이동과 관측 결과|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/turns.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/turns.csv)|
 |기존 실패 사유별 전환|[`/home/rokey/SO101-Robot-Learning/results/phase10-affordance-v1/analysis/validation_causes.csv`](https://github.com/zbnerd/SO-101-learning/blob/main/results/phase10-affordance-v1/analysis/validation_causes.csv)|

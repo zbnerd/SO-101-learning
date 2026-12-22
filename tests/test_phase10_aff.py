@@ -148,5 +148,33 @@ class AffordanceTests(unittest.TestCase):
             self.assertEqual(len({r[key] for r in all_rows}),len(all_rows))
 
 
+    def test_independent_live_history_and_scores(self):
+        import csv
+        def rows(path):
+            with path.open() as stream:
+                return list(csv.DictReader(stream))
+        plan=json.loads((ROOT/'freeze.json').read_text())
+        model=json.loads((ROOT/'aff-score/runtime.json').read_text())
+        self.assertEqual(model['model'],plan['weight'])
+        self.assertEqual(model['fit'],0)
+        data=rows(ROOT/'analysis/test_scenes.csv')
+        self.assertEqual(len(data),120)
+        self.assertEqual({int(r['seed']) for r in data},{s['seed'] for v in plan['jobs'].values() for s in v})
+        self.assertTrue(all(r['live_success']==r['E'] and r['live_match']==r['live_score_match']=='1'
+                            and r['live_wrong']=='0' and 1<=int(r['live_requests'])<=3 for r in data))
+        steps=rows(ROOT/'aff-score/test_steps.csv')
+        self.assertEqual(len(steps),model['output']['test']['requests'])
+        for r in data:
+            actions=[x['action'] for x in steps if x['seed']==r['seed'] and x['policy']=='E']
+            self.assertEqual(len(set(actions)),int(r['live_requests']))
+        for pair in rows(ROOT/'analysis/test_pairs.csv'):
+            if pair['group']!='all':
+                continue
+            a,b=pair['pair'].split(':')
+            observed=Counter((int(x[a]),int(x[b])) for x in data)
+            self.assertEqual([observed[k] for k in [(1,1),(0,1),(1,0),(0,0)]],
+                             [int(pair[k]) for k in ('kept','gain','lost','failed')])
+
+
 if __name__=='__main__':
     unittest.main()

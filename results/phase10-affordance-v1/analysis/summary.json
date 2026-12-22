@@ -47,5 +47,54 @@
     "policy_veto": {},
     "wrong": 0,
     "dispatch": 0
+  },
+  "test": {
+    "n": 120,
+    "different": 48,
+    "upper4": 80,
+    "upper9": 84,
+    "live_matches": 120,
+    "live_success": 83,
+    "baseline": {
+      "ok": 72,
+      "blind_zone": 19,
+      "target_scene": 26,
+      "target_unconfirmed": 3
+    },
+    "rates": {
+      "A": 72,
+      "rule4": 67,
+      "B": 70,
+      "C": 67,
+      "D": 80,
+      "rule_repeat": 79,
+      "repeat": 83,
+      "E": 83
+    },
+    "moving": 1,
+    "physics": 940,
+    "previews": {
+      "adapt_turn": {
+        "clear": 88,
+        "blind_zone": 32
+      },
+      "minus_turn": {
+        "clear": 85,
+        "blind_zone": 32,
+        "blind_sweep": 3
+      },
+      "plus_turn": {
+        "clear": 80,
+        "blind_zone": 32,
+        "blind_sweep": 8
+      },
+      "shoulder": {
+        "clear": 88,
+        "blind_zone": 32
+      }
+    },
+    "policy_veto": {},
+    "wrong": 0,
+    "dispatch": 0
   }
 }
