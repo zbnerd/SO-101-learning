@@ -662,3 +662,7 @@ Transformer를 시각·시계열 모듈로 제안할 수 있지만 어느 방법
 ### 2026-12-24 · 10.7/8 검증 모델과 실행 권한
 
 [zo-fit·zo-encoder](reports/phase10_spatial.md) 검증 800제안에서 경로 승인 예측 AUC는 기하 0.932, GraphSAGE 0.923, PointNet 계열 0.951이었다. 동결 실물 Diffusion 인코더는 실제 이동한 160제안의 확인 예측에서 0.899였다. 모델은 제안 및 탐색 순위 비교에만 조건부 채택한다. 격자 모델은 검증 100장면에서 실제 점유 셀의 평균 1.386%를 자유로 오판했고 85.27 ms가 걸려 단독 승인 방식은 기각한다. [독립 평가](research/phase10_zone_freeze.py)에서 사전 지정한 A/B/C/I 중 음성 대조와 개발 조건을 통과한 정책만 검증한다. 기본 FSM은 유지한다.
+
+### 2026-12-24 · 10.8-A 두 시드의 후보 다양성
+
+[사용자 저장 v2 검증](results/phase10-spatial-v1/zo-verify/snapshots.csv)에서 16개 상태 파일과 두 rank를 확인했다. 검증 62장면의 성공 종점 77건에서 K=32일 때 조건부 회귀는 고유 후보 2개, 평균 최근접 RMSE 약 0.050 rad다. CVAE는 32개와 0.052 rad다. [대조표](results/phase10-spatial-v1/analysis/ddp_candidates.csv)의 거리만으로 후보 유효성과 이동 승인을 판단하는 방법은 기각한다. 기존 CPU 비교군을 유지하고 같은 초기 상태의 안전 검사 결과를 별도로 본다.

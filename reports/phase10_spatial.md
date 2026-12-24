@@ -164,3 +164,24 @@ A와 C는 zo-proof의 동일 초기 상태 72회를 재사용한다. B는 기존
 [CPU 빌더](../research/phase10_zone_book.py)로 zo-fit, zo-encoder를 순서대로 구성한다. [zo-dual v1](https://www.kaggle.com/code/geekdele/so101-rpl-zo-dual/versions/1)은 --no-run으로 저장한 수동 T4 2장 재현용이다. 시드 811·821, 네 생성기 각 30 epoch다. 소형 조건부 회귀와 CVAE 각 구성은 5~20초, 확산은 5~30초, 그래프 조건 확산은 10~45초, GPU당 약 1~3 GiB로 예상한다. 준비 포함 3~10분은 작은 행렬 연산과 매 epoch 체크포인트 동기화를 고려한 계획치다. 실측과 계정 잔여 할당량은 확인되지 않았다. [실행 코드](../research/phase10_zone_dual.py)는 장치 수와 DDP world size를 확인한다. GPU 실행은 사용자가 담당하며 CPU 실험에 필요한 가중치는 zo-fit v1의 /kaggle/working/spatial.pt SHA-256 3cb680bd0f131e281e31516ec5b568abca38ee1a8994578c35cfe825e728678e다. [로드](../research/phase10_zone_search.py)할 때 해시와 계층 일치를 확인한다. 학습 원본과 가중치는 비공개로 유지한다.
 
 [Viewer](../research/phase10_zone_viewer.py)의 --job zo-bank에서 J로 후보, 1~3으로 경계 추정, N과 O로 그래프와 점유 지도, X로 사후 정답 표시를 전환한다. [폐루프 재생](../research/phase10_zone_replay.py)은 명령 발행 없이 각 작업의 비공개 replay.zip에서 관절과 물체 궤적만 읽는다. --loops zo-proof로 A와 C를 비교한다. Q/S로 시드 이동, M으로 개선 사례, Space로 재생, J로 T5 후보, P로 경로 표시, Z로 종료 자세를 확인한다. 3.3.7에서 --check로 zo-bank 66가지 표시와 zo-proof 72회 종료 자세를 검산했다. 이동 후보의 FK 점과 실제 적분 기록의 재생을 구별한다.
+
+## 2026-12-24 · 사용자가 실행한 두 T4 결과
+
+[Zo-Dual v2](https://www.kaggle.com/code/geekdele/so101-rpl-zo-dual/versions/2)의 14개 셀이 준비한 버전과 같았다. [저장 기록](../results/phase10-spatial-v1/zo-dual-v2.json)의 마지막 구성은 graph_diffusion 821, 30 epoch였다. [비공개 CPU 검증](https://www.kaggle.com/code/geekdele/so101-rpl-zo-verify/versions/1)으로 가중치를 로컬로 복사하지 않고 16개 체크포인트의 서명, 두 rank의 다른 난수 상태, 옵티마이저 모멘트, 유한 파라미터, 학습 이력 접두사와 [파일 해시](../results/phase10-spatial-v1/zo-verify/snapshots.csv)를 검산했다. 합계 3,441,512바이트다. 각 29·30 epoch의 58·60 step과 [240개 epoch 기록](../results/phase10-spatial-v1/zo-verify/curves.csv)이 맞는다. 두 프로세스가 동기화된 증거가 있다. 평균 최대 PyTorch 할당 메모리는 구성별 26.73~28.71 MiB다. 드라이버를 포함한 전체 VRAM, 장치별 사용률과 실측 실행 시간은 파일에 남지 않았다.
+
+손실은 각 모델 내부에서만 해석한다. 811과 821의 마지막 검증 손실은 조건부 회귀 0.02206·0.02198, CVAE 0.06172·0.06171, 확산 0.37284·0.37325, 그래프 조건 확산 0.37368·0.37252다. [Train 및 Validation](../results/phase10-spatial-v1/analysis/ddp_training.csv) 모두 시작보다 낮았다. 확산은 잡음에 따라 값이 바뀐다. 마지막 epoch 고정이며 시드 두 개만으로 우열을 확정할 수 없다.
+
+[관절 종점 대조](../research/phase10_zone_verify.py)는 실행에 성공했던 빈 집게 관측 이동 77건, 62장면이 분모다. 같은 장면에서는 같은 제안 집합을 사용했다. 교사 행동마다 5축에서 sqrt(평균 제곱 차이)가 가장 작은 후보를 찾고, 행동과 추출 시드 31~35에 대해 평균했다. 단위는 rad다. K개 중 최소 오차는 K가 커지면 감소하거나 같으므로 같은 K끼리 비교한다. 아래는 두 학습 시드의 [산술평균](../results/phase10-spatial-v1/analysis/ddp_candidates.csv)이다.
+
+| 생성기 | K=4 | K=32 | 32개 중 평균 고유 수 |
+|---|---:|---:|---:|
+| 조건부 회귀 | 0.050 | 0.050 | 2 |
+| CVAE | 0.146 | 0.052 | 32 |
+| 확산 | 0.167 | 0.073 | 32 |
+| 그래프 조건 확산 | 0.166 | 0.074 | 32 |
+
+조건부 회귀는 좌우 두 방향을 반복한다. 관측에 성공한 과거 행동에 가깝더라도 새로운 해법을 확보했다는 의미는 없다. 성공 사례가 없는 장면의 복구는 이 분석으로 알 수 없다. [CPU 검산 소스](../research/phase10_zone_dual_report.py)와 [원본 표](../results/phase10-spatial-v1/zo-verify/scores.csv)를 보존했다. 이 GPU 결과는 기존 CPU 정책의 가중치와 독립 평가 설정을 변경하지 않는다.
+
+![두 학습 시드와 생성 개수에 따른 관절 종점 오차](../figures/phase10/spatial/dual.png)
+
+[산출물별 로컬 절대 경로와 GitHub·Kaggle 버전](phase10_spatial_index.md)

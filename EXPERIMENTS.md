@@ -693,3 +693,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ### 2026-12-24 · 10.7/8 공간 검사와 학습
 
 [zo-proof](results/phase10-spatial-v1/analysis/zo-proof_metrics.csv) 실제 폐루프 72회에서 대상 확인 +7, 작업 완료 변화 0건이었다. [zo-fit](results/phase10-spatial-v1/zo-fit/runtime.json) CPU 801.65초와 [zo-encoder](results/phase10-spatial-v1/zo-encoder/runtime.json) CPU 112.00초를 검산했다. 500개 Train과 100개 Validation에서 21개 신경망 조건과 격자 모델을 분리했다. [중복 로그와 수동 GPU 재현](reports/phase10_spatial.md)을 참조한다.
+
+### 2026-12-24 · 수동 T4 × 2 재현
+
+[Zo-Dual v2 결과](results/phase10-spatial-v1/zo-dual-v2.json)와 [Zo-Verify v1](results/phase10-spatial-v1/zo-verify/run.json)에서 4개 모델 × 2개 시드 × 30 epoch, 16개 파일을 검산했다. 목적은 관측 동작의 제안 다양성이다. [검증 그래프](figures/phase10/spatial/dual.png)와 [연구 보고서](reports/phase10_spatial.md)에 각 모델의 손실과 표본 한계를 기록했다.

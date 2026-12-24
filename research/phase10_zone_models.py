@@ -96,6 +96,76 @@ def learn(job):
     print('fit seconds',run['wall'],'windows',run['windows'],'grid',cells[0])
 
 
+def chart(budget,count,filename):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(12,5),layout='constrained')
+    methods=sorted({x['method'] for x in budget})
+    labels=[k.removeprefix('zone_') for k in methods]
+    y=np.arange(len(methods))
+    for j,k in enumerate([4,8,16,32]):
+        sample={r['method']:r for r in budget if r['k']==k}
+        for ax,field in zip(axes,['success','one_second']):
+            ax.barh(y+(j-1.5)*.18,[sample[name][field] for name in methods],height=.17,
+                    label='K='+str(k),color=('#27678a','#1e9c88','#eeae43','#ae523d')[j])
+    for ax,title in zip(axes,['Full prefix','Within one second']):
+        ax.set_yticks(y,labels,fontsize=9)
+        ax.set(xlim=(0,count),xlabel='Scenes with at least one verified candidate',title=title)
+        ax.spines[['top','right']].set_visible(False)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc='outside lower center',ncol=4)
+    fig.suptitle('Development · 600 Hz previews only · no arm motion')
+    fig.savefig(FIG/filename,dpi=160)
+    plt.close(fig)
+
+
+def recheck(job):
+    root,files=verified(job)
+    cfg=load(OUT/(job+'.json'))
+    rt=load(root/'runtime.json')
+    assert rt['issued']==0 and rt['spec']==digest(OUT/(job+'.json'))
+    assert rt['weights']==cfg['trained']=={a['name']:a['sha'] for a in rows(OUT/'zo-verify/snapshots.csv')
+                                          if a['epoch']=='30'}
+    parents=rows(root/'parents.csv')
+    assert len(parents)==12 and {r['seed']:r['parent_hash'] for r in parents}=={
+        str(x['seed']):x['parent'] for x in cfg['shadow']}
+    active={x['seed'] for x in parents if x['status']=='evaluated'}
+    assert all(f"shadow-{s}.npz" in files for s in active)
+    groups=defaultdict(list)
+    for r in rows(root/'proposals.csv'):
+        assert r['issued']=='0'
+        if int(r['eligible']):
+            assert r['gate']=='clear' and r['supervisor']=='dry_pass' and float(r['min_mm'])>8
+        groups[r['seed'],r['method']].append(r)
+    assert set(groups)=={(s,m) for s in active for m in cfg['trained']}
+    data=rows(root/'budgets.csv')
+    assert len(data)==len({(r['seed'],r['method'],r['k']) for r in data})==len(groups)*4
+    for a in data:
+        k=int(a['k'])
+        group=groups[a['seed'],a['method']]
+        assert [int(x['index']) for x in group]==list(range(32))
+        sub=group[:k]
+        valid=[x for x in sub if int(x['eligible'])]
+        assert len(valid)==int(a['valid'])
+        assert len({x['fingerprint'] for x in valid})==int(a['distinct_valid'])
+        assert bool(valid)==bool(a['first_ms'])
+        assert int(a['in_one_second'])==int(any(float(x['elapsed_ms'])<=1000 for x in valid))
+    budget=[]
+    for m in sorted(cfg['trained']):
+        for k in (4,8,16,32):
+            batch=[a for a in data if a['method']==m and int(a['k'])==k]
+            first=[float(a['first_ms']) for a in batch if a['first_ms']]
+            budget.append(dict(method=m,k=k,n=len(parents),measured=len(batch),success=len(first),
+                     one_second=sum(int(a['in_one_second']) for a in batch),
+                     offered=sum(int(a['n']) for a in batch),unique=sum(int(a['unique']) for a in batch),
+                     distinct_valid=sum(int(a['distinct_valid']) for a in batch),
+                     median_ms=median(first) if first else None,
+                     spread=mean(float(a['mean_spread_rad']) for a in batch) if batch else None))
+    write(SUMMARY/'ddp_preview.csv',budget)
+    chart(budget,len(parents),'dual_preview.png')
+    print(rt['wall'],len(parents),len(active),sum(map(len,groups.values())))
+
+
 def sweep(job):
     root,files=verified(job)
     cfg=load(OUT/(job+'.json'))
@@ -138,9 +208,10 @@ def sweep(job):
               hit_32=len(first),one_second=sum(float(r['ms'])<=1000 for r in first)))
     for name,d in [('budget',budget),('trajectory',methods),('ranking',priority)]:
         write(SUMMARY/(name+'.csv'),d)
+    chart(budget,len(expected),'budget.png')
     save(SUMMARY/'sweep.json',dict(job=job,raw=digest(root/'run.json'),n=len(expected),
                                  evidence_missing=sorted(missing),budgets=budget,routes=methods,ranking=priority))
 
 
 if __name__=='__main__':
-    (learn if sys.argv[1]=='zo-fit' else sweep)(sys.argv[1])
+    {'zo-fit':learn,'zo-recheck':recheck}.get(sys.argv[1],sweep)(sys.argv[1])

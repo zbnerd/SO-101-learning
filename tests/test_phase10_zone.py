@@ -233,3 +233,29 @@ class SpatialModelTests(unittest.TestCase):
         self.assertEqual(len(dev['jobs']['zo-dev']),36)
         self.assertEqual(len(dev['safety']),14)
         self.assertFalse(set(dev['labels'])&set('AC'))
+
+    def test_manual_ddp_receipt(self):
+        from phase10_zone_models import verified, rows, load
+        folder,_=verified('zo-verify')
+        card=load(ROOT/'zo-dual-v2.json')
+        self.assertTrue(card['private'] and card['manual'])
+        self.assertEqual(card['progress']['done'],240)
+        self.assertEqual(len(card['files']),16)
+        snapshots=rows(folder/'snapshots.csv')
+        self.assertEqual(len({x['sha'] for x in snapshots}),16)
+        self.assertEqual(Counter(x['epoch'] for x in snapshots),{'29':8,'30':8})
+        self.assertTrue(all(x['rank_states']=='2' for x in snapshots))
+        seq=rows(folder/'curves.csv')
+        self.assertEqual([int(x['done']) for x in seq],list(range(1,241)))
+        self.assertEqual(seq[-1]['config'],card['progress']['config'])
+        self.assertEqual(float(seq[-1]['validation']),card['progress']['validation'])
+        self.assertTrue(all(x['issued']=='0' and x['positive_labels']=='77' for x in rows(folder/'scores.csv')))
+
+    def test_encoder_and_sampler_not_combined(self):
+        from phase10_zone_models import verified, rows, load
+        folder,files=verified('zo-encoder')
+        cfg=load(folder/'runtime.json')['config']
+        self.assertIn('checkpoint_frozen_diffusion.pt',files)
+        self.assertEqual({r['model'] for r in rows(folder/'quality.csv')},{'frozen_diffusion'})
+        self.assertEqual(cfg['training'],load(ROOT/'zo-fit/runtime.json')['training'])
+        self.assertEqual(len(rows(ROOT/'analysis/loss.csv')),21)

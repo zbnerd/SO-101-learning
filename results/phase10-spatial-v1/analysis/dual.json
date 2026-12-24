@@ -1,0 +1,346 @@
+{
+  "curves": [
+    {
+      "kind": "conditional",
+      "seed": 811,
+      "name": "zone_conditional_811",
+      "initial_train": "0.09082714468240738",
+      "train": "0.026050526648759842",
+      "initial_val": "0.0712200403213501",
+      "val": "0.022057626396417618",
+      "peak": "26.732421875"
+    },
+    {
+      "kind": "conditional",
+      "seed": 821,
+      "name": "zone_conditional_821",
+      "initial_train": "0.10285904258489609",
+      "train": "0.026156596839427948",
+      "initial_val": "0.07983044534921646",
+      "val": "0.021984992548823357",
+      "peak": "26.732421875"
+    },
+    {
+      "kind": "cvae",
+      "seed": 811,
+      "name": "zone_cvae_811",
+      "initial_train": "0.2212371975183487",
+      "train": "0.06595247238874435",
+      "initial_val": "0.18084412813186646",
+      "val": "0.06172420084476471",
+      "peak": "26.96875"
+    },
+    {
+      "kind": "cvae",
+      "seed": 821,
+      "name": "zone_cvae_821",
+      "initial_train": "0.22964058816432953",
+      "train": "0.06783998012542725",
+      "initial_val": "0.18696948885917664",
+      "val": "0.06171456724405289",
+      "peak": "27.03173828125"
+    },
+    {
+      "kind": "diffusion",
+      "seed": 811,
+      "name": "zone_diffusion_811",
+      "initial_train": "0.5927401781082153",
+      "train": "0.3660393953323364",
+      "initial_val": "0.5338518619537354",
+      "val": "0.3728445768356323",
+      "peak": "26.802734375"
+    },
+    {
+      "kind": "diffusion",
+      "seed": 821,
+      "name": "zone_diffusion_821",
+      "initial_train": "0.5669125914573669",
+      "train": "0.3707753121852875",
+      "initial_val": "0.5352176427841187",
+      "val": "0.37324851751327515",
+      "peak": "26.8544921875"
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 811,
+      "name": "zone_graph_diffusion_811",
+      "initial_train": "0.6047950387001038",
+      "train": "0.3712061047554016",
+      "initial_val": "0.5509041547775269",
+      "val": "0.3736787438392639",
+      "peak": "28.70751953125"
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 821,
+      "name": "zone_graph_diffusion_821",
+      "initial_train": "0.5529652237892151",
+      "train": "0.37286219000816345",
+      "initial_val": "0.5294507741928101",
+      "val": "0.3725169599056244",
+      "peak": "28.65576171875"
+    }
+  ],
+  "endpoints": [
+    {
+      "kind": "conditional",
+      "seed": 811,
+      "name": "zone_conditional_811",
+      "k": 4,
+      "rmse_rad": 0.046475980430841446,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 811,
+      "name": "zone_conditional_811",
+      "k": 8,
+      "rmse_rad": 0.046475980430841446,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 811,
+      "name": "zone_conditional_811",
+      "k": 16,
+      "rmse_rad": 0.046475980430841446,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 811,
+      "name": "zone_conditional_811",
+      "k": 32,
+      "rmse_rad": 0.046475980430841446,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 821,
+      "name": "zone_conditional_821",
+      "k": 4,
+      "rmse_rad": 0.054008014500141144,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 821,
+      "name": "zone_conditional_821",
+      "k": 8,
+      "rmse_rad": 0.054008014500141144,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 821,
+      "name": "zone_conditional_821",
+      "k": 16,
+      "rmse_rad": 0.054008014500141144,
+      "distinct": 2.0
+    },
+    {
+      "kind": "conditional",
+      "seed": 821,
+      "name": "zone_conditional_821",
+      "k": 32,
+      "rmse_rad": 0.054008014500141144,
+      "distinct": 2.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 811,
+      "name": "zone_cvae_811",
+      "k": 4,
+      "rmse_rad": 0.15307070910930634,
+      "distinct": 4.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 811,
+      "name": "zone_cvae_811",
+      "k": 8,
+      "rmse_rad": 0.09921779781579972,
+      "distinct": 8.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 811,
+      "name": "zone_cvae_811",
+      "k": 16,
+      "rmse_rad": 0.07177208811044693,
+      "distinct": 16.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 811,
+      "name": "zone_cvae_811",
+      "k": 32,
+      "rmse_rad": 0.051539179682731626,
+      "distinct": 32.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 821,
+      "name": "zone_cvae_821",
+      "k": 4,
+      "rmse_rad": 0.13964294642210007,
+      "distinct": 4.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 821,
+      "name": "zone_cvae_821",
+      "k": 8,
+      "rmse_rad": 0.09526384621858597,
+      "distinct": 8.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 821,
+      "name": "zone_cvae_821",
+      "k": 16,
+      "rmse_rad": 0.06939937472343445,
+      "distinct": 16.0
+    },
+    {
+      "kind": "cvae",
+      "seed": 821,
+      "name": "zone_cvae_821",
+      "k": 32,
+      "rmse_rad": 0.05281788185238838,
+      "distinct": 32.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 811,
+      "name": "zone_diffusion_811",
+      "k": 4,
+      "rmse_rad": 0.1657010018825531,
+      "distinct": 4.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 811,
+      "name": "zone_diffusion_811",
+      "k": 8,
+      "rmse_rad": 0.12506979703903198,
+      "distinct": 8.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 811,
+      "name": "zone_diffusion_811",
+      "k": 16,
+      "rmse_rad": 0.09146374762058258,
+      "distinct": 16.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 811,
+      "name": "zone_diffusion_811",
+      "k": 32,
+      "rmse_rad": 0.07303986251354218,
+      "distinct": 32.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 821,
+      "name": "zone_diffusion_821",
+      "k": 4,
+      "rmse_rad": 0.1675650030374527,
+      "distinct": 4.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 821,
+      "name": "zone_diffusion_821",
+      "k": 8,
+      "rmse_rad": 0.12250451296567917,
+      "distinct": 8.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 821,
+      "name": "zone_diffusion_821",
+      "k": 16,
+      "rmse_rad": 0.08920060396194458,
+      "distinct": 16.0
+    },
+    {
+      "kind": "diffusion",
+      "seed": 821,
+      "name": "zone_diffusion_821",
+      "k": 32,
+      "rmse_rad": 0.07317278683185577,
+      "distinct": 32.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 811,
+      "name": "zone_graph_diffusion_811",
+      "k": 4,
+      "rmse_rad": 0.1672426640987396,
+      "distinct": 4.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 811,
+      "name": "zone_graph_diffusion_811",
+      "k": 8,
+      "rmse_rad": 0.12610916197299957,
+      "distinct": 8.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 811,
+      "name": "zone_graph_diffusion_811",
+      "k": 16,
+      "rmse_rad": 0.09351220577955247,
+      "distinct": 16.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 811,
+      "name": "zone_graph_diffusion_811",
+      "k": 32,
+      "rmse_rad": 0.07494373619556427,
+      "distinct": 32.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 821,
+      "name": "zone_graph_diffusion_821",
+      "k": 4,
+      "rmse_rad": 0.16422145664691926,
+      "distinct": 4.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 821,
+      "name": "zone_graph_diffusion_821",
+      "k": 8,
+      "rmse_rad": 0.12346869558095933,
+      "distinct": 8.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 821,
+      "name": "zone_graph_diffusion_821",
+      "k": 16,
+      "rmse_rad": 0.09131848812103271,
+      "distinct": 16.0
+    },
+    {
+      "kind": "graph_diffusion",
+      "seed": 821,
+      "name": "zone_graph_diffusion_821",
+      "k": 32,
+      "rmse_rad": 0.07337502390146255,
+      "distinct": 32.0
+    }
+  ],
+  "states": 62,
+  "job": "zo-verify",
+  "bytes": 3441512,
+  "raw": "75963782dd83a223776900e8888699a9f8d471613516ebc132fab6be165e641a"
+}

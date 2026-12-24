@@ -124,6 +124,14 @@ def plan(job):
     elif job=='zo-dev':
         save(dest,development(job))
         return load(dest)
+    elif job=='zo-recheck':
+        from phase10_aff_collect import rows
+        dev=load(OUT/'zo-dev.json')
+        trained={r['name']:r['sha'] for r in rows(OUT/'zo-verify/snapshots.csv') if r['epoch']=='30'}
+        assert len(trained)==8
+        save(dest,dict(base=BASE,trained=trained,hz=[600,30],limit=30,margin_mm=8,
+                       shadow=dev['shadow'],scope='preview only',jobs={job:dev['shadow']}))
+        return load(dest)
     elif job=='zo-proof':
         # Same fixture law, fresh development samples. No selection by 10.6 outcomes.
         items=[row(g,4841000+1000*i+j,'validation') for j in range(4) for i,g in enumerate(JOBS)]
@@ -163,6 +171,10 @@ def build(base,work,job):
     if job=='zo-proof':
         program='phase10_zone_loop'
         extras=['aff_views','zone_map','zone_graph','zone_control']
+    if job=='zo-recheck':
+        program='phase10_zone_recheck'
+        extras=functions()
+        inputs=['geekdele/so101-rpl-zo-dual/2']
     if job=='zo-bank':
         program='phase10_zone_bank'
         extras+=['zone_roll','zone_graph','zone_views']
@@ -170,6 +182,8 @@ def build(base,work,job):
                                               ['pitch_yblind','pitch_yclear'])]
     if data.get('weights'):
         files+=[R/'phase09_pitch_yblind.py',R/'phase09_real_models.py']
+    if job=='zo-recheck':
+        files+=[R/'phase09_real_models.py']
     files+=[R/('phase10_'+s+'.py') for s in extras]
     checks={f.name:digest(f) for f in files+[alloc,R/(program+'.py')]}
     if data.get('scope')=='locked evaluation':

@@ -1,0 +1,51 @@
+{
+  "id": "geekdele/so101-rpl-zo-dual",
+  "version": 2,
+  "manual": true,
+  "private": true,
+  "device": "NvidiaTeslaT4",
+  "settings": {
+    "epochs": 30,
+    "seeds": [
+      811,
+      821
+    ],
+    "training": "bc9b204e5cc1470d324dd73802801ece5607abbe65748d3839d40c027e4fc4d6",
+    "sources": {
+      "phase09_real_models": "c43d0a4ad88e5bc73a27619b26dabcd6a77f12bf7b10636fe8179d3d280207f2",
+      "phase10_aff_metrics": "9c0fd34f856321a8a7e45c78368f1289d9cb6cefd2072660c255afd242dbc02b",
+      "phase10_zone_graph": "496e0c6439607de165e89eff8f65f7010ed44729690ca9997780ab1e0f65d861",
+      "phase10_zone_map": "a4a10cd33bd2f7d12701780ec0d613cfbf609a00277b37d8cafca30cb27fe391",
+      "phase10_zone_net": "6417f4fc8520b8503eb4353f0d5ed8e6560b72ec5e08f53bca84a5896a565908",
+      "phase10_zone_route": "94b965523dcd41f4c5dd0cfef3ccbef0ce6ec2933ef3dee04d7ea90165ab3d57",
+      "phase10_zone_fit": "46b9814d801d0777880903f3816433372085195c01d404afc86744ab11a99d20",
+      "phase10_zone_dual": "a694f3fe1ea20f657931b63ab4e816e532baff472a27ad85239f2c77111a795c"
+    }
+  },
+  "files": [
+    "zone_conditional_811-0.pt",
+    "zone_conditional_811-1.pt",
+    "zone_conditional_821-0.pt",
+    "zone_conditional_821-1.pt",
+    "zone_cvae_811-0.pt",
+    "zone_cvae_811-1.pt",
+    "zone_cvae_821-0.pt",
+    "zone_cvae_821-1.pt",
+    "zone_diffusion_811-0.pt",
+    "zone_diffusion_811-1.pt",
+    "zone_diffusion_821-0.pt",
+    "zone_diffusion_821-1.pt",
+    "zone_graph_diffusion_811-0.pt",
+    "zone_graph_diffusion_811-1.pt",
+    "zone_graph_diffusion_821-0.pt",
+    "zone_graph_diffusion_821-1.pt"
+  ],
+  "progress": {
+    "config": "zone_graph_diffusion_821",
+    "done": 240,
+    "epoch": 30,
+    "loss": 0.37286219000816345,
+    "validation": 0.3725169599056244,
+    "average_peak_mib": 28.65576171875
+  }
+}

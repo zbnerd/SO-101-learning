@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-rpl-zo-verify",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-rpl-zo-dual/2",
+    "geekdele/so101-rpl-zo-fit/1"
+  ],
+  "outputs": [
+    "curves.csv",
+    "runtime.json",
+    "scores.csv",
+    "snapshots.csv"
+  ],
+  "source": "37d25b9eaa3a7a3ad4b01cd5d7af88e52816ec967d3f5a3d5d4a69029ef1fe58",
+  "sha256": {
+    "runtime.json": "9595f46ca73614f3d00ed46073eb6c8c018d3e5080534d20a8d3d7da64d49ca0",
+    "curves.csv": "650a3b712286844fe5253a7c7e28bde50e59893e032f301fa8b9abdfb9cc2670",
+    "scores.csv": "7cb89073d49adbe036732ebd98c3a2c10408efe62d9f64b770d3b3e1de7a321c",
+    "snapshots.csv": "6ceb2da9d7aef31e959d1e9b823eedf6ccfd54ec1c6e0dabd134d650caccc90c"
+  }
+}
