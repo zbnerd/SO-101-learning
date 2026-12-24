@@ -1,0 +1,11 @@
+split,group,arm,stage,reason,n
+diagnostic,all,A,OBSERVE,blind_zone,20
+diagnostic,all,C,OBSERVE,blind_zone,15
+diagnostic,all,C,PLAN_APPROACH,approach_tamp_unverified,5
+validation,all,A,OBSERVE,blind_zone,2
+validation,all,A,SELECT_TARGET,target_scene,3
+validation,all,A,SELECT_TARGET,target_not_observed,1
+validation,all,A,PLAN_APPROACH,approach_tamp_unverified,2
+validation,all,C,PLAN_APPROACH,approach_tamp_unverified,4
+validation,all,C,SELECT_TARGET,target_scene,3
+validation,all,C,SELECT_TARGET,target_not_observed,1

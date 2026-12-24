@@ -159,3 +159,32 @@ class SpatialModelTests(unittest.TestCase):
         before=masked_loss(p,y)
         p[0,2]=300.
         self.assertEqual(before.item(),masked_loss(p,y).item())
+
+    def test_proof_manifest_and_discordance(self):
+        from phase10_zone_outcomes import registry, paired, holm
+        data=registry('zo-proof')
+        self.assertEqual(len(data),72)
+        old={r['seed']:r for r in data if r['policy']=='A'}
+        new={r['seed']:r for r in data if r['policy']=='C'}
+        self.assertEqual({s:r['initial'] for s,r in old.items()},{s:r['initial'] for s,r in new.items()})
+        moved=[s for s,r in old.items() if r['zone'] and new[s]['observed']]
+        self.assertEqual(len(moved),7)
+        self.assertTrue(all(new[s]['reason']=='approach_tamp_unverified' for s in moved))
+        self.assertTrue(all(old[s]['complete']==new[s]['complete'] for s in old))
+        table=paired([0]*6,[1]*6)
+        self.assertEqual(table['p'],.03125)
+        self.assertEqual(table['zero_to_one'],6)
+        more=[dict(p=1.),table,dict(p=.05)]
+        holm(more)
+        self.assertEqual([r['holm'] for r in more],[1.,.09375,.1])
+        with self.assertRaises(ValueError):
+            paired([0,1],[1])
+
+    def test_archive_version_hashes(self):
+        import hashlib
+        for k in ('zo-bank','zo-probe','zo-proof'):
+            card=json.loads((ROOT/k/'run.json').read_text())
+            self.assertTrue(card['private'])
+            self.assertEqual(card['device'],'CPU')
+            for f,h in card['sha256'].items():
+                self.assertEqual(hashlib.sha256((ROOT/k/f).read_bytes()).hexdigest(),h)
