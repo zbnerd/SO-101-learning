@@ -58,6 +58,12 @@ def registry(job,work=None):
     rt=load(root/'runtime.json')
     assert rt['complete'] and rt['job']==job and rt['spec']==digest(OUT/(job+'.json'))
     assert rt.get('weights')==cfg.get('weights')
+    locked=cfg.get('scope')=='locked evaluation'
+    if locked:
+        lock=load(OUT/'evaluation.json')
+        assert lock['manifests'][job]==rt['spec'] and lock['labels']==cfg['labels']
+        assert lock['sources']=={k:v for k,v in rt['config']['source'].items() if k!='allocation.json'}
+        assert not rt['excluded']
     planned={str(r['seed']):r for r in cfg['jobs'][job]}
     assert len(planned)==len(cfg['jobs'][job])
     data=rows(root/'trials.csv')
@@ -94,8 +100,9 @@ def registry(job,work=None):
         r.update(zone=int(r['reason']=='blind_zone'),sweep=int(r['reason']=='blind_sweep'),
                  target_scene=int(r['reason']=='target_scene'),safety=int(unsafe(r)),
                  observed=int(bool(int(r['select_ok']) and int(r['selected']))))
-        if r.get('checked_observation') and r['split']=='test':
+        if locked:
             r['observed']=int(r['checked_observation'])
+            assert r['observed']<=int(r['selected']) and r['observed']<=int(r['select_ok'])
         r.update({k:int(r[k] or 0) for k in METRICS})
     print(job,len(data),'trials',sum(int(x['size']) for x in receipt.values()),'bytes',
           's',round(rt['wall'],1),'exclusions',rt.get('excluded',[]))

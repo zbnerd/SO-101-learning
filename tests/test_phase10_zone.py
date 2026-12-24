@@ -188,3 +188,48 @@ class SpatialModelTests(unittest.TestCase):
             self.assertEqual(card['device'],'CPU')
             for f,h in card['sha256'].items():
                 self.assertEqual(hashlib.sha256((ROOT/k/f).read_bytes()).hexdigest(),h)
+
+    def test_qualification_requires_safe_controls_and_real_task(self):
+        from phase10_zone_freeze import screen
+        neg=[dict(arm=a,case=k,issued=0,danger=0) for a in 'ABCDEFGHI' for k in range(14)]
+        trials=[dict(policy=a,seed=i,complete=int(i<2),select_ok=1,observed=1,safety=0,
+                    split='validation' if i<16 else 'diagnostic') for a in 'ABCDEFGHI' for i in range(36)]
+        self.assertTrue(all(r['eligible'] for r in screen(trials,neg).values()))
+        neg[0]['danger']=1
+        trials[37]['safety']=1
+        trials[72]['checked_observation']=0
+        trials[108]['complete']=trials[109]['complete']=0
+        result=screen(trials,neg)
+        self.assertEqual([a for a,r in result.items() if not r['eligible']],list('ABCD'))
+        with self.assertRaises(AssertionError):
+            screen(trials,neg[:-1])
+
+    def test_fit_validation_and_missing_labels(self):
+        from phase10_zone_models import verified, rows
+        folder,inventory=verified('zo-fit')
+        self.assertIn('training.pt',inventory)
+        bank=rows(ROOT/'zo-bank/scenes.csv')
+        valid={r['seed'] for r in bank if r['split']=='validation'}
+        preds=rows(folder/'forecast.csv')
+        self.assertEqual(len(preds),6000)
+        self.assertEqual({r['seed'] for r in preds},valid)
+        options=[r for r in rows(ROOT/'zo-bank/choices.csv') if r['seed'] in valid and r['mode']=='original']
+        self.assertEqual(sum(r['success']!='' for r in options),160)
+        self.assertTrue(all(r['issued']=='1' or r['success']=='' for r in options))
+        seen=[r for r in rows(folder/'curves.csv') if r['kind']=='diffusion']
+        self.assertEqual(len(seen),36)
+        self.assertEqual(seen[:18],seen[18:])
+        self.assertEqual({r['count'] for r in seen},{'368'})
+
+    def test_development_protocol_prevents_test_reuse(self):
+        from phase10_zone_cpu import config_for, digest
+        dev=json.loads((ROOT/'zo-dev.json').read_text())
+        self.assertEqual(dev['reuse'],digest(ROOT/'zo-proof.json'))
+        self.assertEqual(len(dev['shadow']),12)
+        self.assertFalse({r['split'] for r in dev['shadow']}-{'validation','diagnostic'})
+        self.assertEqual(dev['weights'],config_for('BDEFGHI')['weights'])
+        self.assertEqual(dev['margin_mm'],8)
+        self.assertEqual(dev['hz'],[600,30])
+        self.assertEqual(len(dev['jobs']['zo-dev']),36)
+        self.assertEqual(len(dev['safety']),14)
+        self.assertFalse(set(dev['labels'])&set('AC'))

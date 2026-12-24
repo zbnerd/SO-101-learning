@@ -68,12 +68,19 @@ def train(cfg):
                     continue
                 if saved['signature']!=signature or saved['epoch']<=cursor:
                     continue
+                saved_best=saved
                 model.module.load_state_dict(saved['model'])
                 opt.load_state_dict(saved['optimizer'])
                 cursor=saved['epoch']
                 history=saved['history']
                 torch.set_rng_state(saved['rng'][rank][0])
                 torch.cuda.set_rng_state(saved['rng'][rank][1])
+            torch.cuda.reset_peak_memory_stats()
+            if rank==0 and cursor==cfg['epochs']:
+                checkpoint(OUT/(filename+f'-{(cursor-1)%2}.pt'),saved_best)
+                tmp=OUT/'dual.tmp'
+                tmp.write_text(json.dumps(history[-1]))
+                tmp.replace(OUT/'dual.json')
             for j in range(cursor,cfg['epochs']):
                 order=torch.randperm(len(ids),generator=torch.Generator().manual_seed(seed+j))
                 # Equal batch counts on both ranks and no dropped sample.

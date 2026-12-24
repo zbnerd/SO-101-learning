@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-rpl-zo-encoder",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-rpl-zo-fit/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "outputs": [
+    "checkpoint_frozen_diffusion.pt",
+    "curves.csv",
+    "quality.csv",
+    "runtime.json"
+  ],
+  "source": "ecf38e9b8b46200396c7a3091141d506d1beadcd52d8ae4901e7171b4203830c",
+  "sha256": {
+    "runtime.json": "1905eb536fe8c01ceeb1d7a8b651e691da59a04dbc12a2f9e6cbcef5ca08dc1a",
+    "curves.csv": "431267f07b9652d9e512e315e6b896cbb8e9151ddd2690828526251b0d54bd2b",
+    "quality.csv": "a3d7a09815e5747df8f82377b9485b9e609131ff546314ddb899b7bcb656e8b5"
+  }
+}

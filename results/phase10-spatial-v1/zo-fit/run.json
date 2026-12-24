@@ -1,0 +1,47 @@
+{
+  "id": "geekdele/so101-rpl-zo-fit",
+  "private": true,
+  "version": 1,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-bc-act-4367-offline/2",
+    "geekdele/so101-diffusion-4367-offline/2"
+  ],
+  "outputs": [
+    "checkpoint_act.pt",
+    "checkpoint_bc.pt",
+    "checkpoint_conditional.pt",
+    "checkpoint_cvae.pt",
+    "checkpoint_diffusion.pt",
+    "checkpoint_gat.pt",
+    "checkpoint_gcn.pt",
+    "checkpoint_geometry.pt",
+    "checkpoint_graph_diffusion.pt",
+    "checkpoint_mlp.pt",
+    "checkpoint_pointnet.pt",
+    "checkpoint_rgb_new.pt",
+    "checkpoint_sage.pt",
+    "checkpoint_station.pt",
+    "checkpoint_transformer.pt",
+    "curves.csv",
+    "display.csv",
+    "forecast.csv",
+    "grid.csv",
+    "grid.joblib",
+    "quality.csv",
+    "runtime.json",
+    "spatial.pt",
+    "training.pt"
+  ],
+  "source": "72db71abfd98f572c79f97aab51804bfe436238a036b3733cc36e8dfaa6aac8f",
+  "sha256": {
+    "runtime.json": "7cd039a9d62f79189f8498117192c59e9d1a2ef8f18f5535f9904eac53c153e0",
+    "curves.csv": "4e1e2b40a71be60206ab8b42a20b729cff2c094d0b3cacb708063cfcb894000a",
+    "display.csv": "54bf056756446a0b30d138b84ebc304df6a39c115c1637464bea12e5a5633d17",
+    "forecast.csv": "ab27ada225265514e409e1829ed0690ae7419e2e1ada392966aaa924564b9f96",
+    "grid.csv": "fbb598d82d690cd724594184659cb6508237770fe80339c5bedd4e00b60d2a19",
+    "quality.csv": "d34a25f2bbdea36830e56192421974804ee0d3d0ba22f687e5ae39078eac9a9b"
+  }
+}

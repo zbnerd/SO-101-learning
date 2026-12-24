@@ -1,0 +1,12 @@
+{
+  "id": "geekdele/so101-rpl-zo-dual",
+  "version": 1,
+  "source": "8a358aeb2f8c8e27547ace1b4e2f586f1cb5c530941b9141b67cc3acf82e662d",
+  "private": true,
+  "run": false,
+  "device": "NvidiaTeslaT4",
+  "input": [
+    "geekdele/so101-rpl-zo-fit/1"
+  ],
+  "torch_world_size": 2
+}

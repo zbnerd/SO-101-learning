@@ -179,5 +179,11 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--job',choices=('zo-probe','zo-bank'),default='zo-probe')
     cli.add_argument('--check',action='store_true')
+    cli.add_argument("--loops",nargs="+",help="Pinned zo jobs with saved private replay bundles")
+    cli.add_argument("--work",default="~/.local/state/so101/zo-recovery")
     args=cli.parse_args()
+    if args.loops:
+        from phase10_zone_replay import Path, Replay, ReplayDisplay, tracks
+        show(Replay(tracks(Path(args.work).expanduser(),args.loops)),ASSETS,args.check,ReplayDisplay,"Phase 10.7/8 | Paired rollouts")
+        raise SystemExit
     show(Player(bank(args.job)),ASSETS,args.check,Spatial,'10.7 / 10.8   |   Evidence & actions')

@@ -1,0 +1,38 @@
+{
+  "config": {
+    "epochs": 18,
+    "seed": 803,
+    "data": {
+      "runtime.json": "ddac3728b414109a55b7e5fd04011238e5be4cc7d95ab84ad073f53408b6bca7",
+      "choices.csv": "c3984cfc696e35f7cdce8d1bfe36f63f1932df97bcb570f050b2b3aadc044cbd",
+      "maps.csv": "0181226f2573d5b3e5c404ee46ce1dc65bf1f697966ab3a77d711976c7243393",
+      "scenes.csv": "3e0865390cde0a3ceea475148ac9490002d0d2936048297e18b9a9c90e62a3ba",
+      "stations.csv": "0b57e0ff60a15f04aa22dc2c1687aff608c8b4c72402b42331946e291acc3a27"
+    },
+    "resume": {
+      "bc": "997cffe3e45e7e0bd5c50fff702dccf848d286e764b032e48ff73f6af2234dce",
+      "act": "1d9738bdff4af55194a3980e483e7fee92a66758615130975d4d09d246040783",
+      "diffusion": "a3350250717164a97c61539c18bc2dc9920613bca5518c108d721924d5f56bf0"
+    },
+    "sources": {
+      "phase09_real_models": "c43d0a4ad88e5bc73a27619b26dabcd6a77f12bf7b10636fe8179d3d280207f2",
+      "phase10_aff_metrics": "9c0fd34f856321a8a7e45c78368f1289d9cb6cefd2072660c255afd242dbc02b",
+      "phase10_zone_graph": "496e0c6439607de165e89eff8f65f7010ed44729690ca9997780ab1e0f65d861",
+      "phase10_zone_map": "a4a10cd33bd2f7d12701780ec0d613cfbf609a00277b37d8cafca30cb27fe391",
+      "phase10_zone_net": "6417f4fc8520b8503eb4353f0d5ed8e6560b72ec5e08f53bca84a5896a565908",
+      "phase10_zone_route": "94b965523dcd41f4c5dd0cfef3ccbef0ce6ec2933ef3dee04d7ea90165ab3d57",
+      "phase10_zone_fit": "46b9814d801d0777880903f3816433372085195c01d404afc86744ab11a99d20"
+    }
+  },
+  "wall": 801.652074152,
+  "weights": "3cb680bd0f131e281e31516ec5b568abca38ee1a8994578c35cfe825e728678e",
+  "training": "bc9b204e5cc1470d324dd73802801ece5607abbe65748d3839d40c027e4fc4d6",
+  "fit": 500,
+  "val": 100,
+  "positive": 368,
+  "windows": [
+    368,
+    77
+  ],
+  "torch": "2.11.0+cpu"
+}

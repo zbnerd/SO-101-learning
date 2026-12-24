@@ -689,3 +689,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ### 2026-12-22 · 10.7·10.8 [zo-probe](reports/phase10_spatial.md)
 
 비공개 Kaggle CPU v1. 과거 개발 456개 사전 판정 일치, 과거 독립 19장면 진단, 별도 16장면에서 새 관측 이동 24회 중 대상·통 확인 8회. 미실행 후보의 성공은 미상이다.
+
+### 2026-12-24 · 10.7/8 공간 검사와 학습
+
+[zo-proof](results/phase10-spatial-v1/analysis/zo-proof_metrics.csv) 실제 폐루프 72회에서 대상 확인 +7, 작업 완료 변화 0건이었다. [zo-fit](results/phase10-spatial-v1/zo-fit/runtime.json) CPU 801.65초와 [zo-encoder](results/phase10-spatial-v1/zo-encoder/runtime.json) CPU 112.00초를 검산했다. 500개 Train과 100개 Validation에서 21개 신경망 조건과 격자 모델을 분리했다. [중복 로그와 수동 GPU 재현](reports/phase10_spatial.md)을 참조한다.

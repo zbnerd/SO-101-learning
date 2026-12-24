@@ -74,6 +74,45 @@ def hard_cases(first,n,split):
     return out
 
 
+def functions():
+    return ['aff_views','zone_map','zone_graph','zone_control','aff_live','aff_decide','aff_metrics',
+            'aff_capture','zone_net','zone_route','zone_search','zone_fit','zone_views',
+            'zone_sweep','zone_policy']
+
+
+def config_for(labels):
+    report=load(OUT/'zo-fit/runtime.json')
+    previous=load(PRIOR/'freeze.json')
+    assert report['fit']==500 and report['val']==100 and report['positive']>0
+    for module,h in report['config']['sources'].items():
+        assert digest(R/(module+'.py'))==h
+    assert previous['modules']['phase10_aff_decide']==digest(R/'phase10_aff_decide.py')
+    assert previous['live']==digest(R/'phase10_aff_live.py')
+    return dict(labels=list(labels),hz=[600,30],limit=30,margin_mm=8,method=previous['method'],
+                weight=previous['weight'],prior=previous['model_input'],weights=report['weights'],
+                fit='geekdele/so101-rpl-zo-fit/1',model=803,max_proposals=4,
+                safety_policy='unchanged independent supervisor, no teacher inputs')
+
+
+def development(job):
+    from phase10_aff_collect import rows
+    saved=load(OUT/'zo-proof.json')
+    development=saved['jobs']['zo-proof']
+    identified={int(r['seed']):r for r in rows(OUT/'zo-bank/scenes.csv')}
+    val=load(OUT/'zo-bank.json')['jobs']['zo-bank']
+    # First two validation scenes per group plus four near-base diagnostics, no outcome filter.
+    shadow=[x for x in val if x['split']=='validation'][:8]
+    for g in ('bin','both'):
+        for flip in (0,1):
+            shadow.append(next(x for x in val if x['split']=='diagnostic' and x['group']==g
+                               and x['seed']%2==flip))
+    assert len(shadow)==len({x['seed'] for x in shadow})==12
+    return dict(base=BASE,jobs={job:development},safety_first=saved['safety_first'],safety=saved['safety'],
+                control='zo-proof',reuse=digest(OUT/'zo-proof.json'),scope='development only',
+                shadow=[dict(x,parent=identified[x['seed']]['parent']) for x in shadow],
+                **config_for('BDEFGHI'))
+
+
 def plan(job):
     dest=OUT/(job+'.json')
     if dest.exists():
@@ -82,6 +121,9 @@ def plan(job):
         items=[row(g,4811000+1000*i+j,'pilot') for j in range(4) for i,g in enumerate(JOBS)]
         checked=exclude(items)
         items+=audit()
+    elif job=='zo-dev':
+        save(dest,development(job))
+        return load(dest)
     elif job=='zo-proof':
         # Same fixture law, fresh development samples. No selection by 10.6 outcomes.
         items=[row(g,4841000+1000*i+j,'validation') for j in range(4) for i,g in enumerate(JOBS)]
@@ -114,6 +156,10 @@ def build(base,work,job):
     program='phase10_zone_roll'
     inputs=[]
     extras=['aff_views','aff_capture','aff_turn','zone_map']
+    if data.get('weights'):
+        program='phase10_zone_loop'
+        extras=functions()
+        inputs=[data['fit']]+([data['prior']] if 'B' in data['labels'] else [])
     if job=='zo-proof':
         program='phase10_zone_loop'
         extras=['aff_views','zone_map','zone_graph','zone_control']
@@ -122,8 +168,13 @@ def build(base,work,job):
         extras+=['zone_roll','zone_graph','zone_views']
     files=[R/('phase09_'+s+'.py') for s in CORE+([] if program=='phase10_zone_loop' else
                                               ['pitch_yblind','pitch_yclear'])]
+    if data.get('weights'):
+        files+=[R/'phase09_pitch_yblind.py',R/'phase09_real_models.py']
     files+=[R/('phase10_'+s+'.py') for s in extras]
     checks={f.name:digest(f) for f in files+[alloc,R/(program+'.py')]}
+    if data.get('scope')=='locked evaluation':
+        assert digest(alloc)==load(OUT/'evaluation.json')['manifests'][job]
+        assert data['sources']=={k:h for k,h in checks.items() if k!='allocation.json'}
     save(config,dict(commit=BASE,source=checks,environment=load(OLD/'records.json')['environment']))
     notebook(base,folder,job,program,files+[alloc,config],inputs)
     rename(folder,job)
