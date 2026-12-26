@@ -1,0 +1,59 @@
+{
+  "measurement": {
+    "counts": {
+      "part": "all",
+      "group": "all",
+      "n": 300,
+      "stationary": 228,
+      "look": 31,
+      "unknown": 41,
+      "placement_infeasible": 28,
+      "start_blocked": 0,
+      "continue_checks": 231,
+      "sensitivity_changes": 0
+    },
+    "oracle_131mm": [
+      {
+        "part": "all",
+        "oracle_131mm": "excluded",
+        "n": 69,
+        "stationary": 20,
+        "look": 8,
+        "unknown": 41
+      },
+      {
+        "part": "all",
+        "oracle_131mm": "not_excluded",
+        "n": 231,
+        "stationary": 208,
+        "look": 23,
+        "unknown": 0
+      }
+    ],
+    "observation_ticks": 29140,
+    "invalid": {
+      "blind_zone": 40,
+      "bin_blocked_view": 1
+    }
+  },
+  "replay": {
+    "n": 19,
+    "center_only_changes": [
+      "4851022"
+    ],
+    "cases": {
+      "continue_checks": 15,
+      "placement_infeasible": 3,
+      "unknown": 1
+    },
+    "recovered": 13,
+    "before": 13,
+    "removed_sweeps": 90,
+    "removed_choices": 30,
+    "ticks": 221280,
+    "matched_images": 53,
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0
+  }
+}

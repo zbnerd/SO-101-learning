@@ -1,0 +1,7 @@
+part,oracle_131mm,n,stationary,look,unknown
+measure,excluded,31,8,1,22
+measure,not_excluded,119,109,10,0
+check,excluded,38,12,7,19
+check,not_excluded,112,99,13,0
+all,excluded,69,20,8,41
+all,not_excluded,231,208,23,0

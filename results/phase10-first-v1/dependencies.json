@@ -1,0 +1,62 @@
+{
+  "base": "9d623b99b11b66d243709072691458416e766703",
+  "inputs": [
+    "measured center",
+    "registered radius floor and measured radius",
+    "shell buffer",
+    "link allowance",
+    "observation uncertainty",
+    "pan",
+    "calibrated shoulder box"
+  ],
+  "invariant_at_fixed_pan": [
+    "pad direction",
+    "wrist roll",
+    "carry height",
+    "carry pitch",
+    "offset",
+    "approach cost"
+  ],
+  "condition": "Vertical overlap. HOME pan in [-0.01,0.01]. A positive value never approves motion.",
+  "prior_calibration": "24bb541bfb141fb6d053c2517342f9896737f313b137be5e5eb8d8801ccc771e",
+  "prior_observations": [
+    {
+      "seed": "4851002",
+      "zero_mm": -7.256261472096227,
+      "current_mm": -7.256261472096227,
+      "home_upper_mm": -7.211460123878458,
+      "required_mm": 131.0,
+      "pan_start": 0.0,
+      "radius_mm": 117.0,
+      "pad_mm": 14.0,
+      "center_x": 0.20670319878957433,
+      "center_y": -0.05767852518070313
+    },
+    {
+      "seed": "4851022",
+      "zero_mm": -0.28281694898572596,
+      "current_mm": -0.28281694898572596,
+      "home_upper_mm": -0.27469601938803623,
+      "required_mm": 131.0,
+      "pan_start": 0.0,
+      "radius_mm": 117.0,
+      "pad_mm": 14.0,
+      "center_x": 0.21034924892747472,
+      "center_y": -0.06818030884960614
+    },
+    {
+      "seed": "4851022",
+      "zero_mm": -0.6547485026844697,
+      "current_mm": -0.6547485026844697,
+      "home_upper_mm": -0.6451243639189009,
+      "required_mm": 131.36496000381914,
+      "pan_start": 0.0,
+      "radius_mm": 117.0,
+      "pad_mm": 14.364960003819126,
+      "center_x": 0.21047678506265743,
+      "center_y": -0.06783835806570543
+    }
+  ],
+  "sweeps": 324,
+  "max_abs_mm": 6.716849298982197e-14
+}
