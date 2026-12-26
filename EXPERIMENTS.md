@@ -697,3 +697,7 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 ### 2026-12-24 · 수동 T4 × 2 재현
 
 [Zo-Dual v2 결과](results/phase10-spatial-v1/zo-dual-v2.json)와 [Zo-Verify v1](results/phase10-spatial-v1/zo-verify/run.json)에서 4개 모델 × 2개 시드 × 30 epoch, 16개 파일을 검산했다. 목적은 관측 동작의 제안 다양성이다. [검증 그래프](figures/phase10/spatial/dual.png)와 [연구 보고서](reports/phase10_spatial.md)에 각 모델의 손실과 표본 한계를 기록했다.
+
+## 2026-12-26 · phase10-multipath-v1
+
+[원장](results/phase10-multipath-v1/README.md) · [분석](reports/phase10_multipath.md). 4,800개 중 3,337개를 감독하에 실행해 과거 미실행 2,409개를 해소했다. 관측 검증 100장면에서 Train 고정 55, 기존 2회 62, 사후 최선 75. 기존 7건의 234개 내부 검사를 복원했으나 추가 완료는 0건이다. 별도 지그 6개는 직접 1, 상단·규칙·RRT·k-means와 사후 최선 4개 Strict 완료다. 실패는 HOME 경로 없음과 모든 후보 거부였다. 9n의 새 두 장면에서 동결 Diffusion 앙상블은 유지 2, 완료 0이다.

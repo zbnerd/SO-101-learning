@@ -666,3 +666,7 @@ Transformer를 시각·시계열 모듈로 제안할 수 있지만 어느 방법
 ### 2026-12-24 · 10.8-A 두 시드의 후보 다양성
 
 [사용자 저장 v2 검증](results/phase10-spatial-v1/zo-verify/snapshots.csv)에서 16개 상태 파일과 두 rank를 확인했다. 검증 62장면의 성공 종점 77건에서 K=32일 때 조건부 회귀는 고유 후보 2개, 평균 최근접 RMSE 약 0.050 rad다. CVAE는 32개와 0.052 rad다. [대조표](results/phase10-spatial-v1/analysis/ddp_candidates.csv)의 거리만으로 후보 유효성과 이동 승인을 판단하는 방법은 기각한다. 기존 CPU 비교군을 유지하고 같은 초기 상태의 안전 검사 결과를 별도로 본다.
+
+## 2026-12-26 · Phase 10.9 · 새 경로 생성 모델 학습 보류
+
+[phase10-multipath-v1](reports/phase10_multipath.md)에서 위쪽 경유점은 4/6 Strict로 후보 상한과 같았다. 직접 대비 +3·손실 0이다. [장면당 계획 시간](results/phase10-multipath-v1/methods.csv)은 상단 1.46초, 규칙 4.44초, RRT 1.48초, k-means 3.67초였다. 위쪽 경유점을 이 지그의 조건부 기준선으로 채택한다. 10.8-B에서 유지 명령 반영 오차 .000936 rad가 동결 잔차 .002029보다 낮았다. 7건의 사후 형상 분석은 안전 완화 근거로 쓰지 않는다. 독립 개발 배치에서 고전적 선택보다 실제 완료 상한이 높아질 때 방향 조건부 회귀와 Diffusion을 재검토한다.

@@ -1,0 +1,291 @@
+{
+  "train": {
+    "scenes": 500,
+    "counts": {
+      "minus_turn": {
+        "eligible": 369,
+        "issued": 369,
+        "ok": 267,
+        "failed": 102,
+        "unknown": 0,
+        "blocked": 131
+      },
+      "plus_turn": {
+        "eligible": 337,
+        "issued": 13,
+        "ok": 2,
+        "failed": 11,
+        "unknown": 324,
+        "blocked": 163
+      },
+      "adapt_turn": {
+        "eligible": 382,
+        "issued": 0,
+        "ok": 0,
+        "failed": 0,
+        "unknown": 382,
+        "blocked": 118
+      },
+      "shoulder": {
+        "eligible": 386,
+        "issued": 4,
+        "ok": 0,
+        "failed": 4,
+        "unknown": 382,
+        "blocked": 114
+      },
+      "sample0": {
+        "eligible": 297,
+        "issued": 297,
+        "ok": 68,
+        "failed": 229,
+        "unknown": 0,
+        "blocked": 203
+      },
+      "sample1": {
+        "eligible": 351,
+        "issued": 78,
+        "ok": 29,
+        "failed": 49,
+        "unknown": 273,
+        "blocked": 149
+      },
+      "sample2": {
+        "eligible": 288,
+        "issued": 5,
+        "ok": 1,
+        "failed": 4,
+        "unknown": 283,
+        "blocked": 212
+      },
+      "sample3": {
+        "eligible": 350,
+        "issued": 2,
+        "ok": 1,
+        "failed": 1,
+        "unknown": 348,
+        "blocked": 150
+      }
+    },
+    "observed_successes": 368,
+    "distinct_targets": 101,
+    "constant3_oracle_bounds": [
+      269,
+      382
+    ],
+    "first4_oracle_bounds": [
+      269,
+      382
+    ],
+    "all8_oracle_bounds": [
+      291,
+      382
+    ],
+    "at_least_one_unknown": 382
+  },
+  "validation": {
+    "scenes": 100,
+    "counts": {
+      "minus_turn": {
+        "eligible": 75,
+        "issued": 75,
+        "ok": 59,
+        "failed": 16,
+        "unknown": 0,
+        "blocked": 25
+      },
+      "plus_turn": {
+        "eligible": 73,
+        "issued": 5,
+        "ok": 0,
+        "failed": 5,
+        "unknown": 68,
+        "blocked": 27
+      },
+      "adapt_turn": {
+        "eligible": 80,
+        "issued": 0,
+        "ok": 0,
+        "failed": 0,
+        "unknown": 80,
+        "blocked": 20
+      },
+      "shoulder": {
+        "eligible": 80,
+        "issued": 0,
+        "ok": 0,
+        "failed": 0,
+        "unknown": 80,
+        "blocked": 20
+      },
+      "sample0": {
+        "eligible": 62,
+        "issued": 62,
+        "ok": 13,
+        "failed": 49,
+        "unknown": 0,
+        "blocked": 38
+      },
+      "sample1": {
+        "eligible": 69,
+        "issued": 17,
+        "ok": 4,
+        "failed": 13,
+        "unknown": 52,
+        "blocked": 31
+      },
+      "sample2": {
+        "eligible": 64,
+        "issued": 0,
+        "ok": 0,
+        "failed": 0,
+        "unknown": 64,
+        "blocked": 36
+      },
+      "sample3": {
+        "eligible": 74,
+        "issued": 1,
+        "ok": 1,
+        "failed": 0,
+        "unknown": 73,
+        "blocked": 26
+      }
+    },
+    "observed_successes": 77,
+    "distinct_targets": 19,
+    "constant3_oracle_bounds": [
+      59,
+      80
+    ],
+    "first4_oracle_bounds": [
+      59,
+      80
+    ],
+    "all8_oracle_bounds": [
+      62,
+      80
+    ],
+    "at_least_one_unknown": 80
+  },
+  "complete_matrix_comparison": "Not identified. ? is unknown, X unavailable under original gate.",
+  "best_of_k_rad": {
+    "two_sign_means": {
+      "labels": 0.0481485385255286,
+      "minus": 0.024540377547347114,
+      "other": 0.12553084395401234,
+      "per_scene": 0.04449490529670913,
+      "per_distinct_endpoint": 0.12021555624839837
+    },
+    "minus_only": {
+      "labels": 0.15647351098411882,
+      "minus": 0.0,
+      "other": 0.6693589080987306,
+      "per_scene": 0.1167363015921822,
+      "per_distinct_endpoint": 0.6341294918830079
+    },
+    "kmeans_4": {
+      "labels": 0.030575198926204823,
+      "minus": 0.0069724941671026035,
+      "other": 0.10793962008103991,
+      "per_scene": 0.02461017130148974,
+      "per_distinct_endpoint": 0.10262556082241162
+    },
+    "resample_4": {
+      "labels": 0.08176163212913419,
+      "minus": 0.001779393278583485,
+      "other": 0.3439256372503837,
+      "per_scene": 0.06213834523554274,
+      "per_distinct_endpoint": 0.3259179401992363
+    },
+    "uniform_4": {
+      "labels": 0.26569395630462794,
+      "minus": 0.2870878256090289,
+      "other": 0.19556960691798042,
+      "per_scene": 0.27099407939165765,
+      "per_distinct_endpoint": 0.2003863552701409
+    },
+    "kmeans_8": {
+      "labels": 0.021373941008975477,
+      "minus": 0.0007873334050068253,
+      "other": 0.08885226593309495,
+      "per_scene": 0.015850818564313092,
+      "per_distinct_endpoint": 0.0842172694842482
+    },
+    "resample_8": {
+      "labels": 0.050880575020873155,
+      "minus": 0.0,
+      "other": 0.2176557931448463,
+      "per_scene": 0.039188432471101556,
+      "per_distinct_endpoint": 0.20620022508459118
+    },
+    "uniform_8": {
+      "labels": 0.17541139917760862,
+      "minus": 0.18621110422244244,
+      "other": 0.14001236597509764,
+      "per_scene": 0.1783135805631986,
+      "per_distinct_endpoint": 0.1424438785144316
+    },
+    "kmeans_16": {
+      "labels": 0.019274522914195156,
+      "minus": 0.0007873334050068253,
+      "other": 0.07987142186097913,
+      "per_scene": 0.014547992100699673,
+      "per_distinct_endpoint": 0.07570910141592795
+    },
+    "resample_16": {
+      "labels": 0.03215875453397068,
+      "minus": 0.0,
+      "other": 0.1375680055064301,
+      "per_scene": 0.025127972668904472,
+      "per_distinct_endpoint": 0.13032758416398643
+    },
+    "uniform_16": {
+      "labels": 0.1253504459959456,
+      "minus": 0.13023437111179248,
+      "other": 0.10934202478289201,
+      "per_scene": 0.12671212483824662,
+      "per_distinct_endpoint": 0.1104416219580973
+    },
+    "kmeans_32": {
+      "labels": 0.017543687028204528,
+      "minus": 0.00016365425609564076,
+      "other": 0.07451157222567256,
+      "per_scene": 0.01314625157664402,
+      "per_distinct_endpoint": 0.07059852391148429
+    },
+    "resample_32": {
+      "labels": 0.02525810793764022,
+      "minus": 0.0,
+      "other": 0.10804857284434982,
+      "per_scene": 0.019529551001051883,
+      "per_distinct_endpoint": 0.10236180585254197
+    },
+    "uniform_32": {
+      "labels": 0.09854931180469148,
+      "minus": 0.10117835477906684,
+      "other": 0.08993189316646108,
+      "per_scene": 0.09926409147982343,
+      "per_distinct_endpoint": 0.0905238121987035
+    }
+  },
+  "jaw_fraction": {
+    "bc": 0.6333084908772474,
+    "act": 0.2930458202304571
+  },
+  "transport": {
+    "recovered": 7,
+    "completed": 0,
+    "final_reasons": {
+      "carry_envelope": 78
+    },
+    "tracks": [
+      "bin_4843002_C",
+      "bin_4851002_C",
+      "bin_4851022_C",
+      "both_4844000_C",
+      "both_4852026_C",
+      "both_4852042_C",
+      "both_4852056_C"
+    ]
+  }
+}

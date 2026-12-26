@@ -1,0 +1,11 @@
+{
+  "criterion": "uncapped archive replay, train only",
+  "confirmed": {
+    "minus_turn": 267,
+    "plus_turn": 14,
+    "shoulder": 278
+  },
+  "old_action": "minus_turn",
+  "action": "shoulder",
+  "sha": "f3164d6205900eddec5769e55ea58c1394c86654bd3dcaf7edd0dbaec45ab027"
+}

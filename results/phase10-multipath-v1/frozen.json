@@ -1,0 +1,10 @@
+{
+  "file": "c3984cfc696e35f7cdce8d1bfe36f63f1932df97bcb570f050b2b3aadc044cbd",
+  "criterion": "maximum confirmed on old train",
+  "confirmed": {
+    "minus_turn": 267,
+    "plus_turn": 2,
+    "shoulder": 0
+  },
+  "action": "minus_turn"
+}

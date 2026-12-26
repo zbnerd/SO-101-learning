@@ -1,0 +1,35 @@
+{
+  "spec": "2bc1c8133181cc3fc0231db9ceb04dcb46cc4cbb3b7d041bca0e5beb4e6bcbbc",
+  "actions": [
+    "minus_turn",
+    "plus_turn",
+    "adapt_turn",
+    "shoulder",
+    "sample0",
+    "sample1",
+    "sample2",
+    "sample3"
+  ],
+  "allocation": "d8877f89c31f9d05b3ff903941820d5617524fc6e01c998332989adce89bb48a",
+  "collector": "5ed7b28733a5fd3d53a76b1cafa52a9d2a918532104d2d5fef45874ce4476d4f",
+  "depth": null,
+  "mode": "all_original",
+  "run": "look109-v1",
+  "seed": 709,
+  "source": "85f7bee08fa9c0d012b192997db8742415958d091e65f62fa7b5d126310912ab",
+  "version": 1,
+  "pilot_trials": 72,
+  "old_q_exact": 245,
+  "old_cmd_exact": 245,
+  "aligned": 4800,
+  "veto": 0,
+  "reasons": {
+    "missing_depth_model": 2466,
+    "bin_occluded": 829,
+    "blocked": 1463,
+    "bin_uncertain": 42
+  },
+  "steps": 2438840,
+  "diagnostic_scenes": 48,
+  "diagnostic_issued": 0
+}

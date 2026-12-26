@@ -1,0 +1,13 @@
+model,control,mode,n,bilateral,lift,hold,placed,complete,median_closest_mm,median_frames,stops
+bc,hold,guard,30,0,0,0,0,0,60.2583479929973,51.0,"{'command_range': 29, 'joint_limit': 1}"
+bc,hold,raw,30,0,0,0,0,0,60.2583479929973,128.0,{'collision_alarm': 30}
+bc,linear,guard,30,0,0,0,0,0,174.55681278833077,188.0,"{'command_range': 14, 'collision_alarm': 16}"
+bc,linear,raw,30,0,0,0,0,0,174.04494799320221,188.0,{'collision_alarm': 30}
+act,hold,guard,30,0,0,0,0,0,73.8221799254157,35.5,"{'command_range': 23, 'joint_limit': 7}"
+act,hold,raw,30,0,0,0,0,0,73.8221799254157,296.5,"{'collision_alarm': 28, 'horizon': 2}"
+act,linear,guard,30,0,0,0,0,0,82.14797667128678,201.0,{'command_range': 30}
+act,linear,raw,30,0,0,0,0,0,82.14797667128678,426.5,{'collision_alarm': 30}
+diffusion,hold,guard,30,0,0,0,0,0,168.60951653177148,900.0,{'horizon': 30}
+diffusion,hold,raw,30,0,0,0,0,0,168.60951653177148,900.0,{'horizon': 30}
+diffusion,linear,guard,30,0,0,0,0,0,176.5834133813314,900.0,{'horizon': 30}
+diffusion,linear,raw,30,0,0,0,0,0,176.5834133813314,900.0,{'horizon': 30}

@@ -1,0 +1,278 @@
+{
+  "train": {
+    "scenes": 500,
+    "counts": {
+      "minus_turn": {
+        "eligible": 369,
+        "issued": 369,
+        "ok": 267,
+        "failed": 102,
+        "unknown": 0,
+        "blocked": 131
+      },
+      "plus_turn": {
+        "eligible": 337,
+        "issued": 337,
+        "ok": 14,
+        "failed": 323,
+        "unknown": 0,
+        "blocked": 163
+      },
+      "adapt_turn": {
+        "eligible": 382,
+        "issued": 382,
+        "ok": 108,
+        "failed": 274,
+        "unknown": 0,
+        "blocked": 118
+      },
+      "shoulder": {
+        "eligible": 386,
+        "issued": 386,
+        "ok": 278,
+        "failed": 108,
+        "unknown": 0,
+        "blocked": 114
+      },
+      "sample0": {
+        "eligible": 297,
+        "issued": 297,
+        "ok": 68,
+        "failed": 229,
+        "unknown": 0,
+        "blocked": 203
+      },
+      "sample1": {
+        "eligible": 351,
+        "issued": 351,
+        "ok": 143,
+        "failed": 208,
+        "unknown": 0,
+        "blocked": 149
+      },
+      "sample2": {
+        "eligible": 288,
+        "issued": 288,
+        "ok": 63,
+        "failed": 225,
+        "unknown": 0,
+        "blocked": 212
+      },
+      "sample3": {
+        "eligible": 350,
+        "issued": 350,
+        "ok": 144,
+        "failed": 206,
+        "unknown": 0,
+        "blocked": 150
+      }
+    },
+    "observed_successes": 1085,
+    "distinct_targets": 423,
+    "constant3_oracle_bounds": [
+      335,
+      335
+    ],
+    "first4_oracle_bounds": [
+      355,
+      355
+    ],
+    "all8_oracle_bounds": [
+      359,
+      359
+    ],
+    "at_least_one_unknown": 0
+  },
+  "validation": {
+    "scenes": 100,
+    "counts": {
+      "minus_turn": {
+        "eligible": 75,
+        "issued": 75,
+        "ok": 59,
+        "failed": 16,
+        "unknown": 0,
+        "blocked": 25
+      },
+      "plus_turn": {
+        "eligible": 73,
+        "issued": 73,
+        "ok": 4,
+        "failed": 69,
+        "unknown": 0,
+        "blocked": 27
+      },
+      "adapt_turn": {
+        "eligible": 80,
+        "issued": 80,
+        "ok": 21,
+        "failed": 59,
+        "unknown": 0,
+        "blocked": 20
+      },
+      "shoulder": {
+        "eligible": 80,
+        "issued": 80,
+        "ok": 55,
+        "failed": 25,
+        "unknown": 0,
+        "blocked": 20
+      },
+      "sample0": {
+        "eligible": 62,
+        "issued": 62,
+        "ok": 13,
+        "failed": 49,
+        "unknown": 0,
+        "blocked": 38
+      },
+      "sample1": {
+        "eligible": 69,
+        "issued": 69,
+        "ok": 30,
+        "failed": 39,
+        "unknown": 0,
+        "blocked": 31
+      },
+      "sample2": {
+        "eligible": 64,
+        "issued": 64,
+        "ok": 16,
+        "failed": 48,
+        "unknown": 0,
+        "blocked": 36
+      },
+      "sample3": {
+        "eligible": 74,
+        "issued": 74,
+        "ok": 33,
+        "failed": 41,
+        "unknown": 0,
+        "blocked": 26
+      }
+    },
+    "observed_successes": 231,
+    "distinct_targets": 97,
+    "constant3_oracle_bounds": [
+      70,
+      70
+    ],
+    "first4_oracle_bounds": [
+      74,
+      74
+    ],
+    "all8_oracle_bounds": [
+      75,
+      75
+    ],
+    "at_least_one_unknown": 0
+  },
+  "complete_matrix_comparison": {
+    "train_selected_constant": "shoulder",
+    "validation_confirmed": 55,
+    "extra_scenes_constant3": 15,
+    "extra_scenes_first4": 19,
+    "extra_scenes_all8": 20,
+    "scope": "Observation only. adapt_turn is conditional, sample indices do not denote a fixed pose."
+  },
+  "best_of_k_rad": {
+    "two_sign_means": {
+      "labels": 0.171760542066867,
+      "minus": 0.133195483982855,
+      "other": 0.18498925385149906,
+      "per_scene": 0.17817335641525583,
+      "per_distinct_endpoint": 0.13549873845651658
+    },
+    "minus_only": {
+      "labels": 0.36783904384911453,
+      "minus": 0.0,
+      "other": 0.49401639028572947,
+      "per_scene": 0.38534674908922495,
+      "per_distinct_endpoint": 0.4116127732990785
+    },
+    "kmeans_4": {
+      "labels": 0.06698838462384268,
+      "minus": 0.03821366250952731,
+      "other": 0.07685878348863692,
+      "per_scene": 0.06162167916207216,
+      "per_distinct_endpoint": 0.1160012159245608
+    },
+    "resample_4": {
+      "labels": 0.13991764606469081,
+      "minus": 0.07583146109235869,
+      "other": 0.16190069788659545,
+      "per_scene": 0.13578570217030822,
+      "per_distinct_endpoint": 0.19030309344600524
+    },
+    "uniform_4": {
+      "labels": 0.22243923153499934,
+      "minus": 0.28625190638922715,
+      "other": 0.20055000004430487,
+      "per_scene": 0.2199360617525128,
+      "per_distinct_endpoint": 0.21986432396628408
+    },
+    "kmeans_8": {
+      "labels": 0.042647239065443876,
+      "minus": 0.008559777292682695,
+      "other": 0.054340031185170105,
+      "per_scene": 0.0375550940062702,
+      "per_distinct_endpoint": 0.09078421916792932
+    },
+    "resample_8": {
+      "labels": 0.08204822854393554,
+      "minus": 0.015855679272674776,
+      "other": 0.10475381230558893,
+      "per_scene": 0.07635608762918966,
+      "per_distinct_endpoint": 0.1425105688203938
+    },
+    "uniform_8": {
+      "labels": 0.15229171379798456,
+      "minus": 0.18577793802003362,
+      "other": 0.14080516014042124,
+      "per_scene": 0.15112232019022623,
+      "per_distinct_endpoint": 0.1513329443539131
+    },
+    "kmeans_16": {
+      "labels": 0.03346006513132298,
+      "minus": 0.0018284093403887975,
+      "other": 0.04431045868751552,
+      "per_scene": 0.02924583986785466,
+      "per_distinct_endpoint": 0.07666769276788425
+    },
+    "resample_16": {
+      "labels": 0.05750486321208861,
+      "minus": 0.0010017969875282823,
+      "other": 0.0768867289519087,
+      "per_scene": 0.052049684419325136,
+      "per_distinct_endpoint": 0.11705029073794117
+    },
+    "uniform_16": {
+      "labels": 0.11341922221046025,
+      "minus": 0.13001030914475978,
+      "other": 0.10772809355276451,
+      "per_scene": 0.11298718088986334,
+      "per_distinct_endpoint": 0.11388556456701031
+    },
+    "kmeans_32": {
+      "labels": 0.02865171760612666,
+      "minus": 0.0007025564843013916,
+      "other": 0.03823892985140394,
+      "per_scene": 0.02486254051843085,
+      "per_distinct_endpoint": 0.06698355307690429
+    },
+    "resample_32": {
+      "labels": 0.044354017186926165,
+      "minus": 0.0,
+      "other": 0.05956847657081363,
+      "per_scene": 0.03950825166995777,
+      "per_distinct_endpoint": 0.096468140914654
+    },
+    "uniform_32": {
+      "labels": 0.09189847684269735,
+      "minus": 0.10122878338228754,
+      "other": 0.08869796471574491,
+      "per_scene": 0.09167522101956357,
+      "per_distinct_endpoint": 0.09338798793317904
+    }
+  }
+}

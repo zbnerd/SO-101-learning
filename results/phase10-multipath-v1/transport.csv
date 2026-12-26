@@ -1,0 +1,7 @@
+case,seed,approved,kinds,two_or_more,strict_oracle,complete_oracle
+clear,5911100,9,clear,0,1,1
+inner,5911101,2,right,0,0,0
+outer,5911102,8,above|left,1,1,1
+fork,5911103,8,above|left|right,1,1,1
+over,5911104,3,above,0,1,1
+sealed,5911105,0,,0,0,0

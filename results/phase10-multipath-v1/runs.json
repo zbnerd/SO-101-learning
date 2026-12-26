@@ -1,0 +1,199 @@
+{
+  "base": "17c4a4bef86fe7e89c684a9f1d3a93539441e404",
+  "local": {
+    "device": "CPU",
+    "python": "3.12.14",
+    "versions": {
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "mujoco": "3.3.7",
+      "torch": "2.8.0+cpu",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "kaggle": [
+    {
+      "id": "geekdele/so101-phase109-evidence",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "ae4ac7294a3aa0213cb4d8098ce973d567769e93a6f2b700c806aae3da245465",
+      "metrics": {
+        "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+        "archive.csv": "c5019cc86424b2a0cb0745156683838cb8646937068bf557b946184a310c0964",
+        "verified.json": "bcf9b65ccd4ff83c4758f5921b4414010478bfcca962f5acd4c073954591bcc0",
+        "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+        "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-reobserve",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "1ffb0a2377be628c8c4a6f78124c7ce3985492a96f43856e1e4263bcef33e60e",
+      "metrics": {
+        "reobserved.csv": "f3164d6205900eddec5769e55ea58c1394c86654bd3dcaf7edd0dbaec45ab027",
+        "reobserved.json": "0359b9a68369afdc57c441d733c5fe1873853839b4c62bdce81d1aae5c9a0473"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-refusals",
+      "version": 2,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "c5a15f34b5e545debf97312e4614cc707c295418c2b4cc1e2de033e93aa66d17",
+      "metrics": {
+        "diagnosis.csv": "6638ab5e86e833dc30bbc5463bd5e84dfddb6ec46e06e380f1ca7902eb7818f7"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-distance",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "8a7d55d2b03f4c93aa6bb56321b5a1b9ed8827aa0eecac025766a0c305cdfd29",
+      "metrics": {
+        "tight.csv": "7ab48ac4b88801a98704a91c23e70a0bba9d3079006aabc73ca86f677f64c1c6"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-knots",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1",
+        "geekdele/so101-rpl-zo-fit/1"
+      ],
+      "payload": "2b8882f782487f35f639b042157dbc14933a727d426ddd3903043e0c785b8e8d",
+      "metrics": {
+        "knots.csv": "aa6bc3f10d7145052369bc938294509be6ba7fa61b178055d9ff01e6bc833279"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-endpoint",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "7890a3f9c83fed1f6c769e47f11546da349b6a8378ea919b4666cfa86cb78c0a",
+      "metrics": {
+        "endpoints.csv": "10c1b3c95e468aba2a5b7d8ae9dd9f77ed73ecf3e86a086157f99b1135c3d864"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-replica",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "d681fdef1ffe87f7f95ced58d95025124a88cac12e0104f27a4337cc887173a7",
+      "metrics": {
+        "replica.csv": "6a114857c015ef8eb94925afff2b75b6b56ce04613f99aa06b36c78b148a3fa6"
+      }
+    },
+    {
+      "id": "geekdele/so101-phase109-policies",
+      "version": 1,
+      "private": true,
+      "accelerator": "CPU",
+      "internet": false,
+      "status": "COMPLETE",
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "inputs": [
+        "geekdele/so101-phase09-region-test/1",
+        "geekdele/so101-rpl-zo-proof/1",
+        "geekdele/so101-rpl-zo-bank/1",
+        "geekdele/so101-phase09-scale-gpu/2",
+        "geekdele/so101-phase09-scene-check/1"
+      ],
+      "payload": "4eb63c17aad62b09ccb093caf72c4060fd977c700c3d468abc19753e8ae98452",
+      "metrics": {
+        "expert.csv": "17a0f3d3e8537f07b85a02b2533c00ee7eb3a696ab7d760b09c5953c4161ea9e",
+        "inputs.csv": "f4be416d1c63e4b96c22391f0f2d14c353ddfa60a2e2e678db851eb40bb75de4",
+        "onset.csv": "09c899fb18e3d172960064d9477a326a198b7a09287bd6034ecf69dc2d9ff431",
+        "schedules.csv": "a536ddaf1e4ead0c57bf7b60bb2d98653db4e18fe1bee6f4e6182f78fb147363"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "job": "refusals",
+      "version": 1,
+      "status": "ERROR",
+      "reason": "Fusion.hooks forecast function has no generate"
+    },
+    {
+      "job": "replica",
+      "version": null,
+      "status": "not_submitted",
+      "reason": "CPU session limit until earlier jobs ended"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+"""Build a private, offline CPU notebook with versioned Kaggle Notebook Output inputs."""
+import ast,base64,hashlib,io,json,sys,zipfile
+from pathlib import Path
+from phase109_collect import ROOT,PREV,OUT,digest
+
+SOURCES={'phase09-region-test':1,'rpl-zo-proof':1,'rpl-zo-bank':1,'phase09-scale-gpu':2,
+         'phase09-scene-check':1}
+def render_inputs(base):
+    # The new private CPU notebook needs only renderer poses. Exclude raw sensors and labels.
+    from phase109_collect import verify,np
+    spec=(base/'full/ok').read_text()
+    ids,actions,poses=[],[],[]
+    for f in sorted((base/'full').glob('*-forward.json')):
+        data=json.loads(f.read_bytes())
+        for x in verify(data,spec):
+            if not x.get('arrived'): continue
+            path=base/data['dir']/("turn-%s-%s.npz"%(x['seed'],x['action']))
+            assert digest(path)==x['sha']
+            with np.load(path,allow_pickle=False) as z:
+                state=z['restore_after'][:189]
+                assert np.array_equal(state[1:7],z['q'][-1])
+            poses.append(state)
+            ids.append(x['seed'])
+            actions.append(x['action'])
+    assert len(ids)==3337
+    buf=io.BytesIO()
+    np.savez_compressed(buf,pose=poses,seed=ids,action=actions)
+    return buf.getvalue()
+
+def bundle(job):
+    r=ROOT/'research'
+    files={}
+    def add(name):
+        if name in files or not (r/name).exists(): return
+        files[name]=(r/name).read_bytes()
+        for n in ast.walk(ast.parse(files[name])):
+            for module in ([n.module] if isinstance(n,ast.ImportFrom) else
+                           [k.name for k in n.names] if isinstance(n,ast.Import) else []):
+                if module and module.startswith('phase'): add(module+'.py')
+    add(f'phase109_{job}.py')
+    add('phase109_evidence.py')
+    files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
+    if job in ('refusals','distance'): files['proof_alloc.json']=(PREV/'zo-proof.json').read_bytes()
+    if job=='replica': files['centers.json']=json.dumps(json.loads((OUT/'scenes/train.json').read_bytes())['templates']).encode()
+    files['protocol.json']=(ROOT/'results/phase09-pair-v1/protocol.json').read_bytes()
+    files['records.json']=json.dumps(json.loads((PREV/'zo-bank/runtime.json').read_bytes())['config']).encode()
+    gpu=json.loads((ROOT/'results/phase09-scale-v1/runs.json').read_bytes())['versions'][0]
+    region=ROOT/'results/phase09-multi-v1'
+    pins={'sources':SOURCES,'region':{k:digest(region/k) for k in ('locations.csv','regions.json')},
+          'gpu':{k:v for k,v in gpu['outputs'].items() if k.endswith('_100.pt') or k=='scale_gpu.json'},
+          'tracks':json.loads((OUT/'old/audit.json').read_bytes())['transport']['tracks']}
+    for key in ('zo-bank','zo-proof'):
+        pins[key]=json.loads((PREV/key/'run.json').read_bytes())['sha256']
+    if job=='endpoint': files['poses.npz']=render_inputs(Path(sys.argv[3]))
+    if job=='knots':
+        pins['route_sha']=json.loads((PREV/'zo-fit/runtime.json').read_bytes())['weights']
+        pins['sources']={**SOURCES,'rpl-zo-fit':1}
+    files['pins.json']=json.dumps(pins).encode()
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED) as z:
+        for key,v in sorted(files.items()):
+            z.writestr(zipfile.ZipInfo(key),v,compress_type=zipfile.ZIP_DEFLATED)
+    return buf.getvalue()
+
+def build(work,job):
+    payload=bundle(job)
+    key='so101-phase109-'+job
+    meta=dict(id='geekdele/'+key,title='SO101 Phase109 '+job.title(),code_file=key+'.ipynb',
+              language='python',kernel_type='notebook',is_private=True,enable_gpu=False,
+              enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
+              docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
+              kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job=='knots': meta['kernel_sources'].append('geekdele/so101-rpl-zo-fit/1')
+    setup=f"""from pathlib import Path
+import base64,hashlib,io,os,subprocess,sys,zipfile
+w=Path('/kaggle/temp/phase109')
+w.mkdir(exist_ok=True,parents=True)
+b=base64.b64decode({base64.b64encode(payload).decode()!r})
+assert hashlib.sha256(b).hexdigest()=='{hashlib.sha256(payload).hexdigest()}'
+zipfile.ZipFile(io.BytesIO(b)).extractall(w)
+os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
+"""
+    run=f"subprocess.run([sys.executable,'-u','phase109_{job}.py','look109'],cwd=w,check=True)"
+    cells=[dict(cell_type='markdown',metadata={},source='# Phase 10.9 · '+job+'\n비공개 CPU 전용. 버전과 SHA-256을 검증하고 읽기 전용으로 사용한다. 학습과 실기 제어는 없다.')]
+    for source in [setup,run]:
+        cells.append(dict(cell_type='code',execution_count=None,metadata={},outputs=[],source=source))
+    work.mkdir(parents=True,exist_ok=True)
+    (work/'kernel-metadata.json').write_text(json.dumps(meta,indent=2))
+    (work/meta['code_file']).write_text(json.dumps(dict(nbformat=4,nbformat_minor=4,
+            metadata=dict(kernelspec=dict(name='python3',display_name='Python 3',language='python')),cells=cells)))
+    print(key,len(payload),hashlib.sha256(payload).hexdigest())
+
+if __name__=='__main__': build(Path(sys.argv[1]),sys.argv[2])

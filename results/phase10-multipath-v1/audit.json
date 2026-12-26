@@ -1,0 +1,339 @@
+{
+  "train": {
+    "scenes": 500,
+    "counts": {
+      "minus_turn": {
+        "eligible": 369,
+        "issued": 369,
+        "ok": 267,
+        "failed": 102,
+        "unknown": 0,
+        "blocked": 131
+      },
+      "plus_turn": {
+        "eligible": 337,
+        "issued": 337,
+        "ok": 14,
+        "failed": 323,
+        "unknown": 0,
+        "blocked": 163
+      },
+      "adapt_turn": {
+        "eligible": 382,
+        "issued": 382,
+        "ok": 108,
+        "failed": 274,
+        "unknown": 0,
+        "blocked": 118
+      },
+      "shoulder": {
+        "eligible": 386,
+        "issued": 386,
+        "ok": 278,
+        "failed": 108,
+        "unknown": 0,
+        "blocked": 114
+      },
+      "sample0": {
+        "eligible": 297,
+        "issued": 297,
+        "ok": 68,
+        "failed": 229,
+        "unknown": 0,
+        "blocked": 203
+      },
+      "sample1": {
+        "eligible": 351,
+        "issued": 351,
+        "ok": 143,
+        "failed": 208,
+        "unknown": 0,
+        "blocked": 149
+      },
+      "sample2": {
+        "eligible": 288,
+        "issued": 288,
+        "ok": 63,
+        "failed": 225,
+        "unknown": 0,
+        "blocked": 212
+      },
+      "sample3": {
+        "eligible": 350,
+        "issued": 350,
+        "ok": 144,
+        "failed": 206,
+        "unknown": 0,
+        "blocked": 150
+      }
+    },
+    "observed_successes": 1085,
+    "distinct_targets": 423,
+    "constant3_oracle_bounds": [
+      335,
+      335
+    ],
+    "first4_oracle_bounds": [
+      355,
+      355
+    ],
+    "all8_oracle_bounds": [
+      359,
+      359
+    ],
+    "at_least_one_unknown": 0
+  },
+  "validation": {
+    "scenes": 100,
+    "counts": {
+      "minus_turn": {
+        "eligible": 75,
+        "issued": 75,
+        "ok": 59,
+        "failed": 16,
+        "unknown": 0,
+        "blocked": 25
+      },
+      "plus_turn": {
+        "eligible": 73,
+        "issued": 73,
+        "ok": 4,
+        "failed": 69,
+        "unknown": 0,
+        "blocked": 27
+      },
+      "adapt_turn": {
+        "eligible": 80,
+        "issued": 80,
+        "ok": 21,
+        "failed": 59,
+        "unknown": 0,
+        "blocked": 20
+      },
+      "shoulder": {
+        "eligible": 80,
+        "issued": 80,
+        "ok": 55,
+        "failed": 25,
+        "unknown": 0,
+        "blocked": 20
+      },
+      "sample0": {
+        "eligible": 62,
+        "issued": 62,
+        "ok": 13,
+        "failed": 49,
+        "unknown": 0,
+        "blocked": 38
+      },
+      "sample1": {
+        "eligible": 69,
+        "issued": 69,
+        "ok": 30,
+        "failed": 39,
+        "unknown": 0,
+        "blocked": 31
+      },
+      "sample2": {
+        "eligible": 64,
+        "issued": 64,
+        "ok": 16,
+        "failed": 48,
+        "unknown": 0,
+        "blocked": 36
+      },
+      "sample3": {
+        "eligible": 74,
+        "issued": 74,
+        "ok": 33,
+        "failed": 41,
+        "unknown": 0,
+        "blocked": 26
+      }
+    },
+    "observed_successes": 231,
+    "distinct_targets": 97,
+    "constant3_oracle_bounds": [
+      70,
+      70
+    ],
+    "first4_oracle_bounds": [
+      74,
+      74
+    ],
+    "all8_oracle_bounds": [
+      75,
+      75
+    ],
+    "at_least_one_unknown": 0
+  },
+  "complete_matrix_comparison": {
+    "train_selected_constant": "shoulder",
+    "validation_confirmed": 55,
+    "extra_scenes_constant3": 15,
+    "extra_scenes_first4": 19,
+    "extra_scenes_all8": 20,
+    "scope": "Observation only. adapt_turn is conditional, sample indices do not denote a fixed pose."
+  },
+  "best_of_k_rad": {
+    "two_sign_means": {
+      "labels": 0.1717605420668669,
+      "minus": 0.13319548398285438,
+      "other": 0.18498925385149906,
+      "per_scene": 0.17817335641525567,
+      "per_distinct_endpoint": 0.1354987384565165
+    },
+    "minus_only": {
+      "labels": 0.3678390438491146,
+      "minus": 0.0,
+      "other": 0.49401639028572936,
+      "per_scene": 0.38534674908922495,
+      "per_distinct_endpoint": 0.4116127732990785
+    },
+    "kmeans_4": {
+      "labels": 0.0669883846238427,
+      "minus": 0.03821366250952739,
+      "other": 0.07685878348863688,
+      "per_scene": 0.06162167916207216,
+      "per_distinct_endpoint": 0.11600121592456075
+    },
+    "resample_4": {
+      "labels": 0.13696899105657603,
+      "minus": 0.07354422867764718,
+      "other": 0.15872515954702257,
+      "per_scene": 0.13297012743786152,
+      "per_distinct_endpoint": 0.18694472470567716
+    },
+    "uniform_4": {
+      "labels": 0.2224392315349993,
+      "minus": 0.28625190638922715,
+      "other": 0.20055000004430487,
+      "per_scene": 0.2199360617525128,
+      "per_distinct_endpoint": 0.21986432396628408
+    },
+    "kmeans_8": {
+      "labels": 0.04264723906544388,
+      "minus": 0.008559777292682695,
+      "other": 0.054340031185170105,
+      "per_scene": 0.03755509400627021,
+      "per_distinct_endpoint": 0.09078421916792932
+    },
+    "resample_8": {
+      "labels": 0.08151722410868427,
+      "minus": 0.016118295227601984,
+      "other": 0.10395057762021832,
+      "per_scene": 0.07605568439905723,
+      "per_distinct_endpoint": 0.14149013534844965
+    },
+    "uniform_8": {
+      "labels": 0.15229171379798456,
+      "minus": 0.18577793802003362,
+      "other": 0.14080516014042124,
+      "per_scene": 0.15112232019022623,
+      "per_distinct_endpoint": 0.1513329443539131
+    },
+    "kmeans_16": {
+      "labels": 0.03275840469380843,
+      "minus": 0.0024474284885437863,
+      "other": 0.04315577443863759,
+      "per_scene": 0.02868640983233438,
+      "per_distinct_endpoint": 0.07486405569303811
+    },
+    "resample_16": {
+      "labels": 0.0571232147170904,
+      "minus": 0.0013135831933494357,
+      "other": 0.07626721622814107,
+      "per_scene": 0.05190268263608244,
+      "per_distinct_endpoint": 0.1159057905729064
+    },
+    "uniform_16": {
+      "labels": 0.11341922221046025,
+      "minus": 0.13001030914475975,
+      "other": 0.10772809355276451,
+      "per_scene": 0.11298718088986334,
+      "per_distinct_endpoint": 0.11388556456701031
+    },
+    "kmeans_32": {
+      "labels": 0.028679306508579562,
+      "minus": 0.0014135753385785313,
+      "other": 0.03803208638666131,
+      "per_scene": 0.02478358623349324,
+      "per_distinct_endpoint": 0.06603552128351171
+    },
+    "resample_32": {
+      "labels": 0.044103687178564915,
+      "minus": 0.0,
+      "other": 0.059232277547956354,
+      "per_scene": 0.03936510007186377,
+      "per_distinct_endpoint": 0.09584352478810126
+    },
+    "uniform_32": {
+      "labels": 0.09189847684269735,
+      "minus": 0.10122878338228754,
+      "other": 0.08869796471574491,
+      "per_scene": 0.09167522101956357,
+      "per_distinct_endpoint": 0.09338798793317904
+    }
+  },
+  "results_by_reason": {
+    "ok": 1316,
+    "bin_occluded": 829,
+    "target_scene": 1070,
+    "blocked": 1463,
+    "bin_uncertain": 42,
+    "target_not_observed": 37,
+    "target_unconfirmed": 43
+  },
+  "old_paired": {
+    "1->1": 445,
+    "0->0": 483
+  },
+  "policy": {
+    "fixed_ok": {
+      "ok": 55,
+      "added": 0,
+      "lost": 0
+    },
+    "old_fixed": {
+      "ok": 59,
+      "added": 15,
+      "lost": 11
+    },
+    "first_ok": {
+      "ok": 59,
+      "added": 15,
+      "lost": 11
+    },
+    "previous_budget": {
+      "ok": 62,
+      "added": 16,
+      "lost": 9
+    },
+    "adaptive": {
+      "ok": 21,
+      "added": 15,
+      "lost": 49
+    },
+    "any_constant": {
+      "ok": 70,
+      "added": 15,
+      "lost": 0
+    },
+    "four": {
+      "ok": 74,
+      "added": 19,
+      "lost": 0
+    },
+    "oracle": {
+      "ok": 75,
+      "added": 20,
+      "lost": 0
+    }
+  },
+  "archived_plan_control": {
+    "reason": 3337,
+    "success": 3337,
+    "cmd_sha": 1298,
+    "qsha": 1298
+  }
+}
