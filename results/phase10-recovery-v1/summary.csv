@@ -1,0 +1,8 @@
+arm,n,n_T2,n_T4,plan,gate,lift,hold,transfer,opened,withdraw,verified,seated60,placed,home,home15,strict_complete,recovered,collision,unexpected,drop,peak_pad_n,peak_load_n,wall_s,reasons
+base,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,225.41129855799988,"{""approach_tamp_unverified"": 7}"
+home,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,229.97462943400012,"{""approach_tamp_unverified"": 7}"
+carry,7,5,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,5.126954898254256,0.0,507.8160787400001,"{""approach_tamp_unverified"": 6, ""no_free_patch"": 1}"
+both,7,5,5,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,5.212034426724728,0.0,313.678912925,"{""approach_tamp_unverified"": 5, ""no_free_patch"": 2}"
+via,7,5,5,5,5,5,5,5,5,5,5,5,3,3,4,3,3,0,0,0,5.238338533103799,0.3368634983838916,462.0941324429998,"{""complete"": 3, ""approach_tamp_unverified"": 2, ""horizon"": 2}"
+focus,7,5,5,5,5,5,5,5,5,5,5,5,4,4,5,4,4,0,0,0,5.238338533103799,0.3368634983838916,391.9461396670001,"{""complete"": 4, ""approach_tamp_unverified"": 2, ""horizon"": 1}"
+settle,7,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,0,0,0,5.238338533103799,0.3368634983838916,262.001649242,"{""complete"": 5, ""approach_tamp_unverified"": 2}"

@@ -40,7 +40,7 @@ def bundle(job):
     add(f'phase109_{job}.py')
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
-    if job in ('refusals','distance'): files['proof_alloc.json']=(PREV/'zo-proof.json').read_bytes()
+    if job in ('refusals','distance','recovery','focus','via','settle'): files['proof_alloc.json']=(PREV/'zo-proof.json').read_bytes()
     if job=='replica': files['centers.json']=json.dumps(json.loads((OUT/'scenes/train.json').read_bytes())['templates']).encode()
     files['protocol.json']=(ROOT/'results/phase09-pair-v1/protocol.json').read_bytes()
     files['records.json']=json.dumps(json.loads((PREV/'zo-bank/runtime.json').read_bytes())['config']).encode()

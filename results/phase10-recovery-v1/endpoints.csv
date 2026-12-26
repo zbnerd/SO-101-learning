@@ -1,0 +1,4 @@
+case,seed,status,issued,home_mm,sampled,safe_samples,best_mm,contacts,home_contact_mm
+clear,5911100,continue_checks,0,79.44985069641432,729,729,79.45085068808099,0,0.0
+inner,5911101,home_goal_blocked,0,-39.25402065974964,729,0,-36.64059012897236,729,-10.556514936160655
+sealed,5911105,home_goal_blocked,0,-56.1778,729,0,-55.474667760191124,729,-19.495723474886365

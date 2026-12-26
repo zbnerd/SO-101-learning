@@ -1,0 +1,7 @@
+case,name,seed,planner,allowed,reason,valid,issued,arrived,placed,home,complete,strict,stop,stage,elapsed,steps,peak_n,slip_mm,seated60,home0_method,home0_status,home0_start_mm,home0_end_mm,home0_clearance_mm,home0_seconds,home0_direct,home1_method,home1_status,home1_start_mm,home1_end_mm,home1_clearance_mm,home1_seconds,home1_direct
+clear,direct,5911100,Return,6,pass,1,1,1,1,1,1,1,complete,COMPLETE,28.666723999992463,17200,4.8036334062561945,0.2510469834123593,1,waypoint,clear,,,20.26870725971502,3.3333333333333335,,rrt,clear,,,20.268473011935356,3.066666666666667,
+clear,direct,5911100,ShortReturn,6,pass,1,1,1,1,1,1,1,complete,COMPLETE,28.40005679999266,17040,4.8036334062561945,0.2510469834123593,1,direct,clear,18.257218498141757,79.98705059568651,18.25698425036208,3.066666666666667,clear,rrt,clear,,,18.25698425036208,3.066666666666667,
+inner,right,5911101,Return,1,pass,1,1,1,0,0,0,0,home_no_path,RETURN_HOME,25.43338419999487,15260,4.84469505623557,0.15258467259021274,1,waypoint,interference,,,-0.05621350605982019,3.3333333333333335,,rrt,budget,,,,,
+inner,right,5911101,ShortReturn,1,pass,1,1,1,0,0,0,0,home_no_path,RETURN_HOME,25.43338419999487,15260,4.84469505623557,0.15258467259021274,1,waypoint,interference,17.99268872050603,-39.253930187316605,-0.05621350605982019,3.3333333333333335,edge,rrt,budget,,,,,
+sealed,direct,5911105,Return,0,envelope,0,,,,,,,,,,,,,,,,,,,,,,,,,,,
+sealed,direct,5911105,ShortReturn,0,envelope,0,,,,,,,,,,,,,,,,,,,,,,,,,,,

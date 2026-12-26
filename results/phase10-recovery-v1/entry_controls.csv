@@ -1,0 +1,16 @@
+seed,case,gate,issued,checks,radius_mm,min_mm
+5923100,clear,clear,0,162,125.0,85.59547675802264
+5923100,bin_at_shoulder,initial_interference,0,1,125.0,-145.0
+5923100,cube_at_shoulder,initial_interference,0,0,125.0,
+5923100,mismatch,inconsistent,0,,,
+5923100,joint,joint_limit,0,,,
+5923101,clear,clear,0,162,125.0,53.649399353256605
+5923101,bin_at_shoulder,initial_interference,0,1,125.0,-145.0
+5923101,cube_at_shoulder,initial_interference,0,0,125.0,
+5923101,mismatch,inconsistent,0,,,
+5923101,joint,joint_limit,0,,,
+5923102,clear,clear,0,162,125.0,18.396161810429025
+5923102,bin_at_shoulder,initial_interference,0,1,125.0,-145.0
+5923102,cube_at_shoulder,initial_interference,0,0,125.0,
+5923102,mismatch,inconsistent,0,,,
+5923102,joint,joint_limit,0,,,
