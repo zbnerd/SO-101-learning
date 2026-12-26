@@ -434,3 +434,11 @@
 |---|---|---|
 | 통 주변의 깊이와 판정용 점 보존 | 부분 검증 | [읽기 구현](research/phase109_roi.py)과 [검증 원장](results/phase10-roi-v1/README.md)에서 1,496장의 관심 영역 깊이와 유효 점이 모두 일치했다. 다른 센서와 보정 오차에 따른 영역 누락을 검증해야 한다. |
 | 하강 전 검사 시간과 작업 완료 | 부분 검증 | [67자세](results/phase10-roi-v1/by_scene.csv)의 절감률 중앙값 36.7%, [신규 작업](results/phase10-roi-v1/paired.csv) 안착·HOME 10/24 유지. 모의 시간을 정지해 검사했다. 실시간 지연과 도착 전 정지한 14건의 복구 가능성은 미검증이다. |
+
+### Phase 10.9 후속 · [정면 깊이 단서와 목표 재관측](reports/phase10_glimpse.md)
+
+| 기능 | 상태 | 근거와 남은 검증 |
+|---|---|---|
+| 가려진 단일 블록 다시 찾기 | 부분 검증 | [관측·확인](research/phase109_glimpse.py)과 [56쌍 원장](results/phase10-glimpse-v1/paired.csv)에서 기존 4건, 별도 가림군 5건의 대상 확인을 복구했다. 신규 일반 집단에서는 해당 실패가 없었다. 실제 센서와 움직이는 물체는 미검증이다. |
+| 배치 및 운반 거부 진단 | 부분 검증 | [원인표](results/phase10-glimpse-v1/diagnosis.csv)에서 HOME 배치 5건, 공통 운반 각도 간섭 3건을 구분했다. 끝 자세와 통 위치를 유지하는 대안의 한계를 확인했다. 추가 자세와 다른 장면은 별도 검증이 필요하다. |
+| 이미 보이는 대상 외의 전경 확인 | 부분 검증 | [추가 검사](research/phase109_glimpseshield.py)와 [정지 86쌍](results/phase10-glimpse-v1/glimpseshield/boundary.csv)에서 음성 대조 30건의 목표 선택 2→0건, 단일 블록 장면 56쌍의 정지 사유 유지. 겹친 블록과 추가 검사를 적용한 전체 작업은 미검증이다. |

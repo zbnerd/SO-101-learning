@@ -1,0 +1,119 @@
+{
+  "groups": {
+    "old": {
+      "n": 24,
+      "changes": {
+        "arrival_home": {
+          "gains": [
+            "6073048"
+          ],
+          "losses": [],
+          "delta_pp": 4.166666666666667
+        },
+        "recovered": {
+          "gains": [
+            "6073048"
+          ],
+          "losses": [],
+          "delta_pp": 4.166666666666667
+        },
+        "selected": {
+          "gains": [
+            "6071010",
+            "6073048",
+            "6073062",
+            "6073112"
+          ],
+          "losses": [],
+          "delta_pp": 16.666666666666668
+        }
+      },
+      "unchanged": 19,
+      "calibration_stops": 3
+    },
+    "new": {
+      "n": 24,
+      "changes": {
+        "arrival_home": {
+          "gains": [],
+          "losses": [],
+          "delta_pp": 0.0
+        },
+        "recovered": {
+          "gains": [],
+          "losses": [],
+          "delta_pp": 0.0
+        },
+        "selected": {
+          "gains": [],
+          "losses": [],
+          "delta_pp": 0.0
+        }
+      },
+      "unchanged": 24,
+      "calibration_stops": 5
+    },
+    "challenge": {
+      "n": 8,
+      "changes": {
+        "arrival_home": {
+          "gains": [
+            "6101012",
+            "6101042",
+            "6101072"
+          ],
+          "losses": [],
+          "delta_pp": 37.5
+        },
+        "recovered": {
+          "gains": [
+            "6101012",
+            "6101042",
+            "6101072"
+          ],
+          "losses": [],
+          "delta_pp": 37.5
+        },
+        "selected": {
+          "gains": [
+            "6101012",
+            "6101036",
+            "6101042",
+            "6101072",
+            "6101136"
+          ],
+          "losses": [],
+          "delta_pp": 62.5
+        }
+      },
+      "unchanged": 1,
+      "calibration_stops": 0
+    }
+  },
+  "rollouts": 97,
+  "samples": 715820,
+  "captures": 1124,
+  "active": 12,
+  "arrived": 12,
+  "minimum_mm": 19.59253819524847,
+  "hazards": {
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0,
+    "wrong": 0
+  },
+  "first": {
+    "COMPLETE": 19,
+    "blind_zone": 4,
+    "placement_infeasible": 5,
+    "approach_tamp_unverified": 7,
+    "calibration": 8,
+    "complete_failed_strict": 1,
+    "view_obstacle": 2,
+    "identity_conflict": 1,
+    "withdraw_views": 2,
+    "retain_unknown": 3,
+    "pair_unverified": 3,
+    "glimpse_unverified": 1
+  }
+}

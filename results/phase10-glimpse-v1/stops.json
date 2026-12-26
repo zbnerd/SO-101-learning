@@ -1,0 +1,101 @@
+{
+  "old": {
+    "base_stop": {
+      "COMPLETE": 9,
+      "blind_zone": 3,
+      "placement_infeasible": 2,
+      "target_scene": 4,
+      "approach_tamp_unverified": 3,
+      "complete_failed_strict": 1,
+      "target_not_observed": 2
+    },
+    "first_stop": {
+      "COMPLETE": 8,
+      "blind_zone": 3,
+      "placement_infeasible": 2,
+      "approach_tamp_unverified": 5,
+      "calibration": 3,
+      "complete_failed_strict": 1,
+      "view_obstacle": 1,
+      "identity_conflict": 1
+    },
+    "stop": {
+      "COMPLETE": 10,
+      "blind_zone": 3,
+      "placement_infeasible": 2,
+      "approach_tamp_unverified": 5,
+      "complete_failed_strict": 1,
+      "glimpse_unverified": 1,
+      "view_obstacle": 1,
+      "identity_conflict": 1
+    }
+  },
+  "new": {
+    "base_stop": {
+      "withdraw_views": 1,
+      "COMPLETE": 12,
+      "view_obstacle": 1,
+      "retain_unknown": 2,
+      "blind_zone": 1,
+      "placement_infeasible": 3,
+      "approach_tamp_unverified": 2,
+      "pair_unverified": 2
+    },
+    "first_stop": {
+      "withdraw_views": 1,
+      "COMPLETE": 8,
+      "view_obstacle": 1,
+      "retain_unknown": 2,
+      "blind_zone": 1,
+      "placement_infeasible": 3,
+      "calibration": 5,
+      "pair_unverified": 2,
+      "approach_tamp_unverified": 1
+    },
+    "stop": {
+      "withdraw_views": 1,
+      "COMPLETE": 12,
+      "view_obstacle": 1,
+      "retain_unknown": 2,
+      "blind_zone": 1,
+      "placement_infeasible": 3,
+      "approach_tamp_unverified": 2,
+      "pair_unverified": 2
+    }
+  },
+  "challenge": {
+    "base_stop": {
+      "target_not_observed": 4,
+      "target_scene": 3,
+      "pair_unverified": 1
+    },
+    "first_stop": {
+      "COMPLETE": 3,
+      "glimpse_unverified": 1,
+      "approach_tamp_unverified": 1,
+      "retain_unknown": 1,
+      "withdraw_views": 1,
+      "pair_unverified": 1
+    },
+    "stop": {
+      "COMPLETE": 3,
+      "glimpse_unverified": 1,
+      "approach_tamp_unverified": 1,
+      "retain_unknown": 1,
+      "withdraw_views": 1,
+      "pair_unverified": 1
+    }
+  },
+  "boundary": {
+    "n": 30,
+    "reasons": {
+      "target_not_observed": 7,
+      "target_scene": 15,
+      "bin_occupied": 5,
+      "planning_boundary": 2,
+      "bin_conflict": 1
+    },
+    "would_request": 0,
+    "selected": 2
+  }
+}

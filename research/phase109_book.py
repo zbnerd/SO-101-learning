@@ -84,6 +84,24 @@ def bundle(job):
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job=='glimpseshield':
+        posture = True
+        data = ROOT/'results/phase10-glimpse-v1'
+        controls = json.loads((data/'review.json').read_bytes())['controls']
+        positive = [item for source in (ROOT/'results/phase10-roi-v1/fixtures.json',
+                   data/'fixtures.json',data/'challenge.json')
+                   for group in json.loads(source.read_bytes()).values() for item in group]
+        files['fixtures.json']=json.dumps(dict(controls=controls,positive=positive)).encode()
+    if job in ('glimpseplain','glimpsecover'):
+        posture = True
+        files['fixtures.json']=(ROOT/'results/phase10-glimpse-v1/challenge.json').read_bytes()
+    if job=='glimpsefix':
+        posture = True
+        files['fixtures.json']=(ROOT/'results/phase10-glimpse-v1/review.json').read_bytes()
+    if job in ('glimpsebase','glimpsenew','glimpseold'):
+        posture = True
+        cohort = 'roi' if job=='glimpseold' else 'glimpse'
+        files['fixtures.json']=(ROOT/f'results/phase10-{cohort}-v1/fixtures.json').read_bytes()
     if job in ('roibase','roinew'):
         files['fixtures.json']=(ROOT/'results/phase10-roi-v1/fixtures.json').read_bytes()
     if job in ('raybase','raynew'):

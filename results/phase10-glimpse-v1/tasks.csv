@@ -1,0 +1,8 @@
+part,group,n,request,turn,arrived,pair_ok,same,collision,wrong,drop,unexpected,base_frames,frames,steps,base_steps,base_selected,selected,gain_selected,loss_selected,base_plan,plan,gain_plan,loss_plan,base_hold,hold,gain_hold,loss_hold,base_transfer,transfer,gain_transfer,loss_transfer,base_fresh,fresh,gain_fresh,loss_fresh,base_arrival_home,arrival_home,gain_arrival_home,loss_arrival_home,base_recovered,recovered,gain_recovered,loss_recovered
+old,random,12,1,1,1,1,11,0,0,0,0,87,119,85640,84700,6,7,1,0,5,5,0,0,5,5,0,0,5,5,0,0,5,5,0,0,5,5,0,0,4,4,0,0
+old,positive,12,5,4,4,3,8,0,0,0,0,127,233,105140,84140,7,10,3,0,5,7,2,0,5,6,1,0,5,6,1,0,5,6,1,0,5,6,1,0,5,6,1,0
+old,all,24,6,5,5,4,19,0,0,0,0,214,352,190780,168840,13,17,4,0,10,12,2,0,10,11,1,0,10,11,1,0,10,11,1,0,10,11,1,0,9,10,1,0
+new,random,12,0,0,0,0,12,0,0,0,0,78,84,70380,70380,6,6,0,0,5,5,0,0,4,4,0,0,4,4,0,0,4,4,0,0,3,3,0,0,3,3,0,0
+new,positive,12,0,0,0,0,12,0,0,0,0,141,171,151340,151340,10,10,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0
+new,all,24,0,0,0,0,24,0,0,0,0,219,255,221720,221720,16,16,0,0,14,14,0,0,13,13,0,0,13,13,0,0,13,13,0,0,12,12,0,0,12,12,0,0
+challenge,all,8,7,7,7,5,1,0,0,0,0,54,198,64200,540,0,5,5,0,0,4,4,0,0,4,4,0,0,4,4,0,0,4,4,0,0,3,3,0,0,3,3,0
