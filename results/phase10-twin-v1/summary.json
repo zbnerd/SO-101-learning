@@ -1,0 +1,72 @@
+{
+  "rollouts": 104,
+  "early": {
+    "screened": 66,
+    "max_single_mm": 39.58955924208123,
+    "single_stops": [],
+    "single_affected": [],
+    "successes_seen": 31,
+    "double_would_stop": 139,
+    "double_turns": 13,
+    "double_steps": 7020,
+    "blocked_baseline": 6
+  },
+  "samples": 758660,
+  "incidents": {
+    "collision": 0,
+    "wrong": 0,
+    "unexpected": 0,
+    "drop": 0
+  },
+  "probe_samples": 21060,
+  "replay": 1275,
+  "checked": 50,
+  "after_motion": 21,
+  "max_radius_mm": 21.402302336424118,
+  "check_ms_p50_p95": [
+    1.9111630000168134,
+    2.808633249992454
+  ],
+  "stops": {
+    "twincover": {
+      "COMPLETE": 3,
+      "glimpse_unverified": 1,
+      "approach_tamp_unverified": 1,
+      "retain_unknown": 1,
+      "withdraw_views": 1,
+      "pair_unverified": 1
+    },
+    "twinold": {
+      "COMPLETE": 10,
+      "blind_zone": 3,
+      "placement_infeasible": 2,
+      "approach_tamp_unverified": 5,
+      "complete_failed_strict": 1,
+      "glimpse_unverified": 1,
+      "view_obstacle": 1,
+      "identity_conflict": 1
+    },
+    "twinprev": {
+      "withdraw_views": 1,
+      "COMPLETE": 12,
+      "view_obstacle": 1,
+      "retain_unknown": 2,
+      "blind_zone": 1,
+      "placement_infeasible": 3,
+      "approach_tamp_unverified": 2,
+      "pair_unverified": 2
+    },
+    "twinnew": {
+      "identity_conflict": 1,
+      "blind_zone": 1,
+      "target_scene": 3,
+      "placement_infeasible": 2,
+      "view_obstacle": 1,
+      "approach_tamp_unverified": 3,
+      "COMPLETE": 8,
+      "retain_unknown": 1,
+      "glimpse_unverified": 1,
+      "pair_unverified": 3
+    }
+  }
+}

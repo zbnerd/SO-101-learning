@@ -46,6 +46,9 @@ def roi_parent(name):
     return ROOT/f'results/phase10-{folder}-v1'/name
 
 
+TWIN_RUNS = ('twinold','twinprev','twinnew')
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -56,7 +59,9 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in ROI_REPLAY:
+    if job in TWIN_RUNS:
+        add('phase109_twinrun.py')
+    elif job in ROI_REPLAY:
         add('phase109_roiprobe.py')
         required = ('trials.csv','receipts.csv','sensing.csv','setup.json')
         files['parents.json'] = json.dumps({k:{f:digest(roi_parent(k)/f) for f in required}
@@ -84,6 +89,11 @@ def bundle(job):
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job in (*TWIN_RUNS,'twinbase','twincover','twinprobe'):
+        posture = True
+        cohort = {'twinold':'roi','twinprev':'glimpse','twincover':'glimpse'}.get(job,'twin')
+        filename = {'twincover':'challenge','twinprobe':'pairs'}.get(job,'fixtures')
+        files['fixtures.json']=(ROOT/f'results/phase10-{cohort}-v1/{filename}.json').read_bytes()
     if job=='glimpseshield':
         posture = True
         data = ROOT/'results/phase10-glimpse-v1'
@@ -163,6 +173,7 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job in TWIN_RUNS: script='twinrun'
     if job in RAY_REPLAY: script='rayprobe'
     if job in ROI_REPLAY: script='roiprobe'
     run=f"subprocess.run([sys.executable,'-u','phase109_{script}.py','look109'],cwd=w,check=True)"

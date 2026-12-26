@@ -425,3 +425,9 @@ HOME 정지 관측 → 미확인이면 기존 관측 경로 검사 및 허용된
 ## Phase 10.9 후속 · [정면 깊이로 상단 재관측 요청](reports/phase10_glimpse.md)
 
 인증된 통과 HOME 어깨 여유 확인 → 기존 목표 선택 및 재확인 → 미해결 시 정면 깊이와 이전 상단 전경 대조 → 정지 시점 변경 또는 감독기가 허용한 관측 회전 1회 → 두 시점 각 5프레임 및 정면 일치 확인 → 최신 통·어깨·블록 재확인 → 원래 접근·파지·운반·하강 전 검사·안착·HOME 절차. [재확인 분기](research/phase109_glimpsereview.py)의 14 mm 카메라는 해당 보정값으로 검사한다. [두 블록 거부 시험](research/phase109_glimpseshield.py)은 계획 또는 명령 전송 직전에 끝난다.
+
+## Phase 10.9 후속 · [첫 관측과 재확인 후의 전경 검사](reports/phase10_twin.md)
+
+1. 첫 관측에서 이미 확정된 블록은 [기존 24 mm 거부 검사](research/phase109_glimpseshield.py)를 거친다. 관측 회전이 필요한 경우 기존 8 mm 경로 검사와 독립 감독기를 유지한다.
+2. OBSERVE가 반환한 유효 통과 상단·정면 깊이, 적분 스텝, 관절 위치·속도·제어값을 유지한다. SELECT_TARGET에서 기존 재확인을 포함해 최종 목표를 선택한다.
+3. ESTIMATE_POSE에서 [같은 스텝과 로봇 상태](research/phase109_twinguard.py)를 대조한다. 관측이 없거나 오래됐거나 유효하지 않으면 정지한다. [블록 중심과 전경](research/phase109_twincheck.py)의 최대 수평 거리가 24 mm를 넘으면 unexplained_foreground로 정지한다. 단일 블록 진단에서 통과한 경우에만 원래 PLAN_GRASP와 이후 검사를 이어 간다. 같은 블록을 구별할 수 없는 [두 블록 시험](research/phase109_twinprobe.py)은 계획 전 단계에서 종료했다.

@@ -1,0 +1,16 @@
+seed,pair_mm,tick,reason,frames,frame,target,orphan,objects,offset_mm
+6123026,-130,540,bin_veto,0,,,,,
+6123026,-105,540,unverified,1,80,no_block,0,2,-148
+6123026,0,540,unverified,1,80,no_block,0,2,-43
+6123026,105,540,unverified,1,80,occluded,0,2,62
+6123026,130,540,unverified,1,80,occluded,0,2,87
+6123074,-130,540,unverified,1,80,occluded,0,2,-173
+6123074,-105,540,unverified,1,80,occluded,0,2,-148
+6123074,0,540,unverified,1,80,no_block,0,2,-43
+6123074,105,540,unverified,1,80,no_block,0,2,62
+6123074,130,540,unverified,1,80,no_block,0,3,87
+6123098,-130,540,unverified,1,80,occluded,0,2,-173
+6123098,-105,540,unverified,1,80,occluded,0,2,-148
+6123098,0,540,unverified,1,80,occluded,0,2,-43
+6123098,105,540,unverified,1,80,occluded,0,2,62
+6123098,130,540,unverified,1,80,occluded,0,2,87

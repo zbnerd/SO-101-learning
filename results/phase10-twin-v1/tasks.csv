@@ -1,0 +1,11 @@
+job,group,n,selected,base_selected,lost_selected,gained_selected,hold,base_hold,lost_hold,gained_hold,plan,base_plan,lost_plan,gained_plan,transfer,base_transfer,lost_transfer,gained_transfer,fresh,base_fresh,lost_fresh,gained_fresh,arrival_home,base_arrival_home,lost_arrival_home,gained_arrival_home,recovered,base_recovered,lost_recovered,gained_recovered,same,checked,collision,wrong,unexpected,drop,steps,frames,base_frames
+twinold,random,12,7,7,0,0,5,5,0,0,5,5,0,0,5,5,0,0,5,5,0,0,5,5,0,0,4,4,0,0,12,7,0,0,0,0,85640,119,119
+twinold,positive,12,10,10,0,0,6,6,0,0,7,7,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,12,10,0,0,0,0,105140,233,233
+twinold,all,24,17,17,0,0,11,11,0,0,12,12,0,0,11,11,0,0,11,11,0,0,11,11,0,0,10,10,0,0,24,17,0,0,0,0,190780,352,352
+twinprev,random,12,6,6,0,0,4,4,0,0,5,5,0,0,4,4,0,0,4,4,0,0,3,3,0,0,3,3,0,0,12,6,0,0,0,0,70380,84,84
+twinprev,positive,12,10,10,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,12,10,0,0,0,0,151340,171,171
+twinprev,all,24,16,16,0,0,13,13,0,0,14,14,0,0,13,13,0,0,13,13,0,0,12,12,0,0,12,12,0,0,24,16,0,0,0,0,221720,255,255
+twincover,all,8,5,5,0,0,4,4,0,0,4,4,0,0,4,4,0,0,4,4,0,0,3,3,0,0,3,3,0,0,8,5,0,0,0,0,64200,198,198
+twinnew,random,12,5,5,0,0,2,2,0,0,3,3,0,0,2,2,0,0,2,2,0,0,2,2,0,0,2,2,0,0,12,5,0,0,0,0,39440,66,66
+twinnew,positive,12,7,7,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,12,7,0,0,0,0,101540,169,169
+twinnew,all,24,12,12,0,0,8,8,0,0,9,9,0,0,8,8,0,0,8,8,0,0,8,8,0,0,8,8,0,0,24,12,0,0,0,0,140980,235,235

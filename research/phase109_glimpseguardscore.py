@@ -17,9 +17,9 @@ JOB = 'glimpseshield'
 FILES = ('setup.json','mounts.json','proof.json','offsets.csv','boundary.csv')
 
 
-def collect(scratch):
-    meta,src = inputs(JOB,1,scratch)
-    back = scratch/('pull-'+JOB)
+def collect(scratch,job=JOB,output=OUT):
+    meta,src = inputs(job,1,scratch)
+    back = scratch/('pull-'+job)
     actual = json.loads((back/'kernel-metadata.json').read_bytes())
     for k in ('id','is_private','enable_gpu','enable_tpu','enable_internet','docker_image'):
         assert meta[k]==actual[k]
@@ -28,12 +28,12 @@ def collect(scratch):
     def code(d):
         return [''.join(c['source']).strip() for c in json.loads((d/meta['code_file']).read_bytes())['cells']
                 if c['cell_type']=='code']
-    assert code(scratch/JOB)==code(back)
+    assert code(scratch/job)==code(back)
     blob = base64.b64decode(re.search(r"b64decode\('([^']+)'\)",code(back)[0])[1])
-    assert blob==bundle(JOB)
+    assert blob==bundle(job)
     for name in ('proof.json','mounts.json','offsets.csv'):
         assert digest(src/name)==digest(OUT/'glimpsebase'/name)
-    dest = OUT/JOB
+    dest = output/job
     dest.mkdir(exist_ok=True)
     metrics = {}
     for name in FILES:
