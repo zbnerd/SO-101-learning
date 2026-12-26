@@ -4,3 +4,4 @@ results/phase10-views-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-floor-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-solo-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-precheck-v1/**/*.csv -text whitespace=cr-at-eol
+results/phase10-rays-v1/**/*.csv -text whitespace=cr-at-eol

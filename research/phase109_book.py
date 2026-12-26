@@ -33,6 +33,10 @@ OCC = {f'occ{k}':f'solo{k}' for k in ('old','pair','prev','new')}
 PRECHECK = ('preold','prepair','preprev','presolo','prenew')
 
 
+RAY_REPLAY = {'raya':('preold','presolo'), 'rayb':('prepair','prenew'), 'rayc':('preprev',),
+              'rayd':('raybase',)}
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -43,7 +47,15 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in OCC:
+    if job in RAY_REPLAY:
+        add('phase109_rayprobe.py')
+        folder = ROOT/'results'/('phase10-rays-v1' if job=='rayd' else 'phase10-precheck-v1')
+        required = ['trials.csv','receipts.csv','sensing.csv','setup.json']
+        if job!='rayd':
+            required.append('probes.csv')
+        files['parents.json'] = json.dumps({k:{f:digest(folder/k/f) for f in required}
+            for k in RAY_REPLAY[job]}).encode()
+    elif job in OCC:
         add('phase109_occlude.py')
         old = OCC[job]
         root = ROOT/'results/phase10-solo-v1'/old
@@ -53,11 +65,13 @@ def bundle(job):
         add(f'phase109_{job}.py')
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
-    posture = job in PRECHECK or job=='prebase' or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
+    posture = job in PRECHECK or job in ('prebase','raybase','raynew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job in ('raybase','raynew'):
+        files['fixtures.json']=(ROOT/'results/phase10-rays-v1/fixtures.json').read_bytes()
     if job in ('prenew','prebase'):
         files['fixtures.json']=(ROOT/'results/phase10-precheck-v1/fixtures.json').read_bytes()
     if job in ('solonew','solobank','presolo'):
@@ -98,6 +112,8 @@ def build(work,job):
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job in RAY_REPLAY:
+        meta['kernel_sources'].extend('geekdele/so101-phase109-'+parent+'/1' for parent in RAY_REPLAY[job])
     if job in OCC:
         meta['kernel_sources'].append('geekdele/so101-phase109-'+OCC[job]+'/1')
     if job=='knots': meta['kernel_sources'].append('geekdele/so101-rpl-zo-fit/1')
@@ -111,6 +127,7 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job in RAY_REPLAY: script='rayprobe'
     run=f"subprocess.run([sys.executable,'-u','phase109_{script}.py','look109'],cwd=w,check=True)"
     if job in PRECHECK:
         run += "\nsubprocess.run([sys.executable,'-u','phase109_preprobe.py'],cwd=w,check=True)"

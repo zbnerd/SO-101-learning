@@ -1,0 +1,26 @@
+{
+  "random": {
+    "blind_zone": 1,
+    "approach_tamp_unverified": 2,
+    "target_scene": 3,
+    "COMPLETE": 4,
+    "pair_unverified": 1,
+    "retain_unknown": 1
+  },
+  "positive": {
+    "approach_tamp_unverified": 4,
+    "target_scene": 2,
+    "COMPLETE": 4,
+    "pair_unverified": 1,
+    "target_not_observed": 1
+  },
+  "new": {
+    "blind_zone": 1,
+    "approach_tamp_unverified": 6,
+    "target_scene": 5,
+    "COMPLETE": 8,
+    "pair_unverified": 2,
+    "retain_unknown": 1,
+    "target_not_observed": 1
+  }
+}
