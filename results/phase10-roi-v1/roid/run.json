@@ -1,0 +1,26 @@
+{
+  "id": "geekdele/so101-phase109-roid",
+  "version": 1,
+  "status": "COMPLETE",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "inputs": [
+    "geekdele/so101-phase09-region-test/1",
+    "geekdele/so101-rpl-zo-proof/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-phase09-scale-gpu/2",
+    "geekdele/so101-phase09-scene-check/1",
+    "geekdele/so101-phase109-roibase/1"
+  ],
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "bundle": "c3ec87256bf1f0f9d316683dbe7c7aa42d4679aa4796e4062ccefd8dee10dc87",
+  "metrics": {
+    "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+    "probe.json": "b32e959b2c2cb8db835741f7426f2a94a4ceb6b6a4589e1801b86c60fd9dfee5",
+    "restored.csv": "77453040f6808d32bf25e09ec17b1d7a00691b3095717c4fec3a0ebc3d8bd967",
+    "cases.csv": "2a83d4e0a002a26d49c8a5df831a909532f635a4f2f46064e8a0f5bd44441411",
+    "views.csv": "3b92ec33cbc72fb25a2361d3a619012a316875991624f8dfdf0e0c1d7a6ae3c9",
+    "times.csv": "d7bd15be0cdba4f8ea774c2ccc98f3e1b90c2cbdc945bbaf53a4566e40b4703e"
+  }
+}

@@ -1,0 +1,4 @@
+group,n,same,false_stop,checks,base_checks,base_selected,base_hold,base_transfer,base_fresh,base_lower,base_opened,base_verified,base_seated60,base_home15,base_home,base_recovered,base_collision,base_unexpected,base_drop,base_steps,base_qualified,base_complete,base_physical,base_strict,base_strict_complete,base_seated_before_home,base_arrival_home,selected,hold,transfer,fresh,lower,opened,verified,seated60,home15,home,recovered,collision,unexpected,drop,steps,qualified,complete,physical,strict,strict_complete,seated_before_home,arrival_home
+random,12,12,0,87,87,6,5,5,5,5,5,5,5,5,5,4,0,0,0,84700,4,5,5,4,4,5,5,6,5,5,5,5,5,5,5,5,5,4,0,0,0,84700,4,5,5,4,4,5,5
+positive,12,12,0,127,127,7,5,5,5,5,5,5,5,5,5,5,0,0,0,84140,5,5,5,5,5,5,5,7,5,5,5,5,5,5,5,5,5,5,0,0,0,84140,5,5,5,5,5,5,5
+new,24,24,0,214,214,13,10,10,10,10,10,10,10,10,10,9,0,0,0,168840,9,10,10,9,9,10,10,13,10,10,10,10,10,10,10,10,10,9,0,0,0,168840,9,10,10,9,9,10,10

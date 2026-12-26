@@ -37,6 +37,15 @@ RAY_REPLAY = {'raya':('preold','presolo'), 'rayb':('prepair','prenew'), 'rayc':(
               'rayd':('raybase',)}
 
 
+ROI_REPLAY = {'roia':('preold','presolo'), 'roib':('prepair','prenew'),
+              'roic':('preprev','raybase'), 'roid':('roibase',)}
+
+
+def roi_parent(name):
+    folder = {'raybase':'rays', 'roibase':'roi'}.get(name,'precheck')
+    return ROOT/f'results/phase10-{folder}-v1'/name
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -47,7 +56,12 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in RAY_REPLAY:
+    if job in ROI_REPLAY:
+        add('phase109_roiprobe.py')
+        required = ('trials.csv','receipts.csv','sensing.csv','setup.json')
+        files['parents.json'] = json.dumps({k:{f:digest(roi_parent(k)/f) for f in required}
+            for k in ROI_REPLAY[job]}).encode()
+    elif job in RAY_REPLAY:
         add('phase109_rayprobe.py')
         folder = ROOT/'results'/('phase10-rays-v1' if job=='rayd' else 'phase10-precheck-v1')
         required = ['trials.csv','receipts.csv','sensing.csv','setup.json']
@@ -65,11 +79,13 @@ def bundle(job):
         add(f'phase109_{job}.py')
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
-    posture = job in PRECHECK or job in ('prebase','raybase','raynew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
+    posture = job in PRECHECK or job in ('prebase','raybase','raynew','roibase','roinew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job in ('roibase','roinew'):
+        files['fixtures.json']=(ROOT/'results/phase10-roi-v1/fixtures.json').read_bytes()
     if job in ('raybase','raynew'):
         files['fixtures.json']=(ROOT/'results/phase10-rays-v1/fixtures.json').read_bytes()
     if job in ('prenew','prebase'):
@@ -112,6 +128,8 @@ def build(work,job):
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job in ROI_REPLAY:
+        meta['kernel_sources'].extend('geekdele/so101-phase109-'+parent+'/1' for parent in ROI_REPLAY[job])
     if job in RAY_REPLAY:
         meta['kernel_sources'].extend('geekdele/so101-phase109-'+parent+'/1' for parent in RAY_REPLAY[job])
     if job in OCC:
@@ -128,6 +146,7 @@ os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='
 """
     script = 'occlude' if job in OCC else job
     if job in RAY_REPLAY: script='rayprobe'
+    if job in ROI_REPLAY: script='roiprobe'
     run=f"subprocess.run([sys.executable,'-u','phase109_{script}.py','look109'],cwd=w,check=True)"
     if job in PRECHECK:
         run += "\nsubprocess.run([sys.executable,'-u','phase109_preprobe.py'],cwd=w,check=True)"
