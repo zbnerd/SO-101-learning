@@ -1,0 +1,118 @@
+[
+  {
+    "id": "geekdele/so101-phase109-floorbase",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "f1a7983513d53d859bdde52cb6706bb62f9310a544b7f747e9c81b9d4a69c79e",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "9ce7f30fb7b5bc3a58200828aa73ba667a433dd2885c8964847330bfa0c72461",
+      "trials.csv": "a58b68101274c40037f431930715e1173b1844cb7a1e031618710f6fd37cfb4f",
+      "options.csv": "4b81409753c98a25bf3a84ebc69bc359c56cc08674dfa721d66ed1dfe3dadf3e",
+      "stages.csv": "cfbecb04510a2f480da217c5c96a6d9025bdf719fc947486fce610d55c6631b1",
+      "receipts.csv": "289f0947618bf509c115969e6c01ba92e0ba69259c29b9290eaa21dd95a77cce",
+      "returns.csv": "4b53183c08c20bee979d7b19029ac6bc462e8deb73b6b7958fce4e0d43119930",
+      "sensing.csv": "9bef19faad7fcbde13f4999457f1af3e2a9b58f9ba92a8dfaf1375d8ff1dd30b"
+    }
+  },
+  {
+    "id": "geekdele/so101-phase109-floorold",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "58c4669e9177511bce45c2883c567fe19ac0de63c9ffbd41127348ee3f021d71",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "4561b775580c6c30f885343ca8670618ec72d8c729bdd83e0fc792adc04b168f",
+      "trials.csv": "7167415fbcd4d2dd43fb8a40cbcc25c5eda74b1cedd3081c6ee02041b893f42f",
+      "options.csv": "0080f365c64493f2890e4404c7c0f0595e4be89a8cebd2e13ef738c091c86032",
+      "stages.csv": "31c9f74b52cc71ce43eaa2c740d87988c9527ec4c8c5bd44366b7553cf031a60",
+      "receipts.csv": "00490e22cd36ed4782ae04f8cedad9dc72cedee86f3526856e56f46c5fa08db8",
+      "returns.csv": "2857a18956d79fbff112fda8850efff4566da102f6f609a114a67a27554e4e10",
+      "sensing.csv": "6b19442ff64c9afea6ed7a748e997770aafcaae734a2ee8114d5cf619eb5643a"
+    }
+  },
+  {
+    "id": "geekdele/so101-phase109-floorpair",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "cff77ca0b1102143e54bf09cb9dd0ce541be75823923903f0e5b992490d91de2",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "9cacb653f32177aa26d5e7d36cb599466963d14bfcbfd1dba0f7ea4669d49a07",
+      "trials.csv": "19a82a9f2ad6a81b7c9589a81f6b48338a1bfd96468474ecaf70c38fae55c52d",
+      "options.csv": "9da4f90996e8b122d7b77f0f4545935d054f9f0df1098d43b067e1e23ffe615a",
+      "stages.csv": "c99a672bdb697db603378cd0f9ed8d5fbe939555d099f5f0466eb983f937cef3",
+      "receipts.csv": "31aebc14ed2906e85e7de02c41171a4e5142546ac90e80d035347bfba3d6875d",
+      "returns.csv": "88218c200dce3af82ae59dc399c3528037e468fc1b7b5da4d8a4e1937f72bced",
+      "sensing.csv": "801ca7d8dce52e9f4fa5a7965e50942f3456eb9885c889ee8dc36774de2b4111"
+    }
+  },
+  {
+    "id": "geekdele/so101-phase109-floornew",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "40b963df9e96f779c3acfd0499b2c901ff54be9bc88b9585204f690b6892a1ab",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "608e2669fd17e4d9cc6892eb49b6921f3637f9e1ca8b6412a30a6ecd2f2e7db2",
+      "trials.csv": "1214a779523edc64c1db00cbcd8340908bf6ce84345f4719f629883541632522",
+      "options.csv": "4b81409753c98a25bf3a84ebc69bc359c56cc08674dfa721d66ed1dfe3dadf3e",
+      "stages.csv": "3d26180fb88b2f496a5f06a269d8dbebd1f8a27b9cb2c81849568aa2cb654546",
+      "receipts.csv": "778eb7ff6941fd7de2024a74e574a4ac033dc4afe2b591f5640b9c54aaa1ae61",
+      "returns.csv": "9082b568e29052eff9bd1797bcfab9bef7e8b609a3f046e0f4ab820a9d8949ac",
+      "sensing.csv": "b423cbda3072effc1aac4428076b4110377dbe913f060bff81bd7d5eed2d2122"
+    }
+  }
+]

@@ -41,8 +41,10 @@ def bundle(job):
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
     posture = job in ('posture','postbase','postx','posty','postcontrol','firstobs',
-                      'viewbase','viewpair','viewnew')
-    if job in ('viewbase','viewnew'):
+                      'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew')
+    if job in ('floorbase','floornew'):
+        files['fixtures.json']=(ROOT/'results/phase10-floor-v1/fixtures.json').read_bytes()
+    if job in ('viewbase','viewnew','floorpair'):
         files['fixtures.json']=(ROOT/'results/phase10-views-v1/fixtures.json').read_bytes()
     if posture:
         files['posture.json']=(ROOT/'results/phase10-posture-v1/protocol.json').read_bytes()

@@ -1,0 +1,9 @@
+group,n,requested,activated,same_trajectory,before_checks,checks,selected,hold,transfer,fresh,lower,opened,verified,seated60,home15,home,recovered,collision,unexpected,drop,steps,before_selected,before_hold,before_transfer,before_fresh,before_lower,before_opened,before_verified,before_seated60,before_home15,before_home,before_recovered,before_collision,before_unexpected,before_drop,before_steps,gained,lost
+success,18,0,0,18,126,126,18,18,18,18,18,18,18,18,18,18,18,0,0,0,300280,18,18,18,18,18,18,18,18,18,18,18,0,0,0,300280,0,0
+other_stop,18,0,0,18,119,119,3,0,0,0,0,0,0,0,0,0,0,0,0,0,9200,3,0,0,0,0,0,0,0,0,0,0,0,0,0,9200,0,0
+other_floor,1,1,1,0,6,6,1,1,1,1,1,1,1,1,1,1,1,0,0,0,16780,1,1,1,0,0,0,0,0,0,0,0,0,0,0,9060,1,0
+focus,2,2,2,0,43,43,2,2,2,2,2,2,2,2,2,2,2,0,0,0,34640,2,2,2,0,0,0,0,0,0,0,0,0,0,0,19560,2,0
+random,12,1,1,11,89,89,5,4,4,4,4,4,4,4,4,4,4,0,0,0,71840,5,4,4,3,3,3,3,3,3,3,3,0,0,0,63980,1,0
+positive,12,7,7,5,139,139,10,7,7,7,7,7,7,7,7,7,7,0,0,0,119920,10,7,7,0,0,0,0,0,0,0,0,0,0,0,64880,7,0
+prior,39,3,3,36,294,294,24,21,21,21,21,21,21,21,21,21,21,0,0,0,360900,24,21,21,18,18,18,18,18,18,18,18,0,0,0,338100,3,0
+new,24,8,8,16,228,228,15,11,11,11,11,11,11,11,11,11,11,0,0,0,191760,15,11,11,3,3,3,3,3,3,3,3,0,0,0,128860,8,0

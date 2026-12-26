@@ -1,0 +1,150 @@
+{
+  "random": [
+    {
+      "seed": 5981000,
+      "scene": "b934d32dcc9352714cce5592e352a79cbda641fcec7565a40c24a32f0da64790",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981002,
+      "scene": "4a9df2845d5c5e4e8988018b0f6ee84842eac0f03a7f6b62035756edf9333821",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981004,
+      "scene": "3a9fef941cfa6d6ba45711f23f983e58ed08f73d0ec476085c8bd53b185a23e4",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981006,
+      "scene": "8deba7ac48cd18a2151fbcdb652997b977fbb965aa0d9cdc6552e2b2df932567",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981008,
+      "scene": "85cf8613cd80cb3bbb6032b5b7b2c8f43c960ac7e2e4d1ed9cee577d17c4ac04",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981010,
+      "scene": "da00273520bb62162ed10751314dce3c3acd720f90acd917f0d9f5471e87f8db",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981012,
+      "scene": "e685133e1de73d6ec750026f49372c9ca51bfccc45b8a778ddcd59f011b9b418",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981014,
+      "scene": "6a3569f63b33bcac6c8dbf42889c8e71ac5e429a2532f984055dd91b51570f49",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981016,
+      "scene": "5a0f23ecc858a78a4711885d061c2391e6a605af8442a5c470dd8c59a9f09613",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981018,
+      "scene": "77c8e93a08714b33142b1dc9b2cd0303fdcb3e472b5fecf73dd234f8ab1a5a9a",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981020,
+      "scene": "e36516956ceda5c2ef436af4d291ca025c2a02f61bde279ca58d2477f040cd04",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5981022,
+      "scene": "c0ba223f743e12a1e0cbb8de0a61caf4b6b65850577a4fe61d5912c2329ae8e5",
+      "group": "both",
+      "split": "diagnostic"
+    }
+  ],
+  "positive": [
+    {
+      "seed": 5983018,
+      "scene": "9f8b279cd951d24e9b3f48072ec07c7ee3de51cb44cfa8d4465af6ce7e9415a4",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983022,
+      "scene": "38b08903da7208bbb9ebb6302dcf910034aed3fd1f321d655637c5478d84b5cb",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983032,
+      "scene": "26322c36352f335cf8ef22d8d92d9df0e124fe12d96ad11978ce98c4c761c526",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983044,
+      "scene": "26ce5501949d8c492fa70344ac36b0e19cc704fe17316b4103db83cb860db5a7",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983064,
+      "scene": "4e8c6b62d1ddaa19115ac80823c4a5ce02fd5441f594d0205ccb759a0d0ab5a3",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983070,
+      "scene": "4e8df2287b36c46a9158d7ce943dbddfce0e940ec7e8e2eac1e4434f484ad8fa",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983096,
+      "scene": "b012f76bf4c8b1983156d43f84880a39d5b59a48ee137aa3d24b2def6138bd67",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983106,
+      "scene": "520afb620415554fb96945429360d965cfcf6ea55929f284295ce25a6e9bb314",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983108,
+      "scene": "3038cce697548017cfe720eec4986812e6bb35415c705ebcf60b3e9a07e827b6",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983130,
+      "scene": "77c0189db4ad47bbd67bc0b55d128ddfc2e81a3a5e73477e2b6c4f5cdd15a8b0",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983134,
+      "scene": "f626f6f5fe43eb2f3708dfca718728de2c2ef7e821def693e70818225e43727c",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 5983136,
+      "scene": "cc8117401e5e4661e5b55e5e2ca65c95f308ce3c9a54095cddd5d76bd6c14ca9",
+      "group": "both",
+      "split": "diagnostic"
+    }
+  ]
+}

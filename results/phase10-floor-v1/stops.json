@@ -1,0 +1,123 @@
+{
+  "success": {
+    "baseline": {
+      "COMPLETE": 18
+    },
+    "outcome": {
+      "COMPLETE": 18
+    }
+  },
+  "other_stop": {
+    "baseline": {
+      "placement_infeasible": 4,
+      "blind_zone": 4,
+      "retain_unknown": 2,
+      "pair_unverified": 3,
+      "approach_tamp_unverified": 2,
+      "view_shape": 1,
+      "target_scene": 2
+    },
+    "outcome": {
+      "placement_infeasible": 4,
+      "blind_zone": 4,
+      "retain_unknown": 2,
+      "pair_unverified": 3,
+      "approach_tamp_unverified": 2,
+      "view_shape": 1,
+      "target_scene": 2
+    }
+  },
+  "other_floor": {
+    "baseline": {
+      "no_free_patch": 1
+    },
+    "outcome": {
+      "COMPLETE": 1
+    }
+  },
+  "focus": {
+    "baseline": {
+      "no_free_patch": 2
+    },
+    "outcome": {
+      "COMPLETE": 2
+    }
+  },
+  "random": {
+    "baseline": {
+      "COMPLETE": 3,
+      "no_free_patch": 1,
+      "target_scene": 3,
+      "blind_zone": 2,
+      "view_shape": 1,
+      "target_unconfirmed": 1,
+      "pair_unverified": 1
+    },
+    "outcome": {
+      "COMPLETE": 4,
+      "target_scene": 3,
+      "blind_zone": 2,
+      "view_shape": 1,
+      "target_unconfirmed": 1,
+      "pair_unverified": 1
+    }
+  },
+  "positive": {
+    "baseline": {
+      "no_free_patch": 7,
+      "pair_unverified": 1,
+      "approach_tamp_unverified": 3,
+      "target_scene": 1
+    },
+    "outcome": {
+      "COMPLETE": 7,
+      "pair_unverified": 1,
+      "approach_tamp_unverified": 3,
+      "target_scene": 1
+    }
+  },
+  "prior": {
+    "baseline": {
+      "COMPLETE": 18,
+      "placement_infeasible": 4,
+      "blind_zone": 4,
+      "retain_unknown": 2,
+      "no_free_patch": 3,
+      "pair_unverified": 3,
+      "approach_tamp_unverified": 2,
+      "view_shape": 1,
+      "target_scene": 2
+    },
+    "outcome": {
+      "COMPLETE": 21,
+      "placement_infeasible": 4,
+      "blind_zone": 4,
+      "retain_unknown": 2,
+      "pair_unverified": 3,
+      "approach_tamp_unverified": 2,
+      "view_shape": 1,
+      "target_scene": 2
+    }
+  },
+  "new": {
+    "baseline": {
+      "COMPLETE": 3,
+      "no_free_patch": 8,
+      "target_scene": 4,
+      "blind_zone": 2,
+      "view_shape": 1,
+      "target_unconfirmed": 1,
+      "pair_unverified": 2,
+      "approach_tamp_unverified": 3
+    },
+    "outcome": {
+      "COMPLETE": 11,
+      "target_scene": 4,
+      "blind_zone": 2,
+      "view_shape": 1,
+      "target_unconfirmed": 1,
+      "pair_unverified": 2,
+      "approach_tamp_unverified": 3
+    }
+  }
+}
