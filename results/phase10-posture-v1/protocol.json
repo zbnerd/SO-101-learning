@@ -1,0 +1,113 @@
+{
+  "pilot": [
+    {
+      "seed": 5941000,
+      "group": "narrow",
+      "scene": "16f18264e00c3f40780c2e861565a76e1efeddc23b0aa07d7edcf3ef9060d0be",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5941002,
+      "group": "narrow",
+      "scene": "c768e28ffbae9022f025bb3d1a44f5d876a1d5d3e16e9f47c51944dc915b7fd0",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5941004,
+      "group": "narrow",
+      "scene": "e585ac959592b493990c099d6fa71b8a3aecdff59a79af22f4ab7b319349298b",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5941006,
+      "group": "narrow",
+      "scene": "eca7661c90f0c089e388e0479f530f403ccdf227026adae6bd7fd8fe37e0d471",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5942000,
+      "group": "bin",
+      "scene": "ecdb44fea68e20d030c8d0e533f3af3ce947f8b7cc22fa227f8a85ba8828a768",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5942022,
+      "group": "bin",
+      "scene": "6f1a35316705c64dc46daebc546ddf86b8592ef9986559f302dae1eeadbbb126",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5942136,
+      "group": "bin",
+      "scene": "7c77daca9a8e9484d9e58960f36462031bcb9b67ea9adfe3f04220456ae082c3",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5942202,
+      "group": "bin",
+      "scene": "5cf303e45a3202883a3608359f23d1d71cf42eab400d8bb73c83a41e98a0c56a",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5943000,
+      "group": "both",
+      "scene": "f7d4c9c029904c6b32aa0e53cc54f4215e88179d19fa346caf34f8d4ce447743",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5943002,
+      "group": "both",
+      "scene": "bf95667e6bc66c7fd2b2664b6a7ae3388d6ce9de979d49d720a9a0b94be0d7ea",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5943004,
+      "group": "both",
+      "scene": "2ecf543e34e0ccc97d3b30ba5cc65de1808b4b34f4612a200868510feb292a86",
+      "split": "posture_pilot"
+    },
+    {
+      "seed": 5943006,
+      "group": "both",
+      "scene": "f18ce136b29222c079f00dd156292502fd1396af91ad5c88844f816051aed400",
+      "split": "posture_pilot"
+    }
+  ],
+  "blocked": [
+    4851002,
+    4851022
+  ],
+  "profiles": {
+    "normal": null,
+    "raised": [
+      20,
+      0.26
+    ],
+    "high": [
+      40,
+      0.46
+    ]
+  },
+  "factorial": [
+    "x-stock-normal",
+    "x-stock-raised",
+    "x-stock-high",
+    "x-reverse-normal",
+    "x-reverse-raised",
+    "x-reverse-high",
+    "y-stock-normal",
+    "y-stock-raised",
+    "y-stock-high",
+    "y-reverse-normal",
+    "y-reverse-raised",
+    "y-reverse-high"
+  ],
+  "paired": [
+    "all-stock-normal",
+    "x-stock-raised",
+    "y-stock-raised"
+  ],
+  "score": "strict_complete + verified + home + last 60 seated + last 15 HOME, <=18000 ticks",
+  "adoption": "recover at least one blocked, retain five, no pilot losses or safety events",
+  "controls": "no motion after an unverified plan; no change to safety margins, fallback or horizon"
+}

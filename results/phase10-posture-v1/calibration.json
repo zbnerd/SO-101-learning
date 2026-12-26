@@ -1,0 +1,24 @@
+{
+  "mujoco": "3.3.7",
+  "geom": 9,
+  "link": "shoulder",
+  "pivot_m": [
+    0.0388353,
+    0.0,
+    0.0624
+  ],
+  "half_m": [
+    0.038,
+    0.025,
+    0.02
+  ],
+  "pan_limits": [
+    -1.91986,
+    1.91986
+  ],
+  "home_pan": 0.0,
+  "max_speed_mm_per_rad": 53.85164807134505,
+  "samples": 1203,
+  "max_error_mm": 1.4210854715202004e-13,
+  "scene_sha": "a5f025bfeeb5cd52f951fb9ac2928105f5fab8922d3c1b1c00e9ffdf5ffe5231"
+}

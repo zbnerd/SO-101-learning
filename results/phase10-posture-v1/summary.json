@@ -1,0 +1,428 @@
+{
+  "overall": {
+    "n": 92,
+    "plan": 54,
+    "hold": 54,
+    "transfer": 54,
+    "verified": 54,
+    "seated60": 54,
+    "home15": 48,
+    "home": 47,
+    "recovered": 47,
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0,
+    "grasp": 54,
+    "reasons": {
+      "COMPLETE": 47,
+      "approach_tamp_unverified": 29,
+      "target_scene": 6,
+      "blind_zone": 3,
+      "horizon": 7
+    },
+    "veto": 45
+  },
+  "controls": {
+    "all-stock-normal": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 5,
+      "home": 5,
+      "recovered": 5,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 5
+      },
+      "veto": 0
+    },
+    "x-stock-raised": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 4,
+      "home": 4,
+      "recovered": 4,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 4,
+        "horizon": 1
+      },
+      "veto": 1
+    },
+    "y-stock-raised": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 3,
+      "home": 3,
+      "recovered": 3,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 3,
+        "horizon": 2
+      },
+      "veto": 2
+    },
+    "x-stock-normal": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 5,
+      "home": 5,
+      "recovered": 5,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 5
+      },
+      "veto": 0
+    },
+    "y-stock-normal": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 3,
+      "home": 3,
+      "recovered": 3,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 3,
+        "horizon": 2
+      },
+      "veto": 2
+    },
+    "all-stock-raised": {
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 4,
+      "home": 4,
+      "recovered": 4,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 4,
+        "horizon": 1
+      },
+      "veto": 1
+    }
+  },
+  "factorial": {
+    "n": 24,
+    "plan": 0,
+    "hold": 0,
+    "transfer": 0,
+    "verified": 0,
+    "seated60": 0,
+    "home15": 0,
+    "home": 0,
+    "recovered": 0,
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0,
+    "grasp": 0,
+    "reasons": {
+      "approach_tamp_unverified": 24
+    },
+    "veto": 24
+  },
+  "paired": [
+    {
+      "group": "blocked",
+      "mode": "all-stock-normal",
+      "n": 2,
+      "plan": 0,
+      "hold": 0,
+      "transfer": 0,
+      "verified": 0,
+      "seated60": 0,
+      "home15": 0,
+      "home": 0,
+      "recovered": 0,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 0,
+      "reasons": {
+        "approach_tamp_unverified": 2
+      },
+      "veto": 2,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "blocked",
+      "mode": "x-stock-raised",
+      "n": 2,
+      "plan": 0,
+      "hold": 0,
+      "transfer": 0,
+      "verified": 0,
+      "seated60": 0,
+      "home15": 0,
+      "home": 0,
+      "recovered": 0,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 0,
+      "reasons": {
+        "approach_tamp_unverified": 2
+      },
+      "veto": 2,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "blocked",
+      "mode": "y-stock-raised",
+      "n": 2,
+      "plan": 0,
+      "hold": 0,
+      "transfer": 0,
+      "verified": 0,
+      "seated60": 0,
+      "home15": 0,
+      "home": 0,
+      "recovered": 0,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 0,
+      "reasons": {
+        "approach_tamp_unverified": 2
+      },
+      "veto": 2,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "blocked",
+      "mode": "hindsight_union",
+      "n": 2,
+      "recovered": 0
+    },
+    {
+      "group": "retained",
+      "mode": "all-stock-normal",
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 5,
+      "home": 5,
+      "recovered": 5,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 5
+      },
+      "veto": 0,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "retained",
+      "mode": "x-stock-raised",
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 4,
+      "home": 4,
+      "recovered": 4,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 4,
+        "horizon": 1
+      },
+      "veto": 1,
+      "lost": [
+        4852026
+      ],
+      "gained": []
+    },
+    {
+      "group": "retained",
+      "mode": "y-stock-raised",
+      "n": 5,
+      "plan": 5,
+      "hold": 5,
+      "transfer": 5,
+      "verified": 5,
+      "seated60": 5,
+      "home15": 3,
+      "home": 3,
+      "recovered": 3,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 5,
+      "reasons": {
+        "COMPLETE": 3,
+        "horizon": 2
+      },
+      "veto": 2,
+      "lost": [
+        4844000,
+        4852026
+      ],
+      "gained": []
+    },
+    {
+      "group": "retained",
+      "mode": "hindsight_union",
+      "n": 5,
+      "recovered": 5
+    },
+    {
+      "group": "pilot",
+      "mode": "all-stock-normal",
+      "n": 12,
+      "plan": 8,
+      "hold": 8,
+      "transfer": 8,
+      "verified": 8,
+      "seated60": 8,
+      "home15": 8,
+      "home": 8,
+      "recovered": 8,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 8,
+      "reasons": {
+        "COMPLETE": 8,
+        "approach_tamp_unverified": 1,
+        "blind_zone": 1,
+        "target_scene": 2
+      },
+      "veto": 4,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "pilot",
+      "mode": "x-stock-raised",
+      "n": 12,
+      "plan": 8,
+      "hold": 8,
+      "transfer": 8,
+      "verified": 8,
+      "seated60": 8,
+      "home15": 8,
+      "home": 8,
+      "recovered": 8,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 8,
+      "reasons": {
+        "COMPLETE": 8,
+        "approach_tamp_unverified": 1,
+        "blind_zone": 1,
+        "target_scene": 2
+      },
+      "veto": 4,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "group": "pilot",
+      "mode": "y-stock-raised",
+      "n": 12,
+      "plan": 8,
+      "hold": 8,
+      "transfer": 8,
+      "verified": 8,
+      "seated60": 8,
+      "home15": 8,
+      "home": 7,
+      "recovered": 7,
+      "collision": 0,
+      "unexpected": 0,
+      "drop": 0,
+      "grasp": 8,
+      "reasons": {
+        "COMPLETE": 7,
+        "approach_tamp_unverified": 1,
+        "blind_zone": 1,
+        "target_scene": 2,
+        "horizon": 1
+      },
+      "veto": 5,
+      "lost": [
+        5943006
+      ],
+      "gained": []
+    },
+    {
+      "group": "pilot",
+      "mode": "hindsight_union",
+      "n": 12,
+      "recovered": 8
+    }
+  ],
+  "ticks": 949240,
+  "frames_checked": 529,
+  "factorial_counts": {
+    "choices": 108,
+    "wrist": 54,
+    "flipped": 54,
+    "forecast": 324,
+    "pan_pairs": 324,
+    "cross_zero": 324,
+    "shoulder": 324
+  },
+  "peak": {
+    "peak_pad_n": 5.241557960378945,
+    "peak_load_n": 1.3306725944049163,
+    "rest_error": 0.0004634136578256509,
+    "rest_speed": 2.384939868535158e-05,
+    "slip_mm": 0.7267749980475309
+  }
+}
