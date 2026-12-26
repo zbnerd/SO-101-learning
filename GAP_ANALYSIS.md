@@ -413,3 +413,10 @@
 | 90° 한 대의 빈 통 완료 | 부분 검증 | [87쌍](results/phase10-solo-v1/paired.csv)의 궤적 일치. 추가 호출 17건은 모두 +Y다. |
 | 단일 추가 시점의 점유 거부 | 축소 보류 | [한 대만 놓친 127건](results/phase10-solo-v1/false_clear.csv)이 17자세에 걸쳐 발생했다. 실물 보정과 불규칙 형상은 미검증이다. |
 | 8방향 추가 호출 조건 | 부분 검증 | [공통 오승인 54건](results/phase10-solo-v1/probe_totals.csv) 모두 추가 호출 전에 승인됐다. 거부 증거를 먼저 확인할 때 빈 통 오거부와 지연도 검증해야 한다. |
+
+### Phase 10.9 후속 · [하강 전 다중 시점 검사](reports/phase10_precheck.md)
+
+| 기능 | 상태 | 근거와 남은 검증 |
+|---|---|---|
+| 기본 승인 전 8방향과 최초 증거 보존 | 부분 검증 | [검사 분기](research/phase109_precheck.py)에서 기존 규격 오승인 73→0/4,067건. [작업 111쌍](results/phase10-precheck-v1/paired.csv)의 궤적 일치. 실제 촬영 지연과 보정 오차 검증이 남았다. |
+| 작은 돌출물 판정 | 부분 검증 | [2×2×4 mm 시험](results/phase10-precheck-v1/exceptions.csv)에서 19/686건을 놓쳤다. 실제 하강 없이 판정만 검증했다. 광선별 표면 높이와 필터별 탈락 수를 분리해 확인한다. |

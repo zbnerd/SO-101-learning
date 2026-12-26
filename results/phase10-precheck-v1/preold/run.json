@@ -1,0 +1,31 @@
+{
+  "id": "geekdele/so101-phase109-preold",
+  "version": 1,
+  "status": "COMPLETE",
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "inputs": [
+    "geekdele/so101-phase09-region-test/1",
+    "geekdele/so101-rpl-zo-proof/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-phase09-scale-gpu/2",
+    "geekdele/so101-phase09-scene-check/1"
+  ],
+  "bundle": "c3c951a20f3e0fb5b2186b23438e293ca204dec6c29e683110ca1a8194c72431",
+  "metrics": {
+    "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+    "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+    "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+    "setup.json": "74a784b983ee6105e9bca153c12e3df048b528194924e34b34903b938c244c40",
+    "trials.csv": "9ea83664def0c2025ba2ea7d018914223febd8b8256e5b7a27d0b910d3ddce52",
+    "options.csv": "0080f365c64493f2890e4404c7c0f0595e4be89a8cebd2e13ef738c091c86032",
+    "stages.csv": "a03623c90bc98d166f5b0c0860528e11c4f90c99f1bf087b3af0c4fa385121bc",
+    "receipts.csv": "e62fd6d7c9ae4e328dde522f128393112918eb2d00cdd2a71b110e961656d323",
+    "returns.csv": "f940843cb5f9ec104a64eb22a6cfc62437c559ce4ff54b78cc29144f7d11d34a",
+    "sensing.csv": "ca3fdd1c45861c9330ea4acc2889a1858f6513a1065412ba8b34bdce91c108c5",
+    "restored.csv": "d4608167c455ce5d6b7f5d64a2c93c606ac2545daa707db08f3ea38551d8f4c4",
+    "probes.csv": "03ae5705b20dddae563523f108863292f0ab16e7eb780d12cac81eb75155d7a8"
+  }
+}

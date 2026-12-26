@@ -30,6 +30,9 @@ def render_inputs(base):
 OCC = {f'occ{k}':f'solo{k}' for k in ('old','pair','prev','new')}
 
 
+PRECHECK = ('preold','prepair','preprev','presolo','prenew')
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -50,14 +53,18 @@ def bundle(job):
         add(f'phase109_{job}.py')
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
-    posture = job in ('posture','postbase','postx','posty','postcontrol','firstobs',
+    posture = job in PRECHECK or job=='prebase' or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
-    if job in ('solonew','solobank'):
+    if job in PRECHECK:
+        add('phase109_preprobe.py')
+    if job in ('prenew','prebase'):
+        files['fixtures.json']=(ROOT/'results/phase10-precheck-v1/fixtures.json').read_bytes()
+    if job in ('solonew','solobank','presolo'):
         files['fixtures.json']=(ROOT/'results/phase10-solo-v1/fixtures.json').read_bytes()
-    if job in ('floorbase','floornew','soloprev'):
+    if job in ('floorbase','floornew','soloprev','preprev'):
         files['fixtures.json']=(ROOT/'results/phase10-floor-v1/fixtures.json').read_bytes()
-    if job in ('viewbase','viewnew','floorpair','solopair'):
+    if job in ('viewbase','viewnew','floorpair','solopair','prepair'):
         files['fixtures.json']=(ROOT/'results/phase10-views-v1/fixtures.json').read_bytes()
     if posture:
         files['posture.json']=(ROOT/'results/phase10-posture-v1/protocol.json').read_bytes()
@@ -105,6 +112,8 @@ os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='
 """
     script = 'occlude' if job in OCC else job
     run=f"subprocess.run([sys.executable,'-u','phase109_{script}.py','look109'],cwd=w,check=True)"
+    if job in PRECHECK:
+        run += "\nsubprocess.run([sys.executable,'-u','phase109_preprobe.py'],cwd=w,check=True)"
     cells=[dict(cell_type='markdown',metadata={},source='# Phase 10.9 · '+job+'\n비공개 CPU 전용. 버전과 SHA-256을 검증하고 읽기 전용으로 사용한다. 학습과 실기 제어는 없다.')]
     for source in [setup,run]:
         cells.append(dict(cell_type='code',execution_count=None,metadata={},outputs=[],source=source))

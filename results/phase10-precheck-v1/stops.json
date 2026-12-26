@@ -1,0 +1,188 @@
+{
+  "positive": {
+    "baseline": {
+      "retain_unknown": 2,
+      "target_scene": 1,
+      "COMPLETE": 5,
+      "complete_failed_strict": 2,
+      "target_not_observed": 1,
+      "pair_unverified": 1
+    },
+    "candidate": {
+      "retain_unknown": 2,
+      "target_scene": 1,
+      "COMPLETE": 5,
+      "complete_failed_strict": 2,
+      "target_not_observed": 1,
+      "pair_unverified": 1
+    }
+  },
+  "prev_recovery": {
+    "baseline": {
+      "COMPLETE": 6
+    },
+    "candidate": {
+      "COMPLETE": 6
+    }
+  },
+  "prev_stop": {
+    "baseline": {
+      "approach_tamp_unverified": 5,
+      "target_scene": 4,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "target_not_observed": 1
+    },
+    "candidate": {
+      "approach_tamp_unverified": 5,
+      "target_scene": 4,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "target_not_observed": 1
+    }
+  },
+  "prev_success": {
+    "baseline": {
+      "COMPLETE": 2
+    },
+    "candidate": {
+      "COMPLETE": 2
+    }
+  },
+  "random": {
+    "baseline": {
+      "approach_tamp_unverified": 2,
+      "placement_infeasible": 2,
+      "blind_zone": 4,
+      "COMPLETE": 2,
+      "target_not_observed": 1,
+      "target_scene": 1
+    },
+    "candidate": {
+      "approach_tamp_unverified": 2,
+      "placement_infeasible": 2,
+      "blind_zone": 4,
+      "COMPLETE": 2,
+      "target_not_observed": 1,
+      "target_scene": 1
+    }
+  },
+  "recovered": {
+    "baseline": {
+      "COMPLETE": 11
+    },
+    "candidate": {
+      "COMPLETE": 11
+    }
+  },
+  "stop": {
+    "baseline": {
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    },
+    "candidate": {
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    }
+  },
+  "success": {
+    "baseline": {
+      "COMPLETE": 21
+    },
+    "candidate": {
+      "COMPLETE": 21
+    }
+  },
+  "prior": {
+    "baseline": {
+      "COMPLETE": 40,
+      "placement_infeasible": 4,
+      "blind_zone": 10,
+      "retain_unknown": 3,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 10,
+      "view_shape": 2,
+      "target_scene": 10,
+      "target_unconfirmed": 2,
+      "target_not_observed": 1
+    },
+    "candidate": {
+      "COMPLETE": 40,
+      "placement_infeasible": 4,
+      "blind_zone": 10,
+      "retain_unknown": 3,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 10,
+      "view_shape": 2,
+      "target_scene": 10,
+      "target_unconfirmed": 2,
+      "target_not_observed": 1
+    }
+  },
+  "new": {
+    "baseline": {
+      "approach_tamp_unverified": 2,
+      "placement_infeasible": 2,
+      "blind_zone": 4,
+      "COMPLETE": 7,
+      "target_not_observed": 2,
+      "target_scene": 2,
+      "retain_unknown": 2,
+      "complete_failed_strict": 2,
+      "pair_unverified": 1
+    },
+    "candidate": {
+      "approach_tamp_unverified": 2,
+      "placement_infeasible": 2,
+      "blind_zone": 4,
+      "COMPLETE": 7,
+      "target_not_observed": 2,
+      "target_scene": 2,
+      "retain_unknown": 2,
+      "complete_failed_strict": 2,
+      "pair_unverified": 1
+    }
+  },
+  "all": {
+    "baseline": {
+      "COMPLETE": 47,
+      "placement_infeasible": 6,
+      "blind_zone": 14,
+      "retain_unknown": 5,
+      "pair_unverified": 6,
+      "approach_tamp_unverified": 12,
+      "view_shape": 2,
+      "target_scene": 12,
+      "target_unconfirmed": 2,
+      "target_not_observed": 3,
+      "complete_failed_strict": 2
+    },
+    "candidate": {
+      "COMPLETE": 47,
+      "placement_infeasible": 6,
+      "blind_zone": 14,
+      "retain_unknown": 5,
+      "pair_unverified": 6,
+      "approach_tamp_unverified": 12,
+      "view_shape": 2,
+      "target_scene": 12,
+      "target_unconfirmed": 2,
+      "target_not_observed": 3,
+      "complete_failed_strict": 2
+    }
+  }
+}
