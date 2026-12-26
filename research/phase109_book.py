@@ -27,6 +27,9 @@ def render_inputs(base):
     np.savez_compressed(buf,pose=poses,seed=ids,action=actions)
     return buf.getvalue()
 
+OCC = {f'occ{k}':f'solo{k}' for k in ('old','pair','prev','new')}
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -37,14 +40,24 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    add(f'phase109_{job}.py')
+    if job in OCC:
+        add('phase109_occlude.py')
+        old = OCC[job]
+        root = ROOT/'results/phase10-solo-v1'/old
+        files['replay.json'] = json.dumps(dict(source=old,version=1,
+            files={k:digest(root/k) for k in ('trials.csv','sensing.csv','receipts.csv','setup.json')})).encode()
+    else:
+        add(f'phase109_{job}.py')
     add('phase109_evidence.py')
     files['allocation.json']=(PREV/'zo-bank.json').read_bytes()
     posture = job in ('posture','postbase','postx','posty','postcontrol','firstobs',
-                      'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew')
-    if job in ('floorbase','floornew'):
+                      'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
+                      'soloold','solopair','soloprev','solonew','solobank')
+    if job in ('solonew','solobank'):
+        files['fixtures.json']=(ROOT/'results/phase10-solo-v1/fixtures.json').read_bytes()
+    if job in ('floorbase','floornew','soloprev'):
         files['fixtures.json']=(ROOT/'results/phase10-floor-v1/fixtures.json').read_bytes()
-    if job in ('viewbase','viewnew','floorpair'):
+    if job in ('viewbase','viewnew','floorpair','solopair'):
         files['fixtures.json']=(ROOT/'results/phase10-views-v1/fixtures.json').read_bytes()
     if posture:
         files['posture.json']=(ROOT/'results/phase10-posture-v1/protocol.json').read_bytes()
@@ -78,6 +91,8 @@ def build(work,job):
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job in OCC:
+        meta['kernel_sources'].append('geekdele/so101-phase109-'+OCC[job]+'/1')
     if job=='knots': meta['kernel_sources'].append('geekdele/so101-rpl-zo-fit/1')
     setup=f"""from pathlib import Path
 import base64,hashlib,io,os,subprocess,sys,zipfile
@@ -88,7 +103,8 @@ assert hashlib.sha256(b).hexdigest()=='{hashlib.sha256(payload).hexdigest()}'
 zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
-    run=f"subprocess.run([sys.executable,'-u','phase109_{job}.py','look109'],cwd=w,check=True)"
+    script = 'occlude' if job in OCC else job
+    run=f"subprocess.run([sys.executable,'-u','phase109_{script}.py','look109'],cwd=w,check=True)"
     cells=[dict(cell_type='markdown',metadata={},source='# Phase 10.9 · '+job+'\n비공개 CPU 전용. 버전과 SHA-256을 검증하고 읽기 전용으로 사용한다. 학습과 실기 제어는 없다.')]
     for source in [setup,run]:
         cells.append(dict(cell_type='code',execution_count=None,metadata={},outputs=[],source=source))

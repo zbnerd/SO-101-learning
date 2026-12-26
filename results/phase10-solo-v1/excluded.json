@@ -1,0 +1,82 @@
+[
+  {
+    "id": "geekdele/so101-phase109-occold",
+    "version": 1,
+    "status": "COMPLETE",
+    "scored": false,
+    "reason": "uninitialized segid, no per-pixel depth composition check",
+    "images_source": "e21dd7b0677e59647f30b3955e6279f67e10ec08e5f54a9313c2e51e7b336d42",
+    "output_sha256": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "probe.json": "531170a9744c23ee8b6ee21559fdcbf662226acb1e2d2f140e64cbc6f7de6191",
+      "restored.csv": "d768abd144ba24115dcfe7b995deae7ea9e9086f4450a1eb05f4c51e19e23b24",
+      "obstacles.csv": "1facb2c88d3842d91a89b689d833b02aa5f9fbcbfb8739c338ae554fc188542a"
+    },
+    "poses": 15,
+    "zero_pixel_center28": [
+      "4852042",
+      "5943000",
+      "4852026",
+      "5942136",
+      "5941002",
+      "5941004",
+      "5943006",
+      "5941000",
+      "5943002",
+      "5943004"
+    ]
+  },
+  {
+    "id": "geekdele/so101-phase109-occpair",
+    "version": 1,
+    "status": "COMPLETE",
+    "scored": false,
+    "reason": "uninitialized segid, no per-pixel depth composition check",
+    "images_source": "e21dd7b0677e59647f30b3955e6279f67e10ec08e5f54a9313c2e51e7b336d42",
+    "output_sha256": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "probe.json": "56f69cb3c9b37691c1ffe46dba8e7ad73ac6acd59d0ddca92ba06052badb78cd",
+      "restored.csv": "baee576d03435afbdf4cd0a0aed9ce9a55258ca0f9d4982f763f23c9ee958c69",
+      "obstacles.csv": "bebb29a1ed2b45e14248b2c19d5bf07a3dbd4b49be53e1181d156afaa0187704"
+    },
+    "poses": 6,
+    "zero_pixel_center28": [
+      "5971012",
+      "5971010",
+      "5971008",
+      "5973066"
+    ]
+  },
+  {
+    "id": "geekdele/so101-phase109-occprev",
+    "version": 1,
+    "status": "COMPLETE",
+    "scored": false,
+    "reason": "uninitialized segid, no per-pixel depth composition check",
+    "images_source": "e21dd7b0677e59647f30b3955e6279f67e10ec08e5f54a9313c2e51e7b336d42",
+    "output_sha256": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "probe.json": "41292e758df5fd98854bb8b7fdf61833648c95dbb769dd8b5a5e5464003f5b92",
+      "restored.csv": "51845bedf468ee75dbfb184014ea73be92bda4c6b578323681e0c84fc05d47b2",
+      "obstacles.csv": "99eeb0833872fe3f8b74c1da0b6cd511c472b88e484428e3d98d6da66772156c"
+    },
+    "poses": 11,
+    "zero_pixel_center28": []
+  },
+  {
+    "id": "geekdele/so101-phase109-occnew",
+    "version": 1,
+    "status": "COMPLETE",
+    "scored": false,
+    "reason": "uninitialized segid, no per-pixel depth composition check",
+    "images_source": "e21dd7b0677e59647f30b3955e6279f67e10ec08e5f54a9313c2e51e7b336d42",
+    "output_sha256": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "probe.json": "79df755aa1dec4e799e0f5e7672526d992c437afa9de8568c375cfdf1a9ad53c",
+      "restored.csv": "2c99ee2cf8e9b2943b488e377b391dd7383290a7ff4bf6793d3857c1f77a1e9d",
+      "obstacles.csv": "fa5be1c9f673a66e3819bc5505d344bdbf964d088caeeef07134aee09c150fca"
+    },
+    "poses": 8,
+    "zero_pixel_center28": []
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "success": {
+    "eight": {
+      "COMPLETE": 21
+    },
+    "single": {
+      "COMPLETE": 21
+    }
+  },
+  "recovered": {
+    "eight": {
+      "COMPLETE": 11
+    },
+    "single": {
+      "COMPLETE": 11
+    }
+  },
+  "stop": {
+    "eight": {
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    },
+    "single": {
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    }
+  },
+  "random": {
+    "eight": {
+      "approach_tamp_unverified": 1,
+      "target_scene": 3,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "COMPLETE": 2
+    },
+    "single": {
+      "approach_tamp_unverified": 1,
+      "target_scene": 3,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "COMPLETE": 2
+    }
+  },
+  "positive": {
+    "eight": {
+      "COMPLETE": 6,
+      "approach_tamp_unverified": 4,
+      "target_not_observed": 1,
+      "target_scene": 1
+    },
+    "single": {
+      "COMPLETE": 6,
+      "approach_tamp_unverified": 4,
+      "target_not_observed": 1,
+      "target_scene": 1
+    }
+  },
+  "prior": {
+    "eight": {
+      "COMPLETE": 32,
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    },
+    "single": {
+      "COMPLETE": 32,
+      "placement_infeasible": 4,
+      "blind_zone": 6,
+      "retain_unknown": 2,
+      "pair_unverified": 5,
+      "approach_tamp_unverified": 5,
+      "view_shape": 2,
+      "target_scene": 6,
+      "target_unconfirmed": 1
+    }
+  },
+  "new": {
+    "eight": {
+      "approach_tamp_unverified": 5,
+      "target_scene": 4,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "COMPLETE": 8,
+      "target_not_observed": 1
+    },
+    "single": {
+      "approach_tamp_unverified": 5,
+      "target_scene": 4,
+      "blind_zone": 4,
+      "retain_unknown": 1,
+      "target_unconfirmed": 1,
+      "COMPLETE": 8,
+      "target_not_observed": 1
+    }
+  }
+}

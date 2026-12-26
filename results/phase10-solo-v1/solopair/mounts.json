@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "phase09-region-test": 1,
+    "rpl-zo-proof": 1,
+    "rpl-zo-bank": 1,
+    "phase09-scale-gpu": 2,
+    "phase09-scene-check": 1
+  },
+  "region": {
+    "locations.csv": "9604d6606ff848753acc6615f9528f19e223edaac56d954c4b5dbb1d526b0956",
+    "regions.json": "e05389566621ab12ed3d92967cf5559b191800845a7e28e1727ba982102f3003",
+    "depth.joblib": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44"
+  },
+  "gpu": {
+    "act_100.pt": "036bb3de28149f2e5d86c4f31cf7d4f47bdd76911905e2178ff0f4816c8a28a1",
+    "bc_100.pt": "5c84a15601482f66bbbac472b045ba446e3bc5d7cc5db1ab364caa1f9b61cbfd",
+    "diffusion_100.pt": "d4d4c34da9e50498864978cfe57963ed528c80ef29558a4d63fa9684fabfd2e2",
+    "scale_gpu.json": "956760d4621b59f7581701155e5bca91e0ef39c2db154b35f15b8d5a1d6d31f9"
+  },
+  "tracks": [
+    "bin_4843002_C",
+    "bin_4851002_C",
+    "bin_4851022_C",
+    "both_4844000_C",
+    "both_4852026_C",
+    "both_4852042_C",
+    "both_4852056_C"
+  ],
+  "zo-bank": {
+    "runtime.json": "ddac3728b414109a55b7e5fd04011238e5be4cc7d95ab84ad073f53408b6bca7",
+    "choices.csv": "c3984cfc696e35f7cdce8d1bfe36f63f1932df97bcb570f050b2b3aadc044cbd",
+    "maps.csv": "0181226f2573d5b3e5c404ee46ce1dc65bf1f697966ab3a77d711976c7243393",
+    "scenes.csv": "3e0865390cde0a3ceea475148ac9490002d0d2936048297e18b9a9c90e62a3ba",
+    "stations.csv": "0b57e0ff60a15f04aa22dc2c1687aff608c8b4c72402b42331946e291acc3a27"
+  },
+  "zo-proof": {
+    "runtime.json": "d8f374e05f431944771ce589ac7fb4923b2b7a839f2009a4181b042a6b9f978f",
+    "angles.csv": "ed5c025675b8367f8efc90564680a5db2b5a477f0f81d3981b0a8042281e300c",
+    "choices.csv": "170b154c10c428c84a309f9fee329dfc49a9779b3c5ab4aa25c1a24c76e91591",
+    "events.csv": "badaebe5f5a5ae85ab95c5e7eeb78ffce58235d7b9b8c2329cda60ec61473d20",
+    "looks.csv": "9189f01e95773780c5f4d50310531c120ef4dce9cce2c3b3b27d2a79de7bc0db",
+    "poses.csv": "94db4af7ab00f2f38215592f37ddd3122bf655e6fa43b86188a7eb81b37ffdf3",
+    "receipts.csv": "4d9a5d7aaf84d31230cc4bdbd374784417748714c5dda133e43a0c7af0cbced9",
+    "requests.csv": "b39819d3a1e2ff1520285b962e75bb0e6dcce369c831ecd132a6db0f1ae0bf92",
+    "safety.csv": "613adde3c26cee74115bdf828e2b158abf366075e4d827f9f756d26a13dc3bde",
+    "search.csv": "14ef60677add1ea1a81017329cd21301d1bae8a78494c50cb4a0382076a0a000",
+    "trials.csv": "ac2a8a6b54552d1fbc5daf1dd1a9c304f5a41a5dcbde93c97859fd2cb3aa8e9d",
+    "views.csv": "c3a9ecaec32d64ba09cc905d1298e85746c4775b791f08a1eb9d7df0975d0a34"
+  },
+  "verified_classes": 19
+}

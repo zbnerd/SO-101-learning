@@ -1,0 +1,8 @@
+cohort,n,request,same,checks,before_checks,selected,hold,transfer,fresh,lower,opened,verified,seated60,home15,home,recovered,collision,unexpected,drop,steps,before_selected,before_hold,before_transfer,before_fresh,before_lower,before_opened,before_verified,before_seated60,before_home15,before_home,before_recovered,before_collision,before_unexpected,before_drop,before_steps,lost,gained
+success,21,0,21,157,157,21,21,21,21,21,21,21,21,21,21,21,0,0,0,349820,21,21,21,21,21,21,21,21,21,21,21,0,0,0,349820,0,0
+recovered,11,11,11,97,97,11,11,11,11,11,11,11,11,11,11,11,0,0,0,187000,11,11,11,11,11,11,11,11,11,11,11,0,0,0,187000,0,0
+stop,31,0,31,268,268,7,0,0,0,0,0,0,0,0,0,0,0,0,0,15840,7,0,0,0,0,0,0,0,0,0,0,0,0,0,15840,0,0
+random,12,0,12,105,105,3,2,2,2,2,2,2,2,2,2,2,0,0,0,34840,3,2,2,2,2,2,2,2,2,2,2,0,0,0,34840,0,0
+positive,12,6,12,136,136,10,6,6,6,6,6,6,6,6,6,6,0,0,0,101760,10,6,6,6,6,6,6,6,6,6,6,0,0,0,101760,0,0
+prior,63,11,63,522,522,39,32,32,32,32,32,32,32,32,32,32,0,0,0,552660,39,32,32,32,32,32,32,32,32,32,32,0,0,0,552660,0,0
+new,24,6,24,241,241,13,8,8,8,8,8,8,8,8,8,8,0,0,0,136600,13,8,8,8,8,8,8,8,8,8,8,0,0,0,136600,0,0

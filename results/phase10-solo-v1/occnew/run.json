@@ -1,0 +1,24 @@
+{
+  "id": "geekdele/so101-phase109-occnew",
+  "version": 2,
+  "status": "COMPLETE",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "inputs": [
+    "geekdele/so101-phase09-region-test/1",
+    "geekdele/so101-rpl-zo-proof/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-phase09-scale-gpu/2",
+    "geekdele/so101-phase09-scene-check/1",
+    "geekdele/so101-phase109-solonew/1"
+  ],
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "bundle": "2e8d1715a22fb4914323ba1892e298753ecd8eb2a732fc6115491d3d43873e81",
+  "metrics": {
+    "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+    "probe.json": "75aed2a00ba7bf910b4efa9042cccedac85d620f48c6686ccf7ce8bb3b6cc4b3",
+    "restored.csv": "2c99ee2cf8e9b2943b488e377b391dd7383290a7ff4bf6793d3857c1f77a1e9d",
+    "obstacles.csv": "d1973da21bea0edb7b3adcb0fa595b8df6d7d9295dfed25a2add7997ad0eaa4c"
+  }
+}
