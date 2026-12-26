@@ -397,3 +397,7 @@ v2 → resume-audit → [Full-Continue](reports/phase10_resume.md) 순서로 재
 ## Phase 10.9 후속 · [첫 통 관측 시 어깨 검사](reports/phase10_first.md)
 
 HOME 정지 관측 → 미확인이면 기존 관측 경로 검사 및 허용된 LOOK → 첫 유효 통 관측 직후 현재 각도와 HOME 구간 여유 계산 → 구간 전체 배제 시 배치 불가, 현 자세만 차단 시 출발 거부 → 그 외 기존 대상 선택·계획·감독·안착·복귀 판정. 미확인 상태를 정답으로 채우지 않는다. [분기 구현](research/phase109_firstobs.py)은 기존 정지 사유를 보존하고 새 거부도 전체 분모에 포함한다.
+
+## Phase 10.9 후속 · [통과 블록 동시 관측](reports/phase10_views.md)
+
+기존 정지 재검토 실패 → 인증된 통과 단일 블록의 가림 여부, 미할당 전경과 출발 조건 검사 → 기존 감독기가 허용한 LOOK 1회 → [카메라 두 곳에서 동시 가시성과 동일 물체 확인](research/phase109_viewpair.py) → 현재 각도와 HOME 여유 재검사 → 기존 대상 선택·접근·재확인·파지·운반·바닥 검사·안착·복귀. 검증하지 못한 경우 파지하지 않는다. 시도하지 않은 쌍은 [후보 원장](results/phase10-views-v1/cameras.csv)에 미실행으로 남긴다.

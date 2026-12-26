@@ -1,0 +1,8 @@
+cohort,n,requested,arrived,confirmed,same_trajectory,baseline_frames_checked,frames_checked,selected,hold,seated60,verified,home15,home,recovered,collision,unexpected,drop,wrong,issued,steps,n_choices,recontact,before_selected,before_hold,before_seated60,before_verified,before_home15,before_home,before_recovered,before_collision,before_unexpected,before_drop,before_wrong,before_issued,before_steps,before_n_choices,before_recontact,gained,lost
+success,13,0,0,0,13,39,54,13,13,13,13,13,13,13,0,0,0,0,650,218460,78,0,13,13,13,13,13,13,13,0,0,0,0,650,218460,78,0,0,0
+focus,2,2,2,2,0,14,40,2,2,2,2,2,2,2,0,0,0,0,100,32780,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+veto,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2820,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2820,0,0,0,0
+prior,19,2,2,2,17,53,94,15,15,15,15,15,15,15,0,0,0,0,750,254060,90,0,13,13,13,13,13,13,13,0,0,0,0,650,221280,78,0,2,0
+random,12,3,3,1,9,52,92,6,4,2,2,2,2,2,0,0,0,0,200,54380,48,0,5,3,2,2,2,2,2,0,0,0,0,150,43380,42,0,0,0
+occlusion,8,6,6,3,2,45,108,3,2,1,1,1,1,1,0,0,0,0,100,29660,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+new,20,9,9,4,11,97,200,9,6,3,3,3,3,3,0,0,0,0,300,84040,66,0,5,3,2,2,2,2,2,0,0,0,0,150,43380,42,0,1,0

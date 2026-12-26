@@ -1,2 +1,3 @@
 # Preserve byte-level hashes of CSV exports from Kaggle.
 results/phase10-rpl-v1/**/*.csv -text whitespace=cr-at-eol
+results/phase10-views-v1/**/*.csv -text whitespace=cr-at-eol

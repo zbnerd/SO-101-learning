@@ -1,0 +1,45 @@
+{
+  "success": {
+    "COMPLETE": 13
+  },
+  "focus": {
+    "COMPLETE": 2
+  },
+  "veto": {
+    "placement_infeasible": 3,
+    "blind_zone": 1
+  },
+  "prior": {
+    "COMPLETE": 15,
+    "placement_infeasible": 3,
+    "blind_zone": 1
+  },
+  "random": {
+    "retain_unknown": 1,
+    "no_free_patch": 2,
+    "blind_zone": 3,
+    "COMPLETE": 2,
+    "pair_unverified": 1,
+    "approach_tamp_unverified": 2,
+    "placement_infeasible": 1
+  },
+  "occlusion": {
+    "view_shape": 1,
+    "retain_unknown": 1,
+    "COMPLETE": 1,
+    "target_scene": 2,
+    "pair_unverified": 2,
+    "no_free_patch": 1
+  },
+  "new": {
+    "retain_unknown": 2,
+    "no_free_patch": 3,
+    "blind_zone": 3,
+    "COMPLETE": 3,
+    "pair_unverified": 3,
+    "approach_tamp_unverified": 2,
+    "placement_infeasible": 1,
+    "view_shape": 1,
+    "target_scene": 2
+  }
+}

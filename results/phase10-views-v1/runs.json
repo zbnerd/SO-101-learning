@@ -1,0 +1,89 @@
+[
+  {
+    "id": "geekdele/so101-phase109-viewbase",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "68621451cc3e5ee9b13bcb39ab14928bd8e9a88673c7817f21c32915ed6205fd",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "2bdbc00b23b3972fb415312b7c3b209edc46da35c851756846c7ce78053850a6",
+      "trials.csv": "909bc3f81fe480e4027e023ab9d81aada4e02efba6d149791e8647c03243b6a2",
+      "options.csv": "8de660f94671f61ce966303a2c2c6fc2dc4aaab3c9d5be678f5f9ca3020e57df",
+      "stages.csv": "4f03b997504bbb2626ed7219854a84d0e3b4c8122390a66a801df7ee3445f806",
+      "receipts.csv": "b742ed03bc2896220e1b73596974835033841a3f09c9a55c90d207384702b86b",
+      "returns.csv": "70df620db343310a2db3cfddc78240ae4e296c3e9311fbe88262b3ddb3f5c06a",
+      "sensing.csv": "7fe31fb980d9731c25bb8e45603a3fdaa578369e3857495e4409b7c4e54140be"
+    }
+  },
+  {
+    "id": "geekdele/so101-phase109-viewpair",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "de9f17158fda8fae81238fd119fb03cbb92b0087f8d2e828b08180dd31b8f11c",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "f3c87b14c5791f5c183748a4f2eb423b2df18abab30cdbe5895fb53c87e0b8a3",
+      "trials.csv": "27422a8081bd16af509685b7ed5aa867514297d351e607510080d485f5fb1681",
+      "options.csv": "d240d40ced044f6fd3758451b29da017e8b9d92c43cf35826eeea56e9d4a62ac",
+      "stages.csv": "9e427cc4f4073c05701c2c7da18bf70780577edb635e8485155d930bbce3f8cb",
+      "receipts.csv": "e1aef8f8701dd7bf1ad65237293781dc0353d730e83f73f4cd0947d0c8729ca7",
+      "returns.csv": "09682b1e1c03d9d3d1e29f98c2081c7bd3a3784867b9cc65265a00ac45ce0ce8",
+      "sensing.csv": "3f2ce23d8454fd4b496e319d5d83a56ad8783ce783e0ffbdc79e0ddca56231e9"
+    }
+  },
+  {
+    "id": "geekdele/so101-phase109-viewnew",
+    "version": 1,
+    "status": "COMPLETE",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "inputs": [
+      "geekdele/so101-phase09-region-test/1",
+      "geekdele/so101-rpl-zo-proof/1",
+      "geekdele/so101-rpl-zo-bank/1",
+      "geekdele/so101-phase09-scale-gpu/2",
+      "geekdele/so101-phase09-scene-check/1"
+    ],
+    "bundle": "5e300cfdefa06d1f4173ac3ef36522e5b3ce2a3a39498943294a3adcb6ba4107",
+    "metrics": {
+      "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+      "proof.json": "b66c1d15443c6828c8cee99a4fe87525a6516ab177475b009385b56541562ed7",
+      "offsets.csv": "3f21fdd879367b36fe20dc46b14eb2c07de1ec139914ff073f549aafea124502",
+      "setup.json": "e7f7a40c32fd499b944a7784a7687c23279d3ef310bf84aadab8f52d69cbdbd7",
+      "trials.csv": "e5af08e6820724a756c957ca0f1f13022560c08129bbabaad131b7872214b085",
+      "options.csv": "9da4f90996e8b122d7b77f0f4545935d054f9f0df1098d43b067e1e23ffe615a",
+      "stages.csv": "6515756a43d795cc2c477f4d36ed93e55475f79c7aa91ae6ec32051976baf3a9",
+      "receipts.csv": "46933dce1d890f39dfb89fdbfa4b8ce673a2864617f24af9c1f8354357c14b86",
+      "returns.csv": "902e2bc5948569b79dcdf92f8a9fbc2a9e305781fded17bdf41dc475e68105d6",
+      "sensing.csv": "0c32e148c41665c842153223024066df7f3194c7129d914d640ef1f859082b3e"
+    }
+  }
+]
