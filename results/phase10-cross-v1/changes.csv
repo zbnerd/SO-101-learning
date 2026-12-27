@@ -1,0 +1,15 @@
+seed,source,job,clean_recovered,clean_stop,plate_stop,plate_plan,plate_steps,cross_plan,gate,check,views,stop,steps,recovered
+6071014,spana,sidefirst,1,COMPLETE,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6073048,spana,sidefirst,1,COMPLETE,target_not_observed,0,0,0,continue_checks,continue_checks,1,target_not_observed,0,0
+6091006,spanb,sidefirst,0,view_obstacle,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6101012,spancover,sidenext,1,COMPLETE,target_not_observed,0,0,0,continue_checks,continue_checks,1,target_not_observed,0,0
+6101042,spancover,sidenext,1,COMPLETE,target_scene,0,0,0,continue_checks,continue_checks,1,target_scene,0,0
+6101072,spancover,sidenext,1,COMPLETE,target_scene,0,0,0,continue_checks,continue_checks,1,target_scene,0,0
+6121008,spanc,sidenext,0,view_obstacle,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6121012,spanc,sidenext,0,approach_tamp_unverified,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6121014,spanc,sidenext,1,COMPLETE,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6123076,spanc,sidenext,1,COMPLETE,target_scene,0,0,0,sigma_limit,blocked_without_bin,0,blocked_without_bin,0,0
+6141022,spannew,sidelast,0,view_obstacle,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6161010,crossbase,sidenew,1,COMPLETE,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0
+6161016,crossbase,sidenew,1,COMPLETE,pair_unverified,0,540,0,continue_checks,continue_checks,1,pair_unverified,540,0
+6161022,crossbase,sidenew,1,COMPLETE,planning_boundary,1,940,0,unknown,blocked_without_bin,0,blocked_without_bin,0,0

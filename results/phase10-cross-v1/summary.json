@@ -1,0 +1,106 @@
+{
+  "rollouts": 152,
+  "samples": 819540,
+  "exact": 1583,
+  "incidents": {
+    "collision": 0,
+    "unexpected": 0,
+    "wrong": 0,
+    "drop": 0
+  },
+  "stops": {
+    "COMPLETE": 38,
+    "blocked_without_bin": 25,
+    "placement_infeasible": 4,
+    "target_scene": 12,
+    "approach_tamp_unverified": 21,
+    "complete_failed_strict": 1,
+    "target_not_observed": 8,
+    "withdraw_views": 1,
+    "pair_unverified": 9,
+    "retain_unknown": 4,
+    "glimpse_unverified": 2,
+    "identity_conflict": 2,
+    "lower_link": 1
+  },
+  "gates": {
+    "continue_checks": 99,
+    "unknown": 22,
+    "placement_infeasible": 4,
+    "sigma_limit": 3
+  },
+  "sigma_changed": [
+    "6123076"
+  ],
+  "clean_stops": {
+    "COMPLETE": 48,
+    "blind_zone": 10,
+    "placement_infeasible": 8,
+    "approach_tamp_unverified": 26,
+    "complete_failed_strict": 1,
+    "glimpse_unverified": 4,
+    "view_obstacle": 4,
+    "identity_conflict": 3,
+    "withdraw_views": 2,
+    "retain_unknown": 7,
+    "pair_unverified": 9,
+    "target_scene": 5,
+    "lower_link": 1
+  },
+  "plate_vetoes": [
+    "6071014",
+    "6091006",
+    "6121008",
+    "6121012",
+    "6121014",
+    "6141022",
+    "6161010",
+    "6161022"
+  ],
+  "losses": {
+    "6071014": "blocked_without_bin",
+    "6073048": "target_not_observed",
+    "6101012": "target_not_observed",
+    "6101042": "target_scene",
+    "6101072": "target_scene",
+    "6121014": "blocked_without_bin",
+    "6123076": "blocked_without_bin",
+    "6161010": "blocked_without_bin",
+    "6161016": "pair_unverified",
+    "6161022": "blocked_without_bin"
+  },
+  "gains": [],
+  "view_ms": [
+    119.84415500000978,
+    164.85226610003565
+  ],
+  "cameras": 214,
+  "identical": 214,
+  "negative": [
+    {
+      "subset": "previous",
+      "n": 60,
+      "Span": 11,
+      "Cross": 0,
+      "Lock": 0,
+      "views": 38,
+      "stops": {
+        "wide_foreground": 41,
+        "unseen_space": 19
+      }
+    },
+    {
+      "subset": "more",
+      "n": 56,
+      "Span": 14,
+      "Cross": 0,
+      "Lock": 0,
+      "views": 74,
+      "stops": {
+        "placement_infeasible": 3,
+        "unseen_space": 37,
+        "wide_foreground": 16
+      }
+    }
+  ]
+}

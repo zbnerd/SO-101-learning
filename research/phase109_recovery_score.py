@@ -11,7 +11,7 @@ import re
 import shutil
 import sys
 
-from phase109_book import ROOT, PREV, bundle, digest
+from phase109_book import ROOT, PREV, bundle, digest, source_path
 from phase109_collect import OUT as PRIOR
 
 OUT = ROOT/'results/phase10-recovery-v1'
@@ -56,7 +56,7 @@ def import_run(scratch, job, number):
     assert raw==bundle(job)
     setup = json.loads((download/'setup.json').read_bytes())
     for name,h in setup['source'].items():
-        assert digest(ROOT/'research'/name)==h,name
+        assert digest(source_path(job,name))==h,name
     for name in ('proof.json','mounts.json','offsets.csv'):
         assert digest(download/name)==digest(PRIOR/'kaggle'/name),name
     sources = json.loads((download/'mounts.json').read_bytes())['sources']

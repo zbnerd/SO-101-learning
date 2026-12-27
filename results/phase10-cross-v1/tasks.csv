@@ -1,0 +1,6 @@
+group,n,clear_plan,plate_plan,cross_plan,lock_plan,same,selected,plan,hold,transfer,fresh,lower,opened,arrival_home,recovered,clean_selected,clean_plan,clean_hold,clean_arrival_home,clean_recovered,views,identical,lost,gained,checked,second,clean_moved,moved,plate_veto,plate_gain
+previous,104,66,56,50,0,77,50,36,36,36,36,36,36,35,34,66,48,44,42,41,81,81,7,0,80,1,76,51,6,0
+new,24,16,14,12,0,19,12,5,5,5,5,4,4,4,4,16,8,8,7,7,21,21,3,0,19,2,13,9,2,0
+random,12,7,6,4,0,8,4,1,1,1,1,1,1,1,1,7,4,4,4,4,7,7,3,0,7,0,7,4,2,0
+positive,12,9,8,8,0,11,8,4,4,4,4,3,3,3,3,9,4,4,3,3,14,14,0,0,12,2,6,5,0,0
+all,128,82,70,62,0,96,62,41,41,41,41,40,40,39,38,82,56,52,49,48,102,102,10,0,99,3,89,60,8,0
