@@ -1,0 +1,93 @@
+[
+  {
+    "track": "both_4844000_C",
+    "index": "9aa4a924b160dea4a2ffa1ede1fbf8e047a74439f77573ec4a8fd784e50f86a7",
+    "payload": "29f4e786c6f2a35a3ba8721b37f216be461049e638939cd5e00dcf597ddd2987",
+    "manifest": "bf7186f2882dcac754f7efde350715ea7b4ba22fdfe0deeb4e420698d396cd9f",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "both_4852056_C",
+    "index": "e7b09b53fbd27a0bee4720ba74b056f2cdbeab1319f5aed4966972f9ca2641b9",
+    "payload": "c42f89c5f88413cd3ef81658446d8175cc8bde417996fba3034713675f1a5a24",
+    "manifest": "58eb2a22da553f858632c223d8c3e7e2dbdd08e6310974ec87e8f0fbd7ba049b",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "bin_4843002_C",
+    "index": "01ea6de21b0ee58f83583bb7ec51797fccdab7d968028c03dad36d965736fd53",
+    "payload": "33292f4ca7d0b544d6ca29bc050fd15d434846cd37375a8a8d2657fd5046036a",
+    "manifest": "8037ebdca42068dcaef4650163a895e7a61d7e1437ff62c5aafa41a896168e0f",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "bin_4851002_C",
+    "index": "11b7b825ef2ebfcab81f315a7cae858d32aecec2cbfb187e6251b575254deccf",
+    "payload": "cdeb706f8189d8b5b1f1a111b3b44d4c864ad954126d38db4a88218b7fb7d66b",
+    "manifest": "eeb93085643dc38c600e5613a6ae296a61e5362b32333561e625eadb26d1e472",
+    "files": 85,
+    "candidates": 6,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "both_4852026_C",
+    "index": "3545ca48c4ee0c47a7e2ff3e117720f962f9d2000eb776e7666245e14d36b991",
+    "payload": "7ee1910229cbd80db76f92dd3e6a622199ff052b35541ae5b9e6274ab4429e0e",
+    "manifest": "9d920182c34f5cdef87294cd83b30182aabc418a7609fa6ed983efd757f21d5b",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "bin_4851022_C",
+    "index": "7f75deff74be4b33f9cda0ed7ff35f6b4a626438e7a8093ba345a0a1cf7b27e4",
+    "payload": "82c6f8cc5f90f8c9387861b9c0b6b1aaeb6b64f8f2ab98c7e1474e659558a2d7",
+    "manifest": "7269be572ea8ddbe6879ce709b329308d63ac52370c100443e8a34502d5da51b",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  },
+  {
+    "track": "both_4852042_C",
+    "index": "20e47e4c2241c64f26a3eb69933cb5c24c08761190e5b351b639fecc1a8ecf69",
+    "payload": "7b58cdb6c4df88207b9964a950c3ce7bd9135312b0a0ffa6283a8c305740d72d",
+    "manifest": "38fe2ef887bd7f7ebad3482f198ece1c74673e7d40ec204243461965b529ed5d",
+    "files": 107,
+    "candidates": 12,
+    "channels": [
+      "labels.jsonl",
+      "plans.jsonl",
+      "sensor.jsonl"
+    ]
+  }
+]

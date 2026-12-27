@@ -46,6 +46,9 @@ def roi_parent(name):
     return ROOT/f'results/phase10-{folder}-v1'/name
 
 
+SPAN_RUNS = {'spana':'roi','spanb':'glimpse','spanc':'twin','spannew':'span'}
+
+
 TWIN_RUNS = ('twinold','twinprev','twinnew')
 
 
@@ -59,7 +62,9 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in TWIN_RUNS:
+    if job in SPAN_RUNS:
+        add('phase109_spanrun.py')
+    elif job in TWIN_RUNS:
         add('phase109_twinrun.py')
     elif job in ROI_REPLAY:
         add('phase109_roiprobe.py')
@@ -89,6 +94,11 @@ def bundle(job):
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job in (*SPAN_RUNS,'spancover','spanprobe','spanbase','spanhide'):
+        posture = True
+        cohort = dict(spancover='glimpse',spanprobe='twin',**SPAN_RUNS).get(job,'span')
+        filename = dict(spancover='challenge',spanprobe='pairs',spanhide='hidden').get(job,'fixtures')
+        files['fixtures.json']=(ROOT/f'results/phase10-{cohort}-v1/{filename}.json').read_bytes()
     if job in (*TWIN_RUNS,'twinbase','twincover','twinprobe'):
         posture = True
         cohort = {'twinold':'roi','twinprev':'glimpse','twincover':'glimpse'}.get(job,'twin')
@@ -173,6 +183,7 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job in SPAN_RUNS: script='spanrun'
     if job in TWIN_RUNS: script='twinrun'
     if job in RAY_REPLAY: script='rayprobe'
     if job in ROI_REPLAY: script='roiprobe'

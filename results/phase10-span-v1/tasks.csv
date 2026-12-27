@@ -1,0 +1,9 @@
+job,group,n,base_selected,selected,base_hold,hold,base_fresh,fresh,base_arrival_home,arrival_home,base_recovered,recovered,base_steps,steps,base_frames,frames,same,checked,final,lost,gained
+spana,all,24,17,17,11,11,11,11,11,11,10,10,190780,190780,352,352,24,18,17,0,0
+spanb,all,24,16,16,13,13,13,13,12,12,12,12,221720,221720,255,255,24,19,16,0,0
+spanc,all,24,12,12,8,8,8,8,8,8,8,8,140980,140980,235,235,24,18,12,0,0
+spancover,all,8,5,5,4,4,4,4,3,3,3,3,64200,64200,198,198,8,8,5,0,0
+spannew,all,24,16,16,8,8,8,8,8,8,8,8,140400,140400,256,256,24,20,16,0,0
+spannew,random,12,6,6,2,2,2,2,2,2,2,2,37200,37200,114,114,12,8,6,0,0
+spannew,positive,12,10,10,6,6,6,6,6,6,6,6,103200,103200,142,142,12,12,10,0,0
+all,all,104,66,66,44,44,44,44,42,42,41,41,758080,758080,1296,1296,104,83,66,0,0

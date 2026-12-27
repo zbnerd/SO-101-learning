@@ -1,0 +1,62 @@
+{
+  "rollouts": 128,
+  "samples": 898480,
+  "exact": 1552,
+  "incidents": {
+    "collision": 0,
+    "unexpected": 0,
+    "wrong": 0,
+    "drop": 0
+  },
+  "first": {
+    "continue_checks": 83,
+    "unknown": 18,
+    "placement_infeasible": 3
+  },
+  "single_checked": 83,
+  "single_max_mm": 39.58955924208123,
+  "single_check_ms": [
+    2.196981999986747,
+    3.1722105999676833
+  ],
+  "single_stops": {
+    "COMPLETE": 41,
+    "blind_zone": 8,
+    "placement_infeasible": 7,
+    "approach_tamp_unverified": 18,
+    "complete_failed_strict": 1,
+    "glimpse_unverified": 3,
+    "view_obstacle": 4,
+    "identity_conflict": 2,
+    "withdraw_views": 2,
+    "retain_unknown": 6,
+    "pair_unverified": 8,
+    "target_scene": 4
+  },
+  "fresh_stops": {
+    "COMPLETE": 8,
+    "approach_tamp_unverified": 7,
+    "blind_zone": 3,
+    "target_scene": 1,
+    "retain_unknown": 2,
+    "pair_unverified": 2,
+    "view_obstacle": 1
+  },
+  "single_reference_blocked": {
+    "0": 0,
+    "30": 104
+  },
+  "double_stops": {
+    "wide_foreground": 139,
+    "blind_zone": 15
+  },
+  "double_check_ms": [
+    2.172289999975874,
+    2.9151128999899356
+  ],
+  "hidden_steps": {
+    "Guard": 13500,
+    "Span": 3240,
+    "Protected": 0
+  }
+}
