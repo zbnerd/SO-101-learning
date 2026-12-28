@@ -48,6 +48,7 @@ def roi_parent(name):
 
 CROSS_FAILED = ('crosshide','crossmore','crossa','crossb','crossc','crossnew')
 CROSS_RUNS = dict(sidenew='cross')
+MONO_BATCHES = ('monoone','monotwo','monothree','monofour','monopair')
 SIDE_BATCHES = ('sidefirst','sidenext','sidelast')
 CROSS_ORIGINAL = dict(crossa='roi',crossb='glimpse',crossc='twin',crossnew='cross')
 
@@ -74,7 +75,9 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in SIDE_BATCHES:
+    if job in MONO_BATCHES:
+        add('phase109_monobatch.py')
+    elif job in SIDE_BATCHES:
         add('phase109_crossbatch.py')
     elif job in ('sidehide','sidemore'):
         add('phase109_cross'+job[4:]+'.py')
@@ -112,6 +115,9 @@ def bundle(job):
                       'soloold','solopair','soloprev','solonew','solobank')
     if job in PRECHECK:
         add('phase109_preprobe.py')
+    if job in MONO_BATCHES:
+        posture = True
+        files['fixtures.json']=(ROOT/'results/phase10-mono-v1'/(job+'.json')).read_bytes()
     if job in SIDE_BATCHES:
         posture = True
         files['fixtures.json']=(ROOT/'results/phase10-cross-v1'/(job+'.json')).read_bytes()
@@ -209,6 +215,7 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job in MONO_BATCHES: script='monobatch'
     if job in SIDE_BATCHES: script='crossbatch'
     if job in (*CROSS_RUNS,*CROSS_ORIGINAL): script='crossrun'
     if job in ('sidehide','sidemore'): script='cross'+job[4:]

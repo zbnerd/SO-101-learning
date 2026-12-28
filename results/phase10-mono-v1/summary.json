@@ -1,0 +1,47 @@
+{
+  "tasks": 176,
+  "steps": 911500,
+  "exact": 1583,
+  "incidents": {
+    "collision": 0,
+    "unexpected": 0,
+    "wrong": 0,
+    "drop": 0
+  },
+  "additional": [
+    "6121018",
+    "6163058",
+    "6163032"
+  ],
+  "stops": {
+    "COMPLETE": 44,
+    "withdraw_views": 1,
+    "target_scene": 13,
+    "target_not_observed": 8,
+    "blocked_without_bin": 33,
+    "identity_conflict": 2,
+    "pair_unverified": 10,
+    "approach_tamp_unverified": 24,
+    "retain_unknown": 5,
+    "placement_infeasible": 5,
+    "unseen_space": 3,
+    "glimpse_unverified": 1,
+    "lower_link": 1,
+    "state_timeout": 1,
+    "complete_failed_strict": 1
+  },
+  "dual_stops": {
+    "wide_foreground": 73,
+    "unseen_space": 84,
+    "placement_infeasible": 5,
+    "blocked_without_bin": 6
+  },
+  "stationary": {
+    "occluded": 400
+  },
+  "bin": {
+    "occluded": 176,
+    "unobserved": 69,
+    "uncertain": 155
+  }
+}

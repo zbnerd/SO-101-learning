@@ -1,0 +1,35 @@
+{
+  "scenes": 12,
+  "slots": 540,
+  "valid": 409,
+  "unique_runs": 155,
+  "duplicate": 1,
+  "not_selected": 253,
+  "stops": {
+    "complete": 112,
+    "home_no_path": 43
+  },
+  "successful_cases": [
+    "d00b0",
+    "d00b1",
+    "d00b2",
+    "d01b0",
+    "d01b2",
+    "d02b0",
+    "d02b2",
+    "d03b0",
+    "d03b1"
+  ],
+  "incidents": {
+    "collision": 0,
+    "unexpected": 0,
+    "drop": 0
+  },
+  "veto": {
+    "envelope": 78,
+    "rate_or_range": 43,
+    "pair_unavailable": 6,
+    "budget_or_goal": 2,
+    "self_table": 2
+  }
+}

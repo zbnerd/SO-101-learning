@@ -1,0 +1,86 @@
+{
+  "torch": "2.8.0+cpu",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "updates": 1800,
+  "steps": 32,
+  "train": 431,
+  "validation": 66,
+  "seed_for_execution": 109,
+  "source": "4a8a23c2fde0ea607f91f27c5560394ca178027a62849a55e79e238e0921f6e2",
+  "teachers": "18ab853cff7fef3b302eb4fcb11b437d8a9032fe0471bfdcd43d7965c221aaae",
+  "models": [
+    {
+      "model": "mse",
+      "seed": 109,
+      "seconds": 2.6143609440000546,
+      "params": 11525,
+      "path": "mse-109.pt",
+      "sha256": "ab8776b56c9160d9337d76898472e8cbf178f359230f22d542576ef0a52d861e"
+    },
+    {
+      "model": "directional",
+      "seed": 109,
+      "seconds": 2.3828745339999386,
+      "params": 11813,
+      "path": "directional-109.pt",
+      "sha256": "b47c4396718817fa329107add6434c9c01c0f024c9c49e28bec16f60b07aa2ca"
+    },
+    {
+      "model": "diffusion",
+      "seed": 109,
+      "seconds": 2.8942338209999434,
+      "params": 12773,
+      "path": "diffusion-109.pt",
+      "sha256": "3a468b053ebaa07ed8ebbd86c10559118fe8d6d8c8a899de94e072aee4fa4e9f"
+    },
+    {
+      "model": "mse",
+      "seed": 209,
+      "seconds": 2.387442161000081,
+      "params": 11525,
+      "path": "mse-209.pt",
+      "sha256": "4c2d2954d3c8166cd62939ac39a2adb80902682fbc10d02db3a6c084180535e2"
+    },
+    {
+      "model": "directional",
+      "seed": 209,
+      "seconds": 2.3876910110000154,
+      "params": 11813,
+      "path": "directional-209.pt",
+      "sha256": "1253ef78d7d6291791bc631ff58304f52914380fead4dee5e638f05e88cf3604"
+    },
+    {
+      "model": "diffusion",
+      "seed": 209,
+      "seconds": 2.835845670000026,
+      "params": 12773,
+      "path": "diffusion-209.pt",
+      "sha256": "982657d2d15725b1db4dd1d3ee2a7ffbc7a81a4f0b8df0569b7b302e204e30a9"
+    },
+    {
+      "model": "mse",
+      "seed": 309,
+      "seconds": 2.402163309999878,
+      "params": 11525,
+      "path": "mse-309.pt",
+      "sha256": "2773e29d5429876e595f07d4e6b95953216f556daec96c78aaa2faa4bbed2c8a"
+    },
+    {
+      "model": "directional",
+      "seed": 309,
+      "seconds": 2.4306586790000893,
+      "params": 11813,
+      "path": "directional-309.pt",
+      "sha256": "978128b394be039345285dc9be45ad39c1ca3880aea918ec2de90b98c1973b70"
+    },
+    {
+      "model": "diffusion",
+      "seed": 309,
+      "seconds": 2.917682682000077,
+      "params": 12773,
+      "path": "diffusion-309.pt",
+      "sha256": "a84343ccab07cd3c9bb4d4d00f76671960d832de6c997cb1f851a2f55b67b4ad"
+    }
+  ]
+}

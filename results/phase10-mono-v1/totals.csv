@@ -1,0 +1,4 @@
+group,n,controls,same,views,prior_views,selected,prior_selected,hold,prior_hold,arrival_home,prior_arrival_home,recovered,prior_recovered,Span,Mono,Cross,Mono_views,Cross_views,lost,gained,matched,mono_ms,cross_ms
+previous,128,116,127,99,102,62,62,40,41,38,39,37,38,25,0,0,56,112,1,0,155,114.2218595000486,191.62175149995164
+new,24,52,24,15,15,10,10,7,7,7,7,7,7,12,0,0,28,56,0,0,43,119.84558099999276,195.52478549996977
+all,152,168,151,114,117,72,72,47,48,45,46,44,45,37,0,0,84,168,1,0,198,116.34223750007777,191.62730799996552
