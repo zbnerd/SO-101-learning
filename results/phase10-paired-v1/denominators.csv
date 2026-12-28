@@ -1,0 +1,13 @@
+source,group,first,last,included,n,single,dual
+roi,random,6071000,6071022,1,12,3,3
+glimpse,random,6091000,6091022,1,12,3,3
+twin,random,6121000,6121022,1,12,1,1
+span,random,6141000,6141022,1,12,2,2
+cross,random,6161000,6161022,1,12,1,1
+mono,random,6181000,6181022,0,12,3,3
+roi,positive,6073010,6073112,0,12,5,5
+glimpse,positive,6093002,6093134,0,12,9,9
+twin,positive,6123006,6123098,0,12,5,5
+span,positive,6143010,6143150,0,12,6,6
+cross,positive,6163002,6163096,0,12,2,3
+mono,positive,6183002,6183064,0,12,4,4

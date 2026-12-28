@@ -1,0 +1,7 @@
+category,n,original_recovered,current_recovered,oracle_selected,oracle_plan,oracle_hold,oracle_transfer,oracle_arrival_home,oracle_recovered
+home,8,0,0,0,0,0,0,0,0
+blind,10,0,0,0,0,0,0,0,0
+plan,11,0,0,11,0,0,0,0,0
+observation,14,0,0,14,10,10,10,10,10
+late,2,0,0,2,2,2,2,1,1
+success,15,0,15,15,14,14,14,14,14

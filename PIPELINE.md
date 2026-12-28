@@ -452,3 +452,9 @@ HOME 정지 관측 → 미확인이면 기존 관측 경로 검사 및 허용된
 4. 운반 뒤 기존 8방향 및 고해상도 4.5 mm 검사, 하강·방출, 안착 60프레임과 HOME 15프레임을 검사한다. [검산](research/phase109_routescore.py)은 동일 시작 해시와 실행·중복·미실행을 확인하고 사전 선택과 후보 상한을 나눠 기록한다. [재현 명령](results/phase10-route-v1/README.md)을 따른다.
 
 파지 전 [270° 단독 비교](results/phase10-mono-v1/README.md)는 별도 152쌍과 두 블록 168조건에서 실시했다. 통을 확인하지 못한 채 회전하지 않는다. 경로 학습 분할에 포함하지 않는다.
+
+## 2026-12-28 · Phase 10.9 · 같은 60개 초기 상태의 재현
+
+1. [배정 생성](research/phase109_pairset.py)에서 기존 가림판 없는 무작위 60개 장면을 지문과 최초 상태 해시로 묶는다. 선별 사례와 새 시드를 제외한다.
+2. [10.2 A](research/phase109_fsmorigin.py)를 60건 실행하고 현재 Span 원장을 재검산한다. [정답 인식](research/phase109_truthrun.py)은 같은 목록을 30건씩 나눠 실행하며 안전 감독, 시간, 안착 직전 센서 검사를 유지한다.
+3. [검산](research/phase109_pairscore.py)은 3조건의 시간순 상태와 종료 사유, 안착·HOME, Strict, 전면 관측 응답과 기하 여유를 비교한다. [원장과 재현 절차](results/phase10-paired-v1/README.md)에 따른다.

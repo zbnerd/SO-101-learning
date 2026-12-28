@@ -1,0 +1,4 @@
+policy,n,peak_pad_n,peak_load_n,selected,plan,hold,transfer,fresh,lower,opened,verified,seated60,home15,home,complete,strict_complete,recovered,arrival_home,collision,unexpected,drop,wrong,recontact,steps,elapsed_s
+original,60,3.387552817992929,0.0,16,10,8,7,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,71580,203.4108595279996
+current,60,5.232165508364876,0.8259551355379835,31,20,17,17,17,17,17,16,16,16,16,16,15,15,16,0,0,0,0,0,302720,1816.356117154
+oracle,60,5.214065002751694,0.6784527755227048,42,26,26,26,26,26,26,25,25,25,25,25,25,25,25,0,0,0,0,0,416000,2644.240090014

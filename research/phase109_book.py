@@ -48,6 +48,7 @@ def roi_parent(name):
 
 CROSS_FAILED = ('crosshide','crossmore','crossa','crossb','crossc','crossnew')
 CROSS_RUNS = dict(sidenew='cross')
+PAIRED = ('fsmorigin','truthone','truthtwo')
 MONO_BATCHES = ('monoone','monotwo','monothree','monofour','monopair')
 SIDE_BATCHES = ('sidefirst','sidenext','sidelast')
 CROSS_ORIGINAL = dict(crossa='roi',crossb='glimpse',crossc='twin',crossnew='cross')
@@ -75,7 +76,14 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in MONO_BATCHES:
+    if job in PAIRED:
+        add('phase109_fsmorigin.py' if job=='fsmorigin' else 'phase109_truthrun.py')
+        if job=='fsmorigin':
+            frozen=json.loads((ROOT/'results/phase10-loop-v1/freeze.json').read_bytes())
+            for name in files:
+                if name.startswith(('phase09_', 'phase10_loop_')):
+                    assert digest(r/name)==frozen['sources'][name],name
+    elif job in MONO_BATCHES:
         add('phase109_monobatch.py')
     elif job in SIDE_BATCHES:
         add('phase109_crossbatch.py')
@@ -113,6 +121,9 @@ def bundle(job):
     posture = job in PRECHECK or job in ('prebase','raybase','raynew','roibase','roinew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
+    if job in PAIRED:
+        posture=job!='fsmorigin'
+        files['fixtures.json']=(ROOT/'results/phase10-paired-v1'/(job+'.json')).read_bytes()
     if job in PRECHECK:
         add('phase109_preprobe.py')
     if job in MONO_BATCHES:
@@ -215,6 +226,7 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job in PAIRED[1:]: script='truthrun'
     if job in MONO_BATCHES: script='monobatch'
     if job in SIDE_BATCHES: script='crossbatch'
     if job in (*CROSS_RUNS,*CROSS_ORIGINAL): script='crossrun'
