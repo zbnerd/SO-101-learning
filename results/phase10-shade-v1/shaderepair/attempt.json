@@ -1,0 +1,11 @@
+{
+  "id": "geekdele/so101-phase109-shaderepair",
+  "version": 1,
+  "status": "ERROR",
+  "error": "TypeError: Shade.confirm() missing 2 required positional arguments: 'b' and 'reason'",
+  "scored": 0,
+  "bundle": "b10165c9db5f6b150d0f6219c498f1fb66f3a0f8f2564988044d635373593277",
+  "replacement": "shadefix",
+  "log_sha256": "26e1e82efe02289ab06dc73bf7c0538ce583c644b499a23934c6b8f9c11e9971",
+  "setup_sha256": "3c2b2df227876457b05f0491a67c6e9ce7e6633ca539f502298e052066dd31e8"
+}

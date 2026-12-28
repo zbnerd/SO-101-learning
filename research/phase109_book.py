@@ -51,13 +51,21 @@ CROSS_RUNS = dict(sidenew='cross')
 GAP_DEV=('gapdeva','gapdevb','gapdevc','gapdevd')
 GAP_TEST=('gapbasea','gapbaseb','gapnewa','gapnewb')
 GAP_JOBS=GAP_DEV+GAP_TEST
+SHADE_RUNS=('shadebase','shaderepair','shadekeepa','shadekeepb','shadekeepc','shadefresh')
 PAIRED = ('fsmorigin','truthone','truthtwo')
 MONO_BATCHES = ('monoone','monotwo','monothree','monofour','monopair')
 SIDE_BATCHES = ('sidefirst','sidenext','sidelast')
 CROSS_ORIGINAL = dict(crossa='roi',crossb='glimpse',crossc='twin',crossnew='cross')
 
 
+SHADE_RETRY={'shadefull':'shadetrial','shadefix':'shaderepair',
+             **{'shadesafe'+k:'shadekeep'+k for k in 'abc'}}
+
+
 def source_path(job,name):
+    if (job in (*SHADE_RETRY.values(),'shadeguard','shadewide','shadecheck') and
+            name in ('phase109_shade.py','phase109_shadeouter.py','phase109_shadepair.py')):
+        return ROOT/'results/phase10-shade-v1/rejected'/(name+'.txt')
     if job in CROSS_FAILED and name=='phase109_cross.py':
         return ROOT/'results/phase10-cross-v1/rejected/phase109_cross.py.txt'
     return ROOT/'research'/name
@@ -116,21 +124,23 @@ def contact_parents():
 
 
 def bundle(job,sim_request=None):
+    source_job=job
+    job=SHADE_RETRY.get(job,job)
     r=ROOT/'research'
     files={}
     def add(name):
         if name in files or not (r/name).exists(): return
-        files[name]=source_path(job,name).read_bytes()
+        files[name]=source_path(source_job,name).read_bytes()
         for n in ast.walk(ast.parse(files[name])):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job=='sim':
+    if job in ('sim','simshade'):
         from phase109_sim import request
-        add('phase109_sim.py')
+        add(f'phase109_{job}.py')
         files['request.json']=json.dumps(request(**(sim_request or {}))).encode()
-    elif job=='eyeprobe':
-        add('phase109_eyeprobe.py')
+    elif job in ('eyeprobe','shadeprobe'):
+        add(f'phase109_{job}.py')
         files['parents.json']=json.dumps(eye_parents()).encode()
     elif job=='gapcontact':
         add('phase109_gapcontact.py')
@@ -143,6 +153,15 @@ def bundle(job,sim_request=None):
                 group='cross' if name=='crossbase' else 'span'
                 data['files']['stages.csv']=digest(ROOT/f'results/phase10-{group}-v1'/name/'stages.csv')
         files['parents.json']=json.dumps(parents).encode()
+    elif job in ('shadeguard','shadewide','shadecheck'):
+        add(f'phase109_{job}.py')
+        files['fixtures.json']=(ROOT/'results/phase10-shade-v1/shaderepair.json').read_bytes()
+    elif job=='shadetrial':
+        add('phase109_shadetrial.py')
+        files['fixtures.json']=(ROOT/'results/phase10-shade-v1/shadetrial.json').read_bytes()
+    elif job in SHADE_RUNS:
+        add('phase109_shadebase.py' if job=='shadebase' else 'phase109_shaderun.py')
+        files['fixtures.json']=(ROOT/'results/phase10-shade-v1'/(job+'.json')).read_bytes()
     elif job in GAP_JOBS:
         add('phase109_gaprun.py')
         files['fixtures.json']=(ROOT/'results/phase10-clearance-v1'/(job+'.json')).read_bytes()
@@ -191,7 +210,7 @@ def bundle(job,sim_request=None):
     posture = job in PRECHECK or job in ('prebase','raybase','raynew','roibase','roinew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
-    if job in GAP_JOBS or job=='sim':
+    if job in GAP_JOBS or job in SHADE_RUNS or job in ('shadetrial','sim','simshade','shadeguard','shadewide','shadecheck'):
         posture=True
     if job in PAIRED:
         posture=job!='fsmorigin'
@@ -281,7 +300,7 @@ def build(work,job,sim_request=None):
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
-    if job=='eyeprobe':
+    if job in ('eyeprobe','shadeprobe'):
         meta['kernel_sources']=[v['source'] for v in eye_parents().values()]
     if job=='gapcontact':
         meta['kernel_sources']=[v['source'] for v in contact_parents().values()]
@@ -306,6 +325,8 @@ os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='
     script = 'occlude' if job in OCC else job
     if job=='panlogs': script='metrology'
     if job in GAP_JOBS: script='gaprun'
+    if job in SHADE_RUNS[1:] or job in SHADE_RETRY: script='shaderun'
+    if job=='shadefull': script='shadetrial'
     if job in PAIRED[1:]: script='truthrun'
     if job in MONO_BATCHES: script='monobatch'
     if job in SIDE_BATCHES: script='crossbatch'
@@ -328,9 +349,9 @@ os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='
     print(key,len(payload),hashlib.sha256(payload).hexdigest())
 
 if __name__=='__main__':
-    if len(sys.argv)>2 and sys.argv[2]=='sim':
+    if len(sys.argv)>2 and sys.argv[2] in ('sim','simshade'):
         if len(sys.argv)!=5:
-            raise SystemExit('phase109_book.py DIR sim FIRST_SEED COUNT')
-        build(Path(sys.argv[1]),'sim',dict(start=int(sys.argv[3]),count=int(sys.argv[4])))
+            raise SystemExit('phase109_book.py DIR (sim|simshade) FIRST_SEED COUNT')
+        build(Path(sys.argv[1]),sys.argv[2],dict(start=int(sys.argv[3]),count=int(sys.argv[4])))
     else:
         build(Path(sys.argv[1]),sys.argv[2])

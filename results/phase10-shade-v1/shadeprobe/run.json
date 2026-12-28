@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-phase109-shadeprobe",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase109-gapdeva/1",
+    "geekdele/so101-phase109-gapdevb/1",
+    "geekdele/so101-phase109-gapdevc/1",
+    "geekdele/so101-phase109-gapdevd/1",
+    "geekdele/so101-phase109-gapnewa/1",
+    "geekdele/so101-phase109-gapnewb/1"
+  ],
+  "bundle": "c8f9224cceafd09dbdf169098f4fbe1f8e2deeeda7734ae41d086ba59e993754",
+  "metrics": {
+    "inputs.json": "6dbad378cdb0f13536d8d1544fadead069e7b60c591a9e468c34b20c298fe128",
+    "pixels.csv": "df35459c0b4985ee18529ff833662a60f46c5709658f0f51353c242dd50d727f"
+  }
+}

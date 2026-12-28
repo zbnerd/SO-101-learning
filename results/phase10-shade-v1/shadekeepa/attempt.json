@@ -1,0 +1,11 @@
+{
+  "id": "geekdele/so101-phase109-shadekeepa",
+  "version": 1,
+  "status": "ERROR",
+  "error": "TypeError: Shade.confirm() missing 2 required positional arguments: 'b' and 'reason'",
+  "scored": 0,
+  "bundle": "de514182c43e405b997d5f5f9568140bc323ffa0e8beceef47716edd22364f81",
+  "replacement": "shadesafea",
+  "log_sha256": "89b5565ae560aa969675807aa511ed9193b4f34f95a9ba5d49a6fa6241f7ceb7",
+  "setup_sha256": "71fb2d9da74f257974346e319583c52e0a62f9ac2efd5c0252fb9538fbe20b08"
+}

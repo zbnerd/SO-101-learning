@@ -1,0 +1,8 @@
+group,n,gains,losses,attempt,confirm,same_trajectory,base_selected,base_plan,base_hold,base_transfer,base_verified,base_arrival_home,base_recovered,base_collision,base_unexpected,base_drop,base_wrong,base_recontact,base_contacts,new_selected,new_plan,new_hold,new_transfer,new_verified,new_arrival_home,new_recovered,new_collision,new_unexpected,new_drop,new_wrong,new_recontact,new_contacts
+repair,23,8,0,14,9,14,3,3,0,0,0,0,0,0,0,0,0,0,0,12,12,8,8,8,8,8,0,0,0,0,0,0
+never_full,11,5,0,10,6,5,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,5,5,5,5,5,0,0,0,0,0,0
+intermittent,7,3,0,4,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,0,0,0,0,0,0
+always_full,5,0,0,0,0,5,3,3,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0
+kept,37,0,0,0,0,37,37,37,37,37,37,37,37,0,0,0,0,0,0,37,37,37,37,37,37,37,0,0,0,0,0,0
+fresh,30,1,0,3,1,29,16,12,9,9,8,8,8,0,0,0,0,0,0,17,13,10,10,9,9,9,0,0,0,0,0,0
+fresh_passable,21,1,0,3,1,20,13,12,9,9,8,8,8,0,0,0,0,0,0,14,13,10,10,9,9,9,0,0,0,0,0,0

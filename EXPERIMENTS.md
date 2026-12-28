@@ -796,3 +796,10 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 - [생성 검산](results/phase10-observation-audit-v1/draws.csv)에서 기존 초기 접촉 11건과 대체 배치 1건을 거부했다. 132회 검사 후 120개 전부 초기 무접촉을 확인했다. 교체 장면은 작업 성공률에 넣지 않았다.
 - [기존 유효 장면](results/phase10-observation-audit-v1/summary.csv)의 131→122 mm 엄격한 완료는 개발 15→20/57, 6211은 15→17/52였다. [별도 통합 확인](results/phase10-observation-audit-v1/sim/trials.csv)은 완료 1건과 관측 거부 2건, 17,700스텝, 충돌 0건이다.
 - [관측 실패 23건](results/phase10-observation-audit-v1/failures.csv) 중 전체 블록 노출은 개발 9/12와 6211의 3/11, 같은 화면에서 두 종류가 모두 visible인 경우는 6/12와 0/11이다. [사후 수치](reports/phase10_observation_audit.md)에서 3×3 주변 검사로 전체 노출의 경고는 22→13프레임이었다. 제어에는 적용하지 않았다.
+
+## 2026-12-28 · Phase 10.9 · phase10-shade-v1
+
+- [부품 분석](results/phase10-shade-v1/causes.csv)에서 23건 중 전체 노출이 한 번도 없던 11건의 2,391픽셀을 손목·집게 본체·카메라 마운트·가동 집게로 귀인했다. 완전 가림 2건의 엄격한 완료는 0건이었다.
+- [대응 비교](results/phase10-shade-v1/summary.csv)에서 재현 0→8/23, 기존 성공 37→37/37, 신규 8→9/30, 신규 어깨 근사 통과 8→9/21이다. 수정본 90건의 충돌과 로봇·통 접촉은 각각 0건이다.
+- [단계별 확인](reports/phase10_shade.md)에서 수직·경사·이웃 시점 추가로 새 확인이 3→5→9건이었다. 경사·이웃 후보의 안착과 HOME은 5→8건이었다. 초기 코드 오류 5개 실행은 중단 기록만 보관하고 재실행했다.
+- Cloud CPU에서 관련 검사 11개 통과, 전체 864개 중 860개 통과, ROS 2 Jazzy 관련 4개 건너뜀. 비공개 Kaggle CPU에서 기존 출력의 해시를 검산하고 재관측과 물리 실행을 진행했다.

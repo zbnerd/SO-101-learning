@@ -505,3 +505,12 @@
 | 어깨 122 mm 기본 실행 | 부분 검증 | [실행 원장](results/phase10-observation-audit-v1/sim/sensing.csv)에서 122.0~122.3125 mm를 적용했다. 실기 안전은 미검증이다. |
 | 시점 간 증거 결합 | 부분 검증 | [23건 판정](results/phase10-observation-audit-v1/failures.csv) 중 6161012의 후속 세 시점은 최대 1.15 mm 이내다. 반대편 시점과 후속 작업의 성패는 미상이다. |
 | 전면·주변 가림 | 부분 검증 | [전면 경고 3건](results/phase10-observation-audit-v1/eyeprobe/front.csv)은 정답 중심에서도 남았다. [3×3 검사](results/phase10-observation-audit-v1/strips.csv)의 실제 장애물 누락 가능성은 미검증이다. |
+
+## 2026-12-28 · Phase 10.9 · 팔에 의한 가림
+
+| 기능 | 상태 | 확인 범위와 남은 조건 |
+|---|---|---|
+| 상단 가림 부품 귀인 | 통합 검증 완료 | [기존 709개 관측](results/phase10-shade-v1/shadeprobe/pixels.csv)의 투영·분할·깊이를 대조했다. 해당 원장의 사후 분석에 한한다. |
+| 정지 다중 시점 재관측 | 부분 검증 | [23건별 근거](results/phase10-shade-v1/progression.csv)에서 동시 확인 9건, 안착·HOME 8건이다. 신규 30건에서 1건 늘었다. |
+| 전면 정지와 완전 가림 | 부분 검증 | [재현](results/phase10-shade-v1/home.csv)에서 6211040은 노출을 회복했지만 전면 검사에 멈췄다. 6211084는 동시 확인에 실패했다. |
+| 실물 카메라 배치 | 미구현 | [교정·복원](results/phase10-shade-v1/stations.csv)은 가상 장비만 확인했다. 실제 시야와 시간을 측정하지 않았다. |

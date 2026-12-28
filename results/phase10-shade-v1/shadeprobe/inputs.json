@@ -1,0 +1,146 @@
+{
+  "gapdeva": {
+    "source": "geekdele/so101-phase109-gapdeva/1",
+    "seeds": [
+      6071000,
+      6071016,
+      6091000,
+      6091008,
+      6091016,
+      6121000,
+      6121008,
+      6141000,
+      6141016,
+      6161016
+    ],
+    "files": {
+      "receipts.csv": "d015fb295d75a2ae845c8db07493294b1633e475ae5499ccd901b31e7212ab1d",
+      "trials.csv": "66c2b5bd68f1a6102db9c41dcfdb4e60b0d2ee0489af329948aa26d8fd513370",
+      "stages.csv": "b552cbe475b69c938d0592ade17a5c1791b718f77cb67fb9d6ade55ef3957fb1",
+      "sensing.csv": "dc04b6772f32719c01d28a4777b54df483a7c80df776cd46d6759a09bea93585",
+      "setup.json": "65088466950a625fa643e0c8301e1da8e72a5be3bacdba2b4113839fcb1e36cc"
+    }
+  },
+  "gapdevb": {
+    "source": "geekdele/so101-phase109-gapdevb/1",
+    "seeds": [
+      6071010,
+      6071018,
+      6091002,
+      6091018,
+      6121010,
+      6121018,
+      6141002,
+      6141010,
+      6161002,
+      6161010,
+      6161018
+    ],
+    "files": {
+      "receipts.csv": "e6814fa649fdbeddd87a10e6f04453f6eaf01f61e46e9f1568c7625e33d8b6c5",
+      "trials.csv": "e0e4071d526dfd01cffabe6119aadeb0fb729e43f78b6898991622fcab29d3f6",
+      "stages.csv": "637bd33dda95a855c2e39f80e2e9ff5d15a731dbf0a1bc935352e06af7b10fc3",
+      "sensing.csv": "8fcb04cb510bbc51c8a8168345e55f8238c3a496cd82b0f050b4bba46fde7d9e",
+      "setup.json": "33f80021526abbae3c181c88f383d1aae6d44c09470183c5aa1a6c285807ca7f"
+    }
+  },
+  "gapdevc": {
+    "source": "geekdele/so101-phase109-gapdevc/1",
+    "seeds": [
+      6071020,
+      6091004,
+      6091012,
+      6121004,
+      6121012,
+      6121020,
+      6141012,
+      6161012,
+      6161020
+    ],
+    "files": {
+      "receipts.csv": "af44b4e0dd17e11c7ca404fef87b00e00ffd35fe7b408bc36645ad28ac151840",
+      "trials.csv": "9aa0cfc77a03fb8afe4d1c2f613808ab4d49cd313c5d6d5e7754e02a756f2e45",
+      "stages.csv": "28de88af1e92cdb0600a3cc2a799f35c8593044d354c63954fe10c672a5bc47d",
+      "sensing.csv": "e414dc6ff4ac661f5acfe30952f1af7a45eb5a0f8016e0c2c96a4a36eb5c82ec",
+      "setup.json": "5094e9c8c1154f04dec9a6663a484a94ebafcff6cd9f5866da15908d83932155"
+    }
+  },
+  "gapdevd": {
+    "source": "geekdele/so101-phase109-gapdevd/1",
+    "seeds": [
+      6071014,
+      6071022,
+      6091006,
+      6091014,
+      6091022,
+      6121014,
+      6141014,
+      6141022,
+      6161022
+    ],
+    "files": {
+      "receipts.csv": "7f11e931a44e1c96f06c9e68785859e7f667a31e879421ab62f239ef5df1d422",
+      "trials.csv": "bb24f576c56feb7f49ac91931ead73c36c8fe0da94458f27aab5789c6f1c9a15",
+      "stages.csv": "52b0c3cce4e25d34ca1e7ccb2eaf4001d764857913ab96c6ad86a417b8c1a814",
+      "sensing.csv": "0e7c78cc76f2db193999a76224dcd60502ff5092945731fd86efcbeef601a43c",
+      "setup.json": "4a904fa58b5a54df52d2bdcad0f52da1e147d65de48090cde5791d77e51ad42c"
+    }
+  },
+  "gapnewa": {
+    "source": "geekdele/so101-phase109-gapnewa/1",
+    "seeds": [
+      6211004,
+      6211012,
+      6211020,
+      6211032,
+      6211036,
+      6211040,
+      6211044,
+      6211052,
+      6211060,
+      6211064,
+      6211068,
+      6211072,
+      6211080,
+      6211084,
+      6211088,
+      6211104,
+      6211108
+    ],
+    "files": {
+      "receipts.csv": "bb77a98fd33d23866cac1d4d690468fe1e834dd90b3de9ea8512488e0e6b4438",
+      "trials.csv": "6922038238010a4a3289e0439b0f3b1894c4d559771dcbce275caa158d3009d4",
+      "stages.csv": "b9316cdfc6c9ab0d24a1bffe4dd96cde50ad18cc9629779ded3ffbd3595558a3",
+      "sensing.csv": "7ed5205b0febcdd3fb8e3e9e009bbd146d31c201ee860d36929b85066353d11d",
+      "setup.json": "bd1fb50465958d78576343bf287a5ef95c6fd01c473fdaa10e993f7d81629646"
+    }
+  },
+  "gapnewb": {
+    "source": "geekdele/so101-phase109-gapnewb/1",
+    "seeds": [
+      6211006,
+      6211010,
+      6211018,
+      6211030,
+      6211034,
+      6211046,
+      6211050,
+      6211066,
+      6211074,
+      6211078,
+      6211082,
+      6211094,
+      6211102,
+      6211106,
+      6211110,
+      6211118
+    ],
+    "files": {
+      "receipts.csv": "8b541cb5a76edf4c8af5cda676305a3382e2de4558100600553f1a45767560b3",
+      "trials.csv": "25380dd6adef04294a241045f80582d092731bd50068ddf65a7df9918ba9f42a",
+      "stages.csv": "d9e7fd7b7bd161a49e2f902396c8d227a0401df6ba78c89021c3f7e8f64f3834",
+      "sensing.csv": "8246677defbb38da820ef901df86584d61486731400e43e36862f11fb21e6c0d",
+      "setup.json": "c4ab4d97bb7d2359e9b4772bfca177c42d82e585913fc77b9ad566befc354a82"
+    }
+  }
+}

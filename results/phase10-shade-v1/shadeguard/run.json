@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-phase109-shadeguard",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase09-region-test/1",
+    "geekdele/so101-rpl-zo-proof/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-phase09-scale-gpu/2",
+    "geekdele/so101-phase09-scene-check/1"
+  ],
+  "bundle": "695a182e8db124121466d3330a2e7c3e19fb347deec7662a616ba97d6c9d8687",
+  "metrics": {
+    "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+    "boundary.csv": "fa2e04f7f85e35e060d9fabf91aaa3ba7812c25ff813481c91b41d691001093f",
+    "calls.csv": "87ce0652e435e3461b85d4eb46755662b2a245ab3f60846dc307e6f15dfb968b"
+  }
+}

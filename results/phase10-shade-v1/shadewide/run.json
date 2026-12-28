@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-phase109-shadewide",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase09-region-test/1",
+    "geekdele/so101-rpl-zo-proof/1",
+    "geekdele/so101-rpl-zo-bank/1",
+    "geekdele/so101-phase09-scale-gpu/2",
+    "geekdele/so101-phase09-scene-check/1"
+  ],
+  "bundle": "58a241825e8e2369fbd4fd13b9f22d9cbf39963555bdf38fd6b999f003b03f8b",
+  "metrics": {
+    "mounts.json": "a047465de2feade084fabf0dc8a9d6cdea0a62ee8a0f6b8c940fb82d24e77da6",
+    "boundary.csv": "e8ab5136ad5b3a0d622b272779bed2b50357afb3a7181031a29e5f77c6326a95",
+    "calls.csv": "abe94adeff6ed52a815e21105285f3f6cb5271d4c0ef6688f8c0c6e5be78e531"
+  }
+}
