@@ -1,0 +1,8 @@
+run,group,n,round_bin,square_bin,complete,strict
+9o,oA,30,15,15,29,29
+9o,oB,30,15,15,10,8
+9o,oC,30,15,15,1,1
+9o,oD,30,15,15,1,1
+10.9-shade-base,both,30,30,0,8,8
+10.9-shade-new,both,30,30,0,9,9
+10.10-offline,both,1600,1600,0,,

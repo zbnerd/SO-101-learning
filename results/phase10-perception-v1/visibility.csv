@@ -1,0 +1,5 @@
+split,task,pairs,same_depth,same_grid,same_cloud,best_possible_cloud_correct,misses,blind,sampling,distinct
+val,top,800,160,160,181,1419,188,160,21,7
+val,dual,800,0,0,1,1599,2,0,1,1
+test,top,1600,384,384,419,2781,427,384,35,8
+test,dual,1600,4,4,4,3196,5,4,0,1

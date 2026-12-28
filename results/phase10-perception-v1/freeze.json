@@ -1,0 +1,102 @@
+{
+  "prior": {
+    "pan": 0.039038461538461536,
+    "top": 0.5,
+    "dual": 0.5
+  },
+  "mean_mm": 32.26627864873417,
+  "cuts": {
+    "pan_cnn": 0.05431399494409561,
+    "pan_pointnet": 0.07478471845388412,
+    "top_cnn": 0.061330318450927734,
+    "top_pointnet": 0.49982285499572754,
+    "top_fourier": 0.13643880188465118,
+    "dual_cnn": 0.04056370258331299,
+    "dual_pointnet": 0.49980154633522034,
+    "dual_fourier": 0.0063612982630729675
+  },
+  "chosen": {
+    "pan": "cnn",
+    "top": "fourier",
+    "dual": "fourier"
+  },
+  "files": {
+    "pan_cnn_110.pt": "a8f1428705b7f7f25edd6e66454b87ece59fe7c8e32eb0b950289d0eb7308ec3",
+    "pan_cnn_2110.pt": "8a6dbcd45e107dafeeb8932a941aca6ba390e933984abacd40ed6b488bd5163f",
+    "pan_pointnet_110.pt": "f448422c6b4b2b00092f16fbeac745456916d43ec95ae93f20af7096dea6ca8c",
+    "pan_pointnet_2110.pt": "84ae131e619a5ebf4ce40f2a060fa40770105bdbfa8a4eec68a8c551934590c3",
+    "top_cnn_110.pt": "fdaecdf3ef7008146bb1b19f3b4bbfc660fc4861191614939dff28bee75233ce",
+    "top_cnn_2110.pt": "55348f02ecc842c093438f272f7536a8b40e2bda9f31df4d4507df12b802b629",
+    "top_pointnet_110.pt": "3f37f261c7206100483c342f68224641db2e823fbd5c4ced563df994b60f3261",
+    "top_pointnet_2110.pt": "e3c87efeb7c25430d1cda74c95346bb7819dddcea50de7241467fe180d3f7eff",
+    "top_fourier_110.pt": "09b576306707e0a50c0d3f61248bca7369f1591dc812fcbd0cf138796d798f54",
+    "top_fourier_2110.pt": "6740fb48b71b27c310015d2383fc38090d49bcbcd27268d61243667ed4577805",
+    "dual_cnn_110.pt": "55f365159bc82ac03fc26ea3f8119f2c50a8a162f0ffc20f7e3a473c451b808c",
+    "dual_cnn_2110.pt": "43f95edb804e98f16646268e71048235e70fd4f88706f5892184075ea02742c3",
+    "dual_pointnet_110.pt": "b337fdde6320e7650df64731dea602ac2931c1dca66e4cdac12ebbfe7e32936a",
+    "dual_pointnet_2110.pt": "fa12eac5673ce5d207270343f2031600233c1d36b8a9053ec80b017a5fab2873",
+    "dual_fourier_110.pt": "f3b06aad2efb8f82f4fd019f8fc90f03c185e245d06a8835963212e4f2fe84e6",
+    "dual_fourier_2110.pt": "fab0b583d141c45707c0094075f2927b8164a160adf71cde5c822bcba7974cb4"
+  },
+  "inputs": [
+    {
+      "split": "train",
+      "draws": 3277,
+      "used": 3000,
+      "rejected_initial": 277,
+      "unused_far": 0,
+      "pan_positive": 476,
+      "pan_hit_scenes": 107,
+      "pan_frames": 723000,
+      "contact_frames": 6301,
+      "top_hidden": 682,
+      "dual_hidden": 7,
+      "proposal_mean_mm": 0.3295811867329269,
+      "proposal_max_mm": 0.6455668328551364,
+      "npz_sha": "bca652c730da60caf20466b7b7e45a72158af66099ec28eb5524a27b768114f0",
+      "draw_sha": "bace70416be7969f31a672ff5a762d3cc5ba6d4f89bf21c8eaa32f2c727d5f73"
+    },
+    {
+      "split": "near",
+      "draws": 5289,
+      "used": 900,
+      "rejected_initial": 451,
+      "unused_far": 3938,
+      "pan_positive": 742,
+      "pan_hit_scenes": 166,
+      "pan_frames": 216900,
+      "contact_frames": 10626,
+      "top_hidden": 330,
+      "dual_hidden": 10,
+      "proposal_mean_mm": 0.2540266584137943,
+      "proposal_max_mm": 0.4909876150262999,
+      "npz_sha": "827d8550c726f31d60303179c70465edac5bd9ab04645e96136d437ca1a7a1af",
+      "draw_sha": "146e8098e516baf41ffdcf03fd799103ee0e977d01526ecf62c356892dff8f38"
+    },
+    {
+      "split": "val",
+      "draws": 880,
+      "used": 800,
+      "rejected_initial": 80,
+      "unused_far": 0,
+      "pan_positive": 141,
+      "pan_hit_scenes": 32,
+      "pan_frames": 192800,
+      "contact_frames": 1910,
+      "top_hidden": 160,
+      "dual_hidden": 0,
+      "proposal_mean_mm": 0.3329714655430621,
+      "proposal_max_mm": 0.5958227833227799,
+      "npz_sha": "76f66c83da4d5fd6a77eebc099b1639a7707c5b285448e7a80355d3d9ab75641",
+      "draw_sha": "add36dbb6ae2a9f325aeba53e926edefe883aa45f8d0bb4ab1c7259a7515f94f"
+    }
+  ],
+  "code": {
+    "phase110_data.py": "54de9ccd4781efe08be6e084733a8e0be2a6551df01d6790cd57e21009ca0e2e",
+    "phase110_learn.py": "36c22fce80d5365ebe2edaff9fc9478ff935cd0bdac8e275acfb255a7452834e",
+    "phase110_height.py": "ee219f5823ebdb74c0068005ec7b5173aa48169f56c386a166b65a4a5fe73dab",
+    "phase110_score.py": "729745ad99ac717eab5952eb3ba42b4e86513ce8d5bac8fab97ed84e3dc7ec9b"
+  },
+  "design": "f20ae5ebd89ab52b539e570dadd23435bec2c976caf2324b03bc5b86111ab933",
+  "extension": "78bee56566a99abd3a67fd81851432701e03400dc81397857a3b2dc896df4082"
+}

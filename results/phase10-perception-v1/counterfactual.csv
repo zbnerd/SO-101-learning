@@ -1,0 +1,13 @@
+split,task,network,mode,n,physical_clear,base_clear,base_miss,safely_reopened,unsafe_reopened,newly_refused_clear,newly_caught,both_missed,hidden_pairs,pair_ceiling,hidden_missed,hidden_false_stops,visible_missed
+val,pan,cnn,half,6400,6259,4982,0,1273,29,0,0,0,,,,,
+val,pan,cnn,validation,6400,6259,4982,0,1230,0,0,0,0,,,,,
+val,top,fourier,half,1600,800,0,0,800,188,0,0,0,160,1440,160,0,28
+val,top,fourier,validation,1600,800,0,0,52,0,0,0,0,160,1440,0,160,0
+val,dual,fourier,half,1600,800,686,0,114,2,0,0,0,0,1600,0,0,2
+val,dual,fourier,validation,1600,800,686,0,55,0,189,0,0,0,1600,0,0,0
+test,pan,cnn,half,12800,12538,9900,0,2623,26,0,0,0,,,,,
+test,pan,cnn,validation,12800,12538,9900,0,2547,4,0,0,0,,,,,
+test,top,fourier,half,3200,1600,0,0,1600,427,0,0,0,384,2816,384,0,43
+test,top,fourier,validation,3200,1600,0,0,128,11,0,0,0,384,2816,5,379,6
+test,dual,fourier,half,3200,1600,1371,0,229,5,0,0,0,4,3196,4,0,1
+test,dual,fourier,validation,3200,1600,1371,0,118,2,375,0,0,4,3196,2,2,0

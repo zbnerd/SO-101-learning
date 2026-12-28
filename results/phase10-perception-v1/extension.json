@@ -1,0 +1,7 @@
+{
+  "when": "After weak validation on floor point clouds and before generation of any 6701 test fixture",
+  "tasks": ["top","dual"],
+  "add_model": "fourier",
+  "input": "same sampled xyz and view, plus sin and cos of pi * normalized height times 1, 2, 4, 8",
+  "selection": "same loss, budgets, seeds and validation Brier as initial models. No changes to pan."
+}

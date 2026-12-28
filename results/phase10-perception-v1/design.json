@@ -1,0 +1,18 @@
+{
+  "phase": "10.10-perception",
+  "parent": "475bd27b228347c09ab01ef913e863c908d88b7a",
+  "scope": "Offline sensor inference on new random MuJoCo fixtures. No control permissions.",
+  "seed_start": {"train":6501000,"near":6801000,"val":6601000,"test":6701000},
+  "counts": {"train":3000,"near":900,"val":800,"test":1600},
+  "training_only": "near adds close placements to pan training. Floor training uses train only.",
+  "protected": [6291000,6292999],
+  "labels": ["sampled shoulder box to 32 sidewall boxes distance", "MuJoCo contact in yaw sweep", "MuJoCo cube to insert overlap at requested seat"],
+  "controls": ["training prevalence", "sensor rim with nominal 122 mm", "sensor rim with observed radius", "missing floor 4.5 mm", "missing floor plus raised returns"],
+  "networks": ["cnn","pointnet"],
+  "seeds": [110,2110],
+  "views": ["pan", "top", "dual"],
+  "epoch_budget": {"pan":24,"top":12,"dual":12},
+  "selection": "minimum validation joint loss checkpoint per run, average the two seeds per family, lowest validation Brier per task before test",
+  "metrics": ["MAE mm","Brier","average precision","misses and false stops at p >= 0.5","misses and false stops at lowest positive validation score","identical-pair upper bound"],
+  "decision": "No actuation. Keep supervisor and report both types of error. No model or operating point selection on test."
+}
