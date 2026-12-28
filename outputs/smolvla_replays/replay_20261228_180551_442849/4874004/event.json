@@ -1,0 +1,118 @@
+{
+  "row": {
+    "group": "both",
+    "seed": 4874004,
+    "scene": "ec7747d246b07d1af4ae85f649503c6452eeaad55af271d4f90968bdfdebc6aa",
+    "shape": "round_bin",
+    "draws": 1,
+    "cube_x": 0.08303802465449266,
+    "cube_y": 0.17458714132204908,
+    "cube_yaw": 0.0,
+    "dest_x": 0.1521338774003195,
+    "dest_y": -0.09859656853402733,
+    "dest_yaw": 0.014593308798725807
+  },
+  "result": {
+    "group": "both",
+    "seed": 4874004,
+    "shape": "round_bin",
+    "scene": "ec7747d246b07d1af4ae85f649503c6452eeaad55af271d4f90968bdfdebc6aa",
+    "contacts": "shoulder/10 vs round_bin/bin_side_11|shoulder/10 vs round_bin/bin_side_12",
+    "physics_steps": 1,
+    "sim_seconds": 0.00167,
+    "chunks": 1,
+    "chunk_ms": 428.47,
+    "stop": "collision",
+    "dropped": 0,
+    "unexpected": 0,
+    "clipped": 0,
+    "rate_limited": 1,
+    "wall_seconds": 0.43,
+    "initial": "c7fc9ff4c4cc99aab3d3608357987fd72284b12447fccacbeeffc06783bb9921",
+    "frames": 0,
+    "bilateral": 0,
+    "lift": 0,
+    "hold": 0,
+    "placed": 0,
+    "complete": 0,
+    "stable_frame": -1,
+    "max_rise_mm": 0.0,
+    "closest_mm": null
+  },
+  "previous": {
+    "group": "both",
+    "seed": "4874004",
+    "shape": "round_bin",
+    "scene": "ec7747d246b07d1af4ae85f649503c6452eeaad55af271d4f90968bdfdebc6aa",
+    "contacts": "shoulder/10 vs round_bin/bin_side_11|shoulder/10 vs round_bin/bin_side_12",
+    "physics_steps": "1",
+    "sim_seconds": "0.00167",
+    "chunks": "1",
+    "chunk_ms": "356.91",
+    "stop": "collision",
+    "dropped": "0",
+    "unexpected": "0",
+    "clipped": "0",
+    "rate_limited": "1",
+    "wall_seconds": "0.36",
+    "initial": "c7fc9ff4c4cc99aab3d3608357987fd72284b12447fccacbeeffc06783bb9921",
+    "frames": "0",
+    "bilateral": "0",
+    "lift": "0",
+    "hold": "0",
+    "placed": "0",
+    "complete": "0",
+    "stable_frame": "-1",
+    "max_rise_mm": "0.0",
+    "closest_mm": ""
+  },
+  "checkpoint": "C:\\Users\\namev\\SO-101-learning\\outputs\\smolvla_ft\\ft50_20261228_173824_640640\\best",
+  "source_run": "C:\\Users\\namev\\SO-101-learning\\outputs\\smolvla\\vla4_20261228_175448_205239",
+  "mismatch": [],
+  "contacts": [
+    {
+      "pair": "shoulder/10 vs round_bin/bin_side_11",
+      "pos": [
+        0.0878809714515956,
+        -0.018615905558826494,
+        0.04799999999999999
+      ],
+      "alarm": true,
+      "normal_N": 11064.513224105161
+    },
+    {
+      "pair": "shoulder/10 vs round_bin/bin_side_11",
+      "pos": [
+        0.0878809714515956,
+        -0.018615905558826494,
+        0.024399999999999995
+      ],
+      "alarm": true,
+      "normal_N": 11064.513224105161
+    },
+    {
+      "pair": "shoulder/10 vs round_bin/bin_side_12",
+      "pos": [
+        0.08466596515378637,
+        -0.01939527048177585,
+        0.024399999999999998
+      ],
+      "alarm": true,
+      "normal_N": 2328.6828408070683
+    },
+    {
+      "pair": "shoulder/10 vs round_bin/bin_side_12",
+      "pos": [
+        0.08466596515378637,
+        -0.01939527048177585,
+        0.047999999999999994
+      ],
+      "alarm": true,
+      "normal_N": 2328.6828408070683
+    }
+  ],
+  "dt": 0.00166667,
+  "evaluator": "C:\\Users\\namev\\SO-101-learning\\research\\smolvla\\eval_smolvla_4cases.py",
+  "mujoco": "3.3.7",
+  "stride": 15
+}

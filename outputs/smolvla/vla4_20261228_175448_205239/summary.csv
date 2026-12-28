@@ -1,0 +1,5 @@
+﻿condition,group,success,attempts,success_pct,finished
+기존 환경,narrow,0,30,0.0,True
+큐브 위치 랜덤,cube,0,30,0.0,True
+목적지 위치 랜덤,bin,0,30,0.0,True
+양쪽 위치 랜덤,both,0,30,0.0,True
