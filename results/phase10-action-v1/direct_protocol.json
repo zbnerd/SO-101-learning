@@ -1,0 +1,11 @@
+{
+  "source": "02190031c2c09c2ca4afd74cb382f18dbecf046875da9ee7d9e400b00fd7fdf9",
+  "calibration": "97b870f2757d37b37b1084822cdf218dc51c9be2864e5295d92cd8a07ebe5752",
+  "draws": "5a689133a2f07d166ad735590de3f60a3bdfe68db4c089e6084476d8df196c46",
+  "checkpoints": "451e34d26c203f1219e32bb14de3731f98f1a8a8626b1ea2086be716ab22db44",
+  "horizon": 30,
+  "hz": 30,
+  "condition": "both",
+  "gate": "existing motion.preview before first chunk",
+  "scoring": "first veto fails task, a clear chunk requires further evaluation"
+}

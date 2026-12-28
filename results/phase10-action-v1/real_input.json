@@ -1,0 +1,92 @@
+{
+  "hz": 30,
+  "past": [
+    -15,
+    -12,
+    -9,
+    -6,
+    -3,
+    0
+  ],
+  "future": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "stride": 15,
+  "task": "Place each object in the plastic bin",
+  "probe": "Place the black block in the plastic bin",
+  "axes": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "split_sha": "f2fb0ee9e5976490b52785e07d68c44977c948f1268cfab483ebae6a1f8b0dfd",
+  "shapes": {
+    "rgb": [
+      12059,
+      2,
+      3,
+      24,
+      32
+    ],
+    "q": [
+      12059,
+      6,
+      6
+    ],
+    "target": [
+      12059,
+      30,
+      6
+    ]
+  },
+  "groups": {
+    "train": {
+      "episodes": 231,
+      "windows": 10520
+    },
+    "validation": {
+      "episodes": 37,
+      "windows": 1517
+    },
+    "probe": {
+      "episodes": 1,
+      "windows": 22
+    },
+    "test": {
+      "episodes": 0,
+      "windows": 0
+    }
+  }
+}

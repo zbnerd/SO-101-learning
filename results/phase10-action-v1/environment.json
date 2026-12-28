@@ -1,0 +1,20 @@
+{
+  "system": "Linux",
+  "cpu": "x86_64",
+  "python": "3.12.14",
+  "cpu_quota": 4,
+  "memory_limit_GiB": 32,
+  "gpu": false,
+  "workers": 4,
+  "threads_per_worker": 1,
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "mujoco": "3.3.7",
+    "numpy": "2.2.6",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "part": 3,
+    "name": "rgb-136.bin",
+    "bytes": 194411956,
+    "sha256": "023a8286f900a651fcad620f768b37e852991de4fb2932379e3c63015e4f89d7"
+  },
+  {
+    "part": 5,
+    "name": "rgb-211.bin",
+    "bytes": 193064064,
+    "sha256": "6cf6b4fa5a6f393d812de16b918ef0baa61bef94b9046b200ade4de5b0f28b8f"
+  },
+  {
+    "part": 6,
+    "name": "rgb-249.bin",
+    "bytes": 188330936,
+    "sha256": "b7588a8420393f48368323448f763d58c8cb58ed43cc27f0016d4c5f3bc959ec"
+  },
+  {
+    "part": 6,
+    "name": "rgb-279.bin",
+    "bytes": 204937415,
+    "sha256": "04274bf36e6d806c0661c3caa06183513c529e6299187ead127f179721186921"
+  },
+  {
+    "part": 6,
+    "name": "rgb-282.bin",
+    "bytes": 206794251,
+    "sha256": "f090dedc2e07c1ccaaa36868437f6af9add7325774b94403159721a2df9e47c0"
+  },
+  {
+    "part": 6,
+    "name": "rgb-285.bin",
+    "bytes": 198488102,
+    "sha256": "195aa4ebea64a0a39670be70846e8cec9a8920b937360f82b556e05a866287ff"
+  }
+]

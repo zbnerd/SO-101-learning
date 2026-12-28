@@ -1,0 +1,114 @@
+{
+  "base": "ba35b5e6e903a4eae7fca3bba9ccd945537d3911dd25bfcc00bc73ee2eac2d42",
+  "models": [
+    {
+      "name": "value_linear_50_110.pt",
+      "kind": "linear",
+      "fraction": 0.5,
+      "seed": 110,
+      "step": 23,
+      "sha": "cfb7186111ce9d0dcf979d87d5f8b96d7d96f1c5d552e6f2ed274c1a2a182dc8"
+    },
+    {
+      "name": "value_linear_50_2110.pt",
+      "kind": "linear",
+      "fraction": 0.5,
+      "seed": 2110,
+      "step": 1,
+      "sha": "30f32460d94675f8f26da4d031b780bb96d68832600d457fe8157f335c19e117"
+    },
+    {
+      "name": "value_linear_50_4110.pt",
+      "kind": "linear",
+      "fraction": 0.5,
+      "seed": 4110,
+      "step": 9,
+      "sha": "17d645ff319d74726f3a90023e71ac160b0d4d03d3275a699493716c933015e9"
+    },
+    {
+      "name": "value_mlp_50_110.pt",
+      "kind": "mlp",
+      "fraction": 0.5,
+      "seed": 110,
+      "step": 1,
+      "sha": "1e93061320b9a7161dbd45eaa39e9e0bcd45ba9abb72ff8b396a5ac1952de7da"
+    },
+    {
+      "name": "value_mlp_50_2110.pt",
+      "kind": "mlp",
+      "fraction": 0.5,
+      "seed": 2110,
+      "step": 1,
+      "sha": "817f084e99c6b3fe2f1b710a341c6d06ae08260dde1cd26dc6a9d95f0446c1dd"
+    },
+    {
+      "name": "value_mlp_50_4110.pt",
+      "kind": "mlp",
+      "fraction": 0.5,
+      "seed": 4110,
+      "step": 1,
+      "sha": "d98825c3a8865ccf03a07a5318903dc3ae20b019f0f82005a46382c7f814fb5d"
+    },
+    {
+      "name": "value_linear_100_110.pt",
+      "kind": "linear",
+      "fraction": 1.0,
+      "seed": 110,
+      "step": 30,
+      "sha": "abd9c3418cddd9671c701a2ed0c3972d9ee3f443f2a197e76dc79d450ca19e27"
+    },
+    {
+      "name": "value_linear_100_2110.pt",
+      "kind": "linear",
+      "fraction": 1.0,
+      "seed": 2110,
+      "step": 2,
+      "sha": "6c9fb5990840c160a10299369c74b147a4fcb3aee85cf6a6e4d3253d1b5edd69"
+    },
+    {
+      "name": "value_linear_100_4110.pt",
+      "kind": "linear",
+      "fraction": 1.0,
+      "seed": 4110,
+      "step": 9,
+      "sha": "2ac20292943b25a039c06bbd26d296b24d4469feaf9b8cc72a3c5a4ba53a7df7"
+    },
+    {
+      "name": "value_mlp_100_110.pt",
+      "kind": "mlp",
+      "fraction": 1.0,
+      "seed": 110,
+      "step": 80,
+      "sha": "1e940f098e36a9eaad64de7a290ee8cf58baff4ec2afd0783bde4837dc3559f4"
+    },
+    {
+      "name": "value_mlp_100_2110.pt",
+      "kind": "mlp",
+      "fraction": 1.0,
+      "seed": 2110,
+      "step": 80,
+      "sha": "d32e0472efdf21a10d027fc5a38959c45ab1823d83e7aca70a5e2096fe0515fc"
+    },
+    {
+      "name": "value_mlp_100_4110.pt",
+      "kind": "mlp",
+      "fraction": 1.0,
+      "seed": 4110,
+      "step": 80,
+      "sha": "646ae594c83b29107ac44707f09f4ea3ce3840fffdfb520a38857894dd0d818c"
+    }
+  ],
+  "kind": "mlp",
+  "fraction": 1.0,
+  "selection": "minimum validation Brier per training seed, fixed full MLP for generation",
+  "rule": "highest original score, runner-up, learned choice and probability-weighted same-side generation",
+  "labels": {
+    "train": "301ded258927ec80ecb10b98e80b073e3f17868df6a23c531490732e4ba04583",
+    "val": "4ea55e8a26ec5e8a8281a99b0287d31eb85c23554a6c8572040eea3e43c31b46"
+  },
+  "sources": {
+    "value": "1cfa813e073b5eb6a17a88917fbeeec201f169fef86378341c07a1ee9f54f5c6",
+    "evaluate": "b32ce316b11149449e61a322dc1427a861d6a63ff81a41eac86acb6fd02a6a25",
+    "labels": "8a16432c3de53646c69c895a1063897fdd134dedc2f06c4f731f1cc5800fff46"
+  }
+}

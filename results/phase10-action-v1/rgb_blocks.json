@@ -1,0 +1,152 @@
+[
+  {
+    "part": 1,
+    "name": "rgb-000.bin",
+    "bytes": 217709854,
+    "sha256": "5391da84fbcb67c774720c9e1b7f5120605a44e1fd475f5cc8cec3aaad863ca5"
+  },
+  {
+    "part": 1,
+    "name": "rgb-006.bin",
+    "bytes": 177745751,
+    "sha256": "db36ba32fa9959a330561aa4348a4d793ae4bd9e4dff74c461ccc5d9ec8e3d4a"
+  },
+  {
+    "part": 1,
+    "name": "rgb-012.bin",
+    "bytes": 211631337,
+    "sha256": "788386d878933186f25add805a88aa76990557ad8da8dae34e2e7df017bdc54e"
+  },
+  {
+    "part": 1,
+    "name": "rgb-018.bin",
+    "bytes": 207950880,
+    "sha256": "0761ab9b47bc7334409de7425934b3f15b2fb421f8dd16bc0cc6edc0377ba7db"
+  },
+  {
+    "part": 1,
+    "name": "rgb-024.bin",
+    "bytes": 178235916,
+    "sha256": "4b48dc5a972436cf61930fd13086704e29608ded07155698eced286be7b290d6"
+  },
+  {
+    "part": 1,
+    "name": "rgb-030.bin",
+    "bytes": 177857793,
+    "sha256": "49b65fb3392f19a7dd1d9496c67dca29036008a58e43bd7e805eb796514d955f"
+  },
+  {
+    "part": 1,
+    "name": "rgb-036.bin",
+    "bytes": 176420562,
+    "sha256": "0811c3623547cb2ed30574eec6bc61218518c2da7ac355dedbe8876808e45c98"
+  },
+  {
+    "part": 1,
+    "name": "rgb-042.bin",
+    "bytes": 178307892,
+    "sha256": "3eb80ae9129536cb377b0c3aeaf37df7a29cd5e7b929bedb1845c23d29be78b5"
+  },
+  {
+    "part": 2,
+    "name": "rgb-048.bin",
+    "bytes": 172442335,
+    "sha256": "a75e9b60c47f4858b418ede0a3ee572e8f09e717fef7111175ffbb0c2113a08a"
+  },
+  {
+    "part": 2,
+    "name": "rgb-054.bin",
+    "bytes": 175197115,
+    "sha256": "e5c52e2306c17b215b6c53eb844cb186ac5f97dee55a336e6ca6c8cd219db1ff"
+  },
+  {
+    "part": 2,
+    "name": "rgb-060.bin",
+    "bytes": 181171235,
+    "sha256": "f9d8c57e1a3762e3373a2f40f6f74aa75dd9c3a1bf8e07041f2dff23f25762ba"
+  },
+  {
+    "part": 2,
+    "name": "rgb-066.bin",
+    "bytes": 196156110,
+    "sha256": "e13dfe6712ab198f59c4cd15e01d1cb19372df4b6f65aa81159806f6b9cf80b5"
+  },
+  {
+    "part": 2,
+    "name": "rgb-072.bin",
+    "bytes": 183721069,
+    "sha256": "dd68a6bcff7fe062ce1eb8913a9ca1d8aad115e19fdffbb0a3ccbd8cec86ff45"
+  },
+  {
+    "part": 2,
+    "name": "rgb-078.bin",
+    "bytes": 198486150,
+    "sha256": "6dfeb03d9b0af491576f4ca1cf960973d9d33197c723b2c56e75927520f8adb9"
+  },
+  {
+    "part": 2,
+    "name": "rgb-084.bin",
+    "bytes": 192990463,
+    "sha256": "c04f93ccc5485dea94a9c976aaedbe59b0b82f3f2f3a691c8ea86b4827084c6a"
+  },
+  {
+    "part": 2,
+    "name": "rgb-090.bin",
+    "bytes": 198855050,
+    "sha256": "7a087b0316499aef65bae766f77563a30abc160eca96772ea3a5d0625ffb9c69"
+  },
+  {
+    "part": 5,
+    "name": "rgb-206.bin",
+    "bytes": 209554628,
+    "sha256": "beb89f32898516330855b263f0b8d5ad5ab006ba9ad91b7ab840db19e435f581"
+  },
+  {
+    "part": 5,
+    "name": "rgb-217.bin",
+    "bytes": 211834141,
+    "sha256": "901febf8c7ab092cb3c097b27d2111041e5c8558f17b2375eacce9c3e57406ff"
+  },
+  {
+    "part": 5,
+    "name": "rgb-230.bin",
+    "bytes": 185499953,
+    "sha256": "91eb5ed66cec3438aa71956beb8d0bc31c0168d1fdf7cd477564e36aa2cdc09b"
+  },
+  {
+    "part": 6,
+    "name": "rgb-243.bin",
+    "bytes": 225898766,
+    "sha256": "9adcd775fda9c4db9c257e1d5a08455b45aaa55a6acf1d0cf0f0eb3cf344fac4"
+  },
+  {
+    "part": 6,
+    "name": "rgb-254.bin",
+    "bytes": 198326492,
+    "sha256": "a7a43b9abe05c58f8e2c37f7c7f195d60be221e0d6aa60f134272331879c9c41"
+  },
+  {
+    "part": 6,
+    "name": "rgb-264.bin",
+    "bytes": 228767946,
+    "sha256": "bbf73f49d3c123ca1570dbe5b10902c22f2c6dc2c3b0059482f57d5df3175863"
+  },
+  {
+    "part": 6,
+    "name": "rgb-277.bin",
+    "bytes": 188242565,
+    "sha256": "8090ebf04a1da77033f3e5f78c89d9ef83bb9cd567429c7e7b2c40f788c63391"
+  },
+  {
+    "part": 6,
+    "name": "rgb-287.bin",
+    "bytes": 199793180,
+    "sha256": "3d04e09cfc450ae6e74a809eb696b80f2ac20ff0ae4f510741b2ea458f4f4829"
+  },
+  {
+    "part": 3,
+    "name": "rgb-101.bin",
+    "bytes": 187030931,
+    "sha256": "f17d5fa9d08e2fc4dc978dd8117485fc27504f4d69dfa528d559d115944975c8"
+  }
+]

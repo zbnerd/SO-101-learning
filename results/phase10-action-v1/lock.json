@@ -1,0 +1,36 @@
+{
+  "source": {
+    "action": "334b9cfdf75d3c5bea1b384913696e49e6cd497b6f8453057b0e78c81c6ebf2a",
+    "mixed": "08ddc5d32b7127152aa77f3b20af74e2e64ca377c67406939f0e07582d1bdf69",
+    "explore": "1c1ca77ca50825e180cacfb849159a9434d23a94f7823d3fd4eb21224470b0c2"
+  },
+  "reference": "c32e900049d74a014859bd2b53d9a5ebf88e199b",
+  "seeds": {
+    "pilot": [
+      7101000,
+      8
+    ],
+    "train": [
+      7111000,
+      80
+    ],
+    "val": [
+      7121000,
+      24
+    ],
+    "test": [
+      7131000,
+      30
+    ]
+  },
+  "decision": "first two clear arm_view candidates by stock score at initial HOME",
+  "detector": {
+    "locations.csv": "9604d6606ff848753acc6615f9528f19e223edaac56d954c4b5dbb1d526b0956",
+    "regions.json": "e05389566621ab12ed3d92967cf5559b191800845a7e28e1727ba982102f3003",
+    "depth.joblib": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44"
+  },
+  "steps": 18000,
+  "success": "hold, verified, seated60, HOME15 and Strict",
+  "negative": "unavailable actions have no outcome",
+  "test": "all valid scenes, never train on test or pilot"
+}

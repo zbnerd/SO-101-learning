@@ -1,0 +1,21 @@
+{
+  "freeze": "4d3f7d90ea6b9a763701a3131996421b92158700f187d10dfcfaf597245260bc",
+  "physical_runs": 72,
+  "samples": 348800,
+  "exact": 520,
+  "comparisons": 520,
+  "any_two": 8,
+  "any_three": 8,
+  "all_methods": 8,
+  "ledger_sha": {
+    "physical": "94678f345542c21484c890d2fbd8ba0a05c78f264b2e24a4a1929a7ae0fbd635",
+    "policies": "e94d7ddbc216d320570294f85f2ec6ecaa9d27fa47274f47f2c211b4fce1b8f6",
+    "paired": "9b67697d560f6dc3a009b77f9348878c3bd278a8387cc297b28bf6fa4c65834c",
+    "paths": "32fad9a47c87c1f9e99984fbc7fb78b23494aa1483be9a0422947d3e3adf43a2",
+    "probabilities": "49cb8925ad6730da061fa751d9abf456505efd06054d7b268b12346a89b2cbf5",
+    "events": "2f20a71bf7786782d2e63552b83a2168ca084b7567f2c925819e168943c07031",
+    "summary": "6e87f0f5dc971cc768bd1907d0ff3a7a261acb31728e2e6f38eba10d956ddc20",
+    "changes": "2f2f9c97ddcbc6aa3448b360a07ca850350d92c3a84e8c20a9e965bff1afa9d5",
+    "stops": "266a2397a9a99aa01bfe6361027b23082d15e97814b4bdfbfe04f8ecdbc52c3f"
+  }
+}
