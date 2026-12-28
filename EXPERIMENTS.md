@@ -790,3 +790,9 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 - [사전 측정](results/phase10-clearance-v1/freeze.json)에서 추종 522,520스텝과 관측 측정 128건, 확인 131건으로 실험값을 고정했다. 비공개 CPU에서 과거 원본 읽기 2회, 개발 4×15회, 신규 4×30회, 충돌 원본 검산 1회를 진행했다. 개발 기존 조건은 c55b36e 원장을 대조했다.
 - [엄격한 완료](results/phase10-clearance-v1/results.csv)는 개발 전체 15→20/60, 통과 가능 15→20/39, 새 시드 전체 15→17/60, 통과 가능 15→17/33이다. 기존 성공은 모두 유지했다. 새 시드의 대응 검정은 p=0.50이다. [추가 성공](results/phase10-clearance-v1/paired.csv)은 모두 접근 계획 거부에서 바뀌었다.
 - 후보가 움직이는 동안 로봇과 통의 접촉은 0건이었다. 두 방식에서 [6211080의 오른쪽 패드가 파지 전에 블록과 접촉](results/phase10-clearance-v1/gapcontact/contact.csv)했다. 초기 접촉 개발 3건과 새 시드 8건은 전부 0스텝이다. [보고서와 그림](reports/phase10_clearance.md)에 접촉 근거와 비용을 기록했다.
+
+## 2026-12-28 · Phase 10.9 · phase10-observation-audit-v1
+
+- [생성 검산](results/phase10-observation-audit-v1/draws.csv)에서 기존 초기 접촉 11건과 대체 배치 1건을 거부했다. 132회 검사 후 120개 전부 초기 무접촉을 확인했다. 교체 장면은 작업 성공률에 넣지 않았다.
+- [기존 유효 장면](results/phase10-observation-audit-v1/summary.csv)의 131→122 mm 엄격한 완료는 개발 15→20/57, 6211은 15→17/52였다. [별도 통합 확인](results/phase10-observation-audit-v1/sim/trials.csv)은 완료 1건과 관측 거부 2건, 17,700스텝, 충돌 0건이다.
+- [관측 실패 23건](results/phase10-observation-audit-v1/failures.csv) 중 전체 블록 노출은 개발 9/12와 6211의 3/11, 같은 화면에서 두 종류가 모두 visible인 경우는 6/12와 0/11이다. [사후 수치](reports/phase10_observation_audit.md)에서 3×3 주변 검사로 전체 노출의 경고는 22→13프레임이었다. 제어에는 적용하지 않았다.

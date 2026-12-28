@@ -496,3 +496,12 @@
 | 센서 기반 안착·HOME | 부분 검증 | [새 시드](results/phase10-clearance-v1/results.csv)에서 15→17/60이다. 어깨 기준으로 통과 가능한 33건 중 16건은 미완료다. 하강 중 패드 접촉 원인은 자세와 위치 오차로 분리되지 않았다. |
 | 초기 접촉과 실행 중 접촉 구분 | 부분 검증 | [개발](results/phase10-clearance-v1/dev_static.csv) 3건과 [새 시드](results/phase10-clearance-v1/test_static.csv) 8건은 초기 접촉 후 0스텝이다. 후보의 이동 중 통 접촉은 없었다. 전체 무충돌 조건은 실패했다. |
 | 픽셀과 식별 단계 대조 | 부분 검증 | [14건](results/phase10-clearance-v1/visibility.csv) 중 12건에서 전체 블록 윤곽을 확인했다. 동시 식별을 한 8건에서도 관측 간 불일치 또는 전면 경고가 남았다. 인식 학습의 실제 개선 폭은 미측정이다. |
+
+## 2026-12-28 · Phase 10.9 · 관측 실패와 배치 생성
+
+| 기능 | 상태 | 근거와 남은 한계 |
+|---|---|---|
+| 초기 접촉 재추첨 | 통합 검증 완료 | [원형 통과 블록](results/phase10-observation-audit-v1/draws.csv) 120장면 재생성 후 초기 접촉 0건. [별도 3건](results/phase10-observation-audit-v1/sim/trials.csv)에서 기존 제어와 연결했다. 다른 형상은 미검증이다. |
+| 어깨 122 mm 기본 실행 | 부분 검증 | [실행 원장](results/phase10-observation-audit-v1/sim/sensing.csv)에서 122.0~122.3125 mm를 적용했다. 실기 안전은 미검증이다. |
+| 시점 간 증거 결합 | 부분 검증 | [23건 판정](results/phase10-observation-audit-v1/failures.csv) 중 6161012의 후속 세 시점은 최대 1.15 mm 이내다. 반대편 시점과 후속 작업의 성패는 미상이다. |
+| 전면·주변 가림 | 부분 검증 | [전면 경고 3건](results/phase10-observation-audit-v1/eyeprobe/front.csv)은 정답 중심에서도 남았다. [3×3 검사](results/phase10-observation-audit-v1/strips.csv)의 실제 장애물 누락 가능성은 미검증이다. |

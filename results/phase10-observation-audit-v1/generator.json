@@ -1,0 +1,20 @@
+{
+  "nominal_mm": 122.0,
+  "sigma6_mm": 124.0,
+  "legacy_mm": 131.0,
+  "attempts": 132,
+  "verified": 120,
+  "commands": 0,
+  "inspected": "original 60 + 6211",
+  "reserved": [
+    6291000,
+    6293000
+  ],
+  "stop_exclusive": true,
+  "generated_final": 0,
+  "spares": [
+    6231000,
+    6232000
+  ],
+  "training": false
+}

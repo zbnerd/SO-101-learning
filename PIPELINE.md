@@ -464,3 +464,9 @@ HOME 정지 관측 → 미확인이면 기존 관측 경로 검사 및 허용된
 1. [기존 센서 원장](research/phase109_metrology.py)에서 각 스텝의 제어 명령과 관절각을 짝짓는다. 제어 0회는 미측정으로 둔다. 평가 장면과 분리한 자료에서 [관측 여유와 추종 여유](research/phase109_gapset.py)를 정한다.
 2. [초기 접촉](research/phase109_gapstatic.py)을 명령 없이 확인하고 [별도 실험](research/phase109_gaprun.py)에서 첫 관측, 접근, 운반과 복귀에 같은 어깨 기준을 적용한다. 개발 60건을 먼저 대조하고 새 60건에서 두 방식을 실행한다. 기본 FSM과 4.5 mm 바닥 검사는 유지한다.
 3. [원장 검산](research/phase109_gapscore.py)에서 초기 지문과 실제 600 Hz 접촉을 대조하고 [충돌 상대](research/phase109_gapcontact.py)를 종료 뒤에만 확인한다. [분모와 재현 방법](results/phase10-clearance-v1/README.md)에 따라 전체와 공통 통과 가능 집단의 안착·HOME·Strict를 산출한다. [픽셀 진단](research/phase109_pancamera.py)은 실행과 분리한다.
+
+## 2026-12-28 · Phase 10.9 · 새 시뮬레이션 진입점
+
+1. [실행 묶음](research/phase109_book.py)의 sim 경로에서 진단용 시작 시드와 장면 수를 읽는다. 6291·6292는 최종용으로 남기고 최초·대체 시드에서 차단한다.
+2. [생성기](research/phase109_sim.py)가 HOME 물리 접촉을 검사해 유효한 장면의 지문과 상태 해시만 기존 감독기로 넘긴다. 관측 이후의 거부·충돌은 원장에 남긴다. 기본 어깨 필요 거리 122 mm, 안착 직전 바닥 4.5 mm, 기존 힘과 안전 정지를 적용한다.
+3. [종료된 출력의 검산](research/phase109_eyeprobe.py)은 분할과 실제 위치를 읽어 [관측별 원장](results/phase10-observation-audit-v1/README.md)을 만든다. 6211은 진단 사례로 전환했다. 기본 실행에 정답 배열을 전달하지 않는다.

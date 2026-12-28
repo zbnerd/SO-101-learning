@@ -83,6 +83,20 @@ def measured_parents():
     return inputs
 
 
+def eye_parents():
+    import csv
+    root=ROOT/'results/phase10-clearance-v1'
+    with (root/'paired.csv').open() as f:
+        pairs=list(csv.DictReader(f))
+    result={}
+    for job in (*GAP_DEV,*GAP_TEST[2:]):
+        meta=json.loads((root/job/'run.json').read_bytes())
+        result[job]=dict(source=meta['id']+'/'+str(meta['version']),
+            seeds=[int(r['seed']) for r in pairs if r['candidate_source']==job and r['proxy_122']=='passable'],
+            files={k:meta['metrics'][k] for k in ('receipts.csv','trials.csv','stages.csv','sensing.csv','setup.json')})
+    return result
+
+
 def contact_parents():
     import csv
     parent=ROOT/'results/phase10-clearance-v1'
@@ -101,7 +115,7 @@ def contact_parents():
     return result
 
 
-def bundle(job):
+def bundle(job,sim_request=None):
     r=ROOT/'research'
     files={}
     def add(name):
@@ -111,7 +125,14 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job=='gapcontact':
+    if job=='sim':
+        from phase109_sim import request
+        add('phase109_sim.py')
+        files['request.json']=json.dumps(request(**(sim_request or {}))).encode()
+    elif job=='eyeprobe':
+        add('phase109_eyeprobe.py')
+        files['parents.json']=json.dumps(eye_parents()).encode()
+    elif job=='gapcontact':
         add('phase109_gapcontact.py')
         files['parents.json']=json.dumps(contact_parents()).encode()
     elif job in ('panlogs','pancamera'):
@@ -170,7 +191,7 @@ def bundle(job):
     posture = job in PRECHECK or job in ('prebase','raybase','raynew','roibase','roinew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
-    if job in GAP_JOBS:
+    if job in GAP_JOBS or job=='sim':
         posture=True
     if job in PAIRED:
         posture=job!='fsmorigin'
@@ -252,14 +273,16 @@ def bundle(job):
             z.writestr(zipfile.ZipInfo(key),v,compress_type=zipfile.ZIP_DEFLATED)
     return buf.getvalue()
 
-def build(work,job):
-    payload=bundle(job)
+def build(work,job,sim_request=None):
+    payload=bundle(job,sim_request)
     key='so101-phase109-'+job
     meta=dict(id='geekdele/'+key,title='SO101 Phase109 '+job.title(),code_file=key+'.ipynb',
               language='python',kernel_type='notebook',is_private=True,enable_gpu=False,
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job=='eyeprobe':
+        meta['kernel_sources']=[v['source'] for v in eye_parents().values()]
     if job=='gapcontact':
         meta['kernel_sources']=[v['source'] for v in contact_parents().values()]
     if job in ('panlogs','pancamera'):
@@ -304,4 +327,10 @@ os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='
             metadata=dict(kernelspec=dict(name='python3',display_name='Python 3',language='python')),cells=cells)))
     print(key,len(payload),hashlib.sha256(payload).hexdigest())
 
-if __name__=='__main__': build(Path(sys.argv[1]),sys.argv[2])
+if __name__=='__main__':
+    if len(sys.argv)>2 and sys.argv[2]=='sim':
+        if len(sys.argv)!=5:
+            raise SystemExit('phase109_book.py DIR sim FIRST_SEED COUNT')
+        build(Path(sys.argv[1]),'sim',dict(start=int(sys.argv[3]),count=int(sys.argv[4])))
+    else:
+        build(Path(sys.argv[1]),sys.argv[2])

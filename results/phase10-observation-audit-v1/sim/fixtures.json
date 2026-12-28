@@ -1,0 +1,28 @@
+{
+  "request": {
+    "start": 6241000,
+    "count": 3
+  },
+  "nominal_mm": 122,
+  "extra_mm": 3,
+  "items": [
+    {
+      "seed": 6241000,
+      "scene": "7543a7c5c7fe8f9b1c07f16de153dafa9028988996dd280acd5e77109713d39c",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6241002,
+      "scene": "78cee90202efcf7490402ede177a57032e44653cc4c7e53c9f2efe4f68d776a2",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6241004,
+      "scene": "f8ea2527b83432501cc69c719c6138bd1bd3bd185306c00159fcae2127892a2e",
+      "group": "both",
+      "split": "diagnostic"
+    }
+  ]
+}

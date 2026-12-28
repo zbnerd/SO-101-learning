@@ -1,0 +1,7 @@
+original,arm,choice,rank,reason,selected,offset_mm,lower,T1,T2,T3,T4,T5,planned,status,clear_mm,start_mm,radius_mm,mode
+both_6241000_pilot,both,0,0,geometric,1,0,clear,1,1,1,1,1,1,raised,6.678805887173433,31.056951418034522,117.0,all-stock-normal
+both_6241000_pilot,both,1,1,geometric,0,0,clear,1,1,1,1,,1,raised,6.678840743792163,30.709201988910507,117.0,all-stock-normal
+both_6241000_pilot,both,2,2,geometric,0,0,clear,1,1,1,1,,1,raised,6.678840743792247,30.709201988793012,117.0,all-stock-normal
+both_6241000_pilot,both,3,3,geometric,0,0,clear,1,1,1,1,,1,raised,6.678840743792108,30.709201988858723,117.0,all-stock-normal
+both_6241000_pilot,both,4,4,geometric,0,0,clear,1,1,1,1,,1,raised,6.6788058871734055,31.05695141806533,117.0,all-stock-normal
+both_6241000_pilot,both,5,5,geometric,0,0,clear,1,1,1,1,,1,raised,6.678805887173544,31.05695141805248,117.0,all-stock-normal
