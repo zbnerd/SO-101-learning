@@ -1,0 +1,23 @@
+{
+  "engine": "Cloud CPU",
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "torch": "2.8.0+cpu",
+  "sklearn": "1.6.1",
+  "scipy": "1.18.1",
+  "mujoco": "3.3.7",
+  "lock": "d405dcd9918c5deaca7c3572dabf3cade0265ec155d1f0a30726a521975d1711",
+  "detector": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44",
+  "detector_source": "geekdele/so101-phase09-region-test/1",
+  "metrics": {
+    "trials.csv": "56b0d58f50403f9b0ed4536dcfaec7631ff4544a4304866d606c9339991bd5aa",
+    "receipts.csv": "9fc496d2b997dbba3e1c7d679dc283eff6fd2641fef6f2818ecc83a4e317e9cb",
+    "stages.csv": "db956385fe2f039be8d07f189350b8d6dea06c386d34ff77569c8c9568fd5199",
+    "sensing.csv": "15f8ed4d936591e73a184af134586d582a587fda30c16a01372549030fb98383",
+    "options.csv": "ccc2ba582fda8d4c2b5a433fb5904383fb234097d53b2b3799e2049ee5aa30b9",
+    "returns.csv": "b310ca748adbfac6c2e35bc9326db2bfbd5495c9a5074be8e2257960b3ae746a",
+    "audit.csv": "af4dd55768a699ee96a000664bc360034694fae0d0d1cc1036fe9ad8c3c2d862",
+    "paired.csv": "a6f689e38d776f46b7cd4e24cc3453155d10766e0d133db8b5cbeea0fcc157cf",
+    "summary.csv": "6c4876201358777db9d40dfcfcb428fb91533d91ce428ce6e80795b6f927499f"
+  }
+}

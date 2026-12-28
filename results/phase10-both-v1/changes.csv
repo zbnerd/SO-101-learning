@@ -1,0 +1,10 @@
+group,pair,n,gains,losses,delta_pp,camera_switches,different_commands,different_joints,same_result
+all,base_geometry,30,1,2,-3.3333333333333335,6,6,6,26
+all,base_learned,30,1,2,-3.3333333333333335,6,6,6,26
+all,geometry_learned,30,0,0,0.0,0,0,0,30
+round_bin,base_geometry,15,1,2,-6.666666666666667,6,6,6,11
+round_bin,base_learned,15,1,2,-6.666666666666667,6,6,6,11
+round_bin,geometry_learned,15,0,0,0.0,0,0,0,15
+square_bin,base_geometry,15,0,0,0.0,0,0,0,15
+square_bin,base_learned,15,0,0,0.0,0,0,0,15
+square_bin,geometry_learned,15,0,0,0.0,0,0,0,15

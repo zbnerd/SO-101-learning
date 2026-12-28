@@ -1,0 +1,38 @@
+{
+  "starting_commit": "3cdf79b8527c526b592107e07db84bdcef87d3e8",
+  "arms": [
+    "base",
+    "geometry",
+    "learned"
+  ],
+  "scenes": 30,
+  "hz": 30,
+  "physics": 600,
+  "deadline_s": 30,
+  "metric": "held cube, seated last 60, HOME last 15, verified and Strict. All valid draws.",
+  "policy": "Only rank clear, consistent TSS cameras at certified round HOME. Square uses stock.",
+  "score": "geometry counts visible cap returns. learned uses CNN center and count * (1 - abs(top - dual))",
+  "safety": "10.9 Shade Pair, 122 mm nominal simulation, 4.5 mm, precheck and ROI unchanged",
+  "fixtures": "20ec7a348e2a13b2acbd06d507b4dd32ac38462d915a9152f21f240dc5e6c79a",
+  "draws": "c62fd48627f65fb46dcd02352b603ffbf31aa9fd2ccee64f723324eadb02bcca",
+  "model_freeze": "64e15fafcd4eff76caf5550b8524170154dc73f5804933502ff6e57b62290795",
+  "models": {
+    "pan": "cnn",
+    "top": "fourier",
+    "dual": "fourier"
+  },
+  "detector": {
+    "locations.csv": "9604d6606ff848753acc6615f9528f19e223edaac56d954c4b5dbb1d526b0956",
+    "regions.json": "e05389566621ab12ed3d92967cf5559b191800845a7e28e1727ba982102f3003",
+    "depth.joblib": "334733dcb9c6b2a200b3b0e7894a58cfb2728ed05744f2f6b44f1cf93ca8df44"
+  },
+  "code": {
+    "layouts": "244aebc0ee227f99ff1972ce2cd1526c500806998bb91c9d04dcd6ba42b5e9c8",
+    "camera": "044047507485e3798f31e36c598215af7c53f2964cb4e0a1f8844beb012e8849",
+    "roll": "0d688fe0d2f0e3eb9c61e650d2b837ae2ea62f75c5324dff74ef00777a7625ce",
+    "predict": "fd99f443df393ef7447e9b3dab07036c22822a40d56a5a223845ebc51bd84bf2",
+    "learn": "36c22fce80d5365ebe2edaff9fc9478ff935cd0bdac8e275acfb255a7452834e",
+    "height": "ee219f5823ebdb74c0068005ec7b5173aa48169f56c386a166b65a4a5fe73dab",
+    "data": "54de9ccd4781efe08be6e084733a8e0be2a6551df01d6790cd57e21009ca0e2e"
+  }
+}

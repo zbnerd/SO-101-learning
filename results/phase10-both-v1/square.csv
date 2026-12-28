@@ -1,0 +1,16 @@
+seed,failure,reason,target,orphan,objects,high_bin_px,high_block_px
+6911001,SELECT_TARGET,target_scene,scene,0,block=occluded|square_bin=visible,0,19
+6911003,ESTIMATE_POSE,stale_foreground,ready,0,square_bin=visible|block=visible,0,0
+6911005,SELECT_TARGET,target_scene,scene,6,square_bin=occluded,14,0
+6911007,SELECT_TARGET,target_scene,scene,0,square_bin=occluded|block=visible,71,0
+6911109,SELECT_TARGET,target_scene,scene,0,block=occluded|square_bin=visible,0,41
+6911011,SELECT_TARGET,target_scene,scene,0,unknown=occluded|square_bin=occluded,68,0
+6911013,SELECT_TARGET,target_not_observed,not_observed,0,square_bin=visible,0,0
+6911015,SELECT_TARGET,target_scene,scene,0,block=occluded|square_bin=visible,0,2
+6911017,SELECT_TARGET,target_scene,scene,0,square_bin=occluded|block=uncertain,79,0
+6911019,OBSERVE,blind_zone,,,,,
+6911121,SELECT_TARGET,target_scene,scene,0,square_bin=visible|block=occluded,0,35
+6911023,SELECT_TARGET,target_scene,scene,0,square_bin=occluded|block=visible,64,0
+6911025,OBSERVE,blind_zone,,,,,
+6911027,SELECT_TARGET,target_scene,scene,0,square_bin=occluded|block=occluded,82,20
+6911029,SELECT_TARGET,target_scene,scene,0,block=visible|square_bin=occluded,39,0
