@@ -1,0 +1,18 @@
+{
+  "id": "geekdele/so101-phase109-gapcontact",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase109-gapbasea/1",
+    "geekdele/so101-phase109-gapnewa/1"
+  ],
+  "bundle": "639ddebadd98d8228695be72b2ceecc772e0ecd5678213e7e07429a4d3dc10e8",
+  "metrics": {
+    "inputs.json": "c649604d7b7cb859263c50f025e2da74d085a3efcee22c362a01014ced0499da",
+    "contact.csv": "2f33b61a2e2deb90a5526cc9dad6b2598cd7312e81632f382dea48e6d4b34f85"
+  }
+}

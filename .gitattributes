@@ -12,3 +12,4 @@ results/phase10-span-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-cross-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-mono-v1/**/*.csv -text whitespace=cr-at-eol
 results/phase10-paired-v1/**/*.csv -text whitespace=cr-at-eol
+results/phase10-clearance-v1/**/*.csv -text whitespace=cr-at-eol

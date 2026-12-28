@@ -1,0 +1,24 @@
+{
+  "gapbasea": {
+    "source": "geekdele/so101-phase109-gapbasea/1",
+    "seeds": [
+      6211080
+    ],
+    "files": {
+      "receipts.csv": "c79745722ad1131549053871afb501dd907bda19cfb876c9d4fa90d05926313c",
+      "trials.csv": "39ff4d735c9851dcd9e41fe01183f3063c31c5508d5ecd24674ea7829473ff18",
+      "setup.json": "17c48cfde6b4468e621d4955575bf8fa6681440d14d7e3f3038818f33a1b4df3"
+    }
+  },
+  "gapnewa": {
+    "source": "geekdele/so101-phase109-gapnewa/1",
+    "seeds": [
+      6211080
+    ],
+    "files": {
+      "receipts.csv": "bb77a98fd33d23866cac1d4d690468fe1e834dd90b3de9ea8512488e0e6b4438",
+      "trials.csv": "6922038238010a4a3289e0439b0f3b1894c4d559771dcbce275caa158d3009d4",
+      "setup.json": "bd1fb50465958d78576343bf287a5ef95c6fd01c473fdaa10e993f7d81629646"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "baseline": "c55b36ed9aff1c4e993f1b73678fcce0641e7189",
+  "phase": "10.9",
+  "mode": "single cube round bin, no screen, simulation only, Span all-stock-normal",
+  "observation": "phase10-first-v1 measure, known readings only. Independent check subset for coverage",
+  "tracking": "positive cohorts of spana spanb spanc spannew crossbase, all executed physics samples including failures",
+  "observation_mm": "max(4, ceil(max center displacement plus signed radius underestimate), live sigma)",
+  "tracking_mm": "ceil(max 2*hypot(50,20)*sin(abs(q1-ctrl1)/2))",
+  "required_mm": "max(105, measured outer radius) + 8 + 2 + observation_mm + tracking_mm",
+  "scope": "registered shoulder geom 9 vs certified round bin only. Keep original checks for all other pairs and phases",
+  "dev": "paired-v1 60 random, existing baseline, new fixed policy",
+  "new": "6211000 to 6211118 even, both policies, no outcome screening. Only after development safety audit",
+  "primary": "strict recovered / all 60 and / common bearing proxy passable at frozen policy nominal distance",
+  "secondary": "physical arrival_home, contacts, tracking, initial and continuous shoulder clearance, original 131 mm stratum",
+  "stop": "do not proceed with unsafe execution after collision, unexpected contact, wrong target or drop",
+  "training": false
+}

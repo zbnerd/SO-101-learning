@@ -784,3 +784,9 @@ Mix-Neg-Check v1은 저장된 CSV 해시 대조와 6개 추출 계획, 혼합 �
 - [가림판 없는 60장면](results/phase10-paired-v1/paired.csv)을 고정했다. 비공개 CPU fsmorigin v1 60회, truthone·truthtwo v1 각 30회를 새로 실행했고 현재 Span 60회는 기존 원장을 사용했다. 초기 상태 60/60 일치, 학습과 새 평가군 사용 없음.
 - [단계별 실측](results/phase10-paired-v1/stages.png)에서 10.2 A, 현재 Span, 정답 인식 순으로 통 위 도착 7·17·26건, 안착·HOME 0·16·25건, 엄격한 완료 0·15·25건이다. 충돌, 낙하, 잘못된 대상과 예기치 않은 접촉은 각 0건이다.
 - [현재 실패 원인별 결과](results/phase10-paired-v1/changes.png)에서 관측·재관측 10건과 파지 기준 1건을 얻고 6121014를 잃었다. 정답 인식의 미완료 35건은 HOME 배치 불가 18건, 접근 거부 16건, 후퇴 시야 거부 1건이다. [정답 대체 전 전면 관측](results/phase10-paired-v1/information.csv)이 거부한 2건을 완료에서 제외하면 23건이다.
+
+## 2026-12-28 · Phase 10.9 · 어깨 거리 131 mm와 122 mm의 대응 비교
+
+- [사전 측정](results/phase10-clearance-v1/freeze.json)에서 추종 522,520스텝과 관측 측정 128건, 확인 131건으로 실험값을 고정했다. 비공개 CPU에서 과거 원본 읽기 2회, 개발 4×15회, 신규 4×30회, 충돌 원본 검산 1회를 진행했다. 개발 기존 조건은 c55b36e 원장을 대조했다.
+- [엄격한 완료](results/phase10-clearance-v1/results.csv)는 개발 전체 15→20/60, 통과 가능 15→20/39, 새 시드 전체 15→17/60, 통과 가능 15→17/33이다. 기존 성공은 모두 유지했다. 새 시드의 대응 검정은 p=0.50이다. [추가 성공](results/phase10-clearance-v1/paired.csv)은 모두 접근 계획 거부에서 바뀌었다.
+- 후보가 움직이는 동안 로봇과 통의 접촉은 0건이었다. 두 방식에서 [6211080의 오른쪽 패드가 파지 전에 블록과 접촉](results/phase10-clearance-v1/gapcontact/contact.csv)했다. 초기 접촉 개발 3건과 새 시드 8건은 전부 0스텝이다. [보고서와 그림](reports/phase10_clearance.md)에 접촉 근거와 비용을 기록했다.

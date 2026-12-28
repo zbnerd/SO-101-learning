@@ -487,3 +487,12 @@
 | 10.2 이후 개선됐는가 | 개발군 확인 | [대응 비교](results/phase10-paired-v1/contrasts.csv)에서 엄격한 완료 0→15건. 여러 요소를 함께 바꾼 전체 효과다. |
 | 정답 인식으로 얻을 수 있는가 | 부분 검증 | [25건 완료](results/phase10-paired-v1/information.csv) 중 기존 전면 검사까지 통과한 성공은 23건. 초기 가림 정보도 제공했으며 기존 성공 1건을 잃었다. |
 | 사각지대와 접근 거부 원인 | 후보 범위 확인 | [관측 실패 10건](results/phase10-paired-v1/changes.csv)은 모두 HOME 여유 상한 음수. 기존 접근 거부 11건은 정답으로도 거부됐다. 모든 자세와 경로의 불가능성은 확인하지 않았다. |
+
+## 2026-12-28 · Phase 10.9 · 어깨 거리와 관측 가능성
+
+| 기능 | 범위 | 근거 및 남은 한계 |
+|---|---|---|
+| 어깨 거리 산출 | 부분 검증 | [정기구학 1,203점](results/phase10-clearance-v1/fk.json)과 [303개 거리 대조](results/phase10-clearance-v1/scope.json)를 통과했다. 3 mm는 시뮬레이션 표본에서 얻은 추종 여유다. 하중별 실기 추종과 보정 오차는 미측정이다. |
+| 센서 기반 안착·HOME | 부분 검증 | [새 시드](results/phase10-clearance-v1/results.csv)에서 15→17/60이다. 어깨 기준으로 통과 가능한 33건 중 16건은 미완료다. 하강 중 패드 접촉 원인은 자세와 위치 오차로 분리되지 않았다. |
+| 초기 접촉과 실행 중 접촉 구분 | 부분 검증 | [개발](results/phase10-clearance-v1/dev_static.csv) 3건과 [새 시드](results/phase10-clearance-v1/test_static.csv) 8건은 초기 접촉 후 0스텝이다. 후보의 이동 중 통 접촉은 없었다. 전체 무충돌 조건은 실패했다. |
+| 픽셀과 식별 단계 대조 | 부분 검증 | [14건](results/phase10-clearance-v1/visibility.csv) 중 12건에서 전체 블록 윤곽을 확인했다. 동시 식별을 한 8건에서도 관측 간 불일치 또는 전면 경고가 남았다. 인식 학습의 실제 개선 폭은 미측정이다. |

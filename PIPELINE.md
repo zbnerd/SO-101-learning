@@ -458,3 +458,9 @@ HOME 정지 관측 → 미확인이면 기존 관측 경로 검사 및 허용된
 1. [배정 생성](research/phase109_pairset.py)에서 기존 가림판 없는 무작위 60개 장면을 지문과 최초 상태 해시로 묶는다. 선별 사례와 새 시드를 제외한다.
 2. [10.2 A](research/phase109_fsmorigin.py)를 60건 실행하고 현재 Span 원장을 재검산한다. [정답 인식](research/phase109_truthrun.py)은 같은 목록을 30건씩 나눠 실행하며 안전 감독, 시간, 안착 직전 센서 검사를 유지한다.
 3. [검산](research/phase109_pairscore.py)은 3조건의 시간순 상태와 종료 사유, 안착·HOME, Strict, 전면 관측 응답과 기하 여유를 비교한다. [원장과 재현 절차](results/phase10-paired-v1/README.md)에 따른다.
+
+## 2026-12-28 · Phase 10.9 · 어깨 여유와 무작위 배치 대조
+
+1. [기존 센서 원장](research/phase109_metrology.py)에서 각 스텝의 제어 명령과 관절각을 짝짓는다. 제어 0회는 미측정으로 둔다. 평가 장면과 분리한 자료에서 [관측 여유와 추종 여유](research/phase109_gapset.py)를 정한다.
+2. [초기 접촉](research/phase109_gapstatic.py)을 명령 없이 확인하고 [별도 실험](research/phase109_gaprun.py)에서 첫 관측, 접근, 운반과 복귀에 같은 어깨 기준을 적용한다. 개발 60건을 먼저 대조하고 새 60건에서 두 방식을 실행한다. 기본 FSM과 4.5 mm 바닥 검사는 유지한다.
+3. [원장 검산](research/phase109_gapscore.py)에서 초기 지문과 실제 600 Hz 접촉을 대조하고 [충돌 상대](research/phase109_gapcontact.py)를 종료 뒤에만 확인한다. [분모와 재현 방법](results/phase10-clearance-v1/README.md)에 따라 전체와 공통 통과 가능 집단의 안착·HOME·Strict를 산출한다. [픽셀 진단](research/phase109_pancamera.py)은 실행과 분리한다.

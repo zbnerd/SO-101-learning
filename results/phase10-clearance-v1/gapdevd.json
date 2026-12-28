@@ -1,0 +1,97 @@
+{
+  "job": "gapdevd",
+  "policy": "candidate",
+  "extra_mm": 3,
+  "items": [
+    {
+      "seed": 6071006,
+      "scene": "f3ebf8d9ab06393d58aa19e809cfe57bacecade988ff24eb18f48ab2642fd0c9",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6071014,
+      "scene": "5eea1b6b3c91e00b39942a69b0bbafd6e4b0b56bda0c087843798b91a348b31f",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6071022,
+      "scene": "007c3626e6b02efe45ae12d38e51776a8b1d0f9aabc4844705a2fc3279e7da1c",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6091006,
+      "scene": "1d197e3c4018b278cce3c15649b8265b693b2a1bcc200d532d94497bd3d28fc3",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6091014,
+      "scene": "2d634dd803d15117e063b4d8996fa9c322debcf65401f7aaa407e3082155b256",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6091022,
+      "scene": "e3b7a0af1f1947e22db5e63e1fee384b5473396d1b4c64b8ed85866998f87079",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6121006,
+      "scene": "e41ab2f09fa0b5143c789f4386df33247bdd7e4266e8e31ac6cf0d053b71367a",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6121014,
+      "scene": "b8fb3da4b7a2f46be1a4821a7c0e4dac710a8dd583920d386d6af5c7afd7d5fb",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6121022,
+      "scene": "7f5dfc867b12cb0b6cf03d972825cab776b950760f5755562620e3d8e76e4c59",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6141006,
+      "scene": "ca6044f81a390123c00dd17f392ddb69ad156315bca814d0d01cbda97d66d351",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6141014,
+      "scene": "a5120f777780a9a548de068f74df7de651ffbd6cebbec2398866bec296007d15",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6141022,
+      "scene": "ae8aec9ee1819f3b31d3d719d72237b9b5319b328dc15cfc6802d4917e53a618",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6161006,
+      "scene": "d8fdc760ab992aa29ec6ddb561a7b39395840acaef862bbe7780f63921303045",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6161014,
+      "scene": "51caeda27fe7a1ff7bc5762ed5d073ce5101938bc3284c86bed23724cdf8c4db",
+      "group": "both",
+      "split": "diagnostic"
+    },
+    {
+      "seed": 6161022,
+      "scene": "a0321bf6c08273293e1ebc4a60ca75406ab64ed7a855ecfada3b1777b19d68dd",
+      "group": "both",
+      "split": "diagnostic"
+    }
+  ]
+}

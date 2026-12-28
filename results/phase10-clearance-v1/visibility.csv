@@ -1,0 +1,15 @@
+seed,stop,oracle,group,frames,full,possible,seen,component,correct,visible,pair,labels,high,rim
+6091006,view_obstacle,COMPLETE,frontal_obstacle,3,3,64,64,64,3,3,3,block,8,8
+6091008,retain_unknown,COMPLETE,no_visible_pair,8,7,71,71,71,7,7,0,block|unknown,,
+6091022,pair_unverified,COMPLETE,no_visible_pair,8,3,78,78,71,3,3,0,block|unknown,,
+6121000,identity_conflict,COMPLETE,mixed_evidence,6,3,56,56,56,3,3,3,block|unknown,,
+6121004,target_scene,COMPLETE,misclassified,6,0,71,35,35,0,0,0,brick,,
+6121008,view_obstacle,approach_tamp_unverified,frontal_obstacle,3,3,63,63,63,3,3,3,block,36,36
+6121016,retain_unknown,approach_tamp_unverified,no_visible_pair,6,4,49,49,49,5,4,0,block|none,,
+6121018,glimpse_unverified,COMPLETE,block_unconfirmed,7,7,77,77,77,7,0,0,block,,
+6141012,target_scene,COMPLETE,below_component,6,0,56,2,2,0,0,0,none,,
+6141014,retain_unknown,COMPLETE,mixed_evidence,15,7,49,49,49,9,3,3,block|brick|none|unknown,,
+6141020,pair_unverified,approach_tamp_unverified,mixed_evidence,11,7,70,70,70,10,7,6,block|unknown,,
+6141022,view_obstacle,COMPLETE,frontal_obstacle,3,3,56,56,56,3,3,3,block,16,16
+6161008,retain_unknown,approach_tamp_unverified,mixed_evidence,20,11,63,63,63,14,6,6,block|none|unknown,,
+6161012,pair_unverified,COMPLETE,mixed_evidence,18,11,70,70,70,14,9,9,block|unknown,,

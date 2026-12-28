@@ -1,0 +1,12 @@
+{
+  "id": "geekdele/so101-phase109-metrology",
+  "version": 1,
+  "status": "ERROR",
+  "duration": "no simulator commands",
+  "script": "424bdc94d7bea31b7ca28c8ee75b5dbff89ecac23e6f032f2c8cf8235a175f7a",
+  "bundle": "bdd0635d8012a29f843563e2728165788b2d43ed31fc5eb34d5c6e1129a846c7",
+  "detail": "KeyError: 'q'",
+  "line": "n=len(physics['q'])",
+  "replacement": "n=len(physics['ctrl'])",
+  "successor": "panlogs v1"
+}

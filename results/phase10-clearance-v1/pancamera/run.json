@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-phase109-pancamera",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase109-spana/1",
+    "geekdele/so101-phase109-spanb/1",
+    "geekdele/so101-phase109-spanc/1",
+    "geekdele/so101-phase109-spannew/1",
+    "geekdele/so101-phase109-crossbase/1"
+  ],
+  "bundle": "28f624291cc4722528c50059c50841297d0cd154987c6c8d5da829fa0b14d35b",
+  "metrics": {
+    "inputs.json": "6ebc68bf6584dac8ebaa28a931401ec15d30f03045350d5c45c8354d16c3963d",
+    "coverage.csv": "1fd7de9c3f569b4876aaf6370af68ab48cbf4f860ea5b4312be4fb4ae950c3a0",
+    "front.csv": "f01805c9e117d8332d96cfc921ef4e0d11a46130a5a1f7e65bc66c9990899b73"
+  }
+}

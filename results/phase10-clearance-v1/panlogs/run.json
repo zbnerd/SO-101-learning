@@ -1,0 +1,22 @@
+{
+  "id": "geekdele/so101-phase109-panlogs",
+  "version": 1,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "status": "COMPLETE",
+  "inputs": [
+    "geekdele/so101-phase109-spana/1",
+    "geekdele/so101-phase109-spanb/1",
+    "geekdele/so101-phase109-spanc/1",
+    "geekdele/so101-phase109-spannew/1",
+    "geekdele/so101-phase109-crossbase/1"
+  ],
+  "bundle": "3b1892be0dec84faa73714a6a867dc0cf3d28e4d4ad23f934d218f8dae8ed81c",
+  "metrics": {
+    "inputs.json": "49a02f576aaca864fd95c5791625f046ed8a23ebbaae6d69c7de4b4c7b86fddf",
+    "tracking.csv": "720b727ceaac9948c399f5033cb945171ac295281338aa5b8ef78961bdce1ba3",
+    "pixels.csv": "f8f51c7e91c7d42535661c3770efa87742514452d83e5ba3a278e0ee915eedd5"
+  }
+}

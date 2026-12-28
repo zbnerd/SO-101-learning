@@ -1,0 +1,10 @@
+{
+  "observation_mm": 4,
+  "extra_mm": 3,
+  "nominal_mm": 122,
+  "samples": 522520,
+  "design": "b8c1947f72d98c6c7a548893178e0541ec4d8fccf8889164cb42956caa1987d9",
+  "observations": "9e3a374fb29adab5c9c0c5b7a02ff4c75e1ceb064cfdc0fe326d57da792d3d49",
+  "tracking": "720b727ceaac9948c399f5033cb945171ac295281338aa5b8ef78961bdce1ba3",
+  "controller": "7ab29e8949e8f1e4c7dd54171d4ff14fe881baec2603b65013d863386f79238c"
+}

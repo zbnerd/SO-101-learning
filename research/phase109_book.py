@@ -48,6 +48,9 @@ def roi_parent(name):
 
 CROSS_FAILED = ('crosshide','crossmore','crossa','crossb','crossc','crossnew')
 CROSS_RUNS = dict(sidenew='cross')
+GAP_DEV=('gapdeva','gapdevb','gapdevc','gapdevd')
+GAP_TEST=('gapbasea','gapbaseb','gapnewa','gapnewb')
+GAP_JOBS=GAP_DEV+GAP_TEST
 PAIRED = ('fsmorigin','truthone','truthtwo')
 MONO_BATCHES = ('monoone','monotwo','monothree','monofour','monopair')
 SIDE_BATCHES = ('sidefirst','sidenext','sidelast')
@@ -66,6 +69,38 @@ SPAN_RUNS = {'spana':'roi','spanb':'glimpse','spanc':'twin','spannew':'span'}
 TWIN_RUNS = ('twinold','twinprev','twinnew')
 
 
+def measured_parents():
+    inputs={}
+    for job,group in zip(('spana','spanb','spanc','spannew','crossbase'),('roi','glimpse','twin','span','cross')):
+        parent='cross' if job=='crossbase' else 'span'
+        root=ROOT/f'results/phase10-{parent}-v1'/job
+        data=json.loads((ROOT/f'results/phase10-{group}-v1/fixtures.json').read_bytes())
+        meta=json.loads((root/'run.json').read_bytes())
+        inputs[job]=dict(source=meta['id']+'/'+str(meta['version']),
+                         files={k:meta['metrics'][k] for k in ('receipts.csv','setup.json','sensing.csv')},
+                         calibration=[e['seed'] for e in data['positive']],
+                         development=[e['seed'] for e in data['random']])
+    return inputs
+
+
+def contact_parents():
+    import csv
+    parent=ROOT/'results/phase10-clearance-v1'
+    seeds=set()
+    for job in GAP_TEST:
+        with (parent/job/'trials.csv').open() as f:
+            seeds.update(int(r['seed']) for r in csv.DictReader(f) if r['collision']=='1')
+    result={}
+    for job in GAP_TEST:
+        with (parent/job/'trials.csv').open() as f:
+            same=seeds.intersection(int(r['seed']) for r in csv.DictReader(f))
+        if same:
+            meta=json.loads((parent/job/'run.json').read_bytes())
+            result[job]=dict(source=meta['id']+'/'+str(meta['version']),seeds=sorted(same),
+                             files={k:meta['metrics'][k] for k in ('receipts.csv','trials.csv','setup.json')})
+    return result
+
+
 def bundle(job):
     r=ROOT/'research'
     files={}
@@ -76,7 +111,21 @@ def bundle(job):
             for module in ([n.module] if isinstance(n,ast.ImportFrom) else
                            [k.name for k in n.names] if isinstance(n,ast.Import) else []):
                 if module and module.startswith('phase'): add(module+'.py')
-    if job in PAIRED:
+    if job=='gapcontact':
+        add('phase109_gapcontact.py')
+        files['parents.json']=json.dumps(contact_parents()).encode()
+    elif job in ('panlogs','pancamera'):
+        add('phase109_pancamera.py' if job=='pancamera' else 'phase109_metrology.py')
+        parents=measured_parents()
+        if job=='pancamera':
+            for name,data in parents.items():
+                group='cross' if name=='crossbase' else 'span'
+                data['files']['stages.csv']=digest(ROOT/f'results/phase10-{group}-v1'/name/'stages.csv')
+        files['parents.json']=json.dumps(parents).encode()
+    elif job in GAP_JOBS:
+        add('phase109_gaprun.py')
+        files['fixtures.json']=(ROOT/'results/phase10-clearance-v1'/(job+'.json')).read_bytes()
+    elif job in PAIRED:
         add('phase109_fsmorigin.py' if job=='fsmorigin' else 'phase109_truthrun.py')
         if job=='fsmorigin':
             frozen=json.loads((ROOT/'results/phase10-loop-v1/freeze.json').read_bytes())
@@ -121,6 +170,8 @@ def bundle(job):
     posture = job in PRECHECK or job in ('prebase','raybase','raynew','roibase','roinew') or job in ('posture','postbase','postx','posty','postcontrol','firstobs',
                       'viewbase','viewpair','viewnew','floorold','floorpair','floorbase','floornew',
                       'soloold','solopair','soloprev','solonew','solobank')
+    if job in GAP_JOBS:
+        posture=True
     if job in PAIRED:
         posture=job!='fsmorigin'
         files['fixtures.json']=(ROOT/'results/phase10-paired-v1'/(job+'.json')).read_bytes()
@@ -209,6 +260,10 @@ def build(work,job):
               enable_tpu=False,enable_internet=False,dataset_sources=[],competition_sources=[],
               docker_image=json.loads((PREV/'zo-bank/run.json').read_bytes())['docker'],
               kernel_sources=[f'geekdele/so101-{k}/{v}' for k,v in SOURCES.items()])
+    if job=='gapcontact':
+        meta['kernel_sources']=[v['source'] for v in contact_parents().values()]
+    if job in ('panlogs','pancamera'):
+        meta['kernel_sources']=[v['source'] for v in measured_parents().values()]
     if job in ROI_REPLAY:
         meta['kernel_sources'].extend('geekdele/so101-phase109-'+parent+'/1' for parent in ROI_REPLAY[job])
     if job in RAY_REPLAY:
@@ -226,6 +281,8 @@ zipfile.ZipFile(io.BytesIO(b)).extractall(w)
 os.environ.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',LP_NUM_THREADS='1')
 """
     script = 'occlude' if job in OCC else job
+    if job=='panlogs': script='metrology'
+    if job in GAP_JOBS: script='gaprun'
     if job in PAIRED[1:]: script='truthrun'
     if job in MONO_BATCHES: script='monobatch'
     if job in SIDE_BATCHES: script='crossbatch'
